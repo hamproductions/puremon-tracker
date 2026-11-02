@@ -15,3 +15,6 @@ supabase/.temp
 
 # Local Netlify folder
 .netlify
+data/performances/private/
+__pycache__/
+*.pyc

@@ -1,10 +1,15 @@
 import { Metadata } from '~/components/layout/Metadata';
+import { usePageContext } from 'vike-react/usePageContext';
 import { toAppUrl } from '~/utils/url';
 
 export function Head() {
+  const { data } = usePageContext();
+  const metadata = (
+    data as { performanceMetadata?: { title: string; description: string } } | undefined
+  )?.performanceMetadata;
   return (
     <>
-      <Metadata />
+      <Metadata title={metadata?.title} description={metadata?.description} />
       <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
       <link rel="manifest" href={toAppUrl('/manifest.webmanifest')} />
       <link rel="icon" href={toAppUrl('/favicon.svg')} type="image/svg+xml" />

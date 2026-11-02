@@ -1,0 +1,2828 @@
+[
+  {
+    "postId": "2116904046221292005",
+    "slotIndex": 0,
+    "slotLabel": "",
+    "eventernoteId": "491772",
+    "reviewed": true,
+    "matchBasis": "The verified member reply parent names one LiveRevolt Dojo vs Puremon event at S.U.B TOKYO, matching Eventernote491772 on November1. Owner confirms the circled blocks are sections of the same live, not separate performances; retain all ten songs in source order in one performance.",
+    "contextPostIds": [
+      "2116904041741775219"
+    ],
+    "officialUrl": "https://unknownrecords.zaiko.io/ja/e/liverevolt-dojo-2026",
+    "format": "twoman",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/491772",
+      "quote": "【出演者】 LiveRevolt Re:venge"
+    },
+    "organizerRole": "guest",
+    "organizerRoleEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/491772",
+      "quote": "ゲスト：ピュアリーモンスター"
+    }
+  },
+  {
+    "postId": "2116455176387396069",
+    "eventernoteId": "492488",
+    "reviewed": true,
+    "matchBasis": "The member recap states the exact Halloween Live 2026 title and 大塚Hearts+; cached Eventernote details match both on 2026-10-31, and the linked official schedule carries the same event title.",
+    "officialUrl": "https://stand-up-project.jp/schedule/44944",
+    "contextPostIds": [
+      "2116455167587754286"
+    ],
+    "occasions": [
+      "seasonal"
+    ],
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2116455167587754286",
+      "quote": "配信も現地もありがとうございました🎃🦇🕸"
+    },
+    "eventStartsAt": "2026-10-31T13:45:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/44944",
+      "quote": "〖時間〗開場13:30／開演13:45"
+    }
+  },
+  {
+    "postId": "2114718333300043825",
+    "eventernoteId": "492924",
+    "reviewed": true,
+    "matchBasis": "The member recap states the exact Halloween Monster Fes. title and 大塚Hearts+; cached Eventernote details match both on 2026-10-26. The exact-title listing is preferred over its duplicate shorter-title row.",
+    "officialUrl": "https://ticketdive.com/event/miraik_extra03",
+    "contextPostIds": [
+      "2114718329780986159"
+    ],
+    "format": "taiban",
+    "occasions": [
+      "seasonal"
+    ],
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/492924",
+      "quote": "【会場】大塚Hearts+ 住所：東京都豊島区北大塚2-16-7 セイコーガーデン11大塚 B1F 【時間】開場19:15／開演19:30 【出演】さとりモンスター、ピュアリーモンスター、ポジティブモンスター 【チケット】 [抽選販売]前方優先エリアS：¥4,000 [一般販売]前方優先エリアA：¥4,200 [一般販売]一般エリア：¥2,000 当日券：¥2,500 ※ご入場には、別途ドリンク代が必要となります。 [チケット販売スケジュール] ●前方優先エリアSは「抽選」での販売となります。 受付期間：9月14日(Mon!) 20:00 ～ 9月20日(Sun) 23:59 抽選結果：9月21日(Mon!) 12:00 ●前方優先エリアA、一般エリアは「先着」での販売となります。 一般販売期間：9/21(Mon!) 20:00 〜 10/26(Mon!) 12:59 【配信】 定点配信チケット：¥1,000"
+    },
+    "eventStartsAt": "2026-10-26T19:30:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/miraik_extra03",
+      "quote": "開場時刻 19:15 / 開演時刻 19:30"
+    },
+    "formatBasis": "Owner-reviewed browsing classification groups this multi-act live event under taiban; original event naming and source evidence are retained."
+  },
+  {
+    "postId": "2113869484901728602",
+    "eventernoteId": "496720",
+    "reviewed": true,
+    "matchBasis": "The member recap states IDOL CREAM SODA!! × ANISONIC# at 渋谷eggman; cached Eventernote details list the matching dated event title and shibuya eggman on 2026-10-24.",
+    "officialUrl": "https://ticketdive.com/event/GUBF06TjiwcoIz",
+    "contextPostIds": [
+      "2113869481751773510"
+    ],
+    "eventStartsAt": "2026-10-24T11:30:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/GUBF06TjiwcoIz",
+      "quote": "開場時刻 11:10 / 開演時刻 11:30"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/496720",
+      "quote": "出演】煌めき☆アンフォレント / RED ROCK(LiveRevolt Re:venge) / ピュアリーモンスター / 末永香乃 / 純情のアフィリア / アルテミスの翼 / Bunny La Crew 【注意事項とご協力のお願い】 ・出演者のライブ中の撮影に関しましては、各出演者様のレギュレ"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2111820873581937069",
+    "eventernoteId": "495111",
+    "reviewed": true,
+    "matchBasis": "The member recap states IDOL CREAM SODA TRIANGLE vol.5 at アキバステラキューブ; cached Eventernote details match the title, venue, and 2026-10-18 date.",
+    "officialUrl": "https://ticketdive.com/event/1018_soda",
+    "contextPostIds": [
+      "2111820870264279342"
+    ],
+    "participation": [
+      {
+        "memberId": "moeno",
+        "announcedStatus": "unknown",
+        "actualStatus": "absent",
+        "reason": "",
+        "scope": "event",
+        "sourcePostId": "2111820870264279342",
+        "quote": "白城が居なかったのですがたっぷりライブでノンストップさせて頂きました( *´꒳`*)"
+      }
+    ],
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/1018_soda",
+      "quote": "3マンライブ 『IDOL CREAM SODA TRIANGLE vol.5』"
+    }
+  },
+  {
+    "postId": "2109616624399753421",
+    "eventernoteId": "490206",
+    "reviewed": true,
+    "matchBasis": "The member recap states さとモンFES 2026 おいでよ愉快ななかまたち and Spotfiy O-CREST; the cached Eventernote details match the exact festival title and date and describe the two venues as duo MUSIC EXCHANGE × spotfiy O-CREST.",
+    "officialUrl": "https://ticketdive.com/event/satomonfes2026",
+    "contextPostIds": [
+      "2109616620947841175"
+    ],
+    "participation": [
+      {
+        "memberId": "momo",
+        "announcedStatus": "unknown",
+        "actualStatus": "absent",
+        "reason": "",
+        "scope": "event",
+        "sourcePostId": "2109616620947841175",
+        "quote": "今日はももちゅん🐮🍑がお休みで、6人のパフォーマンスだったのですが、みんなの大きな声援のお陰でとてもとても盛り上がりました！"
+      }
+    ],
+    "format": "taiban",
+    "eventStartsAt": "2026-10-12T11:30:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/satomonfes2026",
+      "quote": "〖時間〗開場11:00 / 開演11:30(予定)"
+    },
+    "formatBasis": "Owner-reviewed browsing classification groups this multi-act live event under taiban; original event naming and source evidence are retained."
+  },
+  {
+    "postId": "2107115070123868525",
+    "eventernoteId": "493676",
+    "reviewed": true,
+    "matchBasis": "The member recap states 楽遊アイドルフェス at 秋葉原P.A.R.M.S; cached Eventernote details match the title, venue, and 2026-10-05 date.",
+    "officialUrl": "https://ticketdive.com/event/LUCKYOU1005",
+    "contextPostIds": [
+      "2107115065262657981"
+    ],
+    "format": "taiban",
+    "eventStartsAt": "2026-10-05T15:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/LUCKYOU1005",
+      "quote": "開場時刻 14:30 / 開演時刻 15:00"
+    },
+    "formatBasis": "Owner-reviewed browsing classification groups this multi-act live event under taiban; original event naming and source evidence are retained.",
+    "participation": [
+      {
+        "memberId": "ayumi",
+        "announcedStatus": "unknown",
+        "actualStatus": "absent",
+        "reason": "",
+        "scope": "event",
+        "manualReviewed": true,
+        "manualBasis": "Ayumi was absent from the October 5 performance."
+      }
+    ]
+  },
+  {
+    "postId": "2104090791828390236",
+    "eventernoteId": "491936",
+    "reviewed": true,
+    "matchBasis": "The member recap names LIVE and PEACE supported by POP GALAXY at 六本木ハリウッド大学ホール; Eventernote matches title, date 2026-09-27, and venue. The official ticket listing gives doors 10:00/start 10:20 versus cached Eventernote doors 11:00/start 11:20; official listing times take precedence for display, with both sources retained.",
+    "officialUrl": "https://ticketdive.com/event/0927Hollywoodhall",
+    "contextPostIds": [
+      "2104090787781001648"
+    ],
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/0927Hollywoodhall",
+      "quote": "出演【5†アイオケ】 / 【6†I'Rink】 / 【7†Anluce♡Sugar】 / 【8†いつだって青い春。】 / 【9†wolfwaltz】 / 【10†エイアイカ】 / 【11†カラフルスクリーム】 / 【12†エラバレシ】 / 【13†KAIJU ON THE STAGE】 / 【14†CoTei】 / 【15†STARNOTE】 / 【16†コングラッチェ！】 / 【17†しろもん】 / 【18†SWANTICK】 / 【19†世ノ果テデ人形ハ唯哂フ。】 / 【20†太陽と踊れ月夜に唄え】 / 【21†大スッキ♡新党！】 / 【22†ちゃーむぽっしゅ】 / 【23†Chuu♡Cute】 / 【24†テラテラ】 / 【25†Toi Toi Toi】 / 【26†虹色の飛行少女】 / 【27†NiLUNLOCK】 / 【28†ネクスタリア】 / 【29†NEFRALISE】 / 【30†Noreco】 / 【31†HIGH SPIRITS】 / 【32†HAPPY CREATORS】 / 【33†遥か、彼方。】 / 【34†BANZAI JAPAN】 / 【35†ピュアリーモンスター】"
+    },
+    "formatBasis": "The retained official ticket listing lists multiple acts in the event program.",
+    "eventStartsAt": "2026-09-27T10:20:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/0927Hollywoodhall",
+      "quote": "開場時刻 10:00 / 開演時刻 10:20"
+    },
+    "eventDoorsAt": "2026-09-27T10:00:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/0927Hollywoodhall",
+      "quote": "開場時刻 10:00 / 開演時刻 10:20"
+    }
+  },
+  {
+    "postId": "2102665339431801241",
+    "eventernoteId": "492195",
+    "reviewed": true,
+    "matchBasis": "The member recap names IDOL Treasure bottle LIVE at バトゥール東京; Eventernote matches the title, date 2026-09-23, and BATUR TOKYO venue.",
+    "officialUrl": "https://tiget.net/events/521010",
+    "contextPostIds": [
+      "2102665334738371002"
+    ],
+    "eventStartsAt": "2026-09-23T10:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://tiget.net/events/521010",
+      "quote": "開演:10:00"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/492195",
+      "quote": "タイムテーブルは後日発表致します。 ※五十音順 アイオケ アイドルカレッジ Aurora エラバレシ オトメルキュール おむすびコロコロ カリスマめんざいふっ！ kimikara（きみから） しろもん SugarNote 終末のアンセム スターリットストーリー SAY-LA chocolat d'ange Dolly Kiss 東京CuteCute ドットビーピーエム ネクスタリア Next☆Rico ピュアリーモンスター PrincessGarden-姫庭- PreMuse Hey!Say!♡Reviver Venus Parfait HOT DOG CAT ポラライト MELYUME 桃色革命"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2102387434654941572",
+    "eventernoteId": "489444",
+    "reviewed": true,
+    "matchBasis": "The member recap names Pure Soul Live〜ヨコハマ・アモーレ〜 at みなとみらいブロンテ; Eventernote matches the title, date 2026-09-22, and venue.",
+    "contextPostIds": [
+      "2102387431488246003"
+    ],
+    "organizerRole": "host",
+    "organizerRoleEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/489444",
+      "quote": "ピュアリーモンスターPresents."
+    },
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2102387431488246003",
+      "quote": "配信、現地ありがとうございました！"
+    },
+    "format": "twoman",
+    "formatEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2102387431488246003",
+      "quote": "Mi'Line Heartsさんをゲストにお招きいたしまして２マンでした✨️"
+    }
+  },
+  {
+    "postId": "2099050117257142298",
+    "eventernoteId": "490312",
+    "reviewed": true,
+    "matchBasis": "The member recap names IDOL REINE vol.11 at シティホール＆ギャラリー五反田; Eventernote matches the title, date 2026-09-13, and CITY HALL & GALLERY GOTANDA venue.",
+    "officialUrl": "https://tiget.net/events/515613",
+    "contextPostIds": [
+      "2099050113767539151"
+    ],
+    "eventStartsAt": "2026-09-13T09:15:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://tiget.net/events/515613",
+      "quote": "時間：OPEN 9:00 / START 9:15"
+    },
+    "eventDoorsAt": "2026-09-13T09:00:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://tiget.net/events/515613",
+      "quote": "時間：OPEN 9:00 / START 9:15"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/490312",
+      "quote": "出演者 (敬称略、50音順)： ai*ai/UNDO/EcruRare/エラバレシ/おむすびコロコロ/ギガLOVEアップビート/君とのシナリオ/kimikara（きみから)/きゅんﾀﾋに一生を!?/終末のアンセム/SAY-LA/清麗使命女子/トウトイナ。/New Crown/Next☆Rico/NEFRALISE/白地図プロローグ/ピュアリーモンスター/Hey!Say!♡Reviver/ベンジャス！/放課後プリンセス/星合いのライラック/HOT DOG CAT/ポラライト/マイノリティアラート/ミスティア！/MISS MY NO"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2094016262603194423",
+    "eventernoteId": "486252",
+    "slotIndex": 0,
+    "slotLabel": "キウイステージ",
+    "reviewed": true,
+    "matchBasis": "The member recap names @ JAM EXPO 2026 supported by UP-T at 横浜アリーナ; Eventernote matches the event, date 2026-08-30, and venue. This setlist post has separate キウイステージ and パイナップルステージ sections.",
+    "officialUrl": "https://atjam.jp/expo2026/timetable",
+    "contextPostIds": [
+      "2094015783852765310"
+    ],
+    "scheduledStart": "2026-08-30T11:10:00+09:00",
+    "scheduledEnd": "2026-08-30T11:30:00+09:00",
+    "scheduledStartEvidence": {
+      "sourceUrl": "https://atjam.jp/expo2026/timetable",
+      "quote": "ピュアリーモンスター\n11:10-11:30"
+    },
+    "scheduledEndEvidence": {
+      "sourceUrl": "https://atjam.jp/expo2026/timetable",
+      "quote": "ピュアリーモンスター\n11:10-11:30"
+    },
+    "durationMinutes": 20,
+    "durationBasis": "scheduled",
+    "durationEvidence": {
+      "sourceUrl": "https://atjam.jp/expo2026/timetable",
+      "quote": "ピュアリーモンスター\n11:10-11:30"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://atjam.jp/expo2026/about",
+      "quote": "今夏もシリーズ最大級のお祭りとして、8月29日・30日の2日間、横浜アリーナにて「＠JAM EXPO 2026 supported UP-T」を開催いたします。"
+    },
+    "officialSourceUrls": [
+      "https://atjam.jp/expo2026/about"
+    ],
+    "formatBasis": "Owner-reviewed browsing classification groups this multi-act live event under taiban; original event naming and source evidence are retained."
+  },
+  {
+    "postId": "2094016262603194423",
+    "eventernoteId": "486252",
+    "slotIndex": 1,
+    "slotLabel": "パイナップルステージ",
+    "reviewed": true,
+    "matchBasis": "The member recap names @ JAM EXPO 2026 supported by UP-T at 横浜アリーナ; Eventernote matches the event, date 2026-08-30, and venue. This setlist post has separate キウイステージ and パイナップルステージ sections.",
+    "officialUrl": "https://atjam.jp/expo2026/timetable",
+    "contextPostIds": [
+      "2094015783852765310"
+    ],
+    "scheduledStart": "2026-08-30T15:20:00+09:00",
+    "scheduledEnd": "2026-08-30T15:35:00+09:00",
+    "scheduledStartEvidence": {
+      "sourceUrl": "https://atjam.jp/expo2026/timetable",
+      "quote": "ピュアリーモンスター\n15:20-15:35"
+    },
+    "scheduledEndEvidence": {
+      "sourceUrl": "https://atjam.jp/expo2026/timetable",
+      "quote": "ピュアリーモンスター\n15:20-15:35"
+    },
+    "durationMinutes": 15,
+    "durationBasis": "scheduled",
+    "durationEvidence": {
+      "sourceUrl": "https://atjam.jp/expo2026/timetable",
+      "quote": "ピュアリーモンスター\n15:20-15:35"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://atjam.jp/expo2026/about",
+      "quote": "今夏もシリーズ最大級のお祭りとして、8月29日・30日の2日間、横浜アリーナにて「＠JAM EXPO 2026 supported UP-T」を開催いたします。"
+    },
+    "officialSourceUrls": [
+      "https://atjam.jp/expo2026/about"
+    ],
+    "formatBasis": "Owner-reviewed browsing classification groups this multi-act live event under taiban; original event naming and source evidence are retained."
+  },
+  {
+    "postId": "2091477018995196269",
+    "eventernoteId": "488807",
+    "reviewed": true,
+    "matchBasis": "The member recap names IDOL LIVE JAPAN at 大塚FUTURE; Eventernote matches the title and venue on 2026-08-23.",
+    "officialUrl": "https://tiget.net/events/512167",
+    "contextPostIds": [
+      "2091477015249723884"
+    ],
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2091477015249723884",
+      "quote": "配信、現地ありがとうございました✨️"
+    },
+    "eventStartsAt": "2026-08-23T15:45:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://tiget.net/events/512167",
+      "quote": "時間・OP15：30／ST15：45"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/488807",
+      "quote": "出演・あいすなっつ／レッスントゥミー／ヴィランの掟／スリジエ／大スッキ♡新党！／ピュアリーモンスター／Baby'z Breath／ミライサガシ～MIRAISAGASHI～／SMiLE DROP／Sparkly Mints／リルリボン／MEMORI／ミヤコワスレ／空色ソルベ／QUO"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2090828026204569985",
+    "eventernoteId": "486798",
+    "slotIndex": 0,
+    "reviewed": true,
+    "matchBasis": "The source owner supplied a manual identification of this setlist as the 2026-08-21 仙台・カンシャナイトフィーバー event. Cached Eventernote 486798 matches the title, date, venue 仙台space Zero, and Puremon participation. The original reply parent remains linked as same-day context, where both the hosted live and karaoke event are mentioned.",
+    "contextPostIds": [
+      "2090822785631436957"
+    ],
+    "organizerRole": "host",
+    "organizerRoleEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/486798",
+      "quote": "#ピュアリーモンスター 主催"
+    },
+    "eventDoorsAt": "2026-08-21T18:15:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/486798",
+      "quote": "開場18:15／開演18:30(O.A.18:20〜)"
+    },
+    "eventStartsAt": "2026-08-21T18:30:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/486798",
+      "quote": "開場18:15／開演18:30(O.A.18:20〜)"
+    },
+    "participation": [
+      {
+        "memberId": "reina",
+        "announcedStatus": "unknown",
+        "actualStatus": "absent",
+        "reason": "",
+        "scope": "event",
+        "manualReviewed": true,
+        "manualBasis": "Reina Ando was absent from the August 21–22 Sendai trip; the retained event lineup lists the other six members."
+      }
+    ]
+  },
+  {
+    "postId": "2088907787988619351",
+    "eventernoteId": "485417",
+    "reviewed": true,
+    "matchBasis": "The member recap names Mi'Line Hearts Presents Mi'Line BOX vol.1 at 恵比寿ViBlue; Eventernote matches the title, date 2026-08-16, and Viblue EBISU venue.",
+    "officialUrl": "https://miline-hearts.fanpla.jp/live_information/detail/42532",
+    "contextPostIds": [
+      "2088907784805056941"
+    ],
+    "organizerRole": "guest",
+    "organizerRoleEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/485417",
+      "quote": "Mi'Line Hearts Presents \"Mi'Line BOX vol.1\""
+    },
+    "eventStartsAt": "2026-08-16T13:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://miline-hearts.fanpla.jp/live_information/detail/42532",
+      "quote": "OPEN/START\n12:30 / 13:00"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/485417",
+      "quote": "出演アーティスト＞ ピュアリーモンスター Mi'Line Hearts LOOPARADE"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2088507191808663721",
+    "eventernoteId": "487630",
+    "reviewed": true,
+    "matchBasis": "The member recap names IDOL REINE vol.10 at シティホール＆ギャラリー五反田; Eventernote matches the title, date 2026-08-15, and CITY HALL & GALLERY GOTANDA venue. Published official poster/timetable and description show doors 10:00/start 10:15; Ticket fields show 10:30/10:45. Display the published schedule without claiming actual running times.",
+    "officialUrl": "https://tiget.net/events/509854",
+    "contextPostIds": [
+      "2088507188914659514"
+    ],
+    "eventDoorsAt": "2026-08-15T10:00:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://tiget.net/events/509854",
+      "quote": "OPEN 10:00"
+    },
+    "eventStartsAt": "2026-08-15T10:15:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://tiget.net/events/509854",
+      "quote": "START 10:15"
+    },
+    "scheduledStart": "2026-08-15T12:40:00+09:00",
+    "scheduledEnd": "2026-08-15T13:00:00+09:00",
+    "durationMinutes": 20,
+    "durationBasis": "scheduled",
+    "scheduledStartEvidence": {
+      "sourceUrl": "https://tiget.net/events/509854",
+      "quote": "12:40 - 13:00\nピュアリーモンスター"
+    },
+    "scheduledEndEvidence": {
+      "sourceUrl": "https://tiget.net/events/509854",
+      "quote": "12:40 - 13:00\nピュアリーモンスター"
+    },
+    "durationEvidence": {
+      "sourceUrl": "https://tiget.net/events/509854",
+      "quote": "12:40 - 13:00\nピュアリーモンスター"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/487630",
+      "quote": "出演者 (敬称略、50音順)： ai*ai/アタシノトリコ/Aproof/&MEETs/「いつかのネバーランド」/KissBee/Gimme!×Gimme!/キュン!?恋堕ちキューピッド/Krays/CoTei/Shibu3 project/スターチスのラブレター/すてねこキャッツ/Sophià la Mode/DAISY TOWN /てんしめし！/New Crown/BANZAI JAPAN/ピュアリーモンスター/BABYBLOOM/ベンジャス！/Poppin' Parade/ポラライト/MeMeQ/Miluμ!/メリーパレード/Melodys High/THE EUPHORIA/Lily"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2087807687677608260",
+    "eventernoteId": "488730",
+    "reviewed": true,
+    "matchBasis": "The member recap names IDOL Treasure bottle LIVE～真夏の立川アイドルSPLASH祭り～ DAY3 at コモンズ立川立飛; Eventernote matches the event, date 2026-08-13, and venue.",
+    "officialUrl": "https://tiget.net/events/508539",
+    "contextPostIds": [
+      "2087807684502499704"
+    ],
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/488730",
+      "quote": "真夏の立川アイドルSPLASH祭り"
+    },
+    "eventStartsAt": "2026-08-13T10:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://tiget.net/events/508539",
+      "quote": "START 10:00"
+    },
+    "formatBasis": "Owner-reviewed browsing classification groups this multi-act live event under taiban; original event naming and source evidence are retained."
+  },
+  {
+    "postId": "2086380287706206544",
+    "eventernoteId": "486045",
+    "reviewed": true,
+    "matchBasis": "The member recap names 新音前線-シンオンゼンセン- at TOKYO FMホール; Eventernote matches the title, date 2026-08-09, and TOKYO FM HALL venue.",
+    "officialUrl": "https://interfm.co.jp/events/single/shinonzensen",
+    "contextPostIds": [
+      "2086380283994206585"
+    ],
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/486045",
+      "quote": "出演アーティスト I'Rink / エラバレシ / 会心ノ一撃 / Sparkling Eyes / Next☆Rico /ピュアリーモンスター / Lumi→A / アオハルブレイブ / InnocentFairy/ 8FLAG / 8DOLL / 気まぐれモンスター / HEAVENLY / 代々木女子音楽院 / YU"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2083932805864816925",
+    "eventernoteId": "485076",
+    "reviewed": true,
+    "matchBasis": "The member recap names Next☆Rico×ピュアリーモンスター2マンライブ at 池袋W:IKE329; Eventernote matches the title and venue on 2026-08-02. The posts were made shortly after midnight JST on 2026-08-03.",
+    "contextPostIds": [
+      "2083932803264299191"
+    ],
+    "format": "twoman",
+    "officialSourceUrls": [
+      "https://stand-up-project.jp/next/discography/?id=next1stsg"
+    ]
+  },
+  {
+    "postId": "2081383142909468869",
+    "eventernoteId": "481253",
+    "reviewed": true,
+    "matchBasis": "Member post identifies the 2026 one-man performance; image contains the setlist. Eventernote and its linked official ticket page identify the one-man performance on 2026-07-26.",
+    "format": "oneman",
+    "officialUrl": "https://standup.zaiko.io/item/382799",
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://standup.zaiko.io/item/382799",
+      "quote": "【チケット】 グッズ付きSS優先入場券（整理番号1～）：10,000円 Sチケット（整理番号101～）：5,500円 前売券：3,800円 後方入場券：1,800円 当日券：4,000円 ※ご入場には別途ドリンク代が必要となります ※グッズ付きSS優先入場券にはメンバーカラーTシャツ（XLサイズ）付き カラーはチケットご購入時にご指定いただけます ※グッズ付きチケットの受付は7/11 23:59までとなります 【配信】 視聴チケット：2,800円"
+    }
+  },
+  {
+    "postId": "2081011817258864875",
+    "eventernoteId": "293708",
+    "reviewed": true,
+    "matchBasis": "The member recap names けやきひろば音楽祭 × #HNGSONIC2026 at GMOアリーナさいたま; Eventernote matches the festival title and 2026-07-25 date, and its detail describes the arena and three stages.",
+    "officialUrl": "https://www.saitama-arena.co.jp/schedule/gmo%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A%E3%81%95%E3%81%84%E3%81%9F%E3%81%BE%E3%81%91%E3%82%84%E3%81%8D%E3%81%B2%E3%82%8D%E3%81%B0%E3%82%99%E9%9F%B3%E6%A5%BD%E7%A5%ADx%E2%99%AF-hng-sonic-2026/",
+    "contextPostIds": [
+      "2081011814079561971"
+    ],
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/293708",
+      "quote": "けやきひろば音楽祭"
+    },
+    "formatBasis": "Owner-reviewed browsing classification groups this multi-act live event under taiban; original event naming and source evidence are retained."
+  },
+  {
+    "postId": "2078796924686377190",
+    "eventernoteId": "481954",
+    "reviewed": true,
+    "matchBasis": "The member recap names ABC IDOL at YOKOHAMA COAST garage+; Eventernote matches the title, date 2026-07-19, and venue.",
+    "officialUrl": "https://yum-e.zaiko.io/e/abc260719",
+    "contextPostIds": [
+      "2078796921268031557"
+    ],
+    "durationMinutes": 30,
+    "durationBasis": "actual",
+    "durationEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2078796921268031557",
+      "quote": "30分たっぷりのライブですごく楽しかったです☺️"
+    },
+    "eventDoorsAt": "2026-07-19T10:00:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://yum-e.zaiko.io/e/abc260719",
+      "quote": "開場10:00 / 開演10:30"
+    },
+    "eventStartsAt": "2026-07-19T10:30:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://yum-e.zaiko.io/e/abc260719",
+      "quote": "開場10:00 / 開演10:30"
+    },
+    "participation": [
+      {
+        "memberId": "ayumi",
+        "announcedStatus": "unknown",
+        "actualStatus": "absent",
+        "reason": "",
+        "scope": "song:Play Monster",
+        "manualReviewed": true,
+        "manualBasis": "Ayumi did not participate in Play Monster."
+      }
+    ],
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/481954",
+      "quote": "出演＞アップアップガールズ（仮）／アップアップガールズ（２）／アップアップガールズ（プロレス）／UP UP NEW AGE ネオアゲ／愛♡きゃっち／ApolloStar／おーらびっと／OTOMICHI／カリスマめんざいふっ！／ギガLOVEアップビート／最後の夏休み／Gの衝撃／スリジエ／Starlet／Sparkling Eyes／Sepiacode／タイムラプス／DA・BAMBI／ティアラボ／天使の羽衣／Next☆Rico／novel junction／ピュアリーモンスター／マイノリティアラート／minipure ／みらくる⋆☽ふぉーぜ-ZERO-／mila bijou／MELYUME／むーぷり／MOMENT COLLECTION／らいあ→ちゅ→ん／"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2075856469212447135",
+    "eventernoteId": "482402",
+    "reviewed": true,
+    "matchBasis": "The member recap names Animelo Summer Live 2026 -Messenger- mini stage at 幕張メッセ; Eventernote matches the DAY2 mini-stage listing, date 2026-07-11, and venue. The post separately labels an exit BGM.",
+    "officialUrl": "https://anisama.tv/2026/7-8hall/index.html",
+    "contextPostIds": [
+      "2075856466066719101"
+    ],
+    "scheduledStart": "2026-07-11T10:20:00+09:00",
+    "scheduledEnd": "2026-07-11T10:40:00+09:00",
+    "durationMinutes": 20,
+    "durationBasis": "scheduled",
+    "scheduledStartEvidence": {
+      "sourceUrl": "https://anisama.tv/2026/7-8hall/index.html",
+      "quote": "10:20〜10:40　ピュアリーモンスター（20分）"
+    },
+    "scheduledEndEvidence": {
+      "sourceUrl": "https://anisama.tv/2026/7-8hall/index.html",
+      "quote": "10:20〜10:40　ピュアリーモンスター（20分）"
+    },
+    "durationEvidence": {
+      "sourceUrl": "https://anisama.tv/2026/7-8hall/index.html",
+      "quote": "10:20〜10:40　ピュアリーモンスター（20分）"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/482402",
+      "quote": "出演者発表 anisama.tv/2026/news/arti… ──────────ː✦ 7/10(金) #RealRomantic #リアロマ and more 7/11(土) #天空のシラバス #VisCuit #ビスケット #純情のアフィリア Next☆Rico #ネクストリコ Baby’z Breath #ベビブレ #エラバレシ #ピュアリーモンスター #ピュアモン 7/12(日) 上月せれな #せれちゅ #天空のシラバス #VisCuit #ビスケット and more ステージイベント内容、スケジュールは後日発表いたします！"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2073682239062466848",
+    "eventernoteId": "482386",
+    "reviewed": true,
+    "matchBasis": "The member recap names iCOLONY iDOL LiVE at ダンスホール新世紀; Eventernote matches the title, date 2026-07-05, and venue.",
+    "officialUrl": "https://tiget.net/events/498213",
+    "contextPostIds": [
+      "2073682235862266195"
+    ],
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://tiget.net/events/498213",
+      "quote": "鶯谷 新世紀ホール\nOPEN 10:30 / START 10:50\n6/30 初版\n13:15〜13:35\nピュアリーモンスター\n配信\nツイキャスプレミア ¥2,000"
+    },
+    "scheduledStart": "2026-07-05T13:15:00+09:00",
+    "scheduledEnd": "2026-07-05T13:35:00+09:00",
+    "durationMinutes": 20,
+    "durationBasis": "scheduled",
+    "scheduledStartEvidence": {
+      "sourceUrl": "https://tiget.net/events/498213",
+      "quote": "13:15〜13:35\nピュアリーモンスター"
+    },
+    "scheduledEndEvidence": {
+      "sourceUrl": "https://tiget.net/events/498213",
+      "quote": "13:15〜13:35\nピュアリーモンスター"
+    },
+    "durationEvidence": {
+      "sourceUrl": "https://tiget.net/events/498213",
+      "quote": "13:15〜13:35\nピュアリーモンスター"
+    },
+    "eventStartsAt": "2026-07-05T10:50:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://tiget.net/events/498213",
+      "quote": "OPEN 10:30 / START 10:50"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/482386",
+      "quote": "出演 Baby'z Breath / ピュアリーモンスター / SEKAMONO / HIRAETH.Tokyo / MANACLE / MEMORI / 100-YOKAI / ビーバイユー / SORRY.IDOL / Re:M!ND"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2068692991880172015",
+    "eventernoteId": "481271",
+    "reviewed": true,
+    "matchBasis": "The member recap names MIRAI系アイドルSPライブ 2ndSeason#33 at 池袋harevutai; Eventernote matches the night listing, date 2026-06-21, and venue.",
+    "officialUrl": "https://stand-up-project.jp/schedule/44087",
+    "contextPostIds": [
+      "2068692988671463606"
+    ],
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2068692988671463606",
+      "quote": "配信、現地共にありがとうございました！"
+    },
+    "eventDoorsAt": "2026-06-21T17:30:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/44087",
+      "quote": "[night] 開場17:30／開演17:45"
+    },
+    "eventStartsAt": "2026-06-21T17:45:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/44087",
+      "quote": "[night] 開場17:30／開演17:45"
+    },
+    "scheduledStart": "2026-06-21T20:10:00+09:00",
+    "scheduledEnd": "2026-06-21T20:30:00+09:00",
+    "durationMinutes": 20,
+    "durationBasis": "scheduled",
+    "scheduledStartEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/44087",
+      "quote": "ピュアリーモンスター\nLIVE 20:10〜20:30"
+    },
+    "scheduledEndEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/44087",
+      "quote": "ピュアリーモンスター\nLIVE 20:10〜20:30"
+    },
+    "durationEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/44087",
+      "quote": "ピュアリーモンスター\nLIVE 20:10〜20:30"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/481271",
+      "quote": "出演】 [day] アップアップガールズ(仮)、アイドルカレッジ東京組、airrow、純情のアフィリア、清麗使命女子、ネクスタリア、Blüme、Baby'z Breath [night] あの日見たラッキースター、エラバレシ、Next☆Rico、ピュアリーモンスター、Brave Mental Orchestra、POPiNG EMO、もえのあずき、リルリボン 【チケット】 前方優先エリア：6,500円 一般エリア：3,000円 当日券：各50"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2068256528621269406",
+    "eventernoteId": "481953",
+    "reviewed": true,
+    "matchBasis": "The member recap names スターアイドルサミット vol.20 at 横浜ランドマークホール; Eventernote matches title, date 2026-06-20, and venue. Eventernote lineup reviewed on 2026-11-01 explicitly names distinct groups including ピュアリーモンスター, 純情のアフィリア and 7限目のフルール; classify this multi-group event as taiban, independently of individual member listings.",
+    "officialUrl": "https://paylove.org/events/1694",
+    "contextPostIds": [
+      "2068256515782582777"
+    ],
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/481953",
+      "quote": "スターアイドルサミット vol.20"
+    }
+  },
+  {
+    "postId": "2066034240492597522",
+    "eventernoteId": "479104",
+    "reviewed": true,
+    "matchBasis": "The member recap names ピュアリーモンスター定期公演#03〜カップリング曲オンリーライブ at 大塚Hearts Next; Eventernote matches the title family, date 2026-06-14, and venue.",
+    "officialUrl": "https://stand-up-project.jp/schedule/43940",
+    "contextPostIds": [
+      "2066034237288165671"
+    ],
+    "occasions": [
+      "regular"
+    ],
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2066034237288165671",
+      "quote": "配信、現地、ありがとうございました！"
+    },
+    "eventDoorsAt": "2026-06-14T11:45:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/43940",
+      "quote": "【時間】開場11:45／開演12:00"
+    },
+    "eventStartsAt": "2026-06-14T12:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/43940",
+      "quote": "【時間】開場11:45／開演12:00"
+    }
+  },
+  {
+    "postId": "2063497898881646794",
+    "eventernoteId": "477178",
+    "reviewed": true,
+    "matchBasis": "The member recap names #HNG SONIC 2026 春→夏 at 上野恩賜公園野外ステージ; Eventernote matches the title, date 2026-06-07, and venue.",
+    "officialUrl": "https://ticketdive.com/event/HNGSONIC_0607",
+    "contextPostIds": [
+      "2063497894385299925"
+    ],
+    "eventDoorsAt": "2026-06-07T11:00:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/HNGSONIC_0607",
+      "quote": "開場時刻 11:00 / 開演時刻 11:20"
+    },
+    "eventStartsAt": "2026-06-07T11:20:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/HNGSONIC_0607",
+      "quote": "開場時刻 11:00 / 開演時刻 11:20"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/477178",
+      "quote": "超豪華な出演者が共演"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2061046448595345684",
+    "eventernoteId": "477494",
+    "reviewed": true,
+    "matchBasis": "Member post identifies Reina's 2026 birthday performance; image contains the setlist. Eventernote and its linked official ticket page identify the same birthday event on 2026-05-31.",
+    "occasions": [
+      "birthday"
+    ],
+    "officialUrl": "https://standup.zaiko.io/item/381443",
+    "contextPostIds": [
+      "2061047525965263221"
+    ],
+    "memberContext": {
+      "miyu": {
+        "postId": "2061047525965263221",
+        "quote": "大親友で大心友の吉咲みゆちゃんが #れいにゃんばーすでぃ2026 スペシャルゲストとして出演してくださいました！\n\n瞬感リスグラシュを二人で披露、だけでなく！\nわがまま言って、#ピュアモン8th のカップリングのカナリアンフライトを勝野ちゃんと。\n表題曲を2番から最後まで参加して貰っちゃって！ https://t.co/5j8sZ0rqPn",
+        "scope": "瞬感リスグラシュ、カナリアンフライト、しゅがぴゅあ（2番から最後まで）",
+        "songScopes": {
+          "しゅがぴゅあ": "2番から最後まで"
+        }
+      }
+    },
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/477494",
+      "quote": "【会場】J-SQUARE SHINAGAWA 住所：東京都港区港南2-5-12 2F 【時間】開場14:00／開演14:15 【出演】ピュアリーモンスター 【チケット】 SS優先入場券（整理番号1〜10）：10,600円 前売券：4,600円 当日券：5,000円 ※ドリンク代込みの金額となります 【配信】 定点配信チケット：¥1,000"
+    }
+  },
+  {
+    "postId": "2060714007963845047",
+    "eventernoteId": "479352",
+    "participation": [
+      {
+        "memberId": "rina",
+        "announcedStatus": "unknown",
+        "actualStatus": "absent",
+        "reason": "",
+        "scope": "event",
+        "sourcePostId": "2060714004826517514",
+        "quote": "りなちゃんがおやすみで6人のステージだったのですが、沢山盛り上がって頂きありがとうございました✨️"
+      }
+    ],
+    "reviewed": true,
+    "matchBasis": "The member recap names MIRAI系アイドルSPライブ 2ndSeason#32 at 横浜みなとみらいブロンテ; Eventernote matches the night listing, date 2026-05-30, and venue.",
+    "officialUrl": "https://standup.zaiko.io/item/381798",
+    "contextPostIds": [
+      "2060714004826517514"
+    ],
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2060714004826517514",
+      "quote": "配信、現地ありがとうございました！"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/479352",
+      "quote": "出演】 [day] エラバレシ、純情のアフィリア、starlet、Next☆Rico、もえのあずき、八木沙季 [night] アップアップガールズ(仮)、えすれある、シュピネス、ピュアリーモンスター、Baby'z Breath、マジカル・パンチライン、リルリボン 【チケット】 前方優先エリア：6,000円 前売券：3,000円 当日券：3,500円 ※別途、ドリンク代が必要と"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2058522027183718690",
+    "eventernoteId": "475520",
+    "slotIndex": 0,
+    "slotLabel": "2部",
+    "reviewed": true,
+    "matchBasis": "The member recap names the Stand-Up! Records label free live at イオンモール幕張新都心; Eventernote matches its 2部 listing, date 2026-05-24, and venue.",
+    "officialUrl": "https://makuharishintoshin.aeonmall.jp/event/22a9b52f-0ad1-472c-a97a-52588c4fbdf7",
+    "contextPostIds": [
+      "2058522023933227029"
+    ],
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/475520",
+      "quote": "出演】 ◆1部 Next☆Rico 純情のアフィリア Baby’z Breath ◆2部 Next☆Rico エラバレシ ピュアリーモンスター 【雨天時の場合について】 ※小雨決行・荒天中止 天候、およびステージの状況によっては、特典会のみの開催と、させていただく場合がございます。 あらかじめご了承願います。 その際は、"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2056738457033334947",
+    "eventernoteId": "478632",
+    "reviewed": true,
+    "matchBasis": "The member recap names the Next☆Rico and Puremon joint release event at ヨドバシカメラマルチメディアAkiba; Eventernote matches title, date 2026-05-19, and venue.",
+    "officialUrl": "https://stand-up-project.jp/schedule/43890",
+    "contextPostIds": [
+      "2056738453371711501"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-05-19T19:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/43890",
+      "quote": "〖日時〗2026年5月19日（火）19:00"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/478632",
+      "quote": "Next☆Rico・ピュアリーモンスター合同リリースイベント"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2053479877551296829",
+    "eventernoteId": "473708",
+    "reviewed": true,
+    "matchBasis": "The member recap names #コトネの日 at SHIBUYA REX. Cached Eventernote identifies コトネの日 2026 on 2026-05-10 and lists Puremon members among performers; the shared event title, venue statement, and date support this match.",
+    "contextPostIds": [
+      "2053479874610987300"
+    ],
+    "stageVenueName": "SHIBUYA REX",
+    "stageVenueEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2053479874610987300",
+      "quote": "@ SHIBUYA REX"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/473708",
+      "quote": "ACT 小桃音まい/太陽とシスコムーン/桃色革命（初期メン）/桃色革命/ アイドルカレッジ/桃井はるこ/いにしえ永遠？/KissBee/室田瑞希/ Sparkling Eyes/Jumping Kiss/あまいものつめあわせ/ぱんだねこ〜ず(仮)/ 吉川友/八木沙季/アップアップガールズ（仮）/柊木りお/福永幸海/SAY-LA/ エラバレシ/Next☆Rico/ピュアリーモンスター/UNBS/イイトコドリ/安藤笑 and more"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2051952607296733274",
+    "eventernoteId": "475644",
+    "reviewed": true,
+    "matchBasis": "The member recap names アイドルアラモードプチVol.136 at 白金高輪SELENE b2; Eventernote matches the title, date 2026-05-06, and venue.",
+    "officialUrl": "https://ticketdive.com/event/alamodepetite_136",
+    "contextPostIds": [
+      "2051952476736336289"
+    ],
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/alamodepetite_136",
+      "quote": "出演【3†愛乙女★DOLL】 / 【4†放課後プリンセス】 / 【5†ピュアリーモンスター】 / 【6†エラバレシ】"
+    },
+    "formatBasis": "The retained official ticket listing lists multiple acts in the event program.",
+    "eventDoorsAt": "2026-05-06T09:40:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/alamodepetite_136",
+      "quote": "開場時刻 9:40 / 開演時刻 10:00"
+    },
+    "eventStartsAt": "2026-05-06T10:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/alamodepetite_136",
+      "quote": "開場時刻 9:40 / 開演時刻 10:00"
+    }
+  },
+  {
+    "postId": "2051625826073153617",
+    "eventernoteId": "476096",
+    "reviewed": true,
+    "matchBasis": "The member recap names メガ盛りMAX2026 -0505- at 上野恩賜公園水上音楽堂; Eventernote matches the title, date 2026-05-05, and venue. Published poster/timetable agree doors09:15/start09:30, conflicting with HTML planned09:30/10:00. Display published schedule; actual running times remain unverified.",
+    "officialUrl": "https://livepocket.jp/e/jpavc",
+    "contextPostIds": [
+      "2051625823111946281"
+    ],
+    "eventDoorsAt": "2026-05-05T09:15:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://livepocket.jp/e/jpavc",
+      "quote": "開場9:15 // 開演9:30"
+    },
+    "eventStartsAt": "2026-05-05T09:30:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://livepocket.jp/e/jpavc",
+      "quote": "開場9:15 // 開演9:30"
+    },
+    "scheduledStart": "2026-05-05T17:25:00+09:00",
+    "scheduledStartEvidence": {
+      "sourceUrl": "https://livepocket.jp/e/jpavc",
+      "quote": "17:25～17:45 ピュアリーモンスター"
+    },
+    "scheduledEnd": "2026-05-05T17:45:00+09:00",
+    "scheduledEndEvidence": {
+      "sourceUrl": "https://livepocket.jp/e/jpavc",
+      "quote": "17:25～17:45 ピュアリーモンスター"
+    },
+    "durationMinutes": 20,
+    "durationBasis": "scheduled",
+    "durationEvidence": {
+      "sourceUrl": "https://livepocket.jp/e/jpavc",
+      "quote": "17:25～17:45 ピュアリーモンスター"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/476096",
+      "quote": "出演】 あいすなっつ / Aproof / airrow / いつかのネバーランド / 泡沫パーティーズ / éclatcia(エクラシア) / GANGDEMIC / Question.VI / Cherie! / 新世界ギルドール / スプスラッシュ / スリジエ / ﾃﾞｨﾃﾞｨｽｺｯｺ!!【DDS!!】/ 東京CuteCute / NiLUNLOCK / NeoBiBIT / NEOTOKYO-TRIBE / →Taria. / HoneyDevil / ピュアリーモンスター / Blüme(ブルーメ) / 星のカケラ / ポジティブモンスター / ポラリスマイル / My Starry Diary / MyDresscode / My:ME//OW"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2050919081566720377",
+    "eventernoteId": "473709",
+    "reviewed": true,
+    "matchBasis": "The member recap names LEMONADE SODA at 渋谷ストリームホール; Eventernote matches the title, date 2026-05-03, and venue.",
+    "officialUrl": "https://tiget.net/events/475580",
+    "contextPostIds": [
+      "2050919076508344816"
+    ],
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2050919076508344816",
+      "quote": "リリイベ期間が終わってからの初対バンライブちょっとだけ緊張しました😳💦"
+    },
+    "eventDoorsAt": "2026-05-03T09:50:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://tiget.net/events/475580",
+      "quote": "時間：OPEN 9:50 / START 10:00"
+    },
+    "eventStartsAt": "2026-05-03T10:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://tiget.net/events/475580",
+      "quote": "時間：OPEN 9:50 / START 10:00"
+    }
+  },
+  {
+    "postId": "2050234605257863657",
+    "eventernoteId": "465899",
+    "reviewed": true,
+    "matchBasis": "Member post identifies the ninth anniversary; image contains the setlist. Eventernote and the linked official ticket page identify the ninth anniversary event on 2026-05-01. Post was shortly after midnight JST following that event.",
+    "occasions": [
+      "anniversary"
+    ],
+    "officialUrl": "https://standup.zaiko.io/e/puremon9th",
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/465899",
+      "quote": "【会場】恵比寿CreAto 【住所】東京都渋谷区東3丁目14-19 オークヒルズB1F 【時間】開場19:00／開演19:15 【チケット】 優先入場券(整理番号1〜25)：5,900円 前売券：3,900円 当日券：4,500円 ※別途ドリンク代が必要となります。 【配信】 視聴チケット：2,800円"
+    },
+    "format": "oneman",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/465899",
+      "quote": "ピュアリーモンスター9周年記念ワンマンライブ"
+    },
+    "eventDoorsAt": "2026-05-01T19:00:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://standup.zaiko.io/e/puremon9th",
+      "quote": "【時間】開場19:00／開演19:15"
+    },
+    "eventStartsAt": "2026-05-01T19:15:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://standup.zaiko.io/e/puremon9th",
+      "quote": "【時間】開場19:00／開演19:15"
+    }
+  },
+  {
+    "postId": "2049468898979054074",
+    "eventernoteId": "470855",
+    "reviewed": true,
+    "matchBasis": "The member recap names Pure Soul Live Vol.2〜Yokohama Blue Harmony〜 feat. ルミナスウィッチーズ at 横浜ReNY beta; Eventernote matches the title, date 2026-04-29, and venue.",
+    "contextPostIds": [
+      "2049468894923092313"
+    ],
+    "organizerRole": "host",
+    "organizerRoleEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/470855",
+      "quote": "ピュアリーモンスターPresents."
+    },
+    "format": "twoman",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/470855",
+      "quote": "【出演】ピュアリーモンスター、ゲスト：ルミナスウィッチーズ（鳴海まい／細川美菜子／吉北梨乃／古仲可奈）"
+    },
+    "formatBasis": "Owner-reviewed Pure Soul Live format: Puremon and the named guest group perform as a two-man show; retain the exact guest-program evidence."
+  },
+  {
+    "postId": "2045882060712419336",
+    "eventernoteId": "465036",
+    "slotIndex": 0,
+    "slotLabel": "1部",
+    "reviewed": true,
+    "matchBasis": "The member recap names the 8th single release event final day at タワーレコード錦糸町パルコ店; Eventernote matches the date 2026-04-19, venue, and explicit 1部 listing. The setlist post has separate 1部 and 2部 sections; it was posted shortly after midnight JST on 2026-04-20.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42967",
+    "contextPostIds": [
+      "2045882057285664925"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-04-19T15:30:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42967",
+      "quote": "開演時間：〖1部〗15時30分　〖2部〗18時00分"
+    }
+  },
+  {
+    "postId": "2045882060712419336",
+    "eventernoteId": "465037",
+    "slotIndex": 1,
+    "slotLabel": "2部",
+    "reviewed": true,
+    "matchBasis": "The member recap names the 8th single release event final day at タワーレコード錦糸町パルコ店; Eventernote matches the date 2026-04-19, venue, and explicit 2部 listing. The setlist post has separate 1部 and 2部 sections; it was posted shortly after midnight JST on 2026-04-20.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42967",
+    "contextPostIds": [
+      "2045882057285664925"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-04-19T18:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42967",
+      "quote": "開演時間：〖1部〗15時30分　〖2部〗18時00分"
+    }
+  },
+  {
+    "postId": "2045449828709388331",
+    "eventernoteId": "464721",
+    "slotIndex": 0,
+    "slotLabel": "1部",
+    "reviewed": true,
+    "matchBasis": "The member recap says both parts of the 8th single release event at ヴィレッジヴァンガードPLUS(イオンレイクタウンmori); Eventernote matches the date 2026-04-18, venue, and explicit 1部 listing. The setlist post separates both parts.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42923",
+    "contextPostIds": [
+      "2045449825555185737"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-04-18T13:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42923",
+      "quote": "・開演時間：〖1部〗13時00分　〖2部〗16時00分"
+    }
+  },
+  {
+    "postId": "2045449828709388331",
+    "eventernoteId": "464722",
+    "slotIndex": 1,
+    "slotLabel": "2部",
+    "reviewed": true,
+    "matchBasis": "The member recap says both parts of the 8th single release event at ヴィレッジヴァンガードPLUS(イオンレイクタウンmori); Eventernote matches the date 2026-04-18, venue, and explicit 2部 listing. The setlist post separates both parts.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42923",
+    "contextPostIds": [
+      "2045449825555185737"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-04-18T16:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42923",
+      "quote": "・開演時間：〖1部〗13時00分　〖2部〗16時00分"
+    }
+  },
+  {
+    "postId": "2045125049259270376",
+    "eventernoteId": "464720",
+    "reviewed": true,
+    "matchBasis": "The member recap names the 8th single release event at 汐留シオサイト地下歩道特設ステージ; Eventernote matches the event, date 2026-04-17, and venue.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42919",
+    "contextPostIds": [
+      "2045125045530542508"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-04-17T19:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42919",
+      "quote": "開演時間：19時00分"
+    }
+  },
+  {
+    "postId": "2044779771331268909",
+    "eventernoteId": "466625",
+    "reviewed": true,
+    "matchBasis": "The member recap names the Next☆Rico joint release event at タワーレコード渋谷店5Fイベントスペース; Eventernote matches the title, date 2026-04-16, and venue.",
+    "officialUrl": "https://stand-up-project.jp/schedule/43102",
+    "contextPostIds": [
+      "2044779767296385304"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-04-16T19:30:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/43102",
+      "quote": "開演時間：19時30分"
+    },
+    "participation": [
+      {
+        "memberId": "shiori",
+        "announcedStatus": "absent",
+        "actualStatus": "unknown",
+        "reason": "スケジュール都合",
+        "scope": "event",
+        "sourceUrl": "https://stand-up-project.jp/schedule/43102",
+        "quote": "※西門志織はスケジュール都合のため欠席いたします"
+      }
+    ],
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/466625",
+      "quote": "■出演 ピュアリーモンスター ※西門志織はスケジュール都合のため欠席いたします Next☆Rico"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2044400568588996921",
+    "eventernoteId": "464719",
+    "reviewed": true,
+    "matchBasis": "The member recap names the 8th single release event at ヴィレッジヴァンガード渋谷本店 B2Fイベントスペース; Eventernote matches the title, date 2026-04-15, and venue.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42916",
+    "contextPostIds": [
+      "2044400559961338139"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-04-15T19:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42916",
+      "quote": "開演：19:00"
+    },
+    "participation": [
+      {
+        "memberId": "shiori",
+        "announcedStatus": "absent",
+        "actualStatus": "unknown",
+        "reason": "スケジュール都合",
+        "scope": "event",
+        "sourceUrl": "https://stand-up-project.jp/schedule/42916",
+        "quote": "※西門志織はスケジュール都合のため欠席いたします"
+      }
+    ],
+    "scheduledStart": "2026-04-15T19:00:00+09:00",
+    "scheduledStartEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42916",
+      "quote": "19:00　ミニライブ開始"
+    }
+  },
+  {
+    "postId": "2044067434047647829",
+    "eventernoteId": "464718",
+    "reviewed": true,
+    "matchBasis": "The member recap names the 8th single release event launch day at タワーレコード新宿店; Eventernote matches the event, date 2026-04-14, and store venue.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42913",
+    "contextPostIds": [
+      "2044067430058856548"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-04-14T19:30:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42913",
+      "quote": "開演時間：19時30分"
+    }
+  },
+  {
+    "postId": "2043675138106032237",
+    "eventernoteId": "464717",
+    "participation": [
+      {
+        "memberId": "shiori",
+        "announcedStatus": "absent",
+        "actualStatus": "absent",
+        "reason": "",
+        "scope": "event",
+        "sourcePostId": "2043674870274457983",
+        "quote": "しおりちゃんがお休みで6人だったのですが、それぞれバースデー衣装を！まだ誰も知らないあゆみんのバースデーは今日お休みのしおりちゃんを🎂",
+        "announcedEvidence": {
+          "sourceUrl": "https://stand-up-project.jp/schedule/42947",
+          "quote": "※西門志織はスケジュール都合のため欠席いたします"
+        }
+      }
+    ],
+    "reviewed": true,
+    "matchBasis": "The member recap names the 8th single release event at HMV&BOOKS SHIBUYA 5F; Eventernote title and event-description body give the same 5F venue/date 2026-04-13, although its venue metadata field says 6F.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42947",
+    "contextPostIds": [
+      "2043674870274457983"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-04-13T19:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42947",
+      "quote": "開演時間：19時00分"
+    }
+  },
+  {
+    "postId": "2043305013028810787",
+    "eventernoteId": "464715",
+    "slotIndex": 0,
+    "slotLabel": "1部",
+    "reviewed": true,
+    "matchBasis": "The member recap names the 8th single release event at タワーレコード横浜ビブレ店 and says both parts; Eventernote matches date 2026-04-12, venue, and explicit 1部 listing. The setlist post separates both parts.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42926",
+    "contextPostIds": [
+      "2043305008683495905"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-04-12T13:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42926",
+      "quote": "開演時間：〖1部〗13時00分　〖2部〗15時30分"
+    },
+    "participation": [
+      {
+        "memberId": "arisa",
+        "announcedStatus": "absent",
+        "actualStatus": "unknown",
+        "reason": "スケジュール都合",
+        "scope": "event",
+        "sourceUrl": "https://stand-up-project.jp/schedule/42926",
+        "quote": "※塙有咲はスケジュール都合のため欠席いたします"
+      }
+    ]
+  },
+  {
+    "postId": "2043305013028810787",
+    "eventernoteId": "464716",
+    "slotIndex": 1,
+    "slotLabel": "2部",
+    "reviewed": true,
+    "matchBasis": "The member recap names the 8th single release event at タワーレコード横浜ビブレ店 and says both parts; Eventernote matches date 2026-04-12, venue, and explicit 2部 listing. The setlist post separates both parts.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42926",
+    "contextPostIds": [
+      "2043305008683495905"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-04-12T15:30:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42926",
+      "quote": "開演時間：〖1部〗13時00分　〖2部〗15時30分"
+    },
+    "participation": [
+      {
+        "memberId": "arisa",
+        "announcedStatus": "absent",
+        "actualStatus": "unknown",
+        "reason": "スケジュール都合",
+        "scope": "event",
+        "sourceUrl": "https://stand-up-project.jp/schedule/42926",
+        "quote": "※塙有咲はスケジュール都合のため欠席いたします"
+      }
+    ]
+  },
+  {
+    "postId": "2042919080219545739",
+    "eventernoteId": "469225",
+    "reviewed": true,
+    "matchBasis": "The member recap names MIRAI系アイドルSPライブ 2ndSeason#31 at 白金高輪SELENEb2. Cached Eventernote matches the event title, venue, and 2026-04-11 date.",
+    "officialUrl": "https://standup.zaiko.io/item/380065",
+    "contextPostIds": [
+      "2042919076058796237"
+    ],
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2042919076058796237",
+      "quote": "配信、現地共にありがとうございました！"
+    },
+    "eventDoorsAt": "2026-04-11T11:45:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://standup.zaiko.io/item/380065",
+      "quote": "【時間】開場11:45／開演12:00"
+    },
+    "eventStartsAt": "2026-04-11T12:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://standup.zaiko.io/item/380065",
+      "quote": "【時間】開場11:45／開演12:00"
+    },
+    "scheduledStart": "2026-04-11T17:10:00+09:00",
+    "scheduledEnd": "2026-04-11T17:30:00+09:00",
+    "durationMinutes": 20,
+    "durationBasis": "scheduled",
+    "scheduledStartEvidence": {
+      "sourceUrl": "https://standup.zaiko.io/item/380065",
+      "quote": "17:10〜17:30 ピュアリーモンスター"
+    },
+    "scheduledEndEvidence": {
+      "sourceUrl": "https://standup.zaiko.io/item/380065",
+      "quote": "17:10〜17:30 ピュアリーモンスター"
+    },
+    "durationEvidence": {
+      "sourceUrl": "https://standup.zaiko.io/item/380065",
+      "quote": "17:10〜17:30 ピュアリーモンスター"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/469225",
+      "quote": "出演】 I'mew(あいみゅう)、アイドルカレッジ、アップアップガールズ(仮)、アップアップガールズ(2)、&WHITE、エラバレシ、ギガLOVEアップビート、KissBee、煌めき☆アンフォレント、Gran☆Ciel、SAKURADOLL、純情のアフィリア、スターリットストーリー、Next☆Rico、ピュアリーモンスター、PinkySpice、Hey!Say!♡Reviver、Baby'z Breath、ポジティブモンスター、Like Skip、愛乙女☆DOLL、Luce Twinkle Wink"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2040801821720223849",
+    "eventernoteId": "466626",
+    "slotIndex": 0,
+    "slotLabel": "1部",
+    "reviewed": true,
+    "matchBasis": "The member recap names the Puremon/Next☆Rico joint release event at 汐留シオサイト地下歩道; Eventernote has distinct 1部 and 2部 entries on 2026-04-05 at that venue. The setlist post labels this slot 1部.",
+    "officialUrl": "https://stand-up-project.jp/schedule/43097",
+    "contextPostIds": [
+      "2040801818004054310"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "scheduledStart": "2026-04-05T15:50:00+09:00",
+    "scheduledEnd": "2026-04-05T16:10:00+09:00",
+    "durationMinutes": 20,
+    "durationBasis": "scheduled",
+    "scheduledStartEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/43097",
+      "quote": "15:50～16:10　ピュアリーモンスターミニライブ"
+    },
+    "scheduledEndEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/43097",
+      "quote": "15:50～16:10　ピュアリーモンスターミニライブ"
+    },
+    "durationEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/43097",
+      "quote": "15:50～16:10　ピュアリーモンスターミニライブ"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/466626",
+      "quote": "15:30～15:50 Next☆Ricoミニライブ 15:50～16:10 ピュアリーモンスターミニライブ"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2040801821720223849",
+    "eventernoteId": "466627",
+    "slotIndex": 1,
+    "slotLabel": "2部",
+    "reviewed": true,
+    "matchBasis": "The member recap names the Puremon/Next☆Rico joint release event at 汐留シオサイト地下歩道; Eventernote has distinct 1部 and 2部 entries on 2026-04-05 at that venue. The setlist post labels this slot 2部.",
+    "officialUrl": "https://stand-up-project.jp/schedule/43097",
+    "contextPostIds": [
+      "2040801818004054310"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "scheduledStart": "2026-04-05T18:30:00+09:00",
+    "scheduledEnd": "2026-04-05T18:50:00+09:00",
+    "durationMinutes": 20,
+    "durationBasis": "scheduled",
+    "scheduledStartEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/43097",
+      "quote": "18:30～18:50　ピュアリーモンスターミニライブ"
+    },
+    "scheduledEndEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/43097",
+      "quote": "18:30～18:50　ピュアリーモンスターミニライブ"
+    },
+    "durationEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/43097",
+      "quote": "18:30～18:50　ピュアリーモンスターミニライブ"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/466627",
+      "quote": "18:30～18:50 ピュアリーモンスターミニライブ 18:50～19:10 Next☆Ricoミニライブ"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2040451090689503286",
+    "eventernoteId": "460702",
+    "reviewed": true,
+    "matchBasis": "The image transcription and post-specific hashtag #おりきゃんと百花繚乱の宴2026 distinguish this setlist from the separate same-day birthday post. The official linked page identifies 西門志織 as the honoree of the 2026-04-04 18:15 event; this post was made shortly after midnight JST on 2026-04-05.",
+    "occasions": [
+      "birthday"
+    ],
+    "officialUrl": "https://standup.zaiko.io/item/378682",
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/460702",
+      "quote": "【会場】大塚Hearts+ 住所：東京都豊島区北大塚2-16-7 セイコーガーデン11大塚 B1F 【時間】開場18:00／開演18:15 【出演】ピュアリーモンスター 【チケット】 前売券(S)+配信アーカイブ：¥5,500 前売券(A)：¥4,000 当日券：¥4,500 ※別途ドリンク代が必要です 【配信】 視聴チケット：¥2,000"
+    },
+    "eventDoorsAt": "2026-04-04T18:00:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://standup.zaiko.io/item/378682",
+      "quote": "【時間】開場18:00／開演18:15"
+    },
+    "eventStartsAt": "2026-04-04T18:15:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://standup.zaiko.io/item/378682",
+      "quote": "【時間】開場18:00／開演18:15"
+    }
+  },
+  {
+    "postId": "2040449862647603225",
+    "eventernoteId": "460701",
+    "reviewed": true,
+    "matchBasis": "The image transcription and post-specific hashtag #ほわいときゃっするぱーてぃー2026 distinguish this setlist from the separate same-day birthday post. The official linked page identifies 白城もえの as the honoree of the 2026-04-04 13:30 event; this post was made shortly after midnight JST on 2026-04-05.",
+    "occasions": [
+      "birthday"
+    ],
+    "officialUrl": "https://standup.zaiko.io/item/378680",
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/460701",
+      "quote": "【会場】大塚Hearts+ 住所：東京都豊島区北大塚2-16-7 セイコーガーデン11大塚 B1F 【時間】開場13:15／開演13:30 【出演】ピュアリーモンスター 【チケット】 前売券(S)+配信アーカイブ：¥5,500 前売券(A)：¥4,000 当日券：¥4,500 ※別途ドリンク代が必要です 【配信】 視聴チケット：¥2,000"
+    },
+    "eventDoorsAt": "2026-04-04T13:15:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://standup.zaiko.io/item/378680",
+      "quote": "【時間】開場13:15／開演13:30"
+    },
+    "eventStartsAt": "2026-04-04T13:30:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://standup.zaiko.io/item/378680",
+      "quote": "【時間】開場13:15／開演13:30"
+    }
+  },
+  {
+    "postId": "2039354389845151906",
+    "eventernoteId": "463697",
+    "reviewed": true,
+    "matchBasis": "The member recap names the April Fools live 〜間違い？を探せ！〜 at GOTANDA G2; Eventernote matches the title, date 2026-04-01, and venue.",
+    "contextPostIds": [
+      "2039354385852199029"
+    ],
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2039354385852199029",
+      "quote": "配信、現地ありがとうございました！"
+    },
+    "occasions": [
+      "seasonal"
+    ],
+    "occasionEvidence": [
+      {
+        "value": "seasonal",
+        "sourceUrl": "https://www.eventernote.com/events/463697",
+        "quote": "エイプリルフールライブ"
+      }
+    ]
+  },
+  {
+    "postId": "2038248227871588784",
+    "eventernoteId": "465239",
+    "slotIndex": 0,
+    "slotLabel": "1部",
+    "reviewed": true,
+    "matchBasis": "The member recap names IDOL SUPER LIVE at イオンタウン仙台泉大沢; Eventernote matches the date 2026-03-29, venue, and explicit 1部 listing. The setlist post separates both parts.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42987",
+    "contextPostIds": [
+      "2038248223291404644"
+    ],
+    "eventStartsAt": "2026-03-29T13:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42987",
+      "quote": "〖時間〗1部13:00～／2部15:30～"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/465239",
+      "quote": "出演】ピュアリーモンスター、リオロスジュエリー（O.A.） 【内容】ミニライブ + 特典会 【観覧方法】フリー ★観覧フリーのイベントとなります。他のお客様もいらっしゃる環境でのイベントとなりますので、 皆"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2038248227871588784",
+    "eventernoteId": "465240",
+    "slotIndex": 1,
+    "slotLabel": "2部",
+    "reviewed": true,
+    "matchBasis": "The member recap names IDOL SUPER LIVE at イオンタウン仙台泉大沢; Eventernote matches the date 2026-03-29, venue, and explicit 2部 listing. The setlist post separates both parts.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42987",
+    "contextPostIds": [
+      "2038248223291404644"
+    ],
+    "eventStartsAt": "2026-03-29T15:30:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42987",
+      "quote": "〖時間〗1部13:00～／2部15:30～"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/465240",
+      "quote": "出演】ピュアリーモンスター、リオロスジュエリー（O.A.） 【内容】ミニライブ + 特典会 【観覧方法】フリー ★観覧フリーのイベントとなります。他のお客様もいらっしゃる環境でのイベントとなりますので、 皆"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2037858313543799241",
+    "eventernoteId": "469871",
+    "slotIndex": 0,
+    "slotLabel": "1部",
+    "reviewed": true,
+    "matchBasis": "The member recap names the けっぱって東北/めんこいな東北 joint release event at 仙台駅前EBeanS杜のガーデンテラス and says both parts; Eventernote matches date 2026-03-28, venue, and explicit 1部 listing. The setlist post separates both parts.",
+    "officialUrl": "https://stand-up-project.jp/schedule/43290",
+    "contextPostIds": [
+      "2037858309156520145"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-03-28T12:30:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/43290",
+      "quote": "〖日時〗2026年3月28日(土) 1部12:30/2部16:00"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/469871",
+      "quote": "【ピュアリーモンスター/けっぱって東北/めんこいな東北 合同リリースイベント】"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2037858313543799241",
+    "eventernoteId": "469872",
+    "slotIndex": 1,
+    "slotLabel": "2部",
+    "reviewed": true,
+    "matchBasis": "The member recap names the けっぱって東北/めんこいな東北 joint release event at 仙台駅前EBeanS杜のガーデンテラス and says both parts; Eventernote matches date 2026-03-28, venue, and explicit 2部 listing. The setlist post separates both parts.",
+    "officialUrl": "https://stand-up-project.jp/schedule/43290",
+    "contextPostIds": [
+      "2037858309156520145"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-03-28T16:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/43290",
+      "quote": "〖日時〗2026年3月28日(土) 1部12:30/2部16:00"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/469872",
+      "quote": "【ピュアリーモンスター/けっぱって東北/めんこいな東北 合同リリースイベント】"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2035661775207883213",
+    "eventernoteId": "458124",
+    "reviewed": true,
+    "matchBasis": "The post-specific hashtag #あーちゃのロックフェス2026 names Arisa's themed birthday event; Eventernote identifies 塙有咲 BirthdayLive2026 on the JST post date, and its linked official ticket page identifies the event.",
+    "occasions": [
+      "birthday"
+    ],
+    "officialUrl": "https://standup.zaiko.io/item/378003",
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/458124",
+      "quote": "【会場】GOTANDA G4 住所：東京都品川区西五反田1-11-8 大成ビル4F 【時間】開場13:00/開演13:15 【チケット】 前売券(S)+定点配信アーカイブ：¥5,500 前売券(A)：¥4,000 当日券：¥4,500 ※別途ドリンク代が必要です 【配信】 定点配信チケット：¥1,000"
+    }
+  },
+  {
+    "postId": "2035260371318247582",
+    "eventernoteId": "463986",
+    "reviewed": true,
+    "matchBasis": "The member recap names the 8th single release event at ヴィレッジヴァンガード渋谷本店 B2Fイベントスペース; Eventernote matches title, date 2026-03-21, and venue.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42888",
+    "contextPostIds": [
+      "2035260366931050911"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-03-21T13:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42888",
+      "quote": "開演：13:00"
+    },
+    "scheduledStart": "2026-03-21T13:00:00+09:00",
+    "scheduledStartEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42888",
+      "quote": "13:00　ミニライブ開始"
+    }
+  },
+  {
+    "postId": "2034919378031173825",
+    "eventernoteId": "464664",
+    "reviewed": true,
+    "matchBasis": "The member recap names MIRAI系アイドルSPライブ2ndSeason#30 at 横浜みなとみらいブロンテ; Eventernote matches the day listing, date 2026-03-20, and venue.",
+    "officialUrl": "https://standup.zaiko.io/e/miraiidolsp2",
+    "contextPostIds": [
+      "2034919373987787206"
+    ],
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2034919373987787206",
+      "quote": "配信、現地ありがとうございました！"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/464664",
+      "quote": "出演】 [day]ALETTA、けっぱって東北、純情のアフィリア、→Taria.、Next☆Rico、ピュアリーモンスター、My:ME//OW [night]エラバレシ、SMiLE DROP、Hey!Say!♡Reviver、Baby'z Breath、ミライサガシ、Reverse Tokyo、リルリ"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2033180799235944721",
+    "eventernoteId": "464330",
+    "slotIndex": 0,
+    "slotLabel": "1部",
+    "reviewed": true,
+    "matchBasis": "The member recap names the Puremon/Erabareshi joint event at アリオ亀有屋外イベント広場; Eventernote matches date 2026-03-15, venue, and explicit 1部 listing. The setlist post separates both parts.",
+    "contextPostIds": [
+      "2033180795234644188"
+    ],
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/464330",
+      "quote": "■出演 ピュアリーモンスター ※塙有咲はスケジュール都合のため【2部】を欠席いたします エラバレシ"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2033180799235944721",
+    "eventernoteId": "464331",
+    "slotIndex": 1,
+    "slotLabel": "2部",
+    "reviewed": true,
+    "matchBasis": "The member recap names the Puremon/Erabareshi joint event at アリオ亀有屋外イベント広場; Eventernote matches date 2026-03-15, venue, and explicit 2部 listing. The setlist post separates both parts.",
+    "contextPostIds": [
+      "2033180795234644188"
+    ],
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/464331",
+      "quote": "■出演 ピュアリーモンスター ※塙有咲はスケジュール都合のため【2部】を欠席いたします エラバレシ"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program.",
+    "participation": [
+      {
+        "memberId": "arisa",
+        "announcedStatus": "absent",
+        "actualStatus": "unknown",
+        "reason": "スケジュール都合",
+        "scope": "event",
+        "sourceUrl": "https://www.eventernote.com/events/464331",
+        "quote": "※塙有咲はスケジュール都合のため【2部】を欠席いたします"
+      }
+    ]
+  },
+  {
+    "postId": "2032790486277304456",
+    "eventernoteId": "463983",
+    "slotIndex": 0,
+    "slotLabel": "1部",
+    "reviewed": true,
+    "matchBasis": "The member recap names the 8th single release event at ヨドバシカメラマルチメディア梅田 2階Links広場 and the setlist post separates both parts; Eventernote matches date 2026-03-14, venue, and explicit 1部 listing.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42878",
+    "contextPostIds": [
+      "2032790482804502566"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-03-14T13:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42878",
+      "quote": "〖日時〗2026年3月14日（土）1部 13:00 / 2部 15:30"
+    }
+  },
+  {
+    "postId": "2032790486277304456",
+    "eventernoteId": "463985",
+    "slotIndex": 1,
+    "slotLabel": "2部",
+    "reviewed": true,
+    "matchBasis": "The member recap names the 8th single release event at ヨドバシカメラマルチメディア梅田 2階Links広場 and the setlist post separates both parts; Eventernote matches date 2026-03-14, venue, and explicit 2部 listing.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42878",
+    "contextPostIds": [
+      "2032790482804502566"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-03-14T15:30:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42878",
+      "quote": "〖日時〗2026年3月14日（土）1部 13:00 / 2部 15:30"
+    }
+  },
+  {
+    "postId": "2030265312885751914",
+    "eventernoteId": "464966",
+    "slotIndex": 0,
+    "slotLabel": "1部",
+    "participation": [
+      {
+        "memberId": "arisa",
+        "announcedStatus": "unknown",
+        "actualStatus": "absent",
+        "reason": "",
+        "scope": "event",
+        "sourcePostId": "2030265308846637435",
+        "quote": "あちゃおやすみで6人でのパフォーマンスでしたし寒い中だったのですが皆様盛り上がってくださいましてありがとうございました✨️"
+      }
+    ],
+    "reviewed": true,
+    "matchBasis": "The member recap names the 8th single release event at 汐留シオサイト地下歩道; Eventernote matches the date 2026-03-07, venue, and explicit 1部 listing. The setlist post separates both parts.",
+    "contextPostIds": [
+      "2030265308846637435"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/464966",
+      "quote": "※ピュアリーモンスターさんと合同リリースイベントになります。"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2030265312885751914",
+    "eventernoteId": "464967",
+    "slotIndex": 1,
+    "slotLabel": "2部",
+    "participation": [
+      {
+        "memberId": "arisa",
+        "announcedStatus": "unknown",
+        "actualStatus": "absent",
+        "reason": "",
+        "scope": "event",
+        "sourcePostId": "2030265308846637435",
+        "quote": "あちゃおやすみで6人でのパフォーマンスでしたし寒い中だったのですが皆様盛り上がってくださいましてありがとうございました✨️"
+      }
+    ],
+    "reviewed": true,
+    "matchBasis": "The member recap names the 8th single release event at 汐留シオサイト地下歩道; Eventernote matches the date 2026-03-07, venue, and explicit 2部 listing. The setlist post separates both parts.",
+    "contextPostIds": [
+      "2030265308846637435"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/464967",
+      "quote": "※ピュアリーモンスターさんと合同リリースイベントになります。"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2028121347474477452",
+    "eventernoteId": "458122",
+    "reviewed": true,
+    "matchBasis": "The post-specific hashtag #ももちゅんのかーにばる2026 names Momo's themed birthday event; Eventernote identifies 菅原もも BirthdayLive2026 on the JST post date, and its linked official ticket page identifies the event.",
+    "occasions": [
+      "birthday"
+    ],
+    "officialUrl": "https://standup.zaiko.io/item/378193",
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/458122",
+      "quote": "【会場】大塚Hearts+ 住所：東京都豊島区北大塚2-16-7 セイコーガーデン11大塚B1 【時間】開場18:15/開演18:30 【出演】ピュアリーモンスター 【チケット】 前売券(S)+配信アーカイブ：¥5,500 前売券(A)：¥4,000 当日券：¥4,500 ※別途ドリンク代が必要です 【配信】 視聴チケット：¥2,000"
+    }
+  },
+  {
+    "postId": "2027699000938545299",
+    "eventernoteId": "459349",
+    "reviewed": true,
+    "matchBasis": "The member recap names the 8th single release event at ヴィレッジヴァンガードPLUS(イオンレイクタウンmori); Eventernote matches that event, date 2026-02-28, and venue. The setlist post was published after the separately listed 13:00 karaoke battle ended at 14:30 and matches the 16:00 release-event row.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42467",
+    "contextPostIds": [
+      "2027698997322998167"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-02-28T16:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42467",
+      "quote": "・開演時間：16時00分"
+    }
+  },
+  {
+    "postId": "2025848203284042100",
+    "eventernoteId": "459348",
+    "reviewed": true,
+    "matchBasis": "The member recap names the Next☆Rico joint 8th single release event at タワーレコード新宿店; Eventernote matches the joint-event title, date 2026-02-23, and venue.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42474",
+    "contextPostIds": [
+      "2025848199504888281"
+    ],
+    "eventStartsAt": "2026-02-23T13:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42474",
+      "quote": "開演時間：13時00分"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42474",
+      "quote": "■出演\nピュアリーモンスター\nNext☆Rico\n※2026年1月３0日（金）18時00分更新　Next☆Ricoの出演が追加となり、合同イベントに変更となります。\n■イベント内容\nミニライブ＆特典会"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2025529420648476800",
+    "eventernoteId": "459346",
+    "slotIndex": 0,
+    "slotLabel": "1部",
+    "reviewed": true,
+    "matchBasis": "The member recap names the 8th single release event at タワーレコード横浜ビブレ店 and says both parts; Eventernote matches date 2026-02-22, venue, and explicit 1部 listing. The setlist post separates both parts.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42439",
+    "contextPostIds": [
+      "2025529416600973498"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-02-22T13:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42439",
+      "quote": "開演時間：〖1部〗13時00分　〖2部〗15時30分"
+    }
+  },
+  {
+    "postId": "2025529420648476800",
+    "eventernoteId": "459347",
+    "slotIndex": 1,
+    "slotLabel": "2部",
+    "reviewed": true,
+    "matchBasis": "The member recap names the 8th single release event at タワーレコード横浜ビブレ店 and says both parts; Eventernote matches date 2026-02-22, venue, and explicit 2部 listing. The setlist post separates both parts.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42439",
+    "contextPostIds": [
+      "2025529416600973498"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-02-22T15:30:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42439",
+      "quote": "開演時間：〖1部〗13時00分　〖2部〗15時30分"
+    }
+  },
+  {
+    "postId": "2025108781638844925",
+    "eventernoteId": "462461",
+    "slotIndex": 0,
+    "slotLabel": "1部",
+    "reviewed": true,
+    "matchBasis": "The member recap names the joint 8th single release event at 新宿アイランドタワーB1Fパティオ広場; Eventernote matches the venue/date 2026-02-21 and lists the 1部 event.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42747",
+    "contextPostIds": [
+      "2025108777717088655"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-02-21T12:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42747",
+      "quote": "2026年2月21日（土）12:00～"
+    },
+    "scheduledStart": "2026-02-21T13:00:00+09:00",
+    "scheduledEnd": "2026-02-21T13:20:00+09:00",
+    "durationMinutes": 20,
+    "durationBasis": "scheduled",
+    "scheduledStartEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42747",
+      "quote": "④13:00～13:20　ピュアリーモンスター"
+    },
+    "scheduledEndEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42747",
+      "quote": "④13:00～13:20　ピュアリーモンスター"
+    },
+    "durationEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42747",
+      "quote": "④13:00～13:20　ピュアリーモンスター"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/462461",
+      "quote": "4組ライブ ①12:00～12:20 HOT DOG CAT ②12:20～12:40 ラビットビット ③12:40～13:00 Luna Amour ④13:00～13:20 ピュアリーモンスター"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2022951852023943335",
+    "eventernoteId": "459343",
+    "slotIndex": 0,
+    "slotLabel": "1部",
+    "participation": [
+      {
+        "memberId": "momo",
+        "announcedStatus": "unknown",
+        "actualStatus": "absent",
+        "reason": "",
+        "scope": "event",
+        "sourcePostId": "2022951843178176886",
+        "quote": "ももちゅんがおやすみだったので、早くフルメンバーでお届けしたいです✨️"
+      }
+    ],
+    "reviewed": true,
+    "matchBasis": "The member recap names the release event at 東急歌舞伎町タワー 2Fカブキhall〜歌舞伎横丁 FIRST STAGE; Eventernote matches the date 2026-02-15, venue, and explicit 1部 listing. The setlist post separates both parts. The official page header dates this event 2026-02-15 but its body year says 2025; retain the member-post/Eventernote date and use the official page only for part-specific timing.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42441",
+    "contextPostIds": [
+      "2022951843178176886"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-02-15T12:30:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42441",
+      "quote": "開演時間：〖1部〗12時30分〖2部〗15時00分"
+    },
+    "scheduledStart": "2026-02-15T12:30:00+09:00",
+    "scheduledStartEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42441",
+      "quote": "12時30分　〖1部〗ミニライブ"
+    }
+  },
+  {
+    "postId": "2022951852023943335",
+    "eventernoteId": "459345",
+    "slotIndex": 1,
+    "slotLabel": "2部",
+    "participation": [
+      {
+        "memberId": "momo",
+        "announcedStatus": "unknown",
+        "actualStatus": "absent",
+        "reason": "",
+        "scope": "event",
+        "sourcePostId": "2022951843178176886",
+        "quote": "ももちゅんがおやすみだったので、早くフルメンバーでお届けしたいです✨️"
+      }
+    ],
+    "reviewed": true,
+    "matchBasis": "The member recap names the release event at 東急歌舞伎町タワー 2Fカブキhall〜歌舞伎横丁 FIRST STAGE; Eventernote matches the date 2026-02-15, venue, and explicit 2部 listing. The setlist post separates both parts. The official page header dates this event 2026-02-15 but its body year says 2025; retain the member-post/Eventernote date and use the official page only for part-specific timing.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42441",
+    "contextPostIds": [
+      "2022951843178176886"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-02-15T15:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42441",
+      "quote": "開演時間：〖1部〗12時30分〖2部〗15時00分"
+    },
+    "scheduledStart": "2026-02-15T15:00:00+09:00",
+    "scheduledStartEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42441",
+      "quote": "15時00分　〖2部〗ミニライブ"
+    }
+  },
+  {
+    "postId": "2022598168651927910",
+    "eventernoteId": "459747",
+    "reviewed": true,
+    "matchBasis": "The member recap names Pure Soul Live〜みなとみらいの音楽隊〜 feat. ルミナスウィッチーズ at 横浜みなとみらいブロンテ; Eventernote matches the title, date 2026-02-14, and venue.",
+    "contextPostIds": [
+      "2022598165007061342"
+    ],
+    "organizerRole": "host",
+    "organizerRoleEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/459747",
+      "quote": "ピュアリーモンスターPresents."
+    },
+    "format": "twoman",
+    "formatEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2022598165007061342",
+      "quote": "ツーマンすっごく楽しかった！コラボ曲も凄く盛り上がりまして、本当にありがとうございます✨️"
+    }
+  },
+  {
+    "postId": "2021563894079398297",
+    "eventernoteId": "459341",
+    "reviewed": true,
+    "matchBasis": "The member recap names the Puremon 8th single / 純情のアフィリア joint release event at タワーレコード新宿店. Cached Eventernote matches the joint event, venue, and 2026-02-11 date.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42472",
+    "contextPostIds": [
+      "2021563889167868282"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "occasionEvidence": [
+      {
+        "value": "release event",
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2021563889167868282",
+        "quote": "#ピュアモン8th 純情のアフィリア合同リリースイベント"
+      }
+    ],
+    "eventStartsAt": "2026-02-11T13:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42472",
+      "quote": "開演時間：13時00分"
+    }
+  },
+  {
+    "postId": "2020472622765793786",
+    "eventernoteId": "459640",
+    "slotIndex": 0,
+    "slotLabel": "1部",
+    "reviewed": true,
+    "matchBasis": "The member recap names @JAM PARTY vol.117 at 横浜みなとみらいブロンテ and confirms both parts. Eventernote separates 1部 and 2部 on 2026-02-08; this source slot is labeled 1部.",
+    "officialUrl": "https://atjam.jp/news/detail/NHf4mXJHCkxYdAUIDdfr",
+    "contextPostIds": [
+      "2020472617921106109"
+    ],
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/459640",
+      "quote": "出演者が決定いたしました。 2/8(日)＠JAM PARTY vol.117 ホスト：I MY ME MINE 泡沫パーティーズ / KRD8 / ピュアリーモンスター / 夢みるアドレセンス（1部のみ） / NEFRALISE（2部のみ） / 踊れ！神風（オープニングアクト） 以上7組で盛り上げていきますので、どうぞお楽しみに！ 明日1月12日"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2020028345766015447",
+    "eventernoteId": "461634",
+    "reviewed": true,
+    "matchBasis": "The member recap identifies the Puremon 8th single release event at 汐留シオサイト地下歩道. Cached Eventernote matches the venue and 2026-02-07 date and identifies the same single release event.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42711",
+    "contextPostIds": [
+      "2020028342318342426"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-02-07T13:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42711",
+      "quote": "〖日時〗2026年2月7日（土）13:00"
+    }
+  },
+  {
+    "postId": "2017977580499173842",
+    "eventernoteId": "459336",
+    "slotIndex": 0,
+    "slotLabel": "1部",
+    "reviewed": true,
+    "matchBasis": "The member recap names the Puremon 8th single release event at タワーレコード新宿店 and says both parts. Eventernote lists separate 1部 and 2部 entries on 2026-02-01; this source slot is labeled 1部.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42470",
+    "contextPostIds": [
+      "2017977576535576791"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-02-01T13:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42470",
+      "quote": "開演時間：〖1部〗13時00分〖2部〗15時30分"
+    }
+  },
+  {
+    "postId": "2017977580499173842",
+    "eventernoteId": "459337",
+    "slotIndex": 1,
+    "slotLabel": "2部",
+    "reviewed": true,
+    "matchBasis": "The member recap names the Puremon 8th single release event at タワーレコード新宿店 and says both parts. Eventernote lists separate 1部 and 2部 entries on 2026-02-01; this source slot is labeled 2部.",
+    "officialUrl": "https://stand-up-project.jp/schedule/42470",
+    "contextPostIds": [
+      "2017977576535576791"
+    ],
+    "occasions": [
+      "release event"
+    ],
+    "eventStartsAt": "2026-02-01T15:30:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/42470",
+      "quote": "開演時間：〖1部〗13時00分〖2部〗15時30分"
+    }
+  },
+  {
+    "postId": "2015377843015033134",
+    "eventernoteId": "459197",
+    "reviewed": true,
+    "matchBasis": "The member recap names アイドルマリアージュVol.45～全組25分SP～ at SMALL WORLDS and states Momo was absent and the group performed as six. Eventernote matches the event title, venue, and 2026-01-25 date.",
+    "officialUrl": "https://ticketdive.com/event/idolmariage_45",
+    "contextPostIds": [
+      "2015377836564230470"
+    ],
+    "participation": [
+      {
+        "memberId": "momo",
+        "announcedStatus": "unknown",
+        "actualStatus": "absent",
+        "reason": "",
+        "scope": "event",
+        "sourcePostId": "2015377836564230470",
+        "quote": "ももちゅんお休みで6人でのステージでしたが、25分ライブ、沢山盛り上がってくださり、ありがとうございます！"
+      }
+    ],
+    "durationMinutes": 25,
+    "durationBasis": "actual",
+    "durationEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2015377836564230470",
+      "quote": "25分ライブ"
+    },
+    "eventDoorsAt": "2026-01-25T10:30:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/idolmariage_45",
+      "quote": "開場時刻 10:30 / 開演時刻 10:45"
+    },
+    "eventStartsAt": "2026-01-25T10:45:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/idolmariage_45",
+      "quote": "開場時刻 10:30 / 開演時刻 10:45"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/idolmariage_45",
+      "quote": "全組25分SP"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2012799230520279448",
+    "eventernoteId": "456909",
+    "reviewed": true,
+    "matchBasis": "The member recap names ABC IDOL at YOKOHAMA COAST garage+; Eventernote matches the event, venue, and 2026-01-18 date.",
+    "officialUrl": "https://yum-e.zaiko.io/e/abc260118",
+    "contextPostIds": [
+      "2012799226149814759"
+    ],
+    "durationMinutes": 30,
+    "durationBasis": "actual",
+    "durationEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2012799226149814759",
+      "quote": "30分たっぷりのライブお楽しみいただけました？"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/456909",
+      "quote": "出演＞あいむふろむ！/アップアップガールズ（仮）/アップアップガールズ（２）/アップアップガールズ（プロレス）/ UP UP NEW AGE ネオアゲ/ALETTA/unSea/Untitled/異国のルミナリア/Innocent Lucia/エイアイカ/エラバレシ/ 開歌-かいか-/きみはれ。/KIRA:MINA/SHAKEBE/DA・BAMBI/Tri-Sphere/HEARLATE/8°世界が変われば、/ pipia/ピュアリーモンスター/BLUE REGRET。/POPPiNG EMO/Re:INCARNATION/Reverse Tokyo/ろりぽっぷ!!!!!!! ＜チケット情報＞ ・前売券 VIP10,00"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2012427414006055034",
+    "eventernoteId": "458885",
+    "reviewed": true,
+    "matchBasis": "The member recap names MIRAI系アイドルSPライブ 2ndSeason#29 at 横浜みなとみらいブロンテ; Eventernote matches the numbered event, venue, and 2026-01-17 date.",
+    "officialUrl": "https://standup.zaiko.io/item/378219",
+    "contextPostIds": [
+      "2012427409786548563"
+    ],
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2012427409786548563",
+      "quote": "配信現地共にありがとうございました！"
+    },
+    "eventDoorsAt": "2026-01-17T12:45:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://standup.zaiko.io/item/378219",
+      "quote": "[day] 開場12:45／開演13:00"
+    },
+    "eventStartsAt": "2026-01-17T13:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://standup.zaiko.io/item/378219",
+      "quote": "[day] 開場12:45／開演13:00"
+    },
+    "scheduledStart": "2026-01-17T13:20:00+09:00",
+    "scheduledEnd": "2026-01-17T13:40:00+09:00",
+    "durationMinutes": 20,
+    "durationBasis": "scheduled",
+    "scheduledStartEvidence": {
+      "sourceUrl": "https://standup.zaiko.io/item/378219",
+      "quote": "13:20〜13:40 ピュアリーモンスター"
+    },
+    "scheduledEndEvidence": {
+      "sourceUrl": "https://standup.zaiko.io/item/378219",
+      "quote": "13:20〜13:40 ピュアリーモンスター"
+    },
+    "durationEvidence": {
+      "sourceUrl": "https://standup.zaiko.io/item/378219",
+      "quote": "13:20〜13:40 ピュアリーモンスター"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/458885",
+      "quote": "出演】 [day] 純情のアフィリア、SAY-LA、撫子の音返し、ピュアリーモンスター、BLUE REGRET。、Baby'z Breath、ラプラス [night] 大宮I☆DOLL、エラバレシ、Next☆Rico、HOT DOG CAT、READY TO KIS"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2009981380336464130",
+    "eventernoteId": "456559",
+    "reviewed": true,
+    "matchBasis": "The member recap names 末永香乃定期公演 れっつごー!! #かのんぱふぇ♡ Vol.2 at 渋谷eggman; Eventernote matches the title, venue, and 2026-01-10 date. Published poster and timetable show17:40start versus ticket-page17:30; retain conflict and display published schedule. Puremon is explicitly FRIEND GUEST;18:50(20) gives scheduled18:50–19:10, not actual running times.",
+    "officialUrl": "https://ticketdive.com/event/kanonpafeVol2",
+    "contextPostIds": [
+      "2009981376242868336"
+    ],
+    "eventDoorsAt": "2026-01-10T17:10:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/kanonpafeVol2",
+      "quote": "開場時刻 17:10 / 開演時刻 17:30"
+    },
+    "eventStartsAt": "2026-01-10T17:40:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/kanonpafeVol2",
+      "quote": "OPEN 17:10 / START 17:40"
+    },
+    "scheduledStart": "2026-01-10T18:50:00+09:00",
+    "scheduledEnd": "2026-01-10T19:10:00+09:00",
+    "durationMinutes": 20,
+    "durationBasis": "scheduled",
+    "scheduledStartEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/kanonpafeVol2",
+      "quote": "18:50(20) ピュアリーモンスター"
+    },
+    "scheduledEndEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/kanonpafeVol2",
+      "quote": "18:50(20) ピュアリーモンスター"
+    },
+    "durationEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/kanonpafeVol2",
+      "quote": "18:50(20) ピュアリーモンスター"
+    },
+    "organizerRole": "guest",
+    "organizerRoleEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/kanonpafeVol2",
+      "quote": "FRIEND GUEST\nピュアリーモンスター"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/456559",
+      "quote": "出演 末永香乃 / 榎本温子 / DJシーザー / PALETT3♥(LiveRevolt Re:venge) / ピュアリーモンスター"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2006332974766473417",
+    "eventernoteId": "453217",
+    "reviewed": true,
+    "matchBasis": "The member recap names ピュアリーモンスター 2025大晦日スペシャル at 大塚Hearts Next and explicitly thanks the audience for the encore. Eventernote matches the title, venue, and 2025-12-31 date.",
+    "officialUrl": "https://stand-up-project.jp/schedule/41999",
+    "contextPostIds": [
+      "2006332971016667344"
+    ],
+    "occasions": [
+      "seasonal"
+    ],
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2006332971016667344",
+      "quote": "配信、現地共にありがとうございました！"
+    },
+    "eventDoorsAt": "2025-12-31T17:15:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/41999",
+      "quote": "〖時間〗OPEN17:15/START17:30"
+    },
+    "eventStartsAt": "2025-12-31T17:30:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/41999",
+      "quote": "〖時間〗OPEN17:15/START17:30"
+    }
+  },
+  {
+    "postId": "2004824348256030951",
+    "eventernoteId": "454808",
+    "reviewed": true,
+    "matchBasis": "The member recap names MIRAI系アイドルSPライブ 2ndSeason#28 at 横浜みなとみらいブロンテ. Eventernote matches the numbered event, venue, and 2025-12-27 date. The recap says Shiori and Moeno were absent and five members performed.",
+    "officialUrl": "https://standup.zaiko.io/item/377634",
+    "contextPostIds": [
+      "2004824343940137236",
+      "2002257613116023226"
+    ],
+    "participation": [
+      {
+        "memberId": "shiori",
+        "announcedStatus": "absent",
+        "actualStatus": "absent",
+        "reason": "",
+        "scope": "event",
+        "sourcePostId": "2004824343940137236",
+        "quote": "しおりちゃんもえのちゃんお休みで5人だったんですけどとっても盛り上がっていただけて嬉しい限りです♥️",
+        "announcedEvidence": {
+          "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2002257613116023226",
+          "quote": "次はしおりちゃんおやすみですが27日です"
+        }
+      },
+      {
+        "memberId": "moeno",
+        "announcedStatus": "unknown",
+        "actualStatus": "absent",
+        "reason": "",
+        "scope": "event",
+        "sourcePostId": "2004824343940137236",
+        "quote": "しおりちゃんもえのちゃんお休みで5人だったんですけどとっても盛り上がっていただけて嬉しい限りです♥️"
+      }
+    ],
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2004824343940137236",
+      "quote": "配信、現地共にありがとうございました！"
+    },
+    "eventDoorsAt": "2025-12-27T12:45:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://standup.zaiko.io/item/377634",
+      "quote": "[day] 開場12:45／開演13:00"
+    },
+    "eventStartsAt": "2025-12-27T13:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://standup.zaiko.io/item/377634",
+      "quote": "[day] 開場12:45／開演13:00"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/454808",
+      "quote": "出演】 [day] エラバレシ、Gran☆Ciel、にっぽんワチャチャ、ピュアリーモンスター、Baby'z Breath、ワガママなラストノート [night] &WHITE、純情のアフィリア、撫子の音返し、Next☆Rico、PrincessGarden-姫庭-、ポジテ"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "2002257616660279727",
+    "eventernoteId": "453353",
+    "reviewed": true,
+    "matchBasis": "The member recap names アイドルマリアージュVol.40～全組30分SP～ at 新宿DHNoA; Eventernote matches the title, venue, and 2025-12-20 date.",
+    "officialUrl": "https://ticketdive.com/event/idolmariage_40",
+    "contextPostIds": [
+      "2002257613116023226"
+    ],
+    "durationMinutes": 30,
+    "durationBasis": "actual",
+    "durationEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2002257613116023226",
+      "quote": "30分たっぷりライブ！"
+    },
+    "eventDoorsAt": "2025-12-20T10:40:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/idolmariage_40",
+      "quote": "■時間　開場10:40/ 開演10:55"
+    },
+    "eventStartsAt": "2025-12-20T10:55:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/idolmariage_40",
+      "quote": "■時間　開場10:40/ 開演10:55"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/idolmariage_40",
+      "quote": "全組30分SP"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "1999843127545434486",
+    "eventernoteId": "451647",
+    "reviewed": true,
+    "matchBasis": "The member recap names ピュアリーモンスター定期公演#02～クリスマスSP～ at GOTANDA G7; Eventernote matches the event, venue, and 2025-12-13 date. The source setlist labels the Christmas SE and a Christmas variant.",
+    "officialUrl": "https://standup.zaiko.io/item/376963",
+    "contextPostIds": [
+      "1999843121518264501"
+    ],
+    "occasions": [
+      "regular",
+      "seasonal"
+    ],
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/451647",
+      "quote": "【会場】GOTANDA G7 住所：東京都品川区西五反田2-6-3 東洋ビル地下1F 【時間】開場18:15／開演18:30 【出演】ピュアリーモンスター 【料金】 SS優先入場券（整理番号1〜30）：5,500円 前売券：3,800円 当日券：4,500円 ※ご入場には別途ドリンク代が必要です。 【配信】 チケット：2,000円"
+    },
+    "eventDoorsAt": "2025-12-13T18:15:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://standup.zaiko.io/item/376963",
+      "quote": "【時間】開場18:15／開演18:30"
+    },
+    "eventStartsAt": "2025-12-13T18:30:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://standup.zaiko.io/item/376963",
+      "quote": "【時間】開場18:15／開演18:30"
+    }
+  },
+  {
+    "postId": "1997263704317182144",
+    "eventernoteId": "450324",
+    "reviewed": true,
+    "matchBasis": "The member recap names HNGSONIC2025 -秋→冬- Day1 at 上野野外ステージ; Eventernote matches the dated 2025-12-06 listing and venue.",
+    "officialUrl": "https://ticketdive.com/event/HNGSONIC2025",
+    "contextPostIds": [
+      "1997263473068388852"
+    ],
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/HNGSONIC2025",
+      "quote": "アイドルカレッジ/\n\nアルテミスの翼/\n\nピュアリーモンスター/"
+    },
+    "formatBasis": "The retained official ticket listing gives a multi-act Day 1 program.",
+    "eventDoorsAt": "2025-12-06T10:40:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/HNGSONIC2025",
+      "quote": "開場時刻 10:40 / 開演時刻 11:00"
+    },
+    "eventStartsAt": "2025-12-06T11:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/HNGSONIC2025",
+      "quote": "開場時刻 10:40 / 開演時刻 11:00"
+    }
+  },
+  {
+    "postId": "1996225995691765932",
+    "eventernoteId": "450566",
+    "reviewed": true,
+    "matchBasis": "The post-specific hashtag #ぱたぱたりなりー2025 names Rina's themed birthday event; Eventernote identifies 勝野里奈 BirthdayLive2025 on the JST post date, and the official schedule page links the same event.",
+    "occasions": [
+      "birthday"
+    ],
+    "officialUrl": "https://stand-up-project.jp/schedule/41685",
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://stand-up-project.jp/schedule/41685",
+      "quote": "【チケット】 前売券(S)+定点配信アーカイブ：¥5,500 前売券(A)：¥4,000 当日券：¥4,500 ※別途ドリンク代が必要です 【配信】 定点配信チケット：¥1,000"
+    }
+  },
+  {
+    "postId": "1995151874652311619",
+    "eventernoteId": "448942",
+    "reviewed": true,
+    "matchBasis": "The member recap names 三谷綾子主催公演 #あやちょこれーと at アキバステラキューブ, explaining the post was published after midnight. Eventernote matches the event title, venue, and 2025-11-30 date.",
+    "officialUrl": "https://t.livepocket.jp/e/uqof9",
+    "contextPostIds": [
+      "1995151870713897347"
+    ],
+    "organizerRole": "guest",
+    "organizerRoleEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/448942",
+      "quote": "【出演】三谷綾子 【ゲスト】小森結梨（トークのみ）/ ピュアリーモンスター / 夜宙☆ShiNew' / まりえ(44)"
+    },
+    "eventDoorsAt": "2025-11-30T18:30:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://t.livepocket.jp/e/uqof9",
+      "quote": "〖時間〗OPEN 18:30 / START 19:00"
+    },
+    "eventStartsAt": "2025-11-30T19:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://t.livepocket.jp/e/uqof9",
+      "quote": "〖時間〗OPEN 18:30 / START 19:00"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/448942",
+      "quote": "出演】三谷綾子 【ゲスト】小森結梨（トークのみ）/ ピュアリーモンスター / 夜宙☆ShiNew' / まりえ(44)"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "1994689567157621066",
+    "eventernoteId": "448253",
+    "reviewed": true,
+    "matchBasis": "The member recap names Pure Soul Live～みなとみらいへようこそ～ feat. 前橋ウィッチーズ at 横浜みなとみらいブロンテ. Eventernote matches the full event title, venue, and 2025-11-29 date.",
+    "officialUrl": "https://tiget.net/events/435487",
+    "contextPostIds": [
+      "1994689548862054784"
+    ],
+    "organizerRole": "host",
+    "organizerRoleEvidence": {
+      "sourceUrl": "https://tiget.net/events/435487",
+      "quote": "ピュアリーモンスターPresents."
+    },
+    "format": "twoman",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/448253",
+      "quote": "【出演】ピュアリーモンスター 【ゲスト】前橋ウィッチーズ"
+    },
+    "formatBasis": "Owner-reviewed Pure Soul Live format: Puremon and the named guest group perform as a two-man show; retain the exact guest-program evidence."
+  },
+  {
+    "postId": "1992512585053425853",
+    "eventernoteId": "451970",
+    "reviewed": true,
+    "matchBasis": "The member recap names IDOL CREAM SODA!! SP at 上野野外ステージ; Eventernote matches the event title, venue, and 2025-11-23 date.",
+    "officialUrl": "https://ticketdive.com/event/1123soda",
+    "contextPostIds": [
+      "1992512581165310386"
+    ],
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/1123soda",
+      "quote": "出演【2†煌めき☆アンフォレント】 / 【3†夜宙☆ShiNew'】 / 【4†あっとせぶんてぃーん】 / 【5†Maison de Queen】 / 【6†DREAMING MONSTER】 / 【7†HIGH SPIRITS】 / 【8†サクヤコノハナ】 / 【9†ピュアリーモンスター】"
+    },
+    "formatBasis": "The retained official ticket listing lists multiple acts in the event program.",
+    "eventDoorsAt": "2025-11-23T10:30:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/1123soda",
+      "quote": "開場時刻 10:30 / 開演時刻 10:45"
+    },
+    "eventStartsAt": "2025-11-23T10:45:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/1123soda",
+      "quote": "開場時刻 10:30 / 開演時刻 10:45"
+    }
+  },
+  {
+    "postId": "1987091699248845113",
+    "eventernoteId": "454114",
+    "reviewed": true,
+    "matchBasis": "The member recap explicitly places Puremon FREE LIVE inside the .BPM release event at 横浜ワールドポーターズ; Eventernote and its linked official .BPM schedule identify the release event at that venue on 2025-11-08.",
+    "officialUrl": "https://dotbpm.bitfan.id/schedules/86612?r=t5e0c1",
+    "contextPostIds": [
+      "1987091695335579755"
+    ],
+    "organizerRole": "guest",
+    "organizerRoleEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/1987091695335579755",
+      "quote": "#ドットビーピーエム さんリリースイベント内、ピュアリーモンスター FREE LIVE"
+    },
+    "eventStartsAt": "2025-11-08T15:00:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://dotbpm.bitfan.id/schedules/86612?r=t5e0c1",
+      "quote": "【日時】2025年11月8日(土) 1部 12:00 /2部 15:00"
+    },
+    "scheduledStart": "2025-11-08T15:00:00+09:00",
+    "scheduledStartEvidence": {
+      "sourceUrl": "https://dotbpm.bitfan.id/schedules/86612?r=t5e0c1",
+      "quote": "15:00…ミニライブ＆特典会"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/454114",
+      "quote": "2部….BPM／ピュアリーモンスター"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "1985270296627249396",
+    "eventernoteId": "444310",
+    "reviewed": true,
+    "matchBasis": "The linked member recap names 秋葉原アイドルサーキット vol.5 at アキバステラキューブ; cached Eventernote identifies the same @JAM×アイドル横丁 event on 2025-11-03 and lists Puremon. The member recap identifies this stage within the general circuit venue listing.",
+    "contextPostIds": [
+      "1985270292764385779"
+    ],
+    "stageVenueName": "アキバステラキューブ",
+    "stageVenueEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/1985270292764385779",
+      "quote": "@アキバステラキューブ"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/444310",
+      "quote": "OVEアップビート / キミイロプロジェクト/ きゅ〜くる / 上月せれな / JAPANARIZM / 純粋カフェラッテ / Shupines / しろもん / 透色ドロップ / SCRAMBLE SMILE / スターリットストーリー / SAY-LA / diig / 手羽先センセーション / テラテラ / 二丁目の魁カミングアウト / New Crown / NEFRALISE / HIGH SPIRITS / Honey Devil / Honey Parasol / パピプペポは難しい / BANZAI JAPAN / PANDAMIC / ピュアリーモンスター / fav me / feelNEO / FOKALITE / BLUEGOATS / Brave Mental Orchestra / Bety / BELLRING少女ハート"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "1983909267246616846",
+    "eventernoteId": "445685",
+    "reviewed": true,
+    "matchBasis": "The linked member recap names ピュアリーモンスター ハロウィンライブ2025 at 大塚Hearts+; cached Eventernote matches the title, 2025-10-30 date, and venue.",
+    "contextPostIds": [
+      "1983909255771254805"
+    ],
+    "occasions": [
+      "seasonal"
+    ],
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/1983909255771254805",
+      "quote": "配信、現地、ありがとうございました！"
+    }
+  },
+  {
+    "postId": "1982447425848807769",
+    "eventernoteId": "448963",
+    "reviewed": true,
+    "matchBasis": "The linked member recap names MIRAI系アイドルSPライブ 2ndSeason#26 at 横浜みなとみらいブロンテ; cached Eventernote matches the #26 night event on 2025-10-26 at that venue, with the recap following its listed 18:00–21:00 window.",
+    "contextPostIds": [
+      "1982447421100855515"
+    ],
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/1982447421100855515",
+      "quote": "配信、現地共にありがとうございます✨️"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/448963",
+      "quote": "出演】 [day] iSPY、スターリットストーリー、ニコニコLOVERS、ニコニコPRINCESS、BANZAI JAPAN、Poppin' Parade、Milky＊Sphene [night] エラバレシ、シークレットシャノワール、純情のアフィリア、スポポポポニー、TEARS-ティアーズ-、にとくり。、ピュアリーモンスター 【チケット】 前方優先エリア：7,000円 前売券：3,000円 当日券：3,500円 ※別途、ドリンク代が必要となります 【配信】 視聴チケット：2,000円 視聴チケット[来"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "1979853440064098755",
+    "eventernoteId": "448004",
+    "reviewed": true,
+    "matchBasis": "The linked member recap names ANISONIC# SP!! ～モモーイ NewGame+ CDリリイベ大感謝祭！ at としま区民センター8階多目的ホール; cached Eventernote matches the event title, 2025-10-19 date, venue, and Puremon listing.",
+    "contextPostIds": [
+      "1979853436335398916"
+    ],
+    "organizerRole": "guest",
+    "organizerRoleEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/1979853436335398916",
+      "quote": "ななんと、桃井さんのステージにコラボということで参加させていただき盛り上げを一緒に致しました✨️"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/448004",
+      "quote": "出演】 桃井はるこ/榎本温子/ 成瀬瑛美(ex.でんぱ組.inc) /恋汐りんご/絵恋ちゃん/煌めき☆アンフォレント / ピュアリーモンスター / 夜宙☆ShiNew’ / momograci*/末永香乃 / 出口陽(ex.SKE48) / 鈴木Mob. / iSPY / AISTEAL / MeMeQ /カリスマめんざ"
+    },
+    "formatBasis": "The retained event description lists multiple acts in the event program."
+  },
+  {
+    "postId": "1979200951232692500",
+    "eventernoteId": "442579",
+    "reviewed": true,
+    "matchBasis": "The linked member recap names ピュアリーモンスター 定期公演#01 at 恵比寿CreAto; cached Eventernote matches the title, 2025-10-17 date, and venue.",
+    "contextPostIds": [
+      "1979200947156062433"
+    ],
+    "occasions": [
+      "regular"
+    ],
+    "access": "hybrid",
+    "accessEvidence": {
+      "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/1979200947156062433",
+      "quote": "配信、現地ありがとうございました！"
+    }
+  },
+  {
+    "postId": "2091338273495089659",
+    "eventernoteId": "488850",
+    "slotIndex": 0,
+    "slotLabel": "1部",
+    "reviewed": true,
+    "matchBasis": "The linked member reply identifies the Sendai trip's second day and イオンタウン仙台泉大沢. Eventernote lists the 2026-08-22 1部 performance at that venue. The setlist post was published the next JST day, and its 1部 label identifies this exact session.",
+    "contextPostIds": [
+      "2091125513008132347"
+    ],
+    "occasions": [
+      "seasonal"
+    ],
+    "occasionEvidence": [
+      {
+        "value": "seasonal",
+        "sourceUrl": "https://www.eventernote.com/events/488850",
+        "quote": "ピュアリーモンスター サマーライブ！！第一部"
+      }
+    ],
+    "participation": [
+      {
+        "memberId": "reina",
+        "announcedStatus": "unknown",
+        "actualStatus": "absent",
+        "reason": "",
+        "scope": "event",
+        "manualReviewed": true,
+        "manualBasis": "Reina Ando was absent from the August 21–22 Sendai trip; the retained event lineup lists the other six members."
+      }
+    ]
+  },
+  {
+    "postId": "2091338273495089659",
+    "eventernoteId": "488851",
+    "slotIndex": 1,
+    "slotLabel": "2部",
+    "reviewed": true,
+    "matchBasis": "The linked member reply identifies the Sendai trip's second day and イオンタウン仙台泉大沢. Eventernote lists the 2026-08-22 2部 performance at that venue. The setlist post was published the next JST day, and its 2部 label identifies this exact session.",
+    "contextPostIds": [
+      "2091125513008132347"
+    ],
+    "occasions": [
+      "seasonal"
+    ],
+    "occasionEvidence": [
+      {
+        "value": "seasonal",
+        "sourceUrl": "https://www.eventernote.com/events/488851",
+        "quote": "ピュアリーモンスター サマーライブ！！第二部"
+      }
+    ],
+    "participation": [
+      {
+        "memberId": "reina",
+        "announcedStatus": "unknown",
+        "actualStatus": "absent",
+        "reason": "",
+        "scope": "event",
+        "manualReviewed": true,
+        "manualBasis": "Reina Ando was absent from the August 21–22 Sendai trip; the retained event lineup lists the other six members."
+      }
+    ]
+  },
+  {
+    "postId": "2010322814751171025",
+    "eventernoteId": "455868",
+    "slotIndex": 0,
+    "reviewed": true,
+    "matchBasis": "Reina’s setlist is a reply to her cached recap posted one second earlier. The recap identifies “UP-T FESTIVAL mini vol.3” at SHIBUYA VIDENT. The exact linked TIGET event listing identifies UP-T FESTIVAL mini Vol.35 on 2026-01-11 at SHIBUYA VIDENT and includes Purely Monster in its lineup. TIGET lists OPEN 10:00 / START 10:10 and says the time changed from the initial announcement. The title-number discrepancy is retained as source evidence; neither post text nor event title is rewritten. The same-author reply relationship, date, venue, and lineup support the event match.",
+    "officialUrl": "https://tiget.net/events/450116",
+    "contextPostIds": [
+      "2010322810460393865"
+    ],
+    "eventStartsAt": "2026-01-11T10:10:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://tiget.net/events/450116",
+      "quote": "OPEN 10:00 / START 10:10 ※当初の告知より変更がございました。"
+    },
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://www.eventernote.com/events/455868",
+      "quote": "UP-T FESTIVAL mini Vol.35"
+    },
+    "formatBasis": "Owner-reviewed browsing classification groups this multi-act live event under taiban; original event naming and source evidence are retained."
+  },
+  {
+    "postId": "2096203143445143844",
+    "eventernoteId": "490310",
+    "reviewed": true,
+    "matchBasis": "The setlist directly replies one second after Arisa's recap of a25-minute nonstop live in the Wake-up costume, including Wake up to a Brand new day. Independently verified member Moeno explicitly names アイドルアラモードプチVol.140 and describes the same25-minute nonstop live; Ayumi explicitly names that event and the Wake-up costume/song. These same-day member recaps corroborate the specific event rather than relying on date alone. Cached Eventernote and the official TicketDive page agree on2026-09-05,横浜ランドマークホール and the group lineup.",
+    "officialUrl": "https://ticketdive.com/event/alamodepetite_140",
+    "contextPostIds": [
+      "2096203138634272902",
+      "2096177367316312077",
+      "2096191944019861922"
+    ],
+    "format": "taiban",
+    "formatEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/alamodepetite_140",
+      "quote": "出演【3†純情のアフィリア】 / 【4†ピュアリーモンスター】 / 【5†Baby'z Breath】 / 【6†マジカル・パンチライン】"
+    },
+    "formatBasis": "The retained official ticket listing lists multiple acts in the event program.",
+    "durationMinutes": 25,
+    "durationBasis": "actual",
+    "durationEvidence": {
+      "sourceUrl": "https://x.com/arisahanawa/status/2096203138634272902",
+      "quote": "25分ノンストップでお届けしました！"
+    },
+    "eventDoorsAt": "2026-09-05T10:00:00+09:00",
+    "eventDoorsAtEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/alamodepetite_140",
+      "quote": "開場時刻 10:00 / 開演時刻 10:10"
+    },
+    "eventStartsAt": "2026-09-05T10:10:00+09:00",
+    "eventStartsAtEvidence": {
+      "sourceUrl": "https://ticketdive.com/event/alamodepetite_140",
+      "quote": "開場時刻 10:00 / 開演時刻 10:10"
+    }
+  }
+]

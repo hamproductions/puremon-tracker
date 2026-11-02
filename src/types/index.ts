@@ -5,6 +5,8 @@ export interface Member {
   nickname: string;
   color: string;
   order: number;
+  joinedOn?: string;
+  leftOn?: string;
 }
 
 export interface Group {

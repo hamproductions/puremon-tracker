@@ -1,0 +1,292 @@
+{
+  "reviews": [
+    {
+      "postId": "2039354389845151906",
+      "slotIndex": 0,
+      "reviewed": true,
+      "reviewBasis": "Owner-supplied April Fools stage sheet matched to the member-authored April 1 setlist. The owner identifies the altered audio as 8-bit. Sheet timings are planned, not measured durations. Obscured notes are not expanded.",
+      "assetPath": "data/performances/manual-evidence/2026-04-01-stage-sheet.png",
+      "assetSha256": "840c1d9da53ba7de2403c2cd5f40fa60855757dc94e40d1a7458878efd1f1da5",
+      "entries": [
+        {
+          "position": 1,
+          "rawTitle": "Play Monster",
+          "lengthVariant": "full",
+          "arrangement": "倍速 ver.（1.1倍速・3サビ1.2倍）",
+          "plannedDurationSeconds": 258,
+          "transcription": "full / 4:18 / 1.1倍速、3サビ1.2倍"
+        },
+        {
+          "position": 3,
+          "rawTitle": "カナリアンフライト",
+          "lengthVariant": "full",
+          "arrangement": "歌割り変更 ver.",
+          "plannedDurationSeconds": 237,
+          "transcription": "full / 3:57 / 歌割り変更"
+        },
+        {
+          "position": 4,
+          "rawTitle": "超純正ピュアリーチューン",
+          "lengthVariant": "full",
+          "arrangement": "歌割り変更 ver.",
+          "plannedDurationSeconds": 207,
+          "transcription": "full / 3:27 / 歌割り変更"
+        },
+        {
+          "position": 5,
+          "rawTitle": "らぶティカル☆パレード",
+          "lengthVariant": "full",
+          "arrangement": "8-bit ver.",
+          "plannedDurationSeconds": 200,
+          "transcription": "full / 3:20 / 音源変更"
+        },
+        {
+          "position": 6,
+          "rawTitle": "PURE×PURE×PURE",
+          "lengthVariant": "other",
+          "arrangement": "×2 ver.",
+          "plannedDurationSeconds": 538,
+          "transcription": "x2 / 8:58"
+        },
+        {
+          "position": 8,
+          "rawTitle": "しゅがぴゅあ",
+          "lengthVariant": "other",
+          "arrangement": "Xtime ver.",
+          "plannedDurationSeconds": 360,
+          "transcription": "Xtime / 6:00"
+        },
+        {
+          "position": 9,
+          "rawTitle": "教えてダーウィン",
+          "lengthVariant": "full",
+          "arrangement": "MAD ver.",
+          "plannedDurationSeconds": 251,
+          "transcription": "教えてダーウィン[MAD] / full / 4:11"
+        },
+        {
+          "position": 10,
+          "rawTitle": "Over the Future",
+          "lengthVariant": "full",
+          "arrangement": "振り変更 ver.",
+          "plannedDurationSeconds": 247,
+          "transcription": "full / 4:07 / 振り変更"
+        }
+      ]
+    }
+  ],
+  "eventProgramReviews": [
+    {
+      "performanceId": "b86afff5-7ef2-509b-a844-0febd9333a4e",
+      "eventernoteId": 491772,
+      "reviewed": true,
+      "reviewBasis": "Latest owner correction: Puremon first block contains five songs; second block contains remaining five. EX is the collaboration; Puremon songs 09 and 10 are not collaboration. External songs have no song pages. EX means the supplied collaboration, not proof of an encore. Known Puremon singers use member IDs; guest singers retain individual credits.",
+      "puremonBlocks": [
+        {
+          "label": "Puremon 1",
+          "songPositions": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "label": "Puremon 2",
+          "songPositions": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "externalEntries": [
+        {
+          "number": "M1",
+          "title": "RainyDayLoneliness",
+          "artist": "ETERNAL BLUE",
+          "cover": false
+        },
+        {
+          "number": "M2",
+          "title": "原罪のレクイエム",
+          "artist": "ETERNAL BLUE",
+          "cover": true,
+          "originalArtist": "KOTOKO",
+          "originalArtistUrl": "https://www.kotoko.asia/posts/pages/tpsgvq"
+        },
+        {
+          "number": "M3",
+          "title": "Egoistic Starlight",
+          "artist": "REDROCK",
+          "cover": false
+        },
+        {
+          "number": "M4",
+          "title": "Shuffle",
+          "artist": "REDROCK",
+          "cover": true,
+          "originalArtist": "奥井雅美",
+          "originalArtistUrl": "https://www.kingrecords.co.jp/cs/g/gNOPA-9141/"
+        },
+        {
+          "number": "M5",
+          "title": "Lit Step",
+          "artist": "PALETT3♥",
+          "cover": false
+        },
+        {
+          "number": "M6",
+          "title": "ダイヤモンドハッピー",
+          "artist": "PALETT3♥",
+          "cover": true,
+          "originalArtist": "わか・ふうり・すなお from STAR☆ANIS",
+          "originalArtistUrl": "https://www.lantis.jp/release-item/LACM-14099.html"
+        },
+        {
+          "number": "M7",
+          "title": "Reignited Force",
+          "cover": false
+        },
+        {
+          "number": "M8",
+          "title": "革命の唄",
+          "cover": false
+        },
+        {
+          "number": "EX",
+          "title": "天武の舞、暁の門",
+          "cover": true,
+          "singers": [
+            "塙有咲",
+            "白城もえの",
+            "菅原もも",
+            "里浜千晴",
+            "柏木椎名"
+          ],
+          "originalArtist": "KAORI",
+          "originalArtistUrl": "https://www.uta-net.com/song/110562/"
+        }
+      ],
+      "entryCostumeOverrides": [
+        {
+          "entryId": "482ff806-4c25-5345-afab-dbe895dc4f65",
+          "songNumber": 6,
+          "memberId": "arisa",
+          "costumeName": "ライブレボルト衣装",
+          "reviewed": true,
+          "basis": "Owner confirmed Hanawa Arisa outfit for Over the Future."
+        }
+      ]
+    },
+    {
+      "performanceId": "d55d6fa5-7fd8-5066-a2be-6905cc1cfb83",
+      "date": "2026-04-29",
+      "reviewed": true,
+      "reviewBasis": "Owner confirmed April 29 Vol.2 has one opening Puremon song, then the five supplied Luminous songs, then remaining Puremon songs. No synthetic interlude or heading entries.",
+      "format": [
+        {
+          "artist": "ピュアリーモンスター",
+          "songCount": 1
+        },
+        {
+          "artist": "ルミナスウィッチーズ"
+        },
+        {
+          "artist": "ピュアリーモンスター"
+        }
+      ],
+      "guestEntries": [
+        {
+          "title": "Road to Miracle",
+          "artist": "ルミナスウィッチーズ",
+          "songId": null
+        },
+        {
+          "title": "未来FANFARE",
+          "artist": "ルミナスウィッチーズ",
+          "songId": null
+        },
+        {
+          "title": "大切なあなたへ",
+          "artist": "ルミナスウィッチーズ",
+          "songId": null
+        },
+        {
+          "title": "歌を歌おうfinale",
+          "artist": "ルミナスウィッチーズ",
+          "songId": null
+        },
+        {
+          "title": "ONE",
+          "artist": "ルミナスウィッチーズ",
+          "songId": null
+        }
+      ],
+      "collaborationEntries": [],
+      "displayPolicy": "Songs and actual MC rows only; never insert synthetic interlude or heading entries."
+    },
+    {
+      "performanceId": "6122db61-a6b7-5ccd-ad35-f3419f346525",
+      "date": "2025-11-29",
+      "reviewed": true,
+      "reviewBasis": "Owner supplied guest repertoire and series structure: two opening Puremon songs, guest set, then remaining Puremon. Block headings are not interludes. External titles have no song entity. Owner places MATSURI day PARTY!! at event song 09, immediately after the six guest songs.",
+      "format": [
+        {
+          "artist": "ピュアリーモンスター",
+          "songCount": 2
+        },
+        {
+          "artist": "前橋ウィッチーズ"
+        },
+        {
+          "artist": "ピュアリーモンスター"
+        }
+      ],
+      "guestEntries": [
+        {
+          "title": "スゴすぎ前橋ウィッチーズ！",
+          "artist": "前橋ウィッチーズ",
+          "songId": null
+        },
+        {
+          "title": "ドリーミードリーミーフラワー",
+          "artist": "前橋ウィッチーズ",
+          "songId": null
+        },
+        {
+          "title": "シャボン・テンション！",
+          "artist": "前橋ウィッチーズ",
+          "songId": null
+        },
+        {
+          "title": "花たちはどんな夢を見る",
+          "artist": "前橋ウィッチーズ",
+          "songId": null
+        },
+        {
+          "title": "推せる想いをぶつけちゃお？☆",
+          "artist": "前橋ウィッチーズ",
+          "songId": null
+        },
+        {
+          "title": "ユメミ誇レ！ユメ咲キ踊レ！",
+          "artist": "前橋ウィッチーズ",
+          "songId": null
+        }
+      ],
+      "collaborationEntries": [
+        {
+          "title": "MATSURI day PARTY!!",
+          "songId": null,
+          "eventSongNumber": 9
+        }
+      ],
+      "collaborationPlacement": "after-guest-before-remaining-puremon",
+      "displayPolicy": "Songs and actual MC rows only; never insert synthetic interlude or heading entries."
+    }
+  ]
+}

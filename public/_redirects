@@ -1,0 +1,6 @@
+/performances /.netlify/functions/ssr 200!
+/performances/* /.netlify/functions/ssr 200!
+/songs /.netlify/functions/ssr 200!
+/songs/* /.netlify/functions/ssr 200!
+/stats /.netlify/functions/ssr 200!
+/stats/* /.netlify/functions/ssr 200!

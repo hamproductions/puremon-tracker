@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "reviews": [
+    {
+      "reviewed": true,
+      "postId": "2090816914222375076",
+      "eventernoteId": "486799",
+      "slotIndex": 0,
+      "slotLabel": "",
+      "matchBasis": "Verified member recap explicitly names the separate second karaoke event; owner-reviewed image supplies the ordered songs and singer colors.",
+      "manualReferenceId": "cover-shorthand-2091176525790134319",
+      "contextPostIds": [
+        "2090834432290890084",
+        "2090805856527122687"
+      ],
+      "organizerRole": "host",
+      "organizerRoleEvidence": {
+        "sourceUrl": "https://www.eventernote.com/events/486799",
+        "quote": "#ピュアリーモンスター 主催"
+      },
+      "format": "other",
+      "formatEvidence": {
+        "sourceUrl": "https://x.com/ayumi_momose_/status/2090816914222375076",
+        "quote": "🌈仙台・アニソンナイトフィーバー"
+      },
+      "occasions": [
+        "カラオケ"
+      ],
+      "occasionEvidence": [
+        {
+          "value": "カラオケ",
+          "sourceUrl": "https://x.com/rl0x0/status/2090834432290890084",
+          "quote": "カラオケイベント"
+        }
+      ],
+      "participation": [
+        {
+          "memberId": "reina",
+          "announcedStatus": "unknown",
+          "actualStatus": "absent",
+          "scope": "event",
+          "manualReviewed": true,
+          "manualBasis": "Owner-confirmed absence throughout the August 21–22 Sendai trip."
+        }
+      ],
+      "eventQuote": "🌈仙台・アニソンナイトフィーバー"
+    }
+  ]
+}

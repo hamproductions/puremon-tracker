@@ -29,6 +29,7 @@ import { catalogActions } from '~/hooks/useCatalog';
 import { useUserPreference } from '~/hooks/useUserPreference';
 import type { Bromide, BromideSpec, Catalog, Collection, Member } from '~/types';
 import { DEFAULT_BROMIDE_ASPECT, bromideAspectRatio } from '~/utils/aspect';
+import { currentMembers } from '~/utils/members';
 import { bromideCount, buildGrid, collectionStats, memberMap, slotLabel } from '~/utils/stats';
 import { toAppUrl } from '~/utils/url';
 import { formatReleaseDate, memberCountLabel } from './format';
@@ -65,6 +66,7 @@ export function CollectionDetail({
 }: CollectionDetailProps) {
   const { isAdmin, profile } = useAuth();
   const { toast } = useToaster();
+  const selectableMembers = currentMembers(catalog.members);
   const defaultView = useMemo<CollectionViewPreference>(
     () => ({
       missingOnly: false,
@@ -492,7 +494,7 @@ export function CollectionDetail({
                 メンバータグを選択してください
               </Text>
               <Wrap gap="1.5">
-                {[...catalog.members, null].map((m) => {
+                {[...selectableMembers, null].map((m) => {
                   const memberId = m?.id ?? null;
                   const color = m?.color ?? '#FF5FA2';
                   return (

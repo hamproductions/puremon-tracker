@@ -15,6 +15,7 @@ import { useMounted } from '~/hooks/useMounted';
 import { useOshi } from '~/hooks/useOshi';
 import { useOwnership } from '~/hooks/useOwnership';
 import { readableText } from '~/utils/color';
+import { currentMembers } from '~/utils/members';
 import { collectionStats, overallStats, slotLabel } from '~/utils/stats';
 import { toAppUrl } from '~/utils/url';
 import type { Bromide } from '~/types';
@@ -27,8 +28,10 @@ export default function Page() {
   const [exportOpen, setExportOpen] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
 
+  const homeMembers = currentMembers(catalog.members);
+
   const overall = overallStats(catalog, ownership);
-  const oshiMembers = mounted ? catalog.members.filter((m) => isOshi(m.id)) : [];
+  const oshiMembers = mounted ? homeMembers.filter((m) => isOshi(m.id)) : [];
 
   const colStats = useMemo(
     () => catalog.collections.map((c) => ({ c, stats: collectionStats(catalog, c.id, ownership) })),
@@ -47,7 +50,7 @@ export default function Page() {
 
   const memberStats = useMemo(
     () =>
-      catalog.members.map((m) => {
+      homeMembers.map((m) => {
         const bs = catalog.bromides.filter((b) => b.memberId === m.id);
         const owned = bs.filter((b) => (ownership[b.id] ?? 0) >= 1).length;
         return {
@@ -57,7 +60,7 @@ export default function Page() {
           percent: bs.length ? Math.round((owned / bs.length) * 100) : 0
         };
       }),
-    [catalog, ownership]
+    [catalog, homeMembers, ownership]
   );
 
   const oshiMissing = (memberId: string): Bromide[] =>
@@ -182,7 +185,7 @@ export default function Page() {
             推しメンを選ぶと、推しの集めかたがここに表示されます。
           </Text>
           <Wrap gap="1.5">
-            {catalog.members.map((m) => {
+            {homeMembers.map((m) => {
               const oshi = mounted && isOshi(m.id);
               return (
                 <styled.button

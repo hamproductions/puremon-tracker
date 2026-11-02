@@ -1,0 +1,38 @@
+{
+  "reviews": [
+    {
+      "postId": "1979200951232692500",
+      "slotIndex": 0,
+      "songTitle": "カナリアンフライト",
+      "tag": "debut",
+      "reviewed": true,
+      "reviewBasis": "The member recap identifies the new song and states that it was unveiled at the matched regular performance.",
+      "evidence": {
+        "postId": "1979200947156062433",
+        "quote": "新曲の『カナリアンフライト』も\n新メンバーのあゆみん🧡も\n無事にお披露目できて良かったです！"
+      },
+      "position": 3
+    },
+    {
+      "postId": "2022598168651927910",
+      "slotIndex": 0,
+      "songTitle": "しゅがぴゅあ",
+      "tag": "debut",
+      "reviewed": true,
+      "reviewBasis": "The February 15 member recap explicitly dates the title song's first performance to the previous day; the matched February 14 setlist contains that song.",
+      "evidence": {
+        "postId": "2022951843178176886",
+        "quote": "昨日初披露だった表題曲『しゅがぴゅあ』"
+      },
+      "position": 8
+    }
+  ],
+  "pending": [
+    {
+      "songTitle": "君がいた渚",
+      "postId": "2032790486277304456",
+      "slotIndex": 0,
+      "reason": "The setlist explicitly marks the song as new, but the retained source does not establish that this was its first performance. No debut tag is published."
+    }
+  ]
+}

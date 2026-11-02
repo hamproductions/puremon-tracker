@@ -1,0 +1,2038 @@
+{
+  "version": 1,
+  "sourceSha256": "693a363cc12fcdf74a3361e8b6089e38dd93ef9910f716893dbc6d3327473d06",
+  "costumes": [
+    {
+      "id": "7d907bf9-d9eb-52de-8f94-49c5da36a5e0",
+      "name": "しゅがぴゅあ"
+    },
+    {
+      "id": "9d47e0fc-c96f-5c72-ac10-e3825e8f217d",
+      "name": "花柄衣装"
+    },
+    {
+      "id": "2dfee572-6401-503f-8ad3-8f0c783b54c0",
+      "name": "らぶティカル☆パレード"
+    },
+    {
+      "id": "ac9521f0-09bd-5174-bbc0-2a9fbbd41249",
+      "name": "PURE×PURE×PURE"
+    },
+    {
+      "id": "412b9790-0c7b-55db-ba56-e3bce3d7bc32",
+      "name": "Secret Story"
+    },
+    {
+      "id": "fcde6765-c917-5a4e-9f11-e8736cbb43dd",
+      "name": "Wake up to a Brand new day"
+    },
+    {
+      "id": "61de6022-2fe8-52e0-8db7-60372af50b29",
+      "name": "教えてダーウィン"
+    },
+    {
+      "id": "599ab526-0a82-5c06-b5f2-e38227c2847d",
+      "name": "チャイナー衣装"
+    },
+    {
+      "id": "dd3d7c2e-1532-54d1-9aad-146f3b238148",
+      "name": "メンカラーT"
+    },
+    {
+      "id": "cbad4962-bc85-5be8-afab-4d74cc8b43fb",
+      "name": "クリスマス衣装"
+    },
+    {
+      "id": "697eaaa3-10c3-5659-8bde-9e973236a552",
+      "name": "Next⭐︎Rico衣装交換"
+    },
+    {
+      "id": "fc54e3d9-83ce-5e04-9b2b-11351fcac78c",
+      "name": "ハロウィン衣装"
+    },
+    {
+      "id": "b4d73001-be7f-55d1-b343-2426644b1a8c",
+      "name": "過去生誕衣装"
+    },
+    {
+      "id": "4f2bb10f-0cfe-5910-a092-3a7bdb6bce34",
+      "name": "DREAM PLANET"
+    },
+    {
+      "id": "3848e9e3-a3a1-56ae-97ee-ad314076a19c",
+      "name": "まだ誰も知らない明日へ"
+    },
+    {
+      "id": "5c05c7e2-fb72-56d2-b607-8e3edfd5af81",
+      "name": "れいにゃ生誕T"
+    },
+    {
+      "id": "3596dab8-532d-5fdd-821e-6284584ffa4a",
+      "name": "アフィリア衣装交換、LIMITLESS"
+    },
+    {
+      "id": "a490b9b1-70fe-528d-bbc3-24f1420589de",
+      "name": "生誕衣装",
+      "memberId": "rina",
+      "eventId": "88ac3c8d-f48e-57b7-ab22-6df7794bec07"
+    },
+    {
+      "id": "5b5d9e34-4b3a-55e6-b4fa-bda6160f32d0",
+      "name": "生誕衣装",
+      "memberId": "momo",
+      "eventId": "9aa5c764-8c08-55aa-aeab-9e6966185139"
+    },
+    {
+      "id": "4bf1cd76-8e6d-5f69-b93b-29c5aed577e8",
+      "name": "生誕衣装",
+      "memberId": "arisa",
+      "eventId": "ef96be4b-c3d5-56c6-a3bd-f2886db716aa"
+    },
+    {
+      "id": "66882e55-8dde-526d-88a9-f435b7880445",
+      "name": "生誕衣装",
+      "memberId": "reina",
+      "eventId": "5f870bc9-a58e-53aa-afa2-3c3db54b92c2"
+    },
+    {
+      "id": "3eeab538-5b71-546c-8d01-9ab773a2d866",
+      "name": "アフィリア制服"
+    },
+    {
+      "id": "f8869a9a-bb26-5895-b8bd-dc4806b16efc",
+      "name": "シャイ・ガールではいられない"
+    },
+    {
+      "id": "32bbb246-6cae-5817-b945-cccac62b0a2d",
+      "name": "エラバレシ衣装交換　スマイルマイレージ"
+    }
+  ],
+  "groups": [
+    {
+      "groupId": "blue-plaid",
+      "assignments": [
+        {
+          "costumeId": "7d907bf9-d9eb-52de-8f94-49c5da36a5e0",
+          "memberIds": []
+        }
+      ],
+      "references": [
+        {
+          "id": "P008",
+          "date": "2026-02-21",
+          "sourceUrl": "https://x.com/purelymonster/status/2025153972546535794",
+          "eventIds": [
+            "586591a9-9827-56ca-a553-1a5af1887654"
+          ],
+          "performanceIds": [
+            "1b507fc6-3f1a-55ea-a939-0db599fca438"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HBrKzQBbgAIzU-e.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P010",
+          "date": "2026-02-23",
+          "sourceUrl": "https://x.com/purelymonster/status/2025920970003972101",
+          "eventIds": [
+            "264f183c-e75f-55b4-a098-d7292a8b6520"
+          ],
+          "performanceIds": [
+            "8544036a-80ee-597f-a42a-9a7c12b450cf"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HB2EF-fbkAALdce.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P011",
+          "date": "2026-02-23",
+          "sourceUrl": "https://x.com/purelymonster/status/2025920970003972101",
+          "eventIds": [
+            "264f183c-e75f-55b4-a098-d7292a8b6520"
+          ],
+          "performanceIds": [
+            "8544036a-80ee-597f-a42a-9a7c12b450cf"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HB2ERu-bEAEDHrj.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P012",
+          "date": "2026-02-28",
+          "sourceUrl": "https://x.com/purelymonster/status/2027714704614068396",
+          "eventIds": [
+            "027c341d-f2fd-50da-a7f8-36b3e9d0ff8c"
+          ],
+          "performanceIds": [
+            "6b73eba5-d2ac-5e92-a76c-3139d9822f1e"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HCPjQRsbEAAlwRm.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P038",
+          "date": "2026-04-14",
+          "sourceUrl": "https://x.com/purelymonster/status/2044064675323937087",
+          "eventIds": [
+            "c3b8e554-67ab-5ab9-abfc-0e1a83679f1d"
+          ],
+          "performanceIds": [
+            "4fc0f0df-a0cc-5395-aaae-2736ec65fe78"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HF352RxasAIKWhg.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P039",
+          "date": "2026-04-14",
+          "sourceUrl": "https://x.com/purelymonster/status/2044064675323937087",
+          "eventIds": [
+            "c3b8e554-67ab-5ab9-abfc-0e1a83679f1d"
+          ],
+          "performanceIds": [
+            "4fc0f0df-a0cc-5395-aaae-2736ec65fe78"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HF353YiboAAN0-t.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P048",
+          "date": "2026-04-29",
+          "sourceUrl": "https://x.com/purelymonster/status/2049485476449620294",
+          "eventIds": [
+            "671ed04a-1f14-5648-a828-d7ec7cb0cc41"
+          ],
+          "performanceIds": [
+            "d55d6fa5-7fd8-5066-a2be-6905cc1cfb83"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HHE2iJeb0AA5LVT.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P051",
+          "date": "2026-05-01",
+          "sourceUrl": "https://x.com/purelymonster/status/2050237449323061483",
+          "eventIds": [
+            "bf575000-4bba-56a5-a21d-e96349aef5be"
+          ],
+          "performanceIds": [
+            "f07e768b-0dd8-5d0e-a6b5-2cd72774ba49"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HHPnunja8AAUC9o.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P059",
+          "date": "2026-05-19",
+          "sourceUrl": "https://x.com/purelymonster/status/2056752851213488408",
+          "eventIds": [
+            "f2753cd8-b0ce-5061-a56b-5dc2e0440d52"
+          ],
+          "performanceIds": [
+            "502bcb49-8259-5a06-a21d-766c5f2d0557"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HIsNu9SbYAALZ4B.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P060",
+          "date": "2026-05-24",
+          "sourceUrl": "https://x.com/purelymonster/status/2058529285615534394",
+          "eventIds": [
+            "d22d8940-e160-584b-ab3f-b93a8e423997"
+          ],
+          "performanceIds": [
+            "199f5bb9-5587-5e4b-a90a-b09b644a3a4b"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HJFdeCraMAAmqwv.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P063",
+          "date": "2026-06-07",
+          "sourceUrl": "https://x.com/purelymonster/status/2063503053580624239",
+          "eventIds": [
+            "949c8244-a98f-5ccb-a490-7412d08902a6"
+          ],
+          "performanceIds": [
+            "08927609-232b-58f8-ab71-82022c5e6dbf"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HKMJFtoaYAEyJgB.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P071",
+          "date": "2026-07-11",
+          "sourceUrl": "https://x.com/purelymonster/status/2075831091295051893",
+          "eventIds": [
+            "33047ed1-4507-5e0c-a18e-23d72af7606e"
+          ],
+          "performanceIds": [
+            "df7ef7db-03a1-5bb5-aab7-f69b6e1222b5"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HM7VX62bIAADmae.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P082",
+          "date": "2026-08-16",
+          "sourceUrl": "https://x.com/purelymonster/status/2088930280749039866",
+          "eventIds": [
+            "7ba324aa-76d8-5061-a50f-d9ef7c870108"
+          ],
+          "performanceIds": [
+            "7944a2aa-a269-5652-ab46-b3aead6da240"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HP1efc2aYAAZfd-.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P088",
+          "date": "2026-08-22",
+          "sourceUrl": "https://x.com/purelymonster/status/2091125525125493228",
+          "eventIds": [
+            "3ceee5e8-7fc4-55d9-a7ab-4247b89b68cb"
+          ],
+          "performanceIds": [
+            "a9a73f99-3b8c-57e2-a98b-436f6fee2146"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HQUrkv3bMAAmU1b.jpg",
+          "bindingBasis": "Official post identifies session 1 as the Lioros Jewelry joint event; inspected photo shows the indoor event-stage setting and guest members."
+        },
+        {
+          "id": "P089",
+          "date": "2026-08-22",
+          "sourceUrl": "https://x.com/purelymonster/status/2091125525125493228",
+          "eventIds": [
+            "85d41cad-6437-583b-a634-8928516cca7f"
+          ],
+          "performanceIds": [
+            "5ac8d003-ae12-5f32-a71a-046b6534e28d"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HQUrkv4bEAA_LUT.jpg",
+          "bindingBasis": "Official post identifies session 2 as the rooftop special stage; inspected photo shows the rooftop setting."
+        },
+        {
+          "id": "P091",
+          "date": "2026-08-30",
+          "sourceUrl": "https://x.com/purelymonster/status/2094027439265796479",
+          "eventIds": [
+            "3b997d09-b3b9-5998-a873-ab256e221fa1"
+          ],
+          "performanceIds": [
+            "81520284-9b7d-5e3d-a78a-cc85747e6032",
+            "83f320e8-261b-55d4-a1b3-dd7f97f00e08"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HQ962ttbIAAURZ2.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P092",
+          "date": "2026-08-30",
+          "sourceUrl": "https://x.com/purelymonster/status/2094027439265796479",
+          "eventIds": [
+            "3b997d09-b3b9-5998-a873-ab256e221fa1"
+          ],
+          "performanceIds": [
+            "81520284-9b7d-5e3d-a78a-cc85747e6032",
+            "83f320e8-261b-55d4-a1b3-dd7f97f00e08"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HQ962thasAAqLDy.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P097",
+          "date": "2026-09-22",
+          "sourceUrl": "https://x.com/purelymonster/status/2102407874504966449",
+          "eventIds": [
+            "fe14192e-a0c9-5f85-a01a-39374b4ed970"
+          ],
+          "performanceIds": [
+            "87ba9042-d3a0-50e8-a9a4-a177558286ed"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HS08VOVa8AAz6Ym.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A307",
+          "date": "2026-02-14",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2022611812496154754",
+          "eventIds": [
+            "015d5e5f-4d9f-5213-affd-c84e21efb7ff"
+          ],
+          "performanceIds": [
+            "a1f83de0-2be7-5e93-a780-9c9cf7f4e1d8"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HBHCuJsakAAmDNH.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A321",
+          "date": "2026-02-23",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2025826611237654935",
+          "eventIds": [
+            "264f183c-e75f-55b4-a098-d7292a8b6520"
+          ],
+          "performanceIds": [
+            "8544036a-80ee-597f-a42a-9a7c12b450cf"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HB0ukDSawAExbrS.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A325",
+          "date": "2026-02-28",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2027699908644639135",
+          "eventIds": [
+            "027c341d-f2fd-50da-a7f8-36b3e9d0ff8c"
+          ],
+          "performanceIds": [
+            "6b73eba5-d2ac-5e92-a76c-3139d9822f1e"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HCPWUadbEAUp8Fv.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A439",
+          "date": "2026-05-24",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2058520733589123387",
+          "eventIds": [
+            "d22d8940-e160-584b-ab3f-b93a8e423997"
+          ],
+          "performanceIds": [
+            "199f5bb9-5587-5e4b-a90a-b09b644a3a4b"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HJFVsVGacAAKX9T.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A462",
+          "date": "2026-06-07",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2063511100218614224",
+          "eventIds": [
+            "949c8244-a98f-5ccb-a490-7412d08902a6"
+          ],
+          "performanceIds": [
+            "08927609-232b-58f8-ab71-82022c5e6dbf"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HKMQYhgbIAA_yb1.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A495",
+          "date": "2026-07-11",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2075792207710400906",
+          "eventIds": [
+            "33047ed1-4507-5e0c-a18e-23d72af7606e"
+          ],
+          "performanceIds": [
+            "df7ef7db-03a1-5bb5-aab7-f69b6e1222b5"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HM6yAbvbwAADXdm.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A507",
+          "date": "2026-07-26",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2081381771330175346",
+          "eventIds": [
+            "03e32406-4595-562f-a3ea-52c77433592b"
+          ],
+          "performanceIds": [
+            "955d4c69-5c34-5290-a2cc-6845cadc3c87"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HOKNr8AagAAKw8L.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A549",
+          "date": "2026-08-30",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2094006268893749568",
+          "eventIds": [
+            "3b997d09-b3b9-5998-a873-ab256e221fa1"
+          ],
+          "performanceIds": [
+            "81520284-9b7d-5e3d-a78a-cc85747e6032",
+            "83f320e8-261b-55d4-a1b3-dd7f97f00e08"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HQ9nmVIaUAAq3wQ.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A550",
+          "date": "2026-08-30",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2094006268893749568",
+          "eventIds": [
+            "3b997d09-b3b9-5998-a873-ab256e221fa1"
+          ],
+          "performanceIds": [
+            "81520284-9b7d-5e3d-a78a-cc85747e6032",
+            "83f320e8-261b-55d4-a1b3-dd7f97f00e08"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HQ9nmVHbAAATpvP.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A581",
+          "date": "2026-09-22",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2102390215214047479",
+          "eventIds": [
+            "fe14192e-a0c9-5f85-a01a-39374b4ed970"
+          ],
+          "performanceIds": [
+            "87ba9042-d3a0-50e8-a9a4-a177558286ed"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HS0wwY4a8AA3hwn.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        }
+      ],
+      "photoIds": [
+        "A307",
+        "A317",
+        "P008",
+        "A321",
+        "P010",
+        "P011",
+        "A325",
+        "P012",
+        "A332",
+        "A333",
+        "A337",
+        "P017",
+        "A358",
+        "P031",
+        "A361",
+        "A363",
+        "A371",
+        "A372",
+        "P035",
+        "A381",
+        "P038",
+        "P039",
+        "A393",
+        "P048",
+        "P051",
+        "A434",
+        "P059",
+        "A439",
+        "P060",
+        "P063",
+        "A462",
+        "A465",
+        "A495",
+        "P071",
+        "A507",
+        "P082",
+        "P088",
+        "P089",
+        "A549",
+        "A550",
+        "P091",
+        "P092",
+        "A581",
+        "P097",
+        "P030"
+      ]
+    },
+    {
+      "groupId": "pastel-floral",
+      "assignments": [
+        {
+          "costumeId": "9d47e0fc-c96f-5c72-ac10-e3825e8f217d",
+          "memberIds": []
+        }
+      ],
+      "references": [
+        {
+          "id": "P102",
+          "date": "2025-10-17",
+          "sourceUrl": "https://x.com/purelymonster/status/1979179671096037467",
+          "eventIds": [
+            "6d74188e-1983-5556-a3a4-df0f85a570a0"
+          ],
+          "performanceIds": [
+            "a6a0cbe3-b23b-5cf3-a0c8-a6900cc65cb8"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/G3d1aZ-XQAANyKY.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P108",
+          "date": "2025-11-29",
+          "sourceUrl": "https://x.com/purelymonster/status/1994778339161378874",
+          "eventIds": [
+            "1bff2db6-c1bb-5a49-aecb-78466f9181f6"
+          ],
+          "performanceIds": [
+            "6122db61-a6b7-5ccd-ad35-f3419f346525"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/G67gDGDbkCAhUTn.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P116",
+          "date": "2025-12-31",
+          "sourceUrl": "https://x.com/purelymonster/status/2006370640723595581",
+          "eventIds": [
+            "d445161d-ca91-500c-ad82-d64572d7f3a5"
+          ],
+          "performanceIds": [
+            "205c46d2-54a1-5f56-ade6-06e3681351c5"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/G9gPdevbAAA1M70.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P065",
+          "date": "2026-06-14",
+          "sourceUrl": "https://x.com/purelymonster/status/2066068930389762416",
+          "eventIds": [
+            "db6f9f48-1c40-5af0-a65f-2bbef28a2de3"
+          ],
+          "performanceIds": [
+            "0bfde519-fe4f-5d89-a5c0-0598059213a8"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HKwlP14bUAARIFW.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P073",
+          "date": "2026-07-25",
+          "sourceUrl": "https://x.com/purelymonster/status/2080996513036312957",
+          "eventIds": [
+            "d0f4a07d-4cd0-561a-aa4c-33b8f33961d5"
+          ],
+          "performanceIds": [
+            "52e3348a-7953-5319-a7de-83af12df9da7"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HOEvQiPbYAAymoH.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P098",
+          "date": "2026-09-23",
+          "sourceUrl": "https://x.com/purelymonster/status/2102721689335558559",
+          "eventIds": [
+            "2e272d9d-12be-57c4-a1ea-e7e0404985d9"
+          ],
+          "performanceIds": [
+            "d628037f-de29-5a6f-a26d-f576313a9d27"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HS5d-hFaUAAFND1.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A188",
+          "date": "2025-10-26",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/1982453261702762928",
+          "eventIds": [
+            "4b0a1f73-58ed-5290-a7da-11d58f22d076"
+          ],
+          "performanceIds": [
+            "ce028f72-2110-59e9-a946-ebaf25aea128"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/G4MWunwXsAACCIY.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A266",
+          "date": "2025-12-31",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2006339391187529811",
+          "eventIds": [
+            "d445161d-ca91-500c-ad82-d64572d7f3a5"
+          ],
+          "performanceIds": [
+            "205c46d2-54a1-5f56-ade6-06e3681351c5"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/G9fzCaVa4AEEvsI.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A297",
+          "date": "2026-02-08",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2020475110675693867",
+          "eventIds": [
+            "f16375ff-9135-5d7f-a8ee-dc71795f3480"
+          ],
+          "performanceIds": [
+            "eff1ed48-262a-5119-a67b-2e2842818c5d"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HAorZjhaEAAd5bc.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A359",
+          "date": "2026-04-01",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2039343298700267870",
+          "eventIds": [
+            "3680ad48-15a1-55e8-aaf9-6a306c229081"
+          ],
+          "performanceIds": [
+            "f08aaf70-9924-5c15-a3be-61640b52ef8b"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HE0z6q0aQAA_nlg.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A469",
+          "date": "2026-06-14",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2066070048415060426",
+          "eventIds": [
+            "db6f9f48-1c40-5af0-a65f-2bbef28a2de3"
+          ],
+          "performanceIds": [
+            "0bfde519-fe4f-5d89-a5c0-0598059213a8"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HKwnwb0bQAA74vW.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A506",
+          "date": "2026-07-25",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2081011262788718667",
+          "eventIds": [
+            "d0f4a07d-4cd0-561a-aa4c-33b8f33961d5"
+          ],
+          "performanceIds": [
+            "52e3348a-7953-5319-a7de-83af12df9da7"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HOE8tXmaYAAGWOK.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A582",
+          "date": "2026-09-23",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2102678896336605531",
+          "eventIds": [
+            "2e272d9d-12be-57c4-a1ea-e7e0404985d9"
+          ],
+          "performanceIds": [
+            "d628037f-de29-5a6f-a26d-f576313a9d27"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HS43T2HakAAlJMy.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        }
+      ],
+      "photoIds": [
+        "P102",
+        "A169",
+        "A188",
+        "P108",
+        "A266",
+        "P116",
+        "A290",
+        "A297",
+        "P006",
+        "P007",
+        "A308",
+        "A329",
+        "P013",
+        "A359",
+        "P033",
+        "P065",
+        "A469",
+        "P073",
+        "A506",
+        "A525",
+        "P086",
+        "A582",
+        "P098",
+        "A366"
+      ]
+    },
+    {
+      "groupId": "striped",
+      "assignments": [
+        {
+          "costumeId": "412b9790-0c7b-55db-ba56-e3bce3d7bc32",
+          "memberIds": []
+        }
+      ],
+      "references": [
+        {
+          "id": "P001",
+          "date": "2026-01-11",
+          "sourceUrl": "https://x.com/purelymonster/status/2010314891715059908",
+          "eventIds": [
+            "f4cf0caf-c836-55f8-acb2-1b3e0eae9411"
+          ],
+          "performanceIds": [
+            "009a1cd2-53e5-536b-a82f-a02c8fe51074"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/G-YSvLFbQAA9RfU.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P009",
+          "date": "2026-02-22",
+          "sourceUrl": "https://x.com/purelymonster/status/2025504809848320393",
+          "eventIds": [
+            "afe3fc67-ea52-5222-a6e3-dd1145618710"
+          ],
+          "performanceIds": [
+            "62007f5c-1803-590b-aa79-1fa756bc1575"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HBwJ4fOaYAA5ShN.jpg",
+          "bindingBasis": "Official post names Tower Records Yokohama Vivre and cat ears; the same-event official post explicitly confirms the cat-ear outfit across both sessions."
+        },
+        {
+          "id": "P009",
+          "date": "2026-02-22",
+          "sourceUrl": "https://x.com/purelymonster/status/2025504809848320393",
+          "eventIds": [
+            "e24223b9-20cc-5589-a959-30a0f3de9817"
+          ],
+          "performanceIds": [
+            "b4e0b1bc-ac47-5417-a960-8c2d785e9a7f"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HBwJ4fOaYAA5ShN.jpg",
+          "bindingBasis": "Official post names Tower Records Yokohama Vivre and cat ears; the same-event official post explicitly confirms the cat-ear outfit across both sessions."
+        },
+        {
+          "id": "P055",
+          "date": "2026-05-05",
+          "sourceUrl": "https://x.com/purelymonster/status/2051623628924682363",
+          "eventIds": [
+            "b5b069b2-0185-5c30-af9c-7f47a0e41a6b"
+          ],
+          "performanceIds": [
+            "bad4cefa-3dfa-5e66-a1d2-691a6b5a484f"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HHjUxxIaIAAbMsM.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P072",
+          "date": "2026-07-19",
+          "sourceUrl": "https://x.com/purelymonster/status/2078798925184782487",
+          "eventIds": [
+            "8244e8c4-2fb7-59e7-a990-d1dfcc9bdba0"
+          ],
+          "performanceIds": [
+            "fe78fbe6-2330-5dd5-ad5b-c6425b3ba1fe"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HNlgY17aMAA6XGb.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P095",
+          "date": "2026-09-13",
+          "sourceUrl": "https://x.com/purelymonster/status/2099091421076889714",
+          "eventIds": [
+            "8f47de5b-335c-5c06-ae8a-9e15fa4a09b8"
+          ],
+          "performanceIds": [
+            "745da952-934a-583d-a63c-e165b47b71d1"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HSF4JxtaIAAQlkL.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A223",
+          "date": "2025-11-30",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/1995145346532700273",
+          "eventIds": [
+            "83bac870-d4cb-5b8b-ab72-db255778fffe"
+          ],
+          "performanceIds": [
+            "ebb30ec0-0b48-582c-af6e-7582b3ae3f29"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/G7AuHdoaYAALLF4.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A251",
+          "date": "2025-12-20",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2002339575847682201",
+          "eventIds": [
+            "7872643d-f630-5476-a61d-eca91e4b87c1"
+          ],
+          "performanceIds": [
+            "ee750301-5bc6-5f30-a0d0-de66a2909e49"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/G8m9ObvbAAATZwx.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A318",
+          "date": "2026-02-22",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2025500950744691198",
+          "eventIds": [
+            "afe3fc67-ea52-5222-a6e3-dd1145618710"
+          ],
+          "performanceIds": [
+            "62007f5c-1803-590b-aa79-1fa756bc1575"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HBwGYKRa8AAxaPQ.jpg",
+          "bindingBasis": "Member post names Tower Records Yokohama Vivre, confirms both sessions, and says all members wore cat ears."
+        },
+        {
+          "id": "A318",
+          "date": "2026-02-22",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2025500950744691198",
+          "eventIds": [
+            "e24223b9-20cc-5589-a959-30a0f3de9817"
+          ],
+          "performanceIds": [
+            "b4e0b1bc-ac47-5417-a960-8c2d785e9a7f"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HBwGYKRa8AAxaPQ.jpg",
+          "bindingBasis": "Member post names Tower Records Yokohama Vivre, confirms both sessions, and says all members wore cat ears."
+        },
+        {
+          "id": "A419",
+          "date": "2026-05-05",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2051611821124300907",
+          "eventIds": [
+            "b5b069b2-0185-5c30-af9c-7f47a0e41a6b"
+          ],
+          "performanceIds": [
+            "bad4cefa-3dfa-5e66-a1d2-691a6b5a484f"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HHjKEtzbEAAbxxw.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A503",
+          "date": "2026-07-19",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2078767775942951217",
+          "eventIds": [
+            "8244e8c4-2fb7-59e7-a990-d1dfcc9bdba0"
+          ],
+          "performanceIds": [
+            "fe78fbe6-2330-5dd5-ad5b-c6425b3ba1fe"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HNlERXXa8AAt_8N.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A565",
+          "date": "2026-09-13",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2099057636721487928",
+          "eventIds": [
+            "8f47de5b-335c-5c06-ae8a-9e15fa4a09b8"
+          ],
+          "performanceIds": [
+            "745da952-934a-583d-a63c-e165b47b71d1"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HSFZyplbMAAs5RM.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        }
+      ],
+      "photoIds": [
+        "P106",
+        "P107",
+        "A223",
+        "A251",
+        "P001",
+        "A275",
+        "A318",
+        "P009",
+        "A419",
+        "P055",
+        "A503",
+        "P072",
+        "A565",
+        "P095"
+      ]
+    },
+    {
+      "groupId": "turquoise-geometric",
+      "assignments": [
+        {
+          "costumeId": "2dfee572-6401-503f-8ad3-8f0c783b54c0",
+          "memberIds": []
+        }
+      ],
+      "references": [
+        {
+          "id": "P109",
+          "date": "2025-12-03",
+          "sourceUrl": "https://x.com/purelymonster/status/1996219184989233392",
+          "eventIds": [
+            "88ac3c8d-f48e-57b7-ab22-6df7794bec07"
+          ],
+          "performanceIds": [
+            "a6e387b5-bf34-502f-a434-a21856e8b2be"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/G7P-wbDbkAA1H1B.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P003",
+          "date": "2026-02-07",
+          "sourceUrl": "https://x.com/purelymonster/status/2020066652994633989",
+          "eventIds": [
+            "16f4328c-705e-5367-a046-7bd920a3a164"
+          ],
+          "performanceIds": [
+            "be225834-4167-53ac-a88d-9f4299c53e67"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HAi3oU0awAAyU9h.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P021",
+          "date": "2026-03-20",
+          "sourceUrl": "https://x.com/purelymonster/status/2034962199886930204",
+          "eventIds": [
+            "9619b43f-80ae-5625-a837-896e0c284cf4"
+          ],
+          "performanceIds": [
+            "25160899-ecd1-55b1-a0fd-05f931fb8936"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HD2jNJcbQAAApGR.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P067",
+          "date": "2026-06-20",
+          "sourceUrl": "https://x.com/purelymonster/status/2068240345587204245",
+          "eventIds": [
+            "e67fed5c-7e37-5f77-a274-4745cdb0d3e6"
+          ],
+          "performanceIds": [
+            "facf1610-a292-567d-a1e3-02c8780abf3f"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HLPdnYsbUAAMDAJ.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P069",
+          "date": "2026-07-05",
+          "sourceUrl": "https://x.com/purelymonster/status/2073666503854219739",
+          "eventIds": [
+            "6796210c-ae7d-5e00-a4df-dbcc0b0b3ec7"
+          ],
+          "performanceIds": [
+            "cca703e0-e800-56b7-a1c5-9395e70f877d"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HMckqmya4AARHcM.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P090",
+          "date": "2026-08-23",
+          "sourceUrl": "https://x.com/purelymonster/status/2091511329790275878",
+          "eventIds": [
+            "f6c408f7-0d98-55f6-a8d4-e65b60903b87"
+          ],
+          "performanceIds": [
+            "667eac29-075e-5e9c-a353-165471e28285"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HQaKdunbsAEyCjs.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A278",
+          "date": "2026-01-17",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2012457087125913758",
+          "eventIds": [
+            "d8ee46fa-aae4-5041-ae5c-6d350d69f5b4"
+          ],
+          "performanceIds": [
+            "f64704e7-f581-52f2-aac2-a8b13793441b"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/G-2vCmQbwAAG_Dc.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A344",
+          "date": "2026-03-20",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2034937232638058774",
+          "eventIds": [
+            "9619b43f-80ae-5625-a837-896e0c284cf4"
+          ],
+          "performanceIds": [
+            "25160899-ecd1-55b1-a0fd-05f931fb8936"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HD2MoC7boAQyPPc.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A475",
+          "date": "2026-06-20",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2068277627526549718",
+          "eventIds": [
+            "e67fed5c-7e37-5f77-a274-4745cdb0d3e6"
+          ],
+          "performanceIds": [
+            "facf1610-a292-567d-a1e3-02c8780abf3f"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HLP_igkbcAA9GYs.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A491",
+          "date": "2026-07-05",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2073664216142397602",
+          "eventIds": [
+            "6796210c-ae7d-5e00-a4df-dbcc0b0b3ec7"
+          ],
+          "performanceIds": [
+            "cca703e0-e800-56b7-a1c5-9395e70f877d"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HMcinHWa4AEnzSu.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A529",
+          "date": "2026-08-23",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2091473620082249760",
+          "eventIds": [
+            "f6c408f7-0d98-55f6-a8d4-e65b60903b87"
+          ],
+          "performanceIds": [
+            "667eac29-075e-5e9c-a353-165471e28285"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HQZoKzlacAANE53.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        }
+      ],
+      "photoIds": [
+        "A296",
+        "P003",
+        "P014",
+        "A278",
+        "A344",
+        "P021",
+        "P023",
+        "A348",
+        "A349",
+        "P109",
+        "A229",
+        "P067",
+        "A475",
+        "A491",
+        "P069",
+        "P090",
+        "A529"
+      ]
+    },
+    {
+      "groupId": "navy-turquoise",
+      "assignments": [
+        {
+          "costumeId": "ac9521f0-09bd-5174-bbc0-2a9fbbd41249",
+          "memberIds": []
+        }
+      ],
+      "references": [
+        {
+          "id": "P104",
+          "date": "2025-10-19",
+          "sourceUrl": "https://x.com/purelymonster/status/1979850988581519585",
+          "eventIds": [
+            "93e93947-403f-579b-aee0-334abf7f1421"
+          ],
+          "performanceIds": [
+            "ed195c50-fe70-5d77-ac14-f7ad2fb0fc51"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/G3nX9-dXUAE_SaT.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P115",
+          "date": "2025-12-27",
+          "sourceUrl": "https://x.com/purelymonster/status/2004893261257920674",
+          "eventIds": [
+            "8ae5fdf9-cef6-567c-a777-edac7b8ea8cf"
+          ],
+          "performanceIds": [
+            "fb844209-781c-5acc-acc3-678de84f63e4"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/G9LPmbRbMAAiJuu.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P004",
+          "date": "2026-02-14",
+          "sourceUrl": "https://x.com/purelymonster/status/2022626882597056557",
+          "eventIds": [
+            "015d5e5f-4d9f-5213-affd-c84e21efb7ff"
+          ],
+          "performanceIds": [
+            "a1f83de0-2be7-5e93-a780-9c9cf7f4e1d8"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HBHPuafakAA5NHS.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P022",
+          "date": "2026-03-21",
+          "sourceUrl": "https://x.com/purelymonster/status/2035297096014893184",
+          "eventIds": [
+            "5dfd119b-dc8c-5810-aeca-4e8add182f4b"
+          ],
+          "performanceIds": [
+            "625218ea-b681-59d6-ab13-def006b2dff8"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HD7T3Dtb0AEj_9a.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P081",
+          "date": "2026-08-15",
+          "sourceUrl": "https://x.com/purelymonster/status/2088536055301788160",
+          "eventIds": [
+            "accb03e6-5873-581c-a9d3-8d8ae2bc16b7"
+          ],
+          "performanceIds": [
+            "c20b16e7-024c-5a28-aec7-f282220aca6d"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HPv4UZsbwAAF7Rz.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A176",
+          "date": "2025-10-19",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/1979845093608865868",
+          "eventIds": [
+            "93e93947-403f-579b-aee0-334abf7f1421"
+          ],
+          "performanceIds": [
+            "ed195c50-fe70-5d77-ac14-f7ad2fb0fc51"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/G3nSnfMXUAA4ERu.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A257",
+          "date": "2025-12-27",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2004854599870808445",
+          "eventIds": [
+            "8ae5fdf9-cef6-567c-a777-edac7b8ea8cf"
+          ],
+          "performanceIds": [
+            "fb844209-781c-5acc-acc3-678de84f63e4"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/G9KsoQAbgAIY_cC.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A285",
+          "date": "2026-01-25",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2015322755235971270",
+          "eventIds": [
+            "528cb7c1-83a3-58c5-aee1-24c98050e4d0"
+          ],
+          "performanceIds": [
+            "6c8449f5-a818-5ad7-a912-f9732dcf09b4"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/G_fdW80WsAAT_MP.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A523",
+          "date": "2026-08-15",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2088513824332861624",
+          "eventIds": [
+            "accb03e6-5873-581c-a9d3-8d8ae2bc16b7"
+          ],
+          "performanceIds": [
+            "c20b16e7-024c-5a28-aec7-f282220aca6d"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HPvkPpXakAAxeMy.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        }
+      ],
+      "photoIds": [
+        "A176",
+        "P104",
+        "A257",
+        "P115",
+        "A285",
+        "P004",
+        "A346",
+        "P022",
+        "A523",
+        "P081"
+      ]
+    },
+    {
+      "groupId": "lavender-tiered",
+      "assignments": [
+        {
+          "costumeId": "fcde6765-c917-5a4e-9f11-e8736cbb43dd",
+          "memberIds": []
+        }
+      ],
+      "references": [
+        {
+          "id": "P046",
+          "date": "2026-04-18",
+          "sourceUrl": "https://x.com/purelymonster/status/2045461185202618850",
+          "eventIds": [
+            "692e03c8-d3c8-594b-a916-ed074937615b"
+          ],
+          "performanceIds": [
+            "7503f2ef-e9c5-5472-a74b-35e25d4c7c1a"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HGLwGIaaIAAXs56.jpg",
+          "bindingBasis": "Official post distinguishes session 2 as Wake up outfit; inspected photo shows the group in the matching blue and purple costume."
+        },
+        {
+          "id": "P068",
+          "date": "2026-06-21",
+          "sourceUrl": "https://x.com/purelymonster/status/2068690504502632680",
+          "eventIds": [
+            "f2f056af-fc74-502d-ab00-a0c1a7684148"
+          ],
+          "performanceIds": [
+            "3f1d0d3d-deed-5e3c-a64b-f1347364a7cf"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HLV3C9bakAAGyLe.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P093",
+          "date": "2026-09-05",
+          "sourceUrl": "https://x.com/purelymonster/status/2096227997925990792",
+          "eventIds": [
+            "87518670-8fe8-5109-a8f1-ec319f1056df"
+          ],
+          "performanceIds": [
+            "4d55c02c-f316-5dce-a8ea-d66491232367"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HRdMGJ5akAAe8Vq.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A197",
+          "date": "2025-11-03",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/1985310712064045483",
+          "eventIds": [
+            "77111ba0-a0ac-5c44-a8f7-199adb4658a8"
+          ],
+          "performanceIds": [
+            "c921ca17-f7b6-5ce3-ad38-9aac5dd22f86"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/G409kV5bYAAqSHN.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A391",
+          "date": "2026-04-18",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2045457885191344617",
+          "eventIds": [
+            "692e03c8-d3c8-594b-a916-ed074937615b"
+          ],
+          "performanceIds": [
+            "7503f2ef-e9c5-5472-a74b-35e25d4c7c1a"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HGLtGhEaEAAbW1u.jpg",
+          "bindingBasis": "Post distinguishes session 2 as Wake up outfit; inspected photo shows Ayumi in the matching blue and purple costume."
+        },
+        {
+          "id": "A476",
+          "date": "2026-06-21",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2068694174808055872",
+          "eventIds": [
+            "f2f056af-fc74-502d-ab00-a0c1a7684148"
+          ],
+          "performanceIds": [
+            "3f1d0d3d-deed-5e3c-a64b-f1347364a7cf"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HLV6Yv0bQAAfaNI.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A558",
+          "date": "2026-09-05",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2096191944019861922",
+          "eventIds": [
+            "87518670-8fe8-5109-a8f1-ec319f1056df"
+          ],
+          "performanceIds": [
+            "4d55c02c-f316-5dce-a8ea-d66491232367"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HRcrdQdaAAAE8ak.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A589",
+          "date": "2026-09-27",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2104070462192095309",
+          "eventIds": [
+            "18fb95d2-b3e2-53cc-ad2f-49eeb04b85a9"
+          ],
+          "performanceIds": [
+            "22d7a115-4733-573e-a7e2-ef1d334616ce"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HTMo7QfbAAEW8pb.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        }
+      ],
+      "photoIds": [
+        "A197",
+        "A391",
+        "P046",
+        "A476",
+        "P068",
+        "A558",
+        "P093",
+        "A589",
+        "P117"
+      ]
+    },
+    {
+      "groupId": "blue-brocade",
+      "assignments": [
+        {
+          "costumeId": "cbad4962-bc85-5be8-afab-4d74cc8b43fb",
+          "memberIds": []
+        }
+      ],
+      "references": [
+        {
+          "id": "P112",
+          "date": "2025-12-13",
+          "sourceUrl": "https://x.com/purelymonster/status/1999870323387458006",
+          "eventIds": [
+            "48680ed9-47b8-5b10-a57e-4c1bbca75d95"
+          ],
+          "performanceIds": [
+            "c86bcd72-fb04-5588-a083-215f1eb7509d"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/G8D2dHrbMAAZ5tS.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P005",
+          "date": "2026-02-14",
+          "sourceUrl": "https://x.com/purelymonster/status/2022626882597056557",
+          "eventIds": [
+            "015d5e5f-4d9f-5213-affd-c84e21efb7ff"
+          ],
+          "performanceIds": [
+            "a1f83de0-2be7-5e93-a780-9c9cf7f4e1d8"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HBHPwxBbIAAAKPD.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P019",
+          "date": "2026-03-15",
+          "sourceUrl": "https://x.com/purelymonster/status/2033175917942722722",
+          "eventIds": [
+            "d33724fd-d38f-50ef-a615-9b4f5c297168"
+          ],
+          "performanceIds": [
+            "9d7f7626-5893-52df-a4dd-edc8271abe72"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HDdKM9taMAAXyB-.jpg",
+          "bindingBasis": "Official recap identifies the Ario Kameari costume-exchange event; Ayumi's same-event post specifies exchange in session 1, and the inspected group photo shows the exchanged costumes."
+        },
+        {
+          "id": "P044",
+          "date": "2026-04-17",
+          "sourceUrl": "https://x.com/purelymonster/status/2045142548214423609",
+          "eventIds": [
+            "84f34b24-cea2-53d3-a2d9-5a8a2c63b019"
+          ],
+          "performanceIds": [
+            "b506b47a-d679-537b-a879-cf477db9b4e8"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HGHOKyVaAAELDef.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A243",
+          "date": "2025-12-13",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/1999849409266483660",
+          "eventIds": [
+            "48680ed9-47b8-5b10-a57e-4c1bbca75d95"
+          ],
+          "performanceIds": [
+            "c86bcd72-fb04-5588-a083-215f1eb7509d"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/G8DkbvvaMAAJSCz.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A338",
+          "date": "2026-03-15",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2033146431603958249",
+          "eventIds": [
+            "d33724fd-d38f-50ef-a615-9b4f5c297168"
+          ],
+          "performanceIds": [
+            "9d7f7626-5893-52df-a4dd-edc8271abe72"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HDcv4BxbsAA1PM-.jpg",
+          "bindingBasis": "Official post says the Ario Kameari Erabareshi joint event included costume exchange in session 1; inspected photo shows Ayumi in the exchanged stage outfit."
+        }
+      ],
+      "photoIds": [
+        "A243",
+        "A244",
+        "P112",
+        "P005",
+        "A338",
+        "P019",
+        "A353",
+        "P028",
+        "P044"
+      ]
+    },
+    {
+      "groupId": "red-blue",
+      "assignments": [
+        {
+          "costumeId": "61de6022-2fe8-52e0-8db7-60372af50b29",
+          "memberIds": []
+        }
+      ],
+      "references": [
+        {
+          "id": "P034",
+          "date": "2026-04-11",
+          "sourceUrl": "https://x.com/purelymonster/status/2042959326189621650",
+          "eventIds": [
+            "40bde5e6-6782-5102-a37b-2a733eec2fa7"
+          ],
+          "performanceIds": [
+            "98ee9eb8-1a1c-52b1-a30c-b0b70112aee1"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HFoMrV4akAA4dKN.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P076",
+          "date": "2026-08-02",
+          "sourceUrl": "https://x.com/purelymonster/status/2083910497309794500",
+          "eventIds": [
+            "d4f266e1-fac3-543f-a136-28f01693d450"
+          ],
+          "performanceIds": [
+            "b0b4efb0-1583-52ec-a104-c3a08ddcb42a"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HOuJjK-aYAA6EO5.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P083",
+          "date": "2026-08-16",
+          "sourceUrl": "https://x.com/purelymonster/status/2088930280749039866",
+          "eventIds": [
+            "7ba324aa-76d8-5061-a50f-d9ef7c870108"
+          ],
+          "performanceIds": [
+            "7944a2aa-a269-5652-ab46-b3aead6da240"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HP1ejuPbUAAcUQ2.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A273",
+          "date": "2026-01-10",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2009978125527216319",
+          "eventIds": [
+            "61107bb7-2301-5d4c-a2b7-7c47ac626910"
+          ],
+          "performanceIds": [
+            "7a1c7293-b2a9-548f-a0f5-eaa06e118e16"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/G-TgcshasAE1zAv.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A510",
+          "date": "2026-08-02",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2083901788680581437",
+          "eventIds": [
+            "d4f266e1-fac3-543f-a136-28f01693d450"
+          ],
+          "performanceIds": [
+            "b0b4efb0-1583-52ec-a104-c3a08ddcb42a"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HOuBTJXbwAAvqys.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        }
+      ],
+      "photoIds": [
+        "A273",
+        "P034",
+        "A510",
+        "P076",
+        "P083"
+      ]
+    },
+    {
+      "groupId": "pink-navy",
+      "assignments": [
+        {
+          "costumeId": "599ab526-0a82-5c06-b5f2-e38227c2847d",
+          "memberIds": []
+        }
+      ],
+      "references": [
+        {
+          "id": "P056",
+          "date": "2026-05-06",
+          "sourceUrl": "https://x.com/purelymonster/status/2051961292643332199",
+          "eventIds": [
+            "c8ca2a14-3c48-5775-aa1e-04ceef2cd034"
+          ],
+          "performanceIds": [
+            "14163351-2b8b-5da6-ab61-514433fadc5b"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HHoH1Q9boAAZZJ3.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P061",
+          "date": "2026-05-30",
+          "sourceUrl": "https://x.com/purelymonster/status/2060714557161836914",
+          "eventIds": [
+            "28fedd38-6566-5abd-a90e-864ba050cac9"
+          ],
+          "performanceIds": [
+            "3b78ad9c-29bd-595a-a5ff-69151ea8bc0f"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HJkg93ma4AAnAAJ.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P077",
+          "date": "2026-08-09",
+          "sourceUrl": "https://x.com/purelymonster/status/2086384891512651948",
+          "eventIds": [
+            "9a9b634a-dd66-53eb-aad2-977421ed4c6d"
+          ],
+          "performanceIds": [
+            "0217466c-32e9-5898-a906-9e0b0eac87d8"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HPRT40RaQAADN3k.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A420",
+          "date": "2026-05-06",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2051949961785561391",
+          "eventIds": [
+            "c8ca2a14-3c48-5775-aa1e-04ceef2cd034"
+          ],
+          "performanceIds": [
+            "14163351-2b8b-5da6-ab61-514433fadc5b"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HHn9nC2aMAAXZv0.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A512",
+          "date": "2026-08-09",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2086368176187801657",
+          "eventIds": [
+            "9a9b634a-dd66-53eb-aad2-977421ed4c6d"
+          ],
+          "performanceIds": [
+            "0217466c-32e9-5898-a906-9e0b0eac87d8"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HPREyx3akAAGEyU.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        }
+      ],
+      "photoIds": [
+        "A362",
+        "A364",
+        "P032",
+        "A420",
+        "P056",
+        "P061",
+        "A512",
+        "P077"
+      ]
+    },
+    {
+      "groupId": "member-shirts",
+      "assignments": [
+        {
+          "costumeId": "dd3d7c2e-1532-54d1-9aad-146f3b238148",
+          "memberIds": []
+        }
+      ],
+      "references": [
+        {
+          "id": "P074",
+          "date": "2026-07-26",
+          "sourceUrl": "https://x.com/purelymonster/status/2081384366752907396",
+          "eventIds": [
+            "03e32406-4595-562f-a3ea-52c77433592b"
+          ],
+          "performanceIds": [
+            "955d4c69-5c34-5290-a2cc-6845cadc3c87"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HOKOnI3bkAAPs2b.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P080",
+          "date": "2026-08-13",
+          "sourceUrl": "https://x.com/purelymonster/status/2087877452756594807",
+          "eventIds": [
+            "9b9bbaad-0b76-5922-ae7a-e54012a23a2e"
+          ],
+          "performanceIds": [
+            "1ddbd241-453d-5c1c-a4d0-f65999771ef1"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HPmg8jSacAAx7UI.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A508",
+          "date": "2026-07-26",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2081381771330175346",
+          "eventIds": [
+            "03e32406-4595-562f-a3ea-52c77433592b"
+          ],
+          "performanceIds": [
+            "955d4c69-5c34-5290-a2cc-6845cadc3c87"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HOKNr8QaUAA9tzN.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A518",
+          "date": "2026-08-13",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2087814910012961122",
+          "eventIds": [
+            "9b9bbaad-0b76-5922-ae7a-e54012a23a2e"
+          ],
+          "performanceIds": [
+            "1ddbd241-453d-5c1c-a4d0-f65999771ef1"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HPloj89aEAAbtYO.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A519",
+          "date": "2026-08-13",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2087814910012961122",
+          "eventIds": [
+            "9b9bbaad-0b76-5922-ae7a-e54012a23a2e"
+          ],
+          "performanceIds": [
+            "1ddbd241-453d-5c1c-a4d0-f65999771ef1"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HPloj83aQAABXWV.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        }
+      ],
+      "photoIds": [
+        "A508",
+        "P074",
+        "A518",
+        "A519",
+        "A520",
+        "A521",
+        "P080",
+        "A526"
+      ]
+    },
+    {
+      "groupId": "outdoor-outfits",
+      "assignments": [
+        {
+          "costumeId": "9d47e0fc-c96f-5c72-ac10-e3825e8f217d",
+          "memberIds": []
+        }
+      ],
+      "references": [
+        {
+          "id": "P111",
+          "date": "2025-12-06",
+          "sourceUrl": "https://x.com/purelymonster/status/1997223830507667663",
+          "eventIds": [
+            "744501dc-40fe-50c4-af87-1db418b90373"
+          ],
+          "performanceIds": [
+            "816a2ee8-7fb0-5526-ae5c-cabcc2bbefbd"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/G7eQeuwbAAAuvq9.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "A233",
+          "date": "2025-12-06",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/1997232517808877745",
+          "eventIds": [
+            "744501dc-40fe-50c4-af87-1db418b90373"
+          ],
+          "performanceIds": [
+            "816a2ee8-7fb0-5526-ae5c-cabcc2bbefbd"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/G7eYYshaAAAzxXu.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        }
+      ],
+      "photoIds": [
+        "P111",
+        "A233"
+      ]
+    },
+    {
+      "groupId": "navy-pink-collar",
+      "assignments": [
+        {
+          "costumeId": "697eaaa3-10c3-5659-8bde-9e973236a552",
+          "memberIds": []
+        }
+      ],
+      "references": [
+        {
+          "id": "P041",
+          "date": "2026-04-16",
+          "sourceUrl": "https://x.com/purelymonster/status/2044791970024063077",
+          "eventIds": [
+            "a9ad2604-44c2-5743-ae48-a6144f8be604"
+          ],
+          "performanceIds": [
+            "27b3c319-cd57-58c7-a236-6be52a53643a"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HGCPWlMasAA-CEv.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        },
+        {
+          "id": "P042",
+          "date": "2026-04-16",
+          "sourceUrl": "https://x.com/purelymonster/status/2044791970024063077",
+          "eventIds": [
+            "a9ad2604-44c2-5743-ae48-a6144f8be604"
+          ],
+          "performanceIds": [
+            "27b3c319-cd57-58c7-a236-6be52a53643a"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HGCPX0ea8AAq4bh.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        }
+      ],
+      "photoIds": [
+        "A384",
+        "P041",
+        "P042"
+      ]
+    },
+    {
+      "groupId": "navy-maid",
+      "assignments": [
+        {
+          "costumeId": "3eeab538-5b71-546c-8d01-9ab773a2d866",
+          "memberIds": []
+        }
+      ],
+      "references": [
+        {
+          "id": "P045",
+          "date": "2026-04-18",
+          "sourceUrl": "https://x.com/purelymonster/status/2045461185202618850",
+          "eventIds": [
+            "cdb8e728-8f09-5907-a220-86a6596384c4"
+          ],
+          "performanceIds": [
+            "130f2141-faa7-5fd4-ae32-70c374d66cb1"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HGLwGIMa0AA5HrT.jpg",
+          "bindingBasis": "Official post distinguishes session 1 as Afilia uniform; inspected photo shows the group in the matching maid uniform."
+        },
+        {
+          "id": "A390",
+          "date": "2026-04-18",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2045457885191344617",
+          "eventIds": [
+            "cdb8e728-8f09-5907-a220-86a6596384c4"
+          ],
+          "performanceIds": [
+            "130f2141-faa7-5fd4-ae32-70c374d66cb1"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HGLtGg_bEAE05w1.jpg",
+          "bindingBasis": "Post distinguishes session 1 as Afilia uniform; inspected photo shows Ayumi in the maid uniform."
+        }
+      ],
+      "photoIds": [
+        "A390",
+        "P045"
+      ]
+    },
+    {
+      "groupId": "black-halloween",
+      "assignments": [
+        {
+          "costumeId": "fc54e3d9-83ce-5e04-9b2b-11351fcac78c",
+          "memberIds": []
+        }
+      ],
+      "references": [
+        {
+          "id": "P105",
+          "date": "2025-10-30",
+          "sourceUrl": "https://x.com/purelymonster/status/1983899693961900339",
+          "eventIds": [
+            "02b545a6-b328-5fc1-ac73-f57932d44130"
+          ],
+          "performanceIds": [
+            "0c9da04a-5b46-56ed-a0ba-4fc04c97a066"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/G4g6QSUa8AA8oD7.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        }
+      ],
+      "photoIds": [
+        "P105"
+      ]
+    },
+    {
+      "groupId": "black-gothic",
+      "assignments": [
+        {
+          "costumeId": "b4d73001-be7f-55d1-b343-2426644b1a8c",
+          "memberIds": []
+        }
+      ],
+      "references": [
+        {
+          "id": "P037",
+          "date": "2026-04-13",
+          "sourceUrl": "https://x.com/purelymonster/status/2043675882066481167",
+          "eventIds": [
+            "96c892db-e866-53d9-a084-ac6b279bc3c0"
+          ],
+          "performanceIds": [
+            "9a783692-24a6-5727-ab88-ee51f47d981c"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HFyYUppbkAAmeBH.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        }
+      ],
+      "photoIds": [
+        "A375",
+        "P037"
+      ]
+    },
+    {
+      "groupId": "pink-blue-dress",
+      "assignments": [
+        {
+          "costumeId": "4f2bb10f-0cfe-5910-a092-3a7bdb6bce34",
+          "memberIds": []
+        }
+      ],
+      "references": [
+        {
+          "id": "P040",
+          "date": "2026-04-15",
+          "sourceUrl": "https://x.com/purelymonster/status/2044403584515866860",
+          "eventIds": [
+            "d3976bbc-52d9-52f6-a940-0c38b72ec919"
+          ],
+          "performanceIds": [
+            "894ce29a-0f42-5144-a846-fafd01f2e328"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HF8uORqbMAAbOBy.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        }
+      ],
+      "photoIds": [
+        "A382",
+        "P040"
+      ]
+    },
+    {
+      "groupId": "white-purple",
+      "assignments": [
+        {
+          "costumeId": "3848e9e3-a3a1-56ae-97ee-ad314076a19c",
+          "memberIds": []
+        }
+      ],
+      "references": [
+        {
+          "id": "A416",
+          "date": "2026-05-03",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2050918678439608827",
+          "eventIds": [
+            "18c1ba6c-eb0d-588b-a1a9-35f8712d96d9"
+          ],
+          "performanceIds": [
+            "82a890cb-6442-5eba-a922-2b06fd9e7eaa"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HHZTqW_akAA37r2.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        }
+      ],
+      "photoIds": [
+        "A416"
+      ]
+    },
+    {
+      "groupId": "birthday-shirts",
+      "assignments": [
+        {
+          "costumeId": "5c05c7e2-fb72-56d2-b607-8e3edfd5af81",
+          "memberIds": []
+        }
+      ],
+      "references": [
+        {
+          "id": "P062",
+          "date": "2026-05-31",
+          "sourceUrl": "https://x.com/purelymonster/status/2061045937250980236",
+          "eventIds": [
+            "5f870bc9-a58e-53aa-afa2-3c3db54b92c2"
+          ],
+          "performanceIds": [
+            "03346322-237b-5811-a746-a5cbe6df4dad"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HJpOWr8bsAEki6T.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        }
+      ],
+      "photoIds": [
+        "A457",
+        "A458",
+        "P062"
+      ]
+    },
+    {
+      "groupId": "collab-costumes",
+      "assignments": [
+        {
+          "costumeId": "3596dab8-532d-5fdd-821e-6284584ffa4a",
+          "memberIds": []
+        }
+      ],
+      "references": [
+        {
+          "id": "A301",
+          "date": "2026-02-11",
+          "sourceUrl": "https://x.com/ayumi_momose_/status/2021558906481455475",
+          "eventIds": [
+            "48f1df4e-16b7-554a-aba1-82c036777276"
+          ],
+          "performanceIds": [
+            "e6ff912d-448d-5c06-ae92-43a88cd05860"
+          ],
+          "imageUrl": "https://pbs.twimg.com/media/HA4FG9qbwAIt27r.jpg",
+          "bindingBasis": "Reviewed date plus unique source title/venue match to published Puremon performance"
+        }
+      ],
+      "photoIds": [
+        "A301"
+      ]
+    },
+    {
+      "groupId": "black-white-maid",
+      "assignments": [
+        {
+          "costumeId": "f8869a9a-bb26-5895-b8bd-dc4806b16efc",
+          "memberIds": []
+        }
+      ],
+      "references": [],
+      "photoIds": [
+        "A245",
+        "P114"
+      ]
+    }
+  ]
+}

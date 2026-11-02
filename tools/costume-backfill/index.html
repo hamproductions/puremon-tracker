@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Costume groups</title>
+    <style>
+      :root { color-scheme: light; font: 16px/1.45 system-ui, sans-serif; color: #202020; background: #fff; }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      button, input, select { font: inherit; }
+      button, select, input[type="search"], input[type="text"], .download { min-height: 44px; }
+      button, select, input[type="search"], input[type="text"] { border: 1px solid #767676; border-radius: 4px; background: #fff; color: #202020; padding: 9px 12px; }
+      button { cursor: pointer; }
+      button:hover { background: #eee; }
+      button:active { background: #ddd; }
+      button:disabled { cursor: default; opacity: .5; }
+      :focus-visible { outline: 3px solid #005ea8; outline-offset: 3px; }
+      a { color: #005ea8; text-underline-offset: 3px; }
+      header, main { width: min(100%, 1600px); margin: auto; padding: 12px 16px; }
+      header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; border-bottom: 1px solid #ccc; }
+      h1 { font-size: 1.25rem; margin: 0; }
+      p { margin: 0; }
+      .download { display: inline-flex; align-items: center; }
+      .muted { color: #595959; font-size: .875rem; }
+      .filters { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; margin-bottom: 12px; }
+      label { display: grid; gap: 4px; }
+      .group-choice { grid-column: 1 / -1; }
+      input[type="search"], input[type="text"], select { width: 100%; min-width: 0; }
+      .notice { padding: 10px 12px; border: 1px solid #767676; margin-bottom: 16px; overflow-wrap: anywhere; }
+      .notice.error { color: #a21b16; border-color: #a21b16; }
+      .notice:empty { display: none; }
+      .workspace { display: grid; gap: 16px; align-items: start; }
+      .viewer, .editor { min-width: 0; }
+      .navigation { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+      .position { text-align: center; font-size: .875rem; }
+      .image-frame { min-height: 220px; height: min(46svh, 460px); background: #202020; display: flex; align-items: center; justify-content: center; padding: 8px; position: relative; }
+      .image-frame img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+      #enlarge { display: flex; align-items: center; justify-content: center; padding: 0; width: 100%; height: 100%; border: 0; border-radius: 0; background: transparent; }
+      #enlarge img { max-width: 100%; max-height: 100%; }
+      .photo-caption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; font-size: .875rem; margin: 8px 0; }
+      .move-photo { display: grid; gap: 4px; margin-bottom: 10px; }
+      .move-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+      .contact-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 6px; max-height: 190px; overflow-y: auto; padding: 3px; }
+      .thumbnail { display: grid; gap: 4px; min-width: 0; padding: 4px; text-align: center; font-size: .75rem; }
+      .thumbnail[aria-pressed="true"] { border: 2px solid #005ea8; padding: 3px; }
+      .thumbnail img { width: 100%; height: 72px; object-fit: contain; background: #eee; }
+      .thumbnail span { overflow-wrap: anywhere; }
+      .image-message { color: #fff; padding: 16px; text-align: center; }
+      .image-message button { display: block; margin: 12px auto 0; }
+      .metadata { margin-top: 10px; display: grid; gap: 6px; overflow-wrap: anywhere; }
+      .image-title { font-size: 1rem; font-weight: 600; margin: 0; }
+      .context { white-space: pre-wrap; font-size: .875rem; }
+      .source-link { display: inline-flex; min-height: 44px; align-items: center; justify-self: start; }
+      .editor { display: grid; gap: 10px; padding-bottom: 24px; }
+      .label-toolbar { display: grid; gap: 10px; min-width: 0; }
+      .status { font-weight: 600; min-height: 1.45em; }
+      #assignments, .assignment { display: grid; gap: 10px; }
+      fieldset { min-width: 0; margin: 0; padding: 10px; border: 1px solid #aaa; }
+      legend { padding: 0 4px; }
+      details > summary { cursor: pointer; min-height: 44px; padding: 10px 0; }
+      .exceptions { border-top: 1px solid #ccc; }
+      .exceptions-content { display: grid; gap: 12px; }
+      .members { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 8px; }
+      .member { display: flex; align-items: center; gap: 9px; min-height: 44px; cursor: pointer; }
+      .member input { width: 20px; height: 20px; margin: 0; flex: 0 0 auto; accent-color: #005ea8; }
+      .member-name { overflow-wrap: anywhere; }
+      .member-color { display: inline-block; width: 10px; height: 10px; border: 1px solid #595959; border-radius: 50%; flex: 0 0 auto; }
+      .remove { justify-self: start; }
+      .actions { display: grid; gap: 10px; padding-top: 4px; }
+      .primary { background: #005ea8; color: #fff; border-color: #005ea8; font-weight: 600; }
+      .primary:hover { background: #004779; }
+      .primary:active { background: #00355d; }
+      .secondary-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+      .reuse { display: flex; flex-wrap: wrap; gap: 6px; }
+      .reuse button { font-size: .875rem; padding: 8px 10px; }
+      .group-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .group-card { display: grid; gap: 8px; text-align: left; min-width: 0; padding: 10px; }
+      .group-card h2 { font-size: 1rem; margin: 0; }
+      .card-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+      .card-photos img { width: 100%; height: 120px; object-fit: contain; background: #eee; }
+      dialog { width: min(96vw, 1400px); max-height: 96svh; padding: 12px; border: 1px solid #767676; }
+      dialog::backdrop { background: #000c; }
+      .dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+      dialog img { display: block; width: 100%; max-height: calc(90svh - 70px); object-fit: contain; }
+      .empty { padding: 40px 0; text-align: center; }
+      .empty p { margin-bottom: 12px; }
+      [hidden] { display: none !important; }
+      @media (max-width: 979px) {
+        body.editing { padding-bottom: 110px; }
+        .label-toolbar { position: fixed; inset: auto 0 0; z-index: 10; background: #fff; border-top: 1px solid #767676; padding: 10px 16px max(10px, env(safe-area-inset-bottom)); grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+        .label-toolbar label { font-size: .875rem; }
+        .label-toolbar input { font-size: 1rem; }
+        .label-toolbar .primary { white-space: nowrap; }
+        .editor > .muted { display: none; }
+      }
+      @media (max-width: 619px) { .image-frame { height: min(32svh, 300px); } }
+      @media (min-width: 620px) {
+        .filters { grid-template-columns: 130px minmax(180px, 1fr) minmax(200px, 2fr); }
+        .group-choice { grid-column: auto; }
+        .contact-strip { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); }
+        .thumbnail img { height: 84px; }
+        .group-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (min-width: 980px) {
+        header, main { padding: 12px 24px; }
+        .workspace { grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; }
+        .image-frame { height: max(270px, calc(100svh - 360px)); min-height: 270px; }
+        .contact-strip { max-height: 180px; }
+        .group-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
+      @media (min-width: 1400px) { .group-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Costume groups</h1>
+      <a class="download" href="/pick"><strong>Choose remaining costumes</strong></a>
+      <a class="download" href="/coverage">Matching details</a>
+      <p id="progress" class="muted" aria-live="polite">Loading inventory…</p>
+      <button id="all-groups" type="button" aria-pressed="false">All groups</button>
+      <a class="download" href="/api/export" download>Export labels</a>
+    </header>
+    <main>
+      <div class="filters" id="filters">
+        <label>Show
+          <select id="status-filter">
+            <option value="unlabeled">Unlabeled</option>
+            <option value="all">All</option>
+            <option value="labeled">Labeled</option>
+            <option value="skipped">Skipped</option>
+          </select>
+        </label>
+        <label class="search">Search events or dates
+          <input id="search" type="search" autocomplete="off" />
+        </label>
+        <label class="group-choice">Costume group
+          <select id="group-select"></select>
+        </label>
+      </div>
+      <div id="notice" class="notice" role="status" aria-live="polite"></div>
+      <section id="group-board" aria-label="All costume groups" hidden><div id="group-grid" class="group-grid"></div></section>
+      <div id="empty" class="empty" hidden>
+        <p id="empty-message"></p>
+        <button id="retry-inventory" type="button" hidden>Retry inventory</button>
+        <button id="clear-filters" type="button" hidden>Show all groups</button>
+      </div>
+      <div class="workspace" id="workspace" hidden>
+        <section class="viewer" aria-label="Costume group photos">
+          <div class="navigation">
+            <button id="previous" type="button">Previous</button>
+            <p id="position" class="position" aria-live="polite"></p>
+            <button id="next" type="button">Next</button>
+          </div>
+          <h2 id="image-title" class="image-title"></h2>
+          <p id="image-meta" class="muted"></p>
+          <div class="image-frame" id="image-frame" aria-busy="true">
+            <button id="enlarge" type="button" aria-label="Enlarge selected photo" hidden>
+              <img id="image" alt="" />
+            </button>
+            <div id="image-message" class="image-message">
+              <p id="image-message-text">Loading image…</p>
+              <button id="retry-image" type="button" hidden>Retry image</button>
+            </div>
+          </div>
+          <div class="photo-caption"><span id="photo-caption"></span><span class="muted">Click photo to enlarge</span></div>
+          <div class="move-photo">
+            <label class="muted" for="move-group">Move selected photo to another group</label>
+            <div class="move-controls">
+              <select id="move-group"><option value="">Choose group</option></select>
+              <button id="move-photo" type="button" disabled>Move</button>
+            </div>
+          </div>
+          <div id="contact-strip" class="contact-strip" aria-label="Photos in this costume group"></div>
+          <div class="metadata">
+            <details>
+              <summary>Source details</summary>
+              <p id="selected-photo-title"></p>
+              <a id="source-link" class="source-link" target="_blank" rel="noopener noreferrer" hidden>Open source</a>
+              <p id="context" class="context"></p>
+            </details>
+          </div>
+        </section>
+        <form id="editor" class="editor" aria-label="Costume labels">
+          <p id="label-status" class="status"></p>
+          <div class="label-toolbar">
+            <div id="assignments"></div>
+            <button id="save-next" class="primary" type="submit">Save & next</button>
+          </div>
+          <p class="muted">Name this costume once for all photos in the group.</p>
+          <div id="reuse" class="reuse" aria-label="Reuse a previous costume name"></div>
+          <div class="actions">
+            <div class="secondary-actions">
+              <button id="save" type="button">Save</button>
+              <button id="skip" type="button">Skip</button>
+              <button id="clear" type="button">Clear</button>
+            </div>
+          </div>
+          <details class="exceptions" id="exceptions">
+            <summary>Member exceptions</summary>
+            <div class="exceptions-content">
+              <p class="muted">Leave unchecked to apply to the whole group.</p>
+              <div id="default-members" class="members" role="group" aria-label="Members wearing the main costume"></div>
+              <div id="extra-assignments"></div>
+              <button id="add-assignment" type="button">+ Another costume</button>
+            </div>
+          </details>
+          <p class="muted">Enter saves and continues. Left/right keys navigate outside the form.</p>
+        </form>
+      </div>
+      <datalist id="costume-options"></datalist>
+      <dialog id="photo-dialog">
+        <div class="dialog-head"><p id="dialog-title"></p><button id="close-dialog" type="button">Close</button></div>
+        <img id="dialog-image" alt="" />
+      </dialog>
+    </main>
+    <script>
+      const element = (id) => document.getElementById(id);
+      const state = {
+        images: [], members: [], suggestions: [], labels: {}, currentId: null,
+        filters: { status: 'unlabeled', search: '' },
+        assignments: [], baseline: '', dirty: false, saving: false, loaded: false, photoIndex: 0, overview: false
+      };
+      let cursorWrites = Promise.resolve();
+
+      function announce(message = '', error = false) {
+        element('notice').textContent = message;
+        element('notice').classList.toggle('error', error);
+      }
+
+      async function request(url, payload) {
+        const response = await fetch(url, payload === undefined ? {} : {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+        });
+        const text = await response.text();
+        let data;
+        try { data = text ? JSON.parse(text) : null; } catch { data = null; }
+        if (!response.ok) {
+          const detail = data?.error ?? data?.message;
+          throw new Error(typeof detail === 'string' ? detail : `Request failed (${response.status}).`);
+        }
+        return data;
+      }
+
+      function safeUrl(value, local = false) {
+        if (typeof value !== 'string') return null;
+        if (local && value.startsWith('/media/') && !value.startsWith('//')) return value;
+        try {
+          const url = new URL(value);
+          return url.protocol === 'https:' || (!local && url.protocol === 'http:') ? url.href : null;
+        } catch { return null; }
+      }
+
+      function currentImage() {
+        return state.images.find((image) => image.id === state.currentId);
+      }
+
+      function filteredImages() {
+        const query = state.filters.search.trim().toLocaleLowerCase();
+        return state.images.filter((image) => {
+          const status = state.labels[image.id]?.status ?? 'unlabeled';
+          if (state.filters.status !== 'all' && state.filters.status !== status) return false;
+          const context = typeof image.context === 'string' ? image.context : JSON.stringify(image.context ?? '');
+          const photoText = (image.photos ?? []).map((photo) => [photo.title, photo.date].join(' ')).join(' ');
+          return !query || [image.title, image.date, context, photoText].join(' ').toLocaleLowerCase().includes(query);
+        });
+      }
+
+      function updateProgress() {
+        const labels = state.images.map((image) => state.labels[image.id]).filter(Boolean);
+        const labeled = labels.filter((label) => label.status === 'labeled').length;
+        const skipped = labels.filter((label) => label.status === 'skipped').length;
+        const photos = state.images.reduce((total, group) => total + (group.photos?.length ?? (group.url ? 1 : 0)), 0);
+        element('progress').textContent = `${labeled} labeled · ${skipped} skipped · ${state.images.length} groups · ${photos} photos`;
+      }
+
+      function updateSuggestions() {
+        const values = new Set(state.suggestions);
+        for (const label of Object.values(state.labels)) {
+          for (const assignment of label.assignments ?? []) {
+            if (assignment.costume) values.add(assignment.costume);
+          }
+        }
+        const list = element('costume-options');
+        list.replaceChildren();
+        for (const value of [...values].sort((a, b) => a.localeCompare(b, 'ja'))) {
+          const option = document.createElement('option');
+          option.value = value;
+          list.append(option);
+        }
+        const recent = new Map();
+        for (const label of Object.values(state.labels).sort((a, b) => String(b.updatedAt ?? '').localeCompare(String(a.updatedAt ?? '')))) {
+          for (const assignment of label.assignments ?? []) {
+            if (assignment.costume && !recent.has(assignment.costume)) recent.set(assignment.costume, true);
+          }
+        }
+        element('reuse').replaceChildren();
+        for (const name of [...recent.keys()].slice(0, 8)) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = name;
+          button.addEventListener('click', () => {
+            state.assignments[0].costume = name;
+            element('costume-name').value = name;
+            element('costume-name').setCustomValidity('');
+            updateDirty();
+            element('costume-name').focus();
+          });
+          element('reuse').append(button);
+        }
+      }
+
+      function draftSnapshot() {
+        return JSON.stringify(state.assignments.map((assignment) => ({
+          costume: assignment.costume,
+          memberIds: [...assignment.memberIds].sort()
+        })));
+      }
+
+      function updateDirty() {
+        state.dirty = draftSnapshot() !== state.baseline;
+        const saved = state.labels[state.currentId]?.status;
+        element('label-status').textContent = state.dirty ? 'Unsaved changes' : saved === 'labeled' ? 'Labeled' : saved === 'skipped' ? 'Skipped' : 'Unlabeled';
+        element('clear').disabled = state.saving || (!saved && !state.dirty);
+      }
+
+      function confirmDiscard() {
+        return !state.dirty || window.confirm('Discard unsaved changes for this costume group?');
+      }
+
+      function costumeInput(assignment, main = false) {
+        const label = document.createElement('label');
+        label.textContent = main ? 'Costume name' : 'Exception costume';
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.required = true;
+        input.maxLength = 200;
+        input.autocomplete = 'off';
+        input.setAttribute('list', 'costume-options');
+        if (main) input.id = 'costume-name';
+        input.value = assignment.costume;
+        input.addEventListener('input', () => { assignment.costume = input.value; updateDirty(); });
+        label.append(input);
+        return label;
+      }
+
+      function memberChoices(assignment) {
+        const members = document.createElement('div');
+        members.className = 'members';
+        for (const member of state.members) {
+          const label = document.createElement('label');
+          label.className = 'member';
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = assignment.memberIds.includes(member.id);
+          checkbox.addEventListener('change', () => {
+            assignment.memberIds = checkbox.checked
+              ? [...new Set([...assignment.memberIds, member.id])]
+              : assignment.memberIds.filter((id) => id !== member.id);
+            updateDirty();
+          });
+          const color = document.createElement('span');
+          color.className = 'member-color';
+          color.setAttribute('aria-hidden', 'true');
+          if (/^#[a-f0-9]{6}$/i.test(member.color ?? '')) color.style.backgroundColor = member.color;
+          const name = document.createElement('span');
+          name.className = 'member-name';
+          name.textContent = member.name;
+          label.append(checkbox, color, name);
+          members.append(label);
+        }
+        return members;
+      }
+
+      function renderAssignments() {
+        element('assignments').replaceChildren(costumeInput(state.assignments[0], true));
+        element('default-members').replaceChildren(memberChoices(state.assignments[0]));
+        element('extra-assignments').replaceChildren();
+        state.assignments.slice(1).forEach((assignment, offset) => {
+          const index = offset + 1;
+          const fields = document.createElement('fieldset');
+          fields.className = 'assignment';
+          const legend = document.createElement('legend');
+          legend.textContent = `Exception ${index}`;
+          fields.append(legend, costumeInput(assignment), memberChoices(assignment));
+          if (state.assignments.length > 1) {
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.className = 'remove';
+            remove.textContent = `Remove costume ${index + 1}`;
+            remove.addEventListener('click', () => {
+              state.assignments.splice(index, 1);
+              renderAssignments();
+              updateDirty();
+            });
+            fields.append(remove);
+          }
+          element('extra-assignments').append(fields);
+        });
+      }
+
+      function neighbor(direction) {
+        const images = filteredImages();
+        const index = images.findIndex((image) => image.id === state.currentId);
+        if (index >= 0) return images[index + direction] ?? null;
+        const currentIndex = state.images.findIndex((image) => image.id === state.currentId);
+        const candidates = images.filter((image) => direction > 0
+          ? state.images.indexOf(image) > currentIndex
+          : state.images.indexOf(image) < currentIndex);
+        return direction > 0 ? candidates[0] ?? null : candidates.at(-1) ?? null;
+      }
+
+      function updateNavigation() {
+        const images = filteredImages();
+        const index = images.findIndex((image) => image.id === state.currentId);
+        element('position').textContent = index >= 0 ? `Group ${index + 1} of ${images.length}` : 'Saved group';
+        element('previous').disabled = state.saving || !neighbor(-1);
+        element('next').disabled = state.saving || !neighbor(1);
+        const select = element('group-select');
+        select.replaceChildren();
+        const choices = images.some((image) => image.id === state.currentId) ? images : [currentImage(), ...images].filter(Boolean);
+        for (const group of choices) {
+          const name = state.labels[group.id]?.assignments?.[0]?.costume;
+          select.append(new Option([name || group.title, group.date].filter(Boolean).join(' · '), group.id));
+        }
+        select.value = state.currentId ?? '';
+        select.disabled = state.saving || !choices.length;
+        element('all-groups').disabled = state.saving || (state.overview && !currentImage());
+        element('all-groups').textContent = state.overview && currentImage() ? 'Back to group' : 'All groups';
+        element('all-groups').setAttribute('aria-pressed', String(state.overview));
+      }
+
+      function renderBoard() {
+        state.overview = true;
+        document.body.classList.remove('editing');
+        element('workspace').hidden = true;
+        const groups = filteredImages();
+        if (!groups.length) {
+          showEmpty(state.images.length ? 'No costume groups match these filters.' : 'No reviewed costume groups are in the inventory.', !state.images.length);
+          updateNavigation();
+          return;
+        }
+        element('empty').hidden = true;
+        element('group-board').hidden = false;
+        element('group-grid').replaceChildren();
+        for (const group of groups) {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'group-card';
+          const saved = state.labels[group.id];
+          const name = saved?.assignments?.[0]?.costume;
+          const photos = group.photos?.length ? group.photos : [{ url: group.url }];
+          const imageRow = document.createElement('div');
+          imageRow.className = 'card-photos';
+          for (const index of new Set([0, Math.floor(photos.length / 2), photos.length - 1])) {
+            const photo = photos[index];
+            const url = safeUrl(photo?.url, true);
+            if (!url) continue;
+            const image = document.createElement('img');
+            image.src = url;
+            image.alt = photo.title || group.title || 'Costume group reference';
+            image.loading = 'lazy';
+            image.decoding = 'async';
+            image.onerror = () => { image.alt = 'Photo unavailable'; };
+            imageRow.append(image);
+          }
+          imageRow.style.gridTemplateColumns = `repeat(${Math.max(1, imageRow.childElementCount)}, minmax(0, 1fr))`;
+          const heading = document.createElement('h2');
+          heading.textContent = name || group.title || 'Costume group';
+          const status = saved?.status === 'labeled' ? 'Labeled' : saved?.status === 'skipped' ? 'Skipped' : 'Unlabeled';
+          const metadata = document.createElement('p');
+          metadata.className = 'muted';
+          metadata.textContent = `${photos.length} photos · ${status}`;
+          card.append(imageRow, heading, metadata);
+          if (name && group.title && name !== group.title) {
+            const description = document.createElement('p');
+            description.className = 'muted';
+            description.textContent = group.title;
+            card.append(description);
+          }
+          card.addEventListener('click', () => { announce(); openImage(group.id); });
+          element('group-grid').append(card);
+        }
+        updateNavigation();
+      }
+
+      function showEmpty(message, retry = false) {
+        document.body.classList.remove('editing');
+        element('workspace').hidden = true;
+        element('group-board').hidden = true;
+        element('empty').hidden = false;
+        element('empty-message').textContent = message;
+        element('retry-inventory').hidden = !retry;
+        element('clear-filters').hidden = retry || !state.images.length;
+      }
+
+      function groupPhotos() {
+        const group = currentImage();
+        return group ? group.photos?.length ? group.photos : [{ id: group.id, url: group.url, title: group.title, date: group.date, sourceUrl: group.sourceUrl, context: group.context }] : [];
+      }
+
+      function updateMoveOptions() {
+        const select = element('move-group');
+        const previous = select.value;
+        select.replaceChildren(new Option('Choose group', ''));
+        select.append(new Option('Separate into new group', '__new__'));
+        for (const group of state.images) {
+          if (group.id === state.currentId) continue;
+          const name = state.labels[group.id]?.assignments?.[0]?.costume;
+          select.append(new Option(name ? `${name} (${group.title})` : group.title, group.id));
+        }
+        if ([...select.options].some((option) => option.value === previous)) select.value = previous;
+        select.disabled = state.saving || select.options.length < 2;
+        element('move-photo').disabled = state.saving || !select.value || !groupPhotos()[state.photoIndex]?.id;
+      }
+
+      function renderContactStrip() {
+        const strip = element('contact-strip');
+        strip.replaceChildren();
+        groupPhotos().forEach((photo, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'thumbnail';
+          button.setAttribute('aria-label', `Show photo ${index + 1}: ${photo.title || photo.date || ''}`);
+          button.setAttribute('aria-pressed', String(index === state.photoIndex));
+          button.title = [photo.date, photo.title].filter(Boolean).join(' · ');
+          const image = document.createElement('img');
+          image.alt = photo.title || `Group photo ${index + 1}`;
+          image.loading = 'lazy';
+          image.decoding = 'async';
+          const url = safeUrl(photo.url, true);
+          if (url) image.src = url;
+          image.onerror = () => { image.hidden = true; };
+          const caption = document.createElement('span');
+          caption.textContent = photo.date || `Photo ${index + 1}`;
+          button.append(image, caption);
+          button.addEventListener('click', () => {
+            state.photoIndex = index;
+            for (const [position, thumb] of [...strip.children].entries()) thumb.setAttribute('aria-pressed', String(position === index));
+            loadCurrentImage();
+          });
+          strip.append(button);
+        });
+      }
+
+      function loadCurrentImage() {
+        const group = currentImage();
+        const photos = groupPhotos();
+        const photo = photos[state.photoIndex];
+        if (!photo) return;
+        const node = element('image');
+        const url = safeUrl(photo.url, true);
+        element('enlarge').hidden = true;
+        node.removeAttribute('src');
+        element('image-frame').setAttribute('aria-busy', 'true');
+        element('image-message').hidden = false;
+        element('image-message-text').textContent = 'Loading image…';
+        element('retry-image').hidden = true;
+        node.alt = photo.title ? `Costume reference: ${photo.title}` : 'Costume reference image';
+        element('photo-caption').textContent = [photo.date, `Photo ${state.photoIndex + 1} of ${photos.length}`].filter(Boolean).join(' · ');
+        updateMoveOptions();
+        element('selected-photo-title').textContent = [photo.date, photo.title].filter(Boolean).join(' · ');
+        element('context').textContent = [photo.context, group.context].filter((text, index, all) => typeof text === 'string' && text && all.indexOf(text) === index).join('\n\n');
+        const source = safeUrl(photo.sourceUrl || group.sourceUrl);
+        element('source-link').hidden = !source;
+        if (source) element('source-link').href = source;
+        else element('source-link').removeAttribute('href');
+        node.onload = () => {
+          element('enlarge').hidden = false;
+          element('image-frame').setAttribute('aria-busy', 'false');
+          element('image-message').hidden = true;
+        };
+        node.onerror = () => {
+          element('enlarge').hidden = true;
+          element('image-frame').setAttribute('aria-busy', 'false');
+          element('image-message').hidden = false;
+          element('image-message-text').textContent = 'This photo could not load. Retry it or select another photo below.';
+          element('retry-image').hidden = false;
+        };
+        if (url) node.src = url;
+        else node.onerror();
+      }
+
+      function openImage(id, persist = true, focus = true) {
+        state.overview = false;
+        document.body.classList.add('editing');
+        element('group-board').hidden = true;
+        state.currentId = id;
+        state.photoIndex = 0;
+        const image = currentImage();
+        if (!image) {
+          showEmpty(state.images.length ? 'No costume groups match these filters.' : 'No reviewed event photo groups are in the inventory. Refresh the local inventory, then retry.', !state.images.length);
+          return;
+        }
+        const saved = state.labels[id];
+        state.assignments = saved?.assignments?.length
+          ? saved.assignments.map((assignment) => ({ costume: assignment.costume, memberIds: [...assignment.memberIds] }))
+          : [{ costume: '', memberIds: [] }];
+        state.baseline = draftSnapshot();
+        state.dirty = false;
+        element('empty').hidden = true;
+        element('workspace').hidden = false;
+        element('image-title').textContent = image.title || 'Costume group';
+        element('image-meta').textContent = [image.date, `${groupPhotos().length} photos`].filter(Boolean).join(' · ');
+        element('exceptions').open = state.assignments.length > 1 || state.assignments[0].memberIds.length > 0;
+        renderAssignments();
+        updateDirty();
+        updateNavigation();
+        renderContactStrip();
+        loadCurrentImage();
+        if (focus) element('costume-name').focus({ preventScroll: true });
+        if (persist) {
+          cursorWrites = cursorWrites.catch(() => {}).then(() => request('/api/cursor', { imageId: id }));
+          cursorWrites.catch(() => {
+            if (state.currentId === id) announce('Group opened, but the resume position could not be saved. Check the local server.', true);
+          });
+        }
+      }
+
+      function navigate(direction) {
+        if (state.saving) return;
+        const image = neighbor(direction);
+        if (!image || !confirmDiscard()) return;
+        announce();
+        openImage(image.id);
+      }
+
+      function setSaving(value) {
+        state.saving = value;
+        for (const control of document.querySelectorAll('#editor button, #editor input, #filters input, #filters select')) control.disabled = value;
+        element('save-next').textContent = value ? 'Saving…' : 'Save & next';
+        updateDirty();
+        updateNavigation();
+        updateMoveOptions();
+      }
+
+      async function movePhoto() {
+        const photo = groupPhotos()[state.photoIndex];
+        const groupId = element('move-group').value;
+        if (state.saving || !photo?.id || !groupId || groupId === state.currentId || !confirmDiscard()) return;
+        setSaving(true);
+        element('move-photo').textContent = 'Moving…';
+        announce('Moving selected photo…');
+        try {
+          const response = await request('/api/move', { photoId: photo.id, groupId });
+          state.dirty = false;
+          const loaded = await loadInventory(response?.groupId ?? groupId);
+          announce(loaded ? 'Photo moved.' : 'Photo moved, but the inventory could not reload. Retry inventory.', !loaded);
+        } catch (error) {
+          announce(`${error.message} The photo and your edits are still here.`, true);
+        } finally {
+          setSaving(false);
+          element('move-photo').textContent = 'Move';
+        }
+      }
+
+      async function save(status, advance) {
+        if (state.saving || !currentImage()) return;
+        if (status === 'labeled') {
+          for (const input of document.querySelectorAll('#editor input[type="text"]')) {
+            input.setCustomValidity(input.value.trim() ? '' : 'Enter a costume name.');
+          }
+          if ([...document.querySelectorAll('#extra-assignments input[type="text"]')].some((input) => !input.validity.valid)) element('exceptions').open = true;
+          if (!element('editor').reportValidity()) return;
+        } else if (state.dirty && !window.confirm(status === 'skipped'
+          ? 'Skip this costume group and discard unsaved changes?'
+          : 'Clear this group’s labels and discard unsaved changes?')) return;
+        const imageId = state.currentId;
+        const assignments = status !== 'labeled' ? [] : state.assignments.map((assignment) => ({
+          costume: assignment.costume.trim(), memberIds: [...assignment.memberIds]
+        }));
+        setSaving(true);
+        announce();
+        try {
+          const response = await request('/api/labels', { imageId, status, assignments });
+          const saved = response?.label ?? response;
+          if (status === 'unlabeled') delete state.labels[imageId];
+          else state.labels[imageId] = { status, assignments, updatedAt: saved?.updatedAt ?? new Date().toISOString() };
+          state.assignments = assignments.length ? assignments : [{ costume: '', memberIds: [] }];
+          state.baseline = draftSnapshot();
+          state.dirty = false;
+          updateProgress();
+          updateSuggestions();
+          if (advance) {
+            const next = neighbor(1) ?? filteredImages().find((image) => image.id !== imageId);
+            openImage(next?.id ?? null);
+          } else {
+            renderAssignments();
+            updateDirty();
+          }
+          announce(status === 'skipped' ? 'Skipped.' : status === 'unlabeled' ? 'Labels cleared.' : 'Saved.');
+        } catch (error) {
+          announce(`${error.message} Your edits are still here.`, true);
+        } finally {
+          setSaving(false);
+        }
+      }
+
+      function changeFilters() {
+        if (state.saving) return;
+        const next = { status: element('status-filter').value, search: element('search').value };
+        if (!confirmDiscard()) {
+          element('status-filter').value = state.filters.status;
+          element('search').value = state.filters.search;
+          return;
+        }
+        state.filters = next;
+        announce();
+        if (state.overview) {
+          renderBoard();
+          return;
+        }
+        const images = filteredImages();
+        openImage(images.find((image) => image.id === state.currentId)?.id ?? images[0]?.id ?? null, true, false);
+      }
+
+      async function loadInventory(preferredId = null) {
+        if (state.dirty && !confirmDiscard()) return;
+        announce('Loading costume groups…');
+        element('workspace').hidden = true;
+        element('empty').hidden = true;
+        try {
+          const data = await request('/api/inventory');
+          if (!Array.isArray(data?.images) || !Array.isArray(data?.members)) throw new Error('The inventory response is invalid.');
+          state.images = data.images;
+          state.members = data.members;
+          state.suggestions = Array.isArray(data.suggestions) ? data.suggestions.filter((value) => typeof value === 'string') : [];
+          state.labels = data.labels ?? {};
+          state.loaded = true;
+          state.dirty = false;
+          updateProgress();
+          updateSuggestions();
+          const requestedId = typeof preferredId === 'string' ? preferredId : data.cursor;
+          const cursor = state.images.find((image) => image.id === requestedId);
+          if (cursor && !filteredImages().some((image) => image.id === cursor.id)) {
+            state.filters.status = 'all';
+            element('status-filter').value = 'all';
+            state.filters.search = '';
+            element('search').value = '';
+          }
+          announce();
+          if (cursor) openImage(cursor.id);
+          else { state.currentId = null; renderBoard(); }
+          return true;
+        } catch (error) {
+          element('progress').textContent = 'Inventory unavailable';
+          announce(error.message, true);
+          showEmpty('Costume groups could not load. Check the local server, then retry.', true);
+          return false;
+        }
+      }
+
+      element('previous').addEventListener('click', () => navigate(-1));
+      element('all-groups').addEventListener('click', () => {
+        if (state.saving || !confirmDiscard()) return;
+        state.dirty = false;
+        announce();
+        if (state.overview && currentImage()) openImage(state.currentId);
+        else renderBoard();
+      });
+      element('next').addEventListener('click', () => navigate(1));
+      element('retry-image').addEventListener('click', loadCurrentImage);
+      element('move-group').addEventListener('change', () => {
+        element('move-photo').disabled = state.saving || !element('move-group').value;
+      });
+      element('move-photo').addEventListener('click', movePhoto);
+      element('retry-inventory').addEventListener('click', loadInventory);
+      element('editor').addEventListener('submit', (event) => { event.preventDefault(); save('labeled', true); });
+      element('editor').addEventListener('input', (event) => {
+        if (event.target instanceof HTMLInputElement) event.target.setCustomValidity('');
+      });
+      element('save').addEventListener('click', () => save('labeled', false));
+      element('skip').addEventListener('click', () => save('skipped', true));
+      element('clear').addEventListener('click', () => save('unlabeled', false));
+      element('add-assignment').addEventListener('click', () => {
+        state.assignments.push({ costume: '', memberIds: [] });
+        renderAssignments();
+        updateDirty();
+        element('exceptions').open = true;
+        element('extra-assignments').lastElementChild.querySelector('input').focus();
+      });
+      element('status-filter').addEventListener('change', changeFilters);
+      element('group-select').addEventListener('change', () => {
+        if (state.saving || !confirmDiscard()) {
+          element('group-select').value = state.currentId ?? '';
+          return;
+        }
+        announce();
+        openImage(element('group-select').value);
+      });
+      element('search').addEventListener('input', changeFilters);
+      element('clear-filters').addEventListener('click', () => {
+        if (!confirmDiscard()) return;
+        element('status-filter').value = 'all';
+        element('search').value = '';
+        state.dirty = false;
+        changeFilters();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || !state.loaded) return;
+        if (element('photo-dialog').open) return;
+        if (event.target instanceof Element && event.target.closest('form, input, select, textarea, button, a, [contenteditable]')) return;
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          navigate(event.key === 'ArrowLeft' ? -1 : 1);
+        }
+      });
+      window.addEventListener('beforeunload', (event) => {
+        if (!state.dirty) return;
+        event.preventDefault();
+        event.returnValue = '';
+      });
+      element('enlarge').addEventListener('click', () => {
+        const photo = groupPhotos()[state.photoIndex];
+        const url = safeUrl(photo?.url, true);
+        if (!url) return;
+        element('dialog-title').textContent = [photo.date, photo.title || `Photo ${state.photoIndex + 1}`].filter(Boolean).join(' · ');
+        element('dialog-image').alt = element('image').alt;
+        element('dialog-image').src = url;
+        element('photo-dialog').showModal();
+      });
+      element('close-dialog').addEventListener('click', () => element('photo-dialog').close());
+      element('photo-dialog').addEventListener('close', () => element('dialog-image').removeAttribute('src'));
+      loadInventory();
+    </script>
+  </body>
+</html>

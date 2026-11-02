@@ -1,0 +1,82 @@
+{
+  "bindings": {
+    "A318": {
+      "sourceUrl": "https://x.com/ayumi_momose_/status/2025500950744691198",
+      "basis": "Member post names Tower Records Yokohama Vivre, confirms both sessions, and says all members wore cat ears.",
+      "performanceIds": [
+        "b4e0b1bc-ac47-5417-a960-8c2d785e9a7f",
+        "62007f5c-1803-590b-aa79-1fa756bc1575"
+      ]
+    },
+    "P009": {
+      "sourceUrl": "https://x.com/purelymonster/status/2025504809848320393",
+      "basis": "Official post names Tower Records Yokohama Vivre and cat ears; the same-event official post explicitly confirms the cat-ear outfit across both sessions.",
+      "performanceIds": [
+        "b4e0b1bc-ac47-5417-a960-8c2d785e9a7f",
+        "62007f5c-1803-590b-aa79-1fa756bc1575"
+      ]
+    },
+    "A338": {
+      "sourceUrl": "https://x.com/ayumi_momose_/status/2033146431603958249",
+      "basis": "Official post says the Ario Kameari Erabareshi joint event included costume exchange in session 1; inspected photo shows Ayumi in the exchanged stage outfit.",
+      "performanceIds": [
+        "9d7f7626-5893-52df-a4dd-edc8271abe72"
+      ]
+    },
+    "P019": {
+      "sourceUrl": "https://x.com/purelymonster/status/2033175917942722722",
+      "basis": "Official recap identifies the Ario Kameari costume-exchange event; Ayumi's same-event post specifies exchange in session 1, and the inspected group photo shows the exchanged costumes.",
+      "performanceIds": [
+        "9d7f7626-5893-52df-a4dd-edc8271abe72"
+      ]
+    },
+    "A390": {
+      "sourceUrl": "https://x.com/ayumi_momose_/status/2045457885191344617",
+      "basis": "Post distinguishes session 1 as Afilia uniform; inspected photo shows Ayumi in the maid uniform.",
+      "performanceIds": [
+        "130f2141-faa7-5fd4-ae32-70c374d66cb1"
+      ]
+    },
+    "P045": {
+      "sourceUrl": "https://x.com/purelymonster/status/2045461185202618850",
+      "basis": "Official post distinguishes session 1 as Afilia uniform; inspected photo shows the group in the matching maid uniform.",
+      "performanceIds": [
+        "130f2141-faa7-5fd4-ae32-70c374d66cb1"
+      ]
+    },
+    "A391": {
+      "sourceUrl": "https://x.com/ayumi_momose_/status/2045457885191344617",
+      "basis": "Post distinguishes session 2 as Wake up outfit; inspected photo shows Ayumi in the matching blue and purple costume.",
+      "performanceIds": [
+        "7503f2ef-e9c5-5472-a74b-35e25d4c7c1a"
+      ]
+    },
+    "P046": {
+      "sourceUrl": "https://x.com/purelymonster/status/2045461185202618850",
+      "basis": "Official post distinguishes session 2 as Wake up outfit; inspected photo shows the group in the matching blue and purple costume.",
+      "performanceIds": [
+        "7503f2ef-e9c5-5472-a74b-35e25d4c7c1a"
+      ]
+    },
+    "P088": {
+      "sourceUrl": "https://x.com/purelymonster/status/2091125525125493228",
+      "basis": "Official post identifies session 1 as the Lioros Jewelry joint event; inspected photo shows the indoor event-stage setting and guest members.",
+      "performanceIds": [
+        "a9a73f99-3b8c-57e2-a98b-436f6fee2146"
+      ]
+    },
+    "P089": {
+      "sourceUrl": "https://x.com/purelymonster/status/2091125525125493228",
+      "basis": "Official post identifies session 2 as the rooftop special stage; inspected photo shows the rooftop setting.",
+      "performanceIds": [
+        "5ac8d003-ae12-5f32-a71a-046b6534e28d"
+      ]
+    }
+  },
+  "visualCorrections": {
+    "P030": {
+      "groupId": "blue-plaid",
+      "basis": "Inspected original full photo: seven Puremon members in rear row wear the existing blue-plaid costume; black shirts and white skirts belong to the guest group in front."
+    }
+  }
+}

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Costume matching</title>
+    <style>
+      :root { font: 16px/1.5 system-ui, sans-serif; color: #202020; background: #fff; color-scheme: light; }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      main { max-width: 1100px; margin: auto; padding: 24px 20px 64px; }
+      h1 { font-size: 1.8rem; line-height: 1.2; margin: 24px 0 12px; }
+      h2 { font-size: 1.25rem; margin: 0; overflow-wrap: anywhere; }
+      p { margin: 8px 0; }
+      a { color: #005ea8; text-underline-offset: 3px; }
+      nav { display: flex; gap: 24px; flex-wrap: wrap; }
+      nav a, summary { min-height: 44px; padding: 10px 0; }
+      header > p { max-width: 66ch; }
+      .summary { font-variant-numeric: tabular-nums; font-weight: 600; margin: 20px 0 24px; }
+      label { display: block; margin-bottom: 4px; }
+      input { font: inherit; padding: 12px; width: 100%; border: 1px solid #767676; border-radius: 4px; }
+      :focus-visible { outline: 3px solid #005ea8; outline-offset: 3px; }
+      .group { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 28px 0; border-top: 1px solid #ccc; }
+      .group > a { align-self: start; }
+      .group img { display: block; width: 100%; height: 160px; object-fit: contain; background: #f0f0f0; }
+      .group-content { min-width: 0; }
+      .group > details { grid-column: 1 / -1; }
+      .group .ownership { font-weight: 600; color: #245c37; }
+      .muted { color: #595959; }
+      details { margin-top: 8px; }
+      summary { cursor: pointer; font-weight: 600; }
+      ul { padding: 0; list-style: none; margin: 4px 0; }
+      li { padding: 10px 0; border-top: 1px solid #ddd; }
+      li a { overflow-wrap: anywhere; }
+      .date { font-size: .875rem; font-variant-numeric: tabular-nums; }
+      .state { font-size: .875rem; color: #595959; }
+      .state[data-state="ready"] { color: #245c37; font-weight: 600; }
+      .state[data-state="held"] { color: #715100; }
+      .research { border-top: 2px solid #767676; padding-top: 24px; margin-top: 24px; }
+      #empty { padding: 24px 0; }
+      [hidden] { display: none !important; }
+      @media (max-width: 600px) {
+        main { padding: 16px 16px 48px; }
+        .group { grid-template-columns: 100px minmax(0, 1fr); gap: 16px; }
+        .group img { height: 120px; }
+        .group details { grid-column: 1 / -1; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <nav aria-label="Backfill tools"><a href="/">Costume groups</a><a href="#research">Pending matches</a></nav>
+        <h1>Costume matching</h1>
+        <p>Saved names are reused for every confirmed live. No per-live labeling.</p>
+        <p id="summary" class="summary"></p>
+      </header>
+      <label for="search">Find a saved costume, event or date</label>
+      <input id="search" type="search" autocomplete="off" />
+      <p id="count" class="muted" role="status"></p>
+      <p id="empty" hidden>No matching costume groups. Clear the search to see all saved groups.</p>
+      <section id="groups" aria-label="Saved costumes and corresponding lives"><p>Loading saved costume matches…</p></section>
+      <section id="research" class="research" aria-labelledby="research-title">
+        <h2 id="research-title">Matching still in progress</h2>
+        <p>These matches remain agent work. Your existing costume labels do not need to be entered again.</p>
+        <details id="unresolved"><summary></summary><ul></ul></details>
+        <details id="missing"><summary></summary><ul></ul></details>
+      </section>
+      <noscript>This matching summary needs JavaScript. Saved labels remain available in the local labeling tool.</noscript>
+    </main>
+    <script id="data" type="application/json">{{data}}</script>
+    <script>
+      try {
+        const data = JSON.parse(document.getElementById('data').textContent);
+        const performances = new Map(data.performances.map(row => [row.id, row]));
+        const states = {
+          published: 'Published',
+          ready: 'Confirmed locally; awaiting publication',
+          session: 'Event found; agent resolving session',
+          held: 'Multiple outfits or song scope; original exception retained',
+          research: 'Agent researching the corresponding photo'
+        };
+        const element = (tag, text, className) => {
+          const node = document.createElement(tag);
+          if (text !== undefined) node.textContent = text;
+          if (className) node.className = className;
+          return node;
+        };
+        const rowNode = row => {
+          const node = element('li');
+          node.dataset.search = [row.date, row.title, row.slot].join(' ').toLocaleLowerCase();
+          node.append(element('p', [row.date, row.slot].filter(Boolean).join(' · '), 'date'));
+          const link = element('a', row.title);
+          link.href = 'https://purelymonster-bromide.netlify.app/performances/' + row.id;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          node.append(link);
+          const status = element('p', states[row.state], 'state');
+          status.dataset.state = row.state;
+          node.append(status);
+          return node;
+        };
+        const summary = data.summary;
+        document.getElementById('summary').textContent = summary.assigned + ' lives published · ' + summary.readyToPublish + ' additional confirmed matches ready locally';
+        const groups = document.getElementById('groups');
+        groups.replaceChildren();
+        for (const group of data.groups) {
+          const rows = group.performanceIds.map(id => performances.get(id)).filter(Boolean).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+          const article = element('article', undefined, 'group');
+          article.dataset.search = [...group.names, ...rows.flatMap(row => [row.date, row.title, row.slot])].join(' ').toLocaleLowerCase();
+          article.dataset.name = group.names.join(' ').toLocaleLowerCase();
+          const photo = group.photos[0];
+          if (photo) {
+            const link = element('a');
+            link.href = '/media/' + encodeURIComponent(photo.id);
+            link.target = '_blank';
+            link.rel = 'noopener';
+            const image = element('img');
+            image.src = link.href;
+            image.alt = group.names.join(' / ') + ', saved reference photo ' + photo.id;
+            image.loading = 'lazy';
+            link.append(image);
+            article.append(link);
+          }
+          const content = element('div', undefined, 'group-content');
+          content.append(element('h2', group.names.join(' / ')));
+          content.append(element('p', group.photos.length + ' reference ' + (group.photos.length === 1 ? 'photo' : 'photos') + ' · ' + rows.length + ' corresponding ' + (rows.length === 1 ? 'live' : 'lives'), 'muted'));
+          const pending = rows.filter(row => row.state === 'ready').length;
+          if (pending) content.append(element('p', pending + ' additional confirmed ' + (pending === 1 ? 'match' : 'matches') + ' ready locally', 'ownership'));
+          article.append(content);
+          const details = element('details');
+          details.append(element('summary', 'Corresponding lives (' + rows.length + ')'));
+          const list = element('ul');
+          for (const row of rows) list.append(rowNode(row));
+          details.append(list);
+          article.append(details);
+          groups.append(article);
+        }
+        for (const [id, rows, title] of [
+          ['unresolved', data.performances.filter(row => row.state === 'session' || row.state === 'held'), 'Event found; exact outfit/session scope unresolved'],
+          ['missing', data.performances.filter(row => row.state === 'research'), 'Corresponding photo still being researched']
+        ]) {
+          const details = document.getElementById(id);
+          details.querySelector('summary').textContent = title + ' (' + rows.length + ' lives)';
+          for (const row of rows) details.querySelector('ul').append(rowNode(row));
+          details.hidden = rows.length === 0;
+        }
+        const search = document.getElementById('search');
+        const filter = () => {
+          const query = search.value.trim().toLocaleLowerCase();
+          let count = 0;
+          for (const article of groups.children) {
+            article.hidden = !article.dataset.search.includes(query);
+            if (!article.hidden) count++;
+            article.querySelector('details').open = Boolean(query) && !article.hidden;
+            for (const row of article.querySelectorAll('li')) row.hidden = Boolean(query) && !article.dataset.name.includes(query) && !row.dataset.search.includes(query);
+            const total = article.querySelectorAll('li').length;
+            const visible = article.querySelectorAll('li:not([hidden])').length;
+            article.querySelector('summary').textContent = 'Corresponding lives (' + (visible < total ? visible + ' of ' + total : total) + ')';
+          }
+          document.getElementById('count').textContent = count + ' saved costume groups';
+          document.getElementById('empty').hidden = count > 0;
+        };
+        search.addEventListener('input', filter);
+        filter();
+      } catch (error) {
+        document.getElementById('groups').textContent = 'The matching summary could not be loaded. Saved labels are unchanged. Regenerate the local matching report.';
+        console.error(error);
+      }
+    </script>
+  </body>
+</html>

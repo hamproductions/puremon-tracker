@@ -1,0 +1,1252 @@
+{
+  "version": 1,
+  "performanceDefaults": {
+    "unmarkedSongLengthVariant": "full",
+    "reviewed": true,
+    "reviewBasis": "Owner-reviewed archive convention treats an unmarked song performance as full length. Explicit half, one-chorus, short and special versions take precedence. This is a normalization policy, not a source quotation."
+  },
+  "meaning": {
+    "original": "Recorded in the official Purely Monster release catalog; this describes group repertoire, not composition ownership.",
+    "external": "Member-authored setlist evidence explicitly marks a cover and/or credits the source artist."
+  },
+  "officialReleaseTracks": [
+    {
+      "title": "君がいた渚",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=sugarpure",
+        "quote": "君がいた渚"
+      },
+      "catalogSongId": "9fc8ae7a-69ba-52b4-ac64-4f0d9fa0342a",
+      "releasedOn": "2026-04-14",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=sugarpure",
+          "quote": "2026.\n04.14 release"
+        }
+      ]
+    },
+    {
+      "title": "超純正ピュアリーチューン",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=%E3%81%BE%E3%81%A0%E8%AA%B0%E3%82%82%E7%9F%A5%E3%82%89%E3%81%AA%E3%81%84%E6%98%8E%E6%97%A5%E3%81%B8",
+        "quote": "超純正ピュアリーチューン"
+      },
+      "catalogSongId": "104a9744-5b68-5e2c-aadb-84a3947169a6",
+      "releasedOn": "2018-05-30",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=%E3%81%BE%E3%81%A0%E8%AA%B0%E3%82%82%E7%9F%A5%E3%82%89%E3%81%AA%E3%81%84%E6%98%8E%E6%97%A5%E3%81%B8",
+          "quote": "2018.\n05.30 release"
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=%E3%81%BE%E3%81%A0%E8%AA%B0%E3%82%82%E7%9F%A5%E3%82%89%E3%81%AA%E3%81%84%E6%98%8E%E6%97%A5%E3%81%B8",
+          "quote": "超純正ピュアリーチューン"
+        }
+      ]
+    },
+    {
+      "title": "蒼空の彼方",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=purexpurexpure",
+        "quote": "蒼空の彼方"
+      },
+      "catalogSongId": "b51795ca-1f31-5efc-a4fd-51704a25b788"
+    },
+    {
+      "title": "ボクたちの地図",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=shygirl",
+        "quote": "ボクたちの地図"
+      },
+      "catalogSongId": "cd89c41d-5518-5c41-a43f-ba5a7fa49447",
+      "releasedOn": "2022-11-29",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=shygirl",
+          "quote": "2022.\n11.29 release"
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=shygirl",
+          "quote": "ボクたちの地図"
+        }
+      ]
+    },
+    {
+      "title": "カナリアンフライト",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=sugarpure",
+        "quote": "カナリアンフライト"
+      },
+      "catalogSongId": "547bbfb2-feaa-5ced-a972-3283e55ba6e2",
+      "releasedOn": "2026-04-14",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=sugarpure",
+          "quote": "2026.\n04.14 release"
+        }
+      ]
+    },
+    {
+      "title": "教えてダーウィン",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=%E6%95%99%E3%81%88%E3%81%A6%E3%83%80%E3%83%BC%E3%82%A6%E3%82%A3%E3%83%B3",
+        "quote": "教えてダーウィン"
+      },
+      "catalogSongId": "fe2e18a8-590d-5414-ace4-3fea99334694",
+      "releasedOn": "2017-08-02",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=%E6%95%99%E3%81%88%E3%81%A6%E3%83%80%E3%83%BC%E3%82%A6%E3%82%A3%E3%83%B3",
+          "quote": "2017.\n08.02 release"
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=%E6%95%99%E3%81%88%E3%81%A6%E3%83%80%E3%83%BC%E3%82%A6%E3%82%A3%E3%83%B3",
+          "quote": "教えてダーウィン"
+        }
+      ]
+    },
+    {
+      "title": "まだ誰も知らない明日へ",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=%E3%81%BE%E3%81%A0%E8%AA%B0%E3%82%82%E7%9F%A5%E3%82%89%E3%81%AA%E3%81%84%E6%98%8E%E6%97%A5%E3%81%B8",
+        "quote": "まだ誰も知らない明日へ"
+      },
+      "catalogSongId": "c8160784-6252-5a36-a9e8-fda789a9f28b",
+      "releasedOn": "2018-05-30",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=%E3%81%BE%E3%81%A0%E8%AA%B0%E3%82%82%E7%9F%A5%E3%82%89%E3%81%AA%E3%81%84%E6%98%8E%E6%97%A5%E3%81%B8",
+          "quote": "2018.\n05.30 release"
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=%E3%81%BE%E3%81%A0%E8%AA%B0%E3%82%82%E7%9F%A5%E3%82%89%E3%81%AA%E3%81%84%E6%98%8E%E6%97%A5%E3%81%B8",
+          "quote": "まだ誰も知らない明日へ"
+        }
+      ]
+    },
+    {
+      "title": "Secret Story",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=secret-story",
+        "quote": "Secret Story"
+      },
+      "catalogSongId": "14b84af4-a288-5f1c-a6da-8810c3370192",
+      "releasedOn": "2018-11-21",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=secret-story",
+          "quote": "2018.\n11.21 release"
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=secret-story",
+          "quote": "Secret Story"
+        }
+      ]
+    },
+    {
+      "title": "らぶティカル☆パレード",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=%E3%82%89%E3%81%B6%E3%83%86%E3%82%A3%E3%82%AB%E3%83%AB%E2%98%86%E3%83%91%E3%83%AC%E3%83%BC%E3%83%89%EF%BC%8F%E5%A4%9A%E6%AC%A1%E5%85%83%E3%83%88%E3%83%A9%E3%83%99%E3%83%AA%E3%83%B3%E3%82%B0",
+        "quote": "らぶティカル☆パレード"
+      },
+      "catalogSongId": "3e88c28e-38e3-5eba-ab43-9dee2351a128",
+      "releasedOn": "2020-03-04",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=%E3%82%89%E3%81%B6%E3%83%86%E3%82%A3%E3%82%AB%E3%83%AB%E2%98%86%E3%83%91%E3%83%AC%E3%83%BC%E3%83%89%EF%BC%8F%E5%A4%9A%E6%AC%A1%E5%85%83%E3%83%88%E3%83%A9%E3%83%99%E3%83%AA%E3%83%B3%E3%82%B0",
+          "quote": "2020.\n03.04 release"
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=%E3%82%89%E3%81%B6%E3%83%86%E3%82%A3%E3%82%AB%E3%83%AB%E2%98%86%E3%83%91%E3%83%AC%E3%83%BC%E3%83%89%EF%BC%8F%E5%A4%9A%E6%AC%A1%E5%85%83%E3%83%88%E3%83%A9%E3%83%99%E3%83%AA%E3%83%B3%E3%82%B0",
+          "quote": "らぶティカル☆パレード"
+        }
+      ]
+    },
+    {
+      "title": "多次元トラベリング",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=%E3%82%89%E3%81%B6%E3%83%86%E3%82%A3%E3%82%AB%E3%83%AB%E2%98%86%E3%83%91%E3%83%AC%E3%83%BC%E3%83%89%EF%BC%8F%E5%A4%9A%E6%AC%A1%E5%85%83%E3%83%88%E3%83%A9%E3%83%99%E3%83%AA%E3%83%B3%E3%82%B0",
+        "quote": "多次元トラベリング"
+      },
+      "catalogSongId": "85c0e752-9115-5b57-a143-de87721d9d89",
+      "releasedOn": "2020-03-04",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=%E3%82%89%E3%81%B6%E3%83%86%E3%82%A3%E3%82%AB%E3%83%AB%E2%98%86%E3%83%91%E3%83%AC%E3%83%BC%E3%83%89%EF%BC%8F%E5%A4%9A%E6%AC%A1%E5%85%83%E3%83%88%E3%83%A9%E3%83%99%E3%83%AA%E3%83%B3%E3%82%B0",
+          "quote": "2020.\n03.04 release"
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=%E3%82%89%E3%81%B6%E3%83%86%E3%82%A3%E3%82%AB%E3%83%AB%E2%98%86%E3%83%91%E3%83%AC%E3%83%BC%E3%83%89%EF%BC%8F%E5%A4%9A%E6%AC%A1%E5%85%83%E3%83%88%E3%83%A9%E3%83%99%E3%83%AA%E3%83%B3%E3%82%B0",
+          "quote": "多次元トラベリング"
+        }
+      ]
+    },
+    {
+      "title": "Wake up to a Brand new day",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=wake-up-to-a-brand-new-day",
+        "quote": "Wake up to a Brand new day"
+      },
+      "catalogSongId": "f49aa409-d598-5443-aee4-44e462bf7438",
+      "releasedOn": "2021-10-12",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=wake-up-to-a-brand-new-day",
+          "quote": "2021.\n10.12 release"
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=wake-up-to-a-brand-new-day",
+          "quote": "Wake up to a Brand new day"
+        }
+      ]
+    },
+    {
+      "title": "シャイ・ガールではいられない",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=shygirl",
+        "quote": "シャイ・ガールではいられない"
+      },
+      "catalogSongId": "25b06d29-f245-5621-a2a4-6c97ee9608ba",
+      "releasedOn": "2022-11-29",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=shygirl",
+          "quote": "2022.\n11.29 release"
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=shygirl",
+          "quote": "シャイ・ガールではいられない"
+        }
+      ]
+    },
+    {
+      "title": "Play Monster",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=play-monster",
+        "quote": "Play Monster"
+      },
+      "catalogSongId": "12143794-14d2-517f-a10d-35cd75c4e1fc",
+      "releasedOn": "2024-06-11",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=play-monster",
+          "quote": "2024.\n06.11 release"
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=play-monster",
+          "quote": "Play Monster"
+        }
+      ]
+    },
+    {
+      "title": "しゅがぴゅあ",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=sugarpure",
+        "quote": "しゅがぴゅあ"
+      },
+      "catalogSongId": "42a19742-b640-5445-a344-f8836860d544",
+      "releasedOn": "2026-04-14",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=sugarpure",
+          "quote": "2026.\n04.14 release"
+        }
+      ]
+    },
+    {
+      "title": "PURE×PURE×PURE",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=purexpurexpure",
+        "quote": "PURE×PURE×PURE"
+      },
+      "catalogSongId": "8d784070-e25b-5782-a455-c237d2d4df74"
+    },
+    {
+      "title": "瞬感リスグラシュ",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=%E6%95%99%E3%81%88%E3%81%A6%E3%83%80%E3%83%BC%E3%82%A6%E3%82%A3%E3%83%B3",
+        "quote": "瞬感リスグラシュ"
+      },
+      "catalogSongId": "25d1badf-a7ab-5a22-afa1-8b4b3e3a7b46",
+      "releasedOn": "2017-08-02",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=%E6%95%99%E3%81%88%E3%81%A6%E3%83%80%E3%83%BC%E3%82%A6%E3%82%A3%E3%83%B3",
+          "quote": "2017.\n08.02 release"
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=%E6%95%99%E3%81%88%E3%81%A6%E3%83%80%E3%83%BC%E3%82%A6%E3%82%A3%E3%83%B3",
+          "quote": "瞬感リスグラシュ"
+        }
+      ]
+    },
+    {
+      "title": "Over the Future",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=%E6%95%99%E3%81%88%E3%81%A6%E3%83%80%E3%83%BC%E3%82%A6%E3%82%A3%E3%83%B3",
+        "quote": "Over the Future"
+      },
+      "catalogSongId": "69beecff-5d10-5c33-a10b-46bfd6ff88a0",
+      "releasedOn": "2017-08-02",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=%E6%95%99%E3%81%88%E3%81%A6%E3%83%80%E3%83%BC%E3%82%A6%E3%82%A3%E3%83%B3",
+          "quote": "2017.\n08.02 release"
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=%E6%95%99%E3%81%88%E3%81%A6%E3%83%80%E3%83%BC%E3%82%A6%E3%82%A3%E3%83%B3",
+          "quote": "Over the Future"
+        }
+      ]
+    },
+    {
+      "title": "Juvenile",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=wake-up-to-a-brand-new-day",
+        "quote": "Juvenile"
+      },
+      "catalogSongId": "3d4b3142-6e2c-5913-a1ed-3a00728e5dc2",
+      "releasedOn": "2021-10-12",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=wake-up-to-a-brand-new-day",
+          "quote": "2021.\n10.12 release"
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=wake-up-to-a-brand-new-day",
+          "quote": "Juvenile"
+        }
+      ]
+    },
+    {
+      "title": "群青プロローグ",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=secret-story",
+        "quote": "群青プロローグ"
+      },
+      "catalogSongId": "705abf22-ccff-5540-a4c4-3b079a529e4e",
+      "releasedOn": "2018-11-21",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=secret-story",
+          "quote": "2018.\n11.21 release"
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=secret-story",
+          "quote": "群青プロローグ"
+        }
+      ]
+    },
+    {
+      "title": "Infinite Horizon",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=secret-story",
+        "quote": "Infinite Horizon"
+      },
+      "catalogSongId": "118728c7-e7ee-5077-a979-41229540a9b2",
+      "releasedOn": "2018-11-21",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=secret-story",
+          "quote": "2018.\n11.21 release"
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=secret-story",
+          "quote": "Infinite Horizon"
+        }
+      ]
+    },
+    {
+      "title": "はじまりの絆",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=play-monster",
+        "quote": "はじまりの絆"
+      },
+      "catalogSongId": "b121db66-56f8-5561-aff0-1bf52c0caef2",
+      "releasedOn": "2024-06-11",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=play-monster",
+          "quote": "2024.\n06.11 release"
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=play-monster",
+          "quote": "はじまりの絆"
+        }
+      ]
+    },
+    {
+      "title": "Trip Stream!!",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=%E3%81%BE%E3%81%A0%E8%AA%B0%E3%82%82%E7%9F%A5%E3%82%89%E3%81%AA%E3%81%84%E6%98%8E%E6%97%A5%E3%81%B8",
+        "quote": "Trip Stream!!"
+      },
+      "catalogSongId": "efd802d1-93cb-56e6-ad64-f67b873dea7a",
+      "releasedOn": "2018-05-30",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=%E3%81%BE%E3%81%A0%E8%AA%B0%E3%82%82%E7%9F%A5%E3%82%89%E3%81%AA%E3%81%84%E6%98%8E%E6%97%A5%E3%81%B8",
+          "quote": "2018.\n05.30 release"
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=%E3%81%BE%E3%81%A0%E8%AA%B0%E3%82%82%E7%9F%A5%E3%82%89%E3%81%AA%E3%81%84%E6%98%8E%E6%97%A5%E3%81%B8",
+          "quote": "Trip Stream!!"
+        }
+      ]
+    },
+    {
+      "title": "ジュピターラプソディ",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=shygirl",
+        "quote": "ジュピターラプソディ"
+      },
+      "catalogSongId": "95b344a8-2578-5f60-aa55-b4c48d1267d4",
+      "releasedOn": "2022-11-29",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=shygirl",
+          "quote": "2022.\n11.29 release"
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=shygirl",
+          "quote": "ジュピターラプソディ"
+        }
+      ]
+    },
+    {
+      "title": "青空",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=play-monster",
+        "quote": "青空"
+      },
+      "catalogSongId": "413b4a92-1b1a-5664-a951-0452afcf3304",
+      "releasedOn": "2024-06-11",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=play-monster",
+          "quote": "2024.\n06.11 release"
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=play-monster",
+          "quote": "青空"
+        }
+      ]
+    },
+    {
+      "title": "Good Luck Charm",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=wake-up-to-a-brand-new-day",
+        "quote": "Good Luck Charm"
+      },
+      "catalogSongId": "e920b55d-c8f5-5973-a22f-95e078e6db46",
+      "releasedOn": "2021-10-12",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=wake-up-to-a-brand-new-day",
+          "quote": "2021.\n10.12 release"
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=wake-up-to-a-brand-new-day",
+          "quote": "Good Luck Charm"
+        }
+      ]
+    },
+    {
+      "title": "Forever My Friend",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=%E3%82%89%E3%81%B6%E3%83%86%E3%82%A3%E3%82%AB%E3%83%AB%E2%98%86%E3%83%91%E3%83%AC%E3%83%BC%E3%83%89%EF%BC%8F%E5%A4%9A%E6%AC%A1%E5%85%83%E3%83%88%E3%83%A9%E3%83%99%E3%83%AA%E3%83%B3%E3%82%B0",
+        "quote": "Forever My Friend"
+      },
+      "catalogSongId": "91015034-b886-51cb-a847-dbd48af0a235",
+      "releasedOn": "2020-03-04",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=%E3%82%89%E3%81%B6%E3%83%86%E3%82%A3%E3%82%AB%E3%83%AB%E2%98%86%E3%83%91%E3%83%AC%E3%83%BC%E3%83%89%EF%BC%8F%E5%A4%9A%E6%AC%A1%E5%85%83%E3%83%88%E3%83%A9%E3%83%99%E3%83%AA%E3%83%B3%E3%82%B0",
+          "quote": "2020.\n03.04 release"
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=%E3%82%89%E3%81%B6%E3%83%86%E3%82%A3%E3%82%AB%E3%83%AB%E2%98%86%E3%83%91%E3%83%AC%E3%83%BC%E3%83%89%EF%BC%8F%E5%A4%9A%E6%AC%A1%E5%85%83%E3%83%88%E3%83%A9%E3%83%99%E3%83%AA%E3%83%B3%E3%82%B0",
+          "quote": "Forever My Friend"
+        }
+      ]
+    },
+    {
+      "title": "DREAM PLANET",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=purexpurexpure",
+        "quote": "DREAM PLANET"
+      },
+      "catalogSongId": "b0dca8cf-d0cd-5ab9-a8cb-02bb7df4cb06",
+      "releasedOn": "2021-02-24",
+      "releaseEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=purexpurexpure",
+          "quote": "2021.\n02.24 release"
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=purexpurexpure",
+          "quote": "DREAM PLANET"
+        }
+      ]
+    },
+    {
+      "title": "真っ白な地図",
+      "repertoire": "original",
+      "recordedBy": "ピュアリーモンスター",
+      "originalArtist": null,
+      "evidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=purexpurexpure",
+        "quote": "真っ白な地図"
+      },
+      "catalogSongId": "13f48884-8154-5a72-a9e8-c642b85ef11f"
+    }
+  ],
+  "aliases": [
+    {
+      "rawTitle": "すがぴあ",
+      "canonicalTitle": "しゅがぴゅあ",
+      "evidence": [
+        {
+          "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2043305013028810787",
+          "postId": "2043305013028810787",
+          "quote": "■1部\nジュピターラプソディ\nMC\nすがぴあ\n教えてダーウィン\nカナリアンフライト\n\n■2部\n君がいた渚\nMC\nカナリアンフライト\n超純正ピュアリーチューン\nしゅがぴゅあ"
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=sugarpure",
+          "quote": "しゅがぴゅあ"
+        }
+      ],
+      "rationale": "The same member post records the apparent spelling variant in slot 1 and the official release spelling in slot 2; the official Purely Monster release lists only しゅがぴゅあ.",
+      "fromCatalogSongId": "0f2cd287-3d33-5425-a3bf-610359938ea3",
+      "toCatalogSongId": "42a19742-b640-5445-a344-f8836860d544"
+    }
+  ],
+  "externalCovers": [
+    {
+      "title": "ロゼッタ・ストーン",
+      "repertoire": "external",
+      "originalArtist": "イケてるハーツ",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2116455176387396069",
+        "postId": "2116455176387396069",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "ロゼッタ・ストーン",
+        "observedOriginalArtist": "イケてるハーツ",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "51e6d773-fd94-55bb-a62a-20639d24f6a8"
+    },
+    {
+      "title": "魔法のチョコレート伝説",
+      "repertoire": "external",
+      "originalArtist": "アフィリア・サーガ",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2116455176387396069",
+        "postId": "2116455176387396069",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "魔法のチョコレート伝説",
+        "observedOriginalArtist": "アフィリア・サーガ",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "31648aa5-4601-5c2d-abe2-5cbe3feb6794"
+    },
+    {
+      "title": "One Hundred",
+      "repertoire": "external",
+      "originalArtist": "Next☆Rico",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2083932805864816925",
+        "postId": "2083932805864816925",
+        "sourceType": "member_post_text",
+        "quote": "カバー↓↓↓\nOne Hundred"
+      },
+      "catalogSongId": "fb1679f4-aef4-5be9-a9db-a24e5dcafc2c",
+      "originalArtistEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/next/discography/?id=next1stsg",
+          "quote": "Next⭐︎Rico1stシングル「恋するチャップリン」"
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/next/discography/?id=next1stsg",
+          "quote": "3.One Hundred"
+        }
+      ]
+    },
+    {
+      "title": "だってアタシのヒーロー。",
+      "repertoire": "external",
+      "originalArtist": "LiSA",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2061046448595345684",
+        "postId": "2061046448595345684",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "だってアタシのヒーロー。",
+        "observedOriginalArtist": "LiSA",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "5b5b6b7f-f162-5890-ad66-0514b6b05a95"
+    },
+    {
+      "title": "PSYCHIC FIRE",
+      "repertoire": "external",
+      "originalArtist": "BiBi",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2061046448595345684",
+        "postId": "2061046448595345684",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "PSYCHIC FIRE",
+        "observedOriginalArtist": "BiBi",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "79fc4a43-51dc-57e6-a6be-1a2c797a30c7"
+    },
+    {
+      "title": "Wonderful Rush",
+      "repertoire": "external",
+      "originalArtist": "μ's",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2061046448595345684",
+        "postId": "2061046448595345684",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "Wonderful Rush",
+        "observedOriginalArtist": "μ's",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "b610f8a2-2bb2-5fb7-ac04-776b3e49b548"
+    },
+    {
+      "title": "Over the Future Ver.2",
+      "repertoire": "external",
+      "originalArtist": "ザ・チルドレン",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2040451090689503286",
+        "postId": "2040451090689503286",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "Over the Future Ver.2",
+        "observedOriginalArtist": "ザ・チルドレン",
+        "observedArrangement": "Solo",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "d4ceb284-fb36-5b28-ad35-f1ce6910e387"
+    },
+    {
+      "title": "シンガロング",
+      "repertoire": "external",
+      "originalArtist": "Next☆Rico",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2040451090689503286",
+        "postId": "2040451090689503286",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "シンガロング",
+        "observedOriginalArtist": "Next☆Rico",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "3bf48734-a328-5693-a7e9-e4668052ef1a"
+    },
+    {
+      "title": "キセキなんだBillion",
+      "repertoire": "external",
+      "originalArtist": "Next☆Rico",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2040451090689503286",
+        "postId": "2040451090689503286",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "キセキなんだBillion",
+        "observedOriginalArtist": "Next☆Rico",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "b695a11f-088a-5f87-ac5f-d66518ca814c"
+    },
+    {
+      "title": "God knows…",
+      "repertoire": "external",
+      "originalArtist": "涼宮ハルヒ(cv:平野綾)",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2040451090689503286",
+        "postId": "2040451090689503286",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "God knows…",
+        "observedOriginalArtist": "涼宮ハルヒ(cv:平野綾)",
+        "observedArrangement": "Solo",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "a1fbb828-081b-58b4-a293-b852c4096873"
+    },
+    {
+      "title": "ときめきシュガー",
+      "repertoire": "external",
+      "originalArtist": "放課後ティータイム",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2040449862647603225",
+        "postId": "2040449862647603225",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "ときめきシュガー",
+        "observedOriginalArtist": "放課後ティータイム",
+        "observedArrangement": "Solo",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "bec2c108-7473-5d59-af76-6ac9e9f0f42b"
+    },
+    {
+      "title": "瞬間センチメンタル",
+      "repertoire": "external",
+      "originalArtist": "SCANDAL",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2040449862647603225",
+        "postId": "2040449862647603225",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "瞬間センチメンタル",
+        "observedOriginalArtist": "SCANDAL",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "0860b2db-21ae-588d-ac30-3799bbc0f70d"
+    },
+    {
+      "title": "Mermaid festa vol.2 ～Passionate～",
+      "repertoire": "external",
+      "originalArtist": "高坂穂乃果(cv:新田恵海)＆星空凛(cv:飯田里穂)",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2040449862647603225",
+        "postId": "2040449862647603225",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "Mermaid festa vol.2 ～Passionate～",
+        "observedOriginalArtist": "高坂穂乃果(cv:新田恵海)＆星空凛(cv:飯田里穂)",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "7ccca8a8-f9a5-5261-af68-99b6379a43cd"
+    },
+    {
+      "title": "もぎゅっと“love”で接近中！",
+      "repertoire": "external",
+      "originalArtist": "μ's",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2040449862647603225",
+        "postId": "2040449862647603225",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "もぎゅっと“love”で接近中！",
+        "observedOriginalArtist": "μ's",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "68e0a767-c101-5f31-ae42-9fd19ca7408f"
+    },
+    {
+      "title": "Don't say “lazy”",
+      "repertoire": "external",
+      "originalArtist": "桜高軽音部",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2035661775207883213",
+        "postId": "2035661775207883213",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "Don't say “lazy”",
+        "observedOriginalArtist": "桜高軽音部",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "d27ccdb1-097d-58f4-a205-d7e46561d523"
+    },
+    {
+      "title": "ワガママMIRROR HEART",
+      "repertoire": "external",
+      "originalArtist": "大橋彩香",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2035661775207883213",
+        "postId": "2035661775207883213",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "ワガママMIRROR HEART",
+        "observedOriginalArtist": "大橋彩香",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "68c479c8-cec4-5210-aa8d-9595ec1fdb36"
+    },
+    {
+      "title": "ゆりゆららららゆるゆり大事件",
+      "repertoire": "external",
+      "originalArtist": "七森中☆ごらく部",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2035661775207883213",
+        "postId": "2035661775207883213",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "ゆりゆららららゆるゆり大事件",
+        "observedOriginalArtist": "七森中☆ごらく部",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "29892f1f-c5a4-5ff4-a750-b9ca339d1bd2"
+    },
+    {
+      "title": "はじめてのSEASON",
+      "repertoire": "external",
+      "originalArtist": "純情のアフィリア",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2035661775207883213",
+        "postId": "2035661775207883213",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "はじめてのSEASON",
+        "observedOriginalArtist": "純情のアフィリア",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "280f675d-0c1d-5626-a6f0-165e50171a10"
+    },
+    {
+      "title": "Raise",
+      "repertoire": "external",
+      "originalArtist": "小倉唯",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2028121347474477452",
+        "postId": "2028121347474477452",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "Raise",
+        "observedOriginalArtist": "小倉唯",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "27a01282-d95b-5068-ac1c-bf4ab4fcc844"
+    },
+    {
+      "title": "囚われのMirage",
+      "repertoire": "external",
+      "originalArtist": "エラバレシ",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2028121347474477452",
+        "postId": "2028121347474477452",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "囚われのMirage",
+        "observedOriginalArtist": "エラバレシ",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "6067beac-c65e-5ce2-a07c-7e54df4e5dbd"
+    },
+    {
+      "title": "デビきゅー",
+      "repertoire": "external",
+      "originalArtist": "芹澤優",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2028121347474477452",
+        "postId": "2028121347474477452",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "デビきゅー",
+        "observedOriginalArtist": "芹澤優",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "d045121b-138d-5a9e-a830-65ce88457894"
+    },
+    {
+      "title": "でび＆えん☆Reversible-Ring",
+      "repertoire": "external",
+      "originalArtist": "アロマゲドン",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2028121347474477452",
+        "postId": "2028121347474477452",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "でび＆えん☆Reversible-Ring",
+        "observedOriginalArtist": "アロマゲドン",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "54f8d9c5-78de-52ff-a12a-644b5abde249"
+    },
+    {
+      "title": "Realize!",
+      "repertoire": "external",
+      "originalArtist": "i☆Ris",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2028121347474477452",
+        "postId": "2028121347474477452",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "Realize!",
+        "observedOriginalArtist": "i☆Ris",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "e9f0e3db-212d-5955-ae4f-5a9e0eb6a0eb"
+    },
+    {
+      "title": "ロマンティック浮かれモード",
+      "repertoire": "external",
+      "originalArtist": "藤本美貴",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/1996225995691765932",
+        "postId": "1996225995691765932",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "ロマンティック浮かれモード",
+        "observedOriginalArtist": "藤本美貴",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "b040e3c3-34e2-5220-ade2-a2fb33a8aa09"
+    },
+    {
+      "title": "気になる？もっと好きになる",
+      "repertoire": "external",
+      "originalArtist": "エラバレシ",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/1996225995691765932",
+        "postId": "1996225995691765932",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "気になる？もっと好きになる",
+        "observedOriginalArtist": "エラバレシ",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "c5051cb7-84ab-552e-a4e9-fbd3a20d61e3"
+    },
+    {
+      "title": "希望の地図",
+      "repertoire": "external",
+      "originalArtist": "イケてるハーツ",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/1996225995691765932",
+        "postId": "1996225995691765932",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "希望の地図",
+        "observedOriginalArtist": "イケてるハーツ",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "69f17055-aa97-5668-ac3f-2b8a930d6b60"
+    },
+    {
+      "title": "Baby Sweet Berry Love",
+      "repertoire": "external",
+      "originalArtist": "小倉唯",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/1996225995691765932",
+        "postId": "1996225995691765932",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "Baby Sweet Berry Love",
+        "observedOriginalArtist": "小倉唯",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "catalogSongId": "26efc688-7678-5327-a563-bd6f9ddf23ad"
+    },
+    {
+      "title": "WONDERFUL WORLD",
+      "repertoire": "external",
+      "originalArtist": "ルミナスウィッチーズ",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2049468898979054074",
+        "postId": "2049468898979054074",
+        "sourceType": "member_post_text",
+        "quote": "✨️全員コラボ楽曲✨️\n・WONDERFUL WORLD\nルミナスウィッチーズ"
+      },
+      "catalogSongId": "597f0260-9433-5eed-accf-b589ce90869d"
+    },
+    {
+      "title": "Snow halation",
+      "repertoire": "external",
+      "originalArtist": "μ's",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/1999843127545434486",
+        "postId": "1999843127545434486",
+        "sourceType": "member_post_text",
+        "quote": "Snow halation (μ's)"
+      },
+      "catalogSongId": "def72865-9b14-51b2-a62e-b65979466c0a"
+    },
+    {
+      "title": "夢色コントレイル",
+      "repertoire": "external",
+      "evidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2022598168651927910",
+        "postId": "2022598168651927910",
+        "sourceType": "member_post_text",
+        "quote": "夢色コントレイル💚🤍🩷"
+      },
+      "catalogSongId": "b5bc2dbf-844f-5d67-a4c1-536d7289d724",
+      "reviewed": true,
+      "classificationBasis": "Owner-reviewed cover classification."
+    }
+  ],
+  "entryArtistCredits": {
+    "PURE×PURE×PURE": [
+      {
+        "postId": "1995151874652311619",
+        "artists": [
+          {
+            "name": "三谷綾子",
+            "kind": "guest",
+            "evidence": [
+              {
+                "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/1995151874652311619",
+                "quote": "綾子さんとのコラボ曲\n↓↓↓\nPURE×PURE×PURE"
+              },
+              {
+                "sourceUrl": "https://www.eventernote.com/events/448942",
+                "quote": "三谷綾子主催公演 #あやちょこれーと"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "postId": "2022598168651927910",
+        "artists": [
+          {
+            "name": "ルミナスウィッチーズ",
+            "kind": "group",
+            "evidence": [
+              {
+                "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2022598168651927910",
+                "quote": "✨️コラボコーナー✨️\n夢色コントレイル💚🤍🩷\nPURE×PURE×PURE♥️💛💜🧡"
+              },
+              {
+                "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2022598165007061342",
+                "quote": "feat.#ルミナスウィッチーズ"
+              },
+              {
+                "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2022598165007061342",
+                "quote": "ツーマンすっごく楽しかった！コラボ曲も凄く盛り上がりまして、本当にありがとうございます✨️"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "WONDERFUL WORLD": [
+      {
+        "postId": "2049468898979054074",
+        "artists": [
+          {
+            "name": "ルミナスウィッチーズ",
+            "kind": "group",
+            "evidence": [
+              {
+                "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2049468898979054074",
+                "quote": "・WONDERFUL WORLD\nルミナスウィッチーズ"
+              },
+              {
+                "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2049468894923092313",
+                "quote": "feat. ルミナスウィッチーズ"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Secret Story": [
+      {
+        "postId": "2049468898979054074",
+        "artists": [
+          {
+            "name": "ルミナスウィッチーズ",
+            "kind": "group",
+            "evidence": [
+              {
+                "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2049468898979054074",
+                "quote": "✨️全員コラボ楽曲✨️\n・WONDERFUL WORLD\nルミナスウィッチーズ\n・Secret Story\nピュアリーモンスター"
+              },
+              {
+                "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2049468894923092313",
+                "quote": "feat. ルミナスウィッチーズ"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "しゅがぴゅあ": [
+      {
+        "postId": "2102387434654941572",
+        "artists": [
+          {
+            "name": "Mi'Line Hearts",
+            "kind": "group",
+            "evidence": [
+              {
+                "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2102387434654941572",
+                "quote": "✨️コラボ✨️\nしゅがぴゅあ"
+              },
+              {
+                "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2102387431488246003",
+                "quote": "Mi'Line Heartsさんをゲストにお招きいたしまして２マンでした✨️"
+              },
+              {
+                "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2102387431488246003",
+                "quote": "コラボのしゅがぴゅあもすっごく素敵でした💕🩵"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "One Hundred": [
+      {
+        "postId": "2083932805864816925",
+        "artists": [
+          {
+            "name": "Next☆Rico",
+            "kind": "group",
+            "evidence": [
+              {
+                "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2083932805864816925",
+                "quote": "カバー↓↓↓\nOne Hundred"
+              },
+              {
+                "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2083932803264299191",
+                "quote": "Next☆Rico×ピュアリーモンスター2マンライブ"
+              },
+              {
+                "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2083932803264299191",
+                "quote": "コラボでのカバー楽曲、とっても楽しかったです☺️"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "夢色コントレイル": [
+      {
+        "postId": "2022598168651927910",
+        "artists": [
+          {
+            "name": "ルミナスウィッチーズ",
+            "kind": "group",
+            "evidence": [
+              {
+                "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2022598168651927910",
+                "quote": "✨️コラボコーナー✨️\n夢色コントレイル💚🤍🩷\nPURE×PURE×PURE♥️💛💜🧡"
+              },
+              {
+                "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2022598165007061342",
+                "quote": "feat.#ルミナスウィッチーズ"
+              },
+              {
+                "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2022598165007061342",
+                "quote": "ツーマンすっごく楽しかった！コラボ曲も凄く盛り上がりまして、本当にありがとうございます✨️"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "unresolved": [],
+  "distinctions": [
+    {
+      "titles": [
+        "Over the Future",
+        "Over the Future Ver.2"
+      ],
+      "relation": "distinct titles; do not merge as aliases",
+      "baseEvidence": {
+        "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/page/2/?id=%E6%95%99%E3%81%88%E3%81%A6%E3%83%80%E3%83%BC%E3%82%A6%E3%82%A3%E3%83%B3",
+        "quote": "Over the Future"
+      },
+      "coverEvidence": {
+        "sourceUrl": "https://x.com/ReiNa_AnDoh25/status/2040451090689503286",
+        "postId": "2040451090689503286",
+        "sourceType": "member_setlist_image",
+        "mediaIndex": 0,
+        "observedTitle": "Over the Future Ver.2",
+        "observedOriginalArtist": "ザ・チルドレン",
+        "observedArrangement": "Solo",
+        "transcriptionFile": "data/performances/image-transcriptions.json"
+      },
+      "coverRepertoire": "external",
+      "originalArtist": "ザ・チルドレン",
+      "catalogSongIds": [
+        "69beecff-5d10-5c33-a10b-46bfd6ff88a0",
+        "d4ceb284-fb36-5b28-ad35-f1ce6910e387"
+      ]
+    }
+  ]
+}

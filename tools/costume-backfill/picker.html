@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choose costumes</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font:
+          16px/1.45 system-ui,
+          sans-serif;
+        color: #202020;
+        background: #fff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      header,
+      main {
+        max-width: 1400px;
+        margin: auto;
+        padding: 12px 16px;
+      }
+      header {
+        border-bottom: 1px solid #ccc;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+      }
+      h1 {
+        font-size: 1.25rem;
+        margin: 0;
+      }
+      h2 {
+        font-size: 1.1rem;
+        margin: 0;
+      }
+      p {
+        margin: 0;
+      }
+      button,
+      select {
+        font: inherit;
+        min-height: 44px;
+        border: 1px solid #767676;
+        border-radius: 4px;
+        background: #fff;
+        color: #202020;
+        padding: 8px 12px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:hover {
+        background: #eee;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 3px solid #005ea8;
+        outline-offset: 3px;
+      }
+      .muted {
+        font-size: 0.875rem;
+        color: #595959;
+      }
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .nav select {
+        min-width: 0;
+        max-width: 65%;
+        flex: 1;
+      }
+      #notice {
+        margin-bottom: 12px;
+        color: #a21b16;
+      }
+      #notice:empty {
+        display: none;
+      }
+      .layout {
+        display: grid;
+        gap: 20px;
+      }
+      .photos {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .photo {
+        min-width: 0;
+      }
+      .photo button {
+        padding: 0;
+        width: 100%;
+        background: #eee;
+        display: block;
+      }
+      .photo img {
+        display: block;
+        width: 100%;
+        height: 310px;
+        object-fit: contain;
+      }
+      .photo a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: #005ea8;
+        font-size: 0.875rem;
+      }
+      .choices {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin: 10px 0;
+      }
+      .choice {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 6px;
+        text-align: left;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .choice img {
+        width: 100%;
+        height: 120px;
+        object-fit: contain;
+        background: #eee;
+      }
+      .choice[aria-pressed='true'] {
+        border: 3px solid #005ea8;
+        padding: 4px;
+        background: #eef6ff;
+      }
+      .choice[aria-pressed='true']::after {
+        content: 'Selected';
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        background: #005ea8;
+        color: #fff;
+        padding: 2px 6px;
+        font-size: 0.75rem;
+      }
+      .choice small {
+        color: #595959;
+      }
+      .savebar {
+        position: sticky;
+        bottom: 0;
+        background: #fff;
+        border-top: 1px solid #ccc;
+        padding: 12px 0;
+        display: grid;
+        gap: 8px;
+      }
+      .primary {
+        background: #005ea8;
+        border-color: #005ea8;
+        color: #fff;
+        font-weight: 600;
+      }
+      .primary:hover {
+        background: #004779;
+      }
+      dialog {
+        width: min(96vw, 1400px);
+        max-height: 96svh;
+        border: 1px solid #767676;
+        padding: 12px;
+      }
+      dialog::backdrop {
+        background: #000c;
+      }
+      dialog img {
+        display: block;
+        width: 100%;
+        max-height: calc(90svh - 60px);
+        object-fit: contain;
+      }
+      dialog button {
+        display: block;
+        margin-left: auto;
+        margin-bottom: 8px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (min-width: 900px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr) 380px;
+        }
+        .editor {
+          position: sticky;
+          top: 12px;
+          align-self: start;
+          display: flex;
+          flex-direction: column;
+          max-height: calc(100svh - 170px);
+        }
+        .photo img {
+          height: min(65svh, 650px);
+        }
+        .choices {
+          min-height: 0;
+          max-height: calc(100svh - 330px);
+          flex: 1 1 auto;
+          overflow: auto;
+          padding: 3px;
+        }
+        .savebar {
+          position: sticky;
+          bottom: 0;
+          flex: 0 0 auto;
+        }
+      }
+      @media (max-width: 500px) {
+        .photos {
+          grid-template-columns: 1fr;
+        }
+        .photo img {
+          height: 34svh;
+        }
+        .choices {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .choice {
+          font-size: 0.8rem;
+        }
+        .choice img {
+          height: 88px;
+        }
+        header,
+        main {
+          padding: 10px 12px;
+        }
+        .nav select {
+          max-width: 50%;
+        }
+      }
+      .photos {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .thumbnails {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding: 3px;
+      }
+      .thumbnails button {
+        flex: 0 0 64px;
+        padding: 3px;
+      }
+      .thumbnails img {
+        display: block;
+        width: 56px;
+        height: 48px;
+        object-fit: contain;
+      }
+      .thumbnails button[aria-pressed='true'] {
+        border: 2px solid #005ea8;
+        padding: 2px;
+      }
+      @media (max-width: 899px) {
+        body {
+          padding-bottom: 110px;
+        }
+        .savebar {
+          position: fixed;
+          inset: auto 0 0;
+          z-index: 10;
+          padding: 10px 12px max(10px, env(safe-area-inset-bottom));
+          grid-template-columns: minmax(0, 1fr) auto;
+          align-items: center;
+        }
+        #status {
+          font-size: 0.875rem;
+        }
+      }
+      #costume-name {
+        font: inherit;
+        width: 100%;
+        min-height: 44px;
+        border: 1px solid #767676;
+        border-radius: 4px;
+        padding: 9px 12px;
+        margin: 6px 0 10px;
+      }
+      .editor > details {
+        overflow: auto;
+        min-height: 0;
+      }
+      summary {
+        min-height: 44px;
+        padding: 10px 0;
+        cursor: pointer;
+      }
+      .savebar {
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 10;
+        padding: 10px 16px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+      }
+      body {
+        padding-bottom: 110px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Choose costumes</h1>
+      <button id="apply" class="primary" disabled>Apply saved</button>
+      <p id="progress" class="muted">Loading…</p>
+    </header>
+    <main>
+      <div id="notice" role="alert"></div>
+      <div class="nav">
+        <button id="previous">Previous</button
+        ><select id="cases" aria-label="Event or session"></select
+        ><button id="next">Next</button>
+      </div>
+      <div id="empty" hidden>
+        <p>No costume decisions remaining.</p>
+        <button id="reload">Reload</button>
+      </div>
+      <div id="workspace" class="layout" hidden>
+        <section>
+          <p id="date" class="muted"></p>
+          <h2 id="title"></h2>
+          <p id="scope" class="muted"></p>
+          <div id="photos" class="photos"></div>
+          <label id="upload-label" hidden
+            >Add photo <input id="upload" type="file" accept="image/jpeg,image/png,image/webp"
+          /></label>
+          <div id="thumbnails" class="thumbnails" aria-label="Event photos"></div>
+        </section>
+        <section class="editor" aria-label="Choose an existing costume">
+          <label for="costume-name">Costume name</label>
+          <input
+            id="costume-name"
+            type="text"
+            list="costume-names"
+            autocomplete="off"
+            maxlength="200"
+          />
+          <datalist id="costume-names"></datalist>
+          <details>
+            <summary>Photo references</summary>
+            <div id="choices" class="choices"></div>
+          </details>
+          <div class="savebar">
+            <p id="status" aria-live="polite"></p>
+            <button id="save" class="primary" disabled>Save & next</button>
+          </div>
+        </section>
+      </div>
+      <dialog id="zoom">
+        <button id="close">Close</button><img id="zoom-image" alt="Enlarged event reference" />
+      </dialog>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+      const state = {
+        cases: [],
+        costumes: [],
+        index: 0,
+        selected: null,
+        baseline: null,
+        busy: false,
+        photoIndex: 0,
+        readyToApply: 0,
+        applying: false
+      };
+      function safeUrl(value) {
+        if (typeof value !== 'string' || !value.trim()) return null;
+        try {
+          const url = new URL(value, location.origin);
+          return ['http:', 'https:'].includes(url.protocol) ? url.href : null;
+        } catch {
+          return null;
+        }
+      }
+      async function request(payload, url = '/api/picker') {
+        const response = await fetch(
+          url,
+          payload
+            ? {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              }
+            : {}
+        );
+        let data;
+        try {
+          data = await response.json();
+        } catch {
+          data = null;
+        }
+        if (!response.ok) throw Error(data?.error || `Request failed (${response.status}).`);
+        return data;
+      }
+      function current() {
+        return state.cases[state.index];
+      }
+      function selectionId(selection) {
+        return typeof selection === 'string' ? selection : (selection?.costumeId ?? null);
+      }
+      function dirty() {
+        return state.selected !== state.baseline;
+      }
+      function discard() {
+        return !dirty() || confirm('Discard this unsaved choice?');
+      }
+      function controls() {
+        el('apply').disabled =
+          state.busy ||
+          !(state.readyToApply > 0 || state.cases.some((c) => selectionId(c.selection)));
+        el('apply').textContent = state.applying ? 'Applying…' : 'Apply saved';
+        el('upload').disabled = state.busy;
+        el('reload').disabled = state.busy;
+        for (const button of document.querySelectorAll('#photos button, #thumbnails button'))
+          button.disabled = state.busy;
+        el('previous').disabled = state.busy || state.index === 0;
+        el('next').disabled = state.busy || state.index >= state.cases.length - 1;
+        el('cases').disabled = state.busy;
+        el('costume-name').disabled = state.busy;
+        el('save').disabled = state.busy || !state.selected?.trim();
+        el('save').textContent = state.busy ? 'Saving…' : 'Save & next';
+        for (const button of el('choices').children) button.disabled = state.busy;
+      }
+      function savedName(selection) {
+        return (
+          selection?.costumeName ||
+          state.costumes.find((c) => c.id === selectionId(selection))?.name ||
+          ''
+        );
+      }
+      function updateStatus() {
+        const name = state.selected || '';
+        el('status').textContent = dirty()
+          ? `Not saved: ${name}`
+          : name
+            ? `${savedName(current()?.selection) === name ? 'Saved' : 'Suggested'}: ${name}`
+            : 'Enter a costume name';
+        controls();
+      }
+      function choose(id) {
+        if (state.busy) return;
+        state.selected = state.costumes.find((c) => c.id === id)?.name || '';
+        el('costume-name').value = state.selected;
+        updateStatus();
+        el('costume-name').focus();
+      }
+      function renderPhoto() {
+        const item = current();
+        el('photos').replaceChildren();
+        const photo = item.photos?.[state.photoIndex];
+        if (photo) {
+          const url = safeUrl(photo.url);
+          if (!url) return;
+          const wrapper = document.createElement('div');
+          wrapper.className = 'photo';
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.setAttribute('aria-label', 'Enlarge event photo');
+          const image = document.createElement('img');
+          image.src = url;
+          image.alt = item.title;
+          image.decoding = 'async';
+          image.onerror = () => {
+            image.alt = 'Photo unavailable';
+          };
+          button.append(image);
+          button.onclick = () => {
+            el('zoom-image').src = url;
+            el('zoom').showModal();
+          };
+          wrapper.append(button);
+          const source = safeUrl(photo.sourceUrl);
+          if (source) {
+            const link = document.createElement('a');
+            link.href = source;
+            link.textContent = 'Source';
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            wrapper.append(link);
+          }
+          el('photos').append(wrapper);
+        }
+        if (!el('photos').children.length) {
+          el('photos').textContent = 'No reference photo available.';
+        }
+      }
+      function render() {
+        const item = current();
+        el('workspace').hidden = !item;
+        el('upload-label').hidden = !item || Boolean(item.photos?.length);
+        el('empty').hidden = !!item;
+        const saved = state.cases.filter((c) => selectionId(c.selection)).length;
+        el('progress').textContent = `${saved} saved / ${state.cases.length} decisions`;
+        el('cases').replaceChildren();
+        state.cases.forEach((c, index) => {
+          const option = new Option(
+            `${selectionId(c.selection) ? '✓ ' : ''}${c.date} · ${c.title}`,
+            String(index)
+          );
+          el('cases').append(option);
+        });
+        el('cases').value = String(state.index);
+        if (!item) {
+          controls();
+          return;
+        }
+        const soleSuggestion =
+          item.suggestedCostumeIds?.length === 1 ? item.suggestedCostumeIds[0] : null;
+        state.selected =
+          savedName(item.selection) ||
+          state.costumes.find((costume) => costume.id === soleSuggestion)?.name ||
+          '';
+        el('costume-name').value = state.selected;
+        el('costume-names').replaceChildren(
+          ...state.costumes.map((costume) => new Option(costume.name, costume.name))
+        );
+        state.baseline = state.selected;
+        el('date').textContent = `${item.date} · ${state.index + 1} / ${state.cases.length}`;
+        el('title').textContent = item.title;
+        el('scope').textContent = item.scopeLabel || '';
+        state.photoIndex = 0;
+        renderPhoto();
+        el('thumbnails').replaceChildren();
+        (item.photos ?? []).forEach((photo, index) => {
+          const url = safeUrl(photo.url);
+          if (!url) return;
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.setAttribute('aria-label', `Show event photo ${index + 1}`);
+          button.setAttribute('aria-pressed', String(index === 0));
+          const image = document.createElement('img');
+          image.src = url;
+          image.alt = `Photo ${index + 1}`;
+          image.loading = 'lazy';
+          button.append(image);
+          button.onclick = () => {
+            state.photoIndex = index;
+            renderPhoto();
+            [...el('thumbnails').children].forEach((node, position) =>
+              node.setAttribute('aria-pressed', String(index === position))
+            );
+          };
+          el('thumbnails').append(button);
+        });
+        el('choices').replaceChildren();
+        const suggested = item.suggestedCostumeIds ?? [];
+        const options = [...state.costumes].sort(
+          (a, b) => Number(suggested.includes(b.id)) - Number(suggested.includes(a.id))
+        );
+        for (const costume of options) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'choice';
+          button.dataset.id = costume.id;
+          button.setAttribute('aria-pressed', String(costume.name === state.selected));
+          const url = safeUrl(costume.imageUrl);
+          if (url) {
+            const image = document.createElement('img');
+            image.src = url;
+            image.alt = costume.name;
+            image.loading = 'lazy';
+            image.decoding = 'async';
+            image.onerror = () => {
+              image.alt = 'Reference unavailable';
+            };
+            button.append(image);
+          }
+          const name = document.createElement('span');
+          name.textContent = costume.name;
+          button.append(name);
+          if (suggested.includes(costume.id)) {
+            const hint = document.createElement('small');
+            hint.textContent = 'Suggested';
+            button.append(hint);
+          }
+          button.onclick = () => choose(costume.id);
+          el('choices').append(button);
+        }
+        updateStatus();
+        el('costume-name').focus({ preventScroll: true });
+      }
+      function navigate(index) {
+        if (state.busy || index < 0 || index >= state.cases.length || !discard()) {
+          el('cases').value = String(state.index);
+          return;
+        }
+        state.index = index;
+        el('notice').textContent = '';
+        render();
+      }
+      async function save() {
+        if (state.busy || !state.selected || !current()) return;
+        const item = current();
+        const name = state.selected.trim();
+        state.busy = true;
+        controls();
+        el('notice').textContent = '';
+        try {
+          const result = await request({ caseId: item.id, costumeName: name });
+          if (!result?.selection?.costumeId)
+            throw Error('Save response did not include a costume selection.');
+          if (result.costume) {
+            const index = state.costumes.findIndex((costume) => costume.id === result.costume.id);
+            if (index >= 0) state.costumes[index] = result.costume;
+            else state.costumes.push(result.costume);
+          }
+          item.selection = {
+            ...result.selection,
+            costumeName: result.selection.costumeName || result.costume?.name || name
+          };
+          state.selected = item.selection.costumeName;
+          state.baseline = state.selected;
+          state.busy = false;
+          const next = state.cases.findIndex(
+            (c, index) => index > state.index && !selectionId(c.selection)
+          );
+          if (next >= 0) state.index = next;
+          else {
+            const remaining = state.cases.findIndex((c) => !selectionId(c.selection));
+            if (remaining >= 0) state.index = remaining;
+          }
+          render();
+          el('status').textContent = state.cases.every((c) => selectionId(c.selection))
+            ? 'All decisions saved.'
+            : el('status').textContent;
+        } catch (error) {
+          el('notice').textContent = `${error.message} Your choice is still selected.`;
+        } finally {
+          state.busy = false;
+          controls();
+        }
+      }
+      async function load(preserve = false) {
+        if (!preserve && !discard()) return;
+        const draft = preserve
+          ? { id: current()?.id, selected: state.selected, baseline: state.baseline }
+          : null;
+        el('notice').textContent = '';
+        try {
+          const data = await request();
+          if (!Array.isArray(data?.cases) || !Array.isArray(data?.costumes))
+            throw Error('Invalid picker response.');
+          state.readyToApply = Number(data.readyToApply) || 0;
+          state.cases = data.cases;
+          state.costumes = data.costumes;
+          state.index = Math.max(
+            0,
+            state.cases.findIndex((c) => !selectionId(c.selection))
+          );
+          if (draft?.id) {
+            const index = state.cases.findIndex((c) => c.id === draft.id);
+            if (index >= 0) state.index = index;
+          }
+          render();
+          if (draft?.id === current()?.id) {
+            state.baseline = draft.baseline;
+            state.selected = draft.selected;
+            el('costume-name').value = state.selected || '';
+            for (const button of el('choices').children)
+              button.setAttribute(
+                'aria-pressed',
+                String(
+                  state.costumes.find((costume) => costume.id === button.dataset.id)?.name ===
+                    state.selected
+                )
+              );
+            updateStatus();
+          }
+        } catch (error) {
+          el('notice').textContent = error.message;
+          el('progress').textContent = 'Could not load decisions';
+          el('empty').hidden = false;
+          el('empty').firstElementChild.textContent = 'Check local server, then reload.';
+        }
+      }
+      el('apply').onclick = async () => {
+        if (state.busy) return;
+        state.busy = true;
+        state.applying = true;
+        controls();
+        el('notice').textContent = '';
+        try {
+          const result = await request({}, '/api/picker/apply');
+          await load(true);
+          el('notice').textContent =
+            `Applied ${result?.applied ?? 0}. Remaining ${result?.remaining ?? 0}.`;
+        } catch (error) {
+          el('notice').textContent = error.message;
+        } finally {
+          state.busy = false;
+          state.applying = false;
+          controls();
+        }
+      };
+      el('upload').onchange = async () => {
+        const file = el('upload').files[0];
+        if (!file || state.busy || !current()) return;
+        if (
+          !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) ||
+          file.size > 15 * 1024 * 1024
+        ) {
+          el('notice').textContent = 'Choose a JPEG, PNG or WebP image smaller than 15 MB.';
+          el('upload').value = '';
+          return;
+        }
+        state.busy = true;
+        controls();
+        el('notice').textContent = 'Adding photo…';
+        try {
+          const data = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(String(reader.result).split(',')[1]);
+            reader.onerror = () => reject(Error('Could not read photo.'));
+            reader.readAsDataURL(file);
+          });
+          await request(
+            { caseId: current().id, mimeType: file.type, filename: file.name, data },
+            '/api/picker/photo'
+          );
+          await load(true);
+          el('notice').textContent = 'Photo added.';
+        } catch (error) {
+          el('notice').textContent = error.message;
+        } finally {
+          state.busy = false;
+          el('upload').value = '';
+          controls();
+        }
+      };
+      let composing = false;
+      el('costume-name').oncompositionstart = () => {
+        composing = true;
+      };
+      el('costume-name').oncompositionend = () => {
+        composing = false;
+      };
+      el('costume-name').oninput = () => {
+        state.selected = el('costume-name').value;
+        updateStatus();
+      };
+      el('costume-name').onkeydown = (event) => {
+        if (event.key === 'Enter' && !event.isComposing && !composing && event.keyCode !== 229) {
+          event.preventDefault();
+          save();
+        }
+      };
+      el('previous').onclick = () => navigate(state.index - 1);
+      el('next').onclick = () => navigate(state.index + 1);
+      el('cases').onchange = () => navigate(Number(el('cases').value));
+      el('save').onclick = save;
+      el('reload').onclick = () => load();
+      el('close').onclick = () => el('zoom').close();
+      el('zoom').onclose = () => el('zoom-image').removeAttribute('src');
+      window.addEventListener('beforeunload', (event) => {
+        if (dirty()) {
+          event.preventDefault();
+          event.returnValue = '';
+        }
+      });
+      document.addEventListener('keydown', (event) => {
+        if (
+          event.altKey ||
+          event.ctrlKey ||
+          event.metaKey ||
+          el('zoom').open ||
+          event.target.closest('input,select,textarea,button,a')
+        )
+          return;
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          navigate(state.index - 1);
+        }
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          navigate(state.index + 1);
+        }
+      });
+      load();
+    </script>
+  </body>
+</html>

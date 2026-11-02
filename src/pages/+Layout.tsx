@@ -24,6 +24,9 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { path: '/', label: 'ホーム', exact: true },
   { path: '/collections', label: 'コレクション' },
+  { path: '/performances', label: 'ライブ' },
+  { path: '/songs', label: '楽曲' },
+  { path: '/stats', label: '統計' },
   { path: '/admin', label: '管理', admin: true }
 ];
 
@@ -112,8 +115,7 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
         top="0"
         borderColor="board.border"
         borderBottomWidth="1px"
-        bgColor="board.panel"
-        backdropFilter="blur(10px)"
+        bgColor="board.panelSolid"
       >
         <Container px="4">
           <HStack gap="3" justifyContent="space-between" alignItems="center" h="14">

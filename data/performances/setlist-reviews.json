@@ -1,0 +1,1306 @@
+{
+  "version": 1,
+  "criteria": "Completeness describes the member-posted ordered setlist for an individual slot. Song length, singer uncertainty and unresolved event identity are separate. Source text was inspected through its final listed entry; no excerpt or partial-set marker was present. Image reviews inspected the complete supplied image and its final entry. Numbering/order conflicts and uncertain singer details remain separate annotations.",
+  "posts": {
+    "2114718333300043825": {
+      "reviewed": true,
+      "sourceTextHash": "2e7012b7c07fd5052c369d65cf329c8eb0a8505a0f32af682fb532d04b1aba65",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "7a7df26709ef4f5316253b47caa3f5ef4163470c9ee41b41ddce6db4e6d86de0"
+        }
+      ]
+    },
+    "2113869484901728602": {
+      "reviewed": true,
+      "sourceTextHash": "ce7ff1b9399cb30eefd27414c6306ba403b22f174fd3b9b49151955813566d36",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "560a261032df2d39b8f5c97ef46e7963d8d69e3b46a4425f891ece32266570a4"
+        }
+      ]
+    },
+    "2111820873581937069": {
+      "reviewed": true,
+      "sourceTextHash": "3a34f5f2a33e5981c913ae0bf3893c438e35cca388ee529a6c30af59eec26d21",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "5ad9edd630918d285d70b8b41648e02b4b2ea9655544d49dc9961150659559bb"
+        }
+      ]
+    },
+    "2109616624399753421": {
+      "reviewed": true,
+      "sourceTextHash": "7abb706ac990b836de91e53524391abca83b8fafef4f469aab9fa47f49f2edb9",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "309f3a1d582ec72aea8f519933012741d74b0570e997a906dea5afe07198f32d"
+        }
+      ]
+    },
+    "2107115070123868525": {
+      "reviewed": true,
+      "sourceTextHash": "03bd9212bd426368a1ecb531573b7a6409fa2415e43a200d362fb39f9039c38b",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "fb0e70877ce7c075ddcb20fc16983d1016b58a3f3af0c58adeecf12d9227aaa6"
+        }
+      ]
+    },
+    "2104090791828390236": {
+      "reviewed": true,
+      "sourceTextHash": "0d039b7d6ad4d2aac565bde9590ef5c528cd4532eacfc7cb7a87d931d82eedff",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "daa95522fef2a1f51720a9031825c1223ed81a5a06f5507370f2e698c1c38c8c"
+        }
+      ]
+    },
+    "2102665339431801241": {
+      "reviewed": true,
+      "sourceTextHash": "ff162d8b1aa8824207b685ed6c2625e8c11045569297eb4a6509ccad4199b374",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "5219a3efdf034a938f13c5fe506628375b0acc2e0000d17e65edeb542f6f0cca"
+        }
+      ]
+    },
+    "2102387434654941572": {
+      "reviewed": true,
+      "sourceTextHash": "3f9c62ad7fb83bdba0b688c41aba3cc1aa050ddae1d46339b697052577030cd5",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "c15c0c2454e706dfec4758997c589170be8c069ac5b82ece3c4aeb45a90dcbd8"
+        }
+      ]
+    },
+    "2099050117257142298": {
+      "reviewed": true,
+      "sourceTextHash": "fe3abddf5232fb9f95fd347e87782df156052ad6cbb8c6ff0fa2b256b830c5cd",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "a854a15cebc92546adfe58c6cea8e3e93e7f667ea67e5063d40b28922bdda8f7"
+        }
+      ]
+    },
+    "2096203143445143844": {
+      "reviewed": true,
+      "sourceTextHash": "9ac139936ab68454a16484f7888c7c000cea87751121a60979157ede59a05292",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "f0915e97b38e1310c7a3b0fe34c7faa798a0787af744d37d84c106728fe79148"
+        }
+      ]
+    },
+    "2094016262603194423": {
+      "reviewed": true,
+      "sourceTextHash": "23fee10117bb5752beddfa57a2fc02be4d4c50c9391f643f95c37beeece1512d",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "🥝",
+          "completeness": "complete",
+          "entryHash": "431dad688e62acf22e2c52094909311c2041dd43f4d6dbfa7ac941cec82e9b67"
+        },
+        {
+          "slotIndex": 1,
+          "label": "🍍",
+          "completeness": "complete",
+          "entryHash": "1096d852053ab784b44c47ad1c42520de1f24b9dca47384b09728bbf94c4ba15"
+        }
+      ]
+    },
+    "2091477018995196269": {
+      "reviewed": true,
+      "sourceTextHash": "291bc340fdda6092e09e9884a572e2ff223d91f9831b65df14c25676e5aa7397",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "542a56b8d7f6a9111beb3da5891dc9f6f43a8f8ea834aa7994f0fcad80efb457"
+        }
+      ]
+    },
+    "2091338273495089659": {
+      "reviewed": true,
+      "sourceTextHash": "96876e694b40b23a8d68d189a01364df1d110a31568b307dc88d2c19413ded49",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "1部",
+          "completeness": "complete",
+          "entryHash": "f2446db1fd7cd9962e9a3bb306b5c8733989dbe98fd98fdfe4c4e0f9f073db91"
+        },
+        {
+          "slotIndex": 1,
+          "label": "2部",
+          "completeness": "complete",
+          "entryHash": "bfb427c33a5694d2c1e39acc08fb1fa4aa605b1e4f8977bc67df301d4bad8b0c"
+        }
+      ]
+    },
+    "2090828026204569985": {
+      "reviewed": true,
+      "sourceTextHash": "728e50cd0a34c467dc9e5e21d09ee50a8381dbe95c63117630cf70253b95b80f",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "89b0cbe3478addf5d2cd469092c71d8ecb65390cb22e0b38487ef07a478340cd"
+        }
+      ]
+    },
+    "2088907787988619351": {
+      "reviewed": true,
+      "sourceTextHash": "50fdd9242f8aed7882b543a814d22d357fe51150436fd83edbf2fa42476f4dd2",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "a72172d7ff4557d72b6b76c7bcc819a663cd9836a66d5ef750f2570dfbb12eb7"
+        }
+      ]
+    },
+    "2088507191808663721": {
+      "reviewed": true,
+      "sourceTextHash": "eea29d06435afec6c8216db0108a0cc332e06ee6c01482be324421f9be66fbb2",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "f1ee64206fe92835c8b476d0b1ac39e0ccd4524dc753cbc255dcbf6d7a4fecf5"
+        }
+      ]
+    },
+    "2087807687677608260": {
+      "reviewed": true,
+      "sourceTextHash": "97d6047ed802b646273f83f83cc8f475f80e53673e861743f87e397b2ef795e6",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "3e5b51b1d4a7dafae950ae3527fad207959e186b23280cc3aa45eb7893f3173f"
+        }
+      ]
+    },
+    "2086380287706206544": {
+      "reviewed": true,
+      "sourceTextHash": "f8b78599b81ee5210d32a21b8c518370b1f637dd46a39fe651ede87bb1e1e6f6",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "a464daabcbad32dcba1662384ceffc3ba53c0f77dbe4b34e11e1056d15b35946"
+        }
+      ]
+    },
+    "2083932805864816925": {
+      "reviewed": true,
+      "sourceTextHash": "b0c7c6ef87ba0fc49a0c4c111435f01c83e82996920548845dce7d5808600c0c",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "232f289f691f9ae0b1c904fed5488be7cc3e4d8efe37449a13a8502a96c1c023"
+        }
+      ]
+    },
+    "2081011817258864875": {
+      "reviewed": true,
+      "sourceTextHash": "d8e3041adc73c4fcc96ff81c8d97ec79ffff849d43ebe2fc8fe72d718bf50e63",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "d63f9b83c3e63b5e0288cce646153f1bab3aee5ba2c7128eb2015b8acf6d78c0"
+        }
+      ]
+    },
+    "2078796924686377190": {
+      "reviewed": true,
+      "sourceTextHash": "85a4abe249cd2b656c2fb1497e10703956de5dec647fab3340c2e7dde6327c1e",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "be912b3c9a38ad0a9159043d58b08b5074b10fd895d50b70deef05c33c65daa5"
+        }
+      ]
+    },
+    "2075856469212447135": {
+      "reviewed": true,
+      "sourceTextHash": "d2ac2d9ff5fcafd1b80fac63b03bfddb0b31d2572eeeeff43a9f49210fea6493",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "34c46f946a13f43372b7694a450699d62dad55ad2377567932fea5e13a803dcf"
+        }
+      ]
+    },
+    "2073682239062466848": {
+      "reviewed": true,
+      "sourceTextHash": "6f6ca84390266ccb7541a77351646f3887d2055d652c63c0616940b6b9a56b83",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "f0372a2b1114098654cebba1544370f8c498dd3459cbf0c879ff1eccc5e1a595"
+        }
+      ]
+    },
+    "2068692991880172015": {
+      "reviewed": true,
+      "sourceTextHash": "394e12cffab7dc8a74f00efff786ff21674b18504e94df050ff6111eed36a23e",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "61da23b52416cbc3cd6c5b3a889bf2d26a0ed0d9a524a920cff79049c26f5e32"
+        }
+      ]
+    },
+    "2068256528621269406": {
+      "reviewed": true,
+      "sourceTextHash": "12b7908a5799abca542be7c54fd40ea9d83e1205f54415f5ab655c257f8f6036",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "0df88ec439fd5f7027e331eba555f24a6fc51b74973f7708a8078f2793eedc99"
+        }
+      ]
+    },
+    "2066034240492597522": {
+      "reviewed": true,
+      "sourceTextHash": "9f2693bbaba1d0c0b433fe6f2dc8a7b28d7da329d83c71c54977c7df8a4d9773",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "39678d68969aad3968d3fbfa63ed16f0c98b1b7a430b6fe0224c608cb0f7dabd"
+        }
+      ]
+    },
+    "2063497898881646794": {
+      "reviewed": true,
+      "sourceTextHash": "98ea279fea9ae724278113dea007e408c0b24767327491ad724789700e472ec6",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "23e51ddbdb963776a5319f013584e564ba3f8589e572c0448249c62e56a1f5f8"
+        }
+      ]
+    },
+    "2060714007963845047": {
+      "reviewed": true,
+      "sourceTextHash": "e0904f1fd49dcc42c84a1d404f3a9831dfe77d853822c4bcebb935dbd357eb1c",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "1dfb4d3e56090ac7e17ed2ab2698dace5ce1391640a3bdabc44804979308247a"
+        }
+      ]
+    },
+    "2058522027183718690": {
+      "reviewed": true,
+      "sourceTextHash": "bcaaa3b0255a10cd4851cb354a4b677b79bfddba5f97390e84cbf629f57370a4",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "29bf9e5c4e211fd223c457821f53039d87ff0eb05f13187327c56fbf26726046"
+        }
+      ]
+    },
+    "2056738457033334947": {
+      "reviewed": true,
+      "sourceTextHash": "c794e0d49dd2f4d2fcef25548e522dccbe8bb94b07d2e964e3a63267a1923340",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "a646b5aa3af7bda0f5e7fcbb370e957d3e94b872a33f9c4123374bf6a86f0b84"
+        }
+      ]
+    },
+    "2053479877551296829": {
+      "reviewed": true,
+      "sourceTextHash": "e83d8b230a8f5b3599ba60c897a19f3e342ca039fa79ec544f98172ff3b47bd4",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "85cf563768ea5e2211390b7e7e491c357d62286f51d0e1f22d43ab5a8383a8ce"
+        }
+      ]
+    },
+    "2051952607296733274": {
+      "reviewed": true,
+      "sourceTextHash": "c6ac49387912d352a2fbabf3d2e63fa51490e8b78a4723bb2ac57daa637c57c0",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "afb310a5e368614d3895f0ddfb3089f415b0f8cc11281a58aa6de0b36b582762"
+        }
+      ]
+    },
+    "2051625826073153617": {
+      "reviewed": true,
+      "sourceTextHash": "c34105149c07a8f78e11ab3324745e99475072607f4903e59332270d9fb91d84",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "703c480aa1d2cec0191d1e9ffaef3ae18a41d8ba8ca5a45d3597c095a6d042f8"
+        }
+      ]
+    },
+    "2050919081566720377": {
+      "reviewed": true,
+      "sourceTextHash": "5bd6f8e73174c4d8dca8ab9cdd4d71c0325ad424a067b0c97adeab4b4d61d340",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "6f93d006566553522906ff92b18664c7b9cc32ebcf5850b911a4981c8a3dfa22"
+        }
+      ]
+    },
+    "2049468898979054074": {
+      "reviewed": true,
+      "sourceTextHash": "4cf65862b8a4d851fec1bdc533a3fa6d46d456298987c2987b58247296122bfe",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "05c800e4f6285e6aa842abdf2620499da93e65261d8ffedfdb00b3b3e74a9566"
+        }
+      ]
+    },
+    "2045882060712419336": {
+      "reviewed": true,
+      "sourceTextHash": "406c0fad85607d52b6d7e3c88bea7c681e5f4ee4363cf2cdfaaad60bf2e49c54",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "1部",
+          "completeness": "complete",
+          "entryHash": "1eadd2522bd7f96cb012f8eba006b0439b608a612410c976aecaad0e13b0717d"
+        },
+        {
+          "slotIndex": 1,
+          "label": "2部",
+          "completeness": "complete",
+          "entryHash": "316dc78605fcfd6fc37d4f7ec72206f5cad6bacfc76aa1c06c6e5716016175aa"
+        }
+      ]
+    },
+    "2045449828709388331": {
+      "reviewed": true,
+      "sourceTextHash": "ff3c2565ab3c8ace39e8831bf55de5cd3bbb72b511a5f2747428945de0125229",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "1部",
+          "completeness": "complete",
+          "entryHash": "0b418b94822fd1bba95132cd8fb24a120208e1d752e91f3f9aef541b8e9e4823"
+        },
+        {
+          "slotIndex": 1,
+          "label": "2部",
+          "completeness": "complete",
+          "entryHash": "d89509df6c3a1327cb8bd8e51e7597aadfa0fa1378003ebe668a59c837555557"
+        }
+      ]
+    },
+    "2045125049259270376": {
+      "reviewed": true,
+      "sourceTextHash": "2c2681fb3a26958f6b4cf7a3918c9253d5a2727b29419fceb1b80422e834245e",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "5257572ca5003b445eb02895a18b25b06f2d4e99d85c28aa78bab5fc6daf1efb"
+        }
+      ]
+    },
+    "2044779771331268909": {
+      "reviewed": true,
+      "sourceTextHash": "7f883885cb092bef4b2815258cc5248324735ea48492aaa8c692f57e20572f98",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "bd25ee27439f9afec07e6b260509aaa2ece429e65a39c440446e0140e204e98f"
+        }
+      ]
+    },
+    "2044400568588996921": {
+      "reviewed": true,
+      "sourceTextHash": "53b356d6b162eb2706bac2093d2c7f1d72c17a9c0f31040a241678cc10452189",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "64c8e24b079ffd01f6843728f500f861c82882b969db2e015e889efea50ce6ef"
+        }
+      ]
+    },
+    "2044067434047647829": {
+      "reviewed": true,
+      "sourceTextHash": "780849d5adf5a482069266cb2644061fc004d641ca91a3f39414292a007a0d3f",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "0193932695a8125f0065ca1f45419aadd0130eb96e70496d01aebc475f6b8efc"
+        }
+      ]
+    },
+    "2043675138106032237": {
+      "reviewed": true,
+      "sourceTextHash": "d5a7f7b10c9c962d89b44759930d29fe69f5fbd5639566eb1268e520dfb111e5",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "be1dc769a525b59cf1f3fcd042d7770a140d67e5dd7f38a83313e5e4b633b6ca"
+        }
+      ]
+    },
+    "2043305013028810787": {
+      "reviewed": true,
+      "sourceTextHash": "e81656d7973aae198e1c17f8c50db746abaf5ac2cd3e3d3fe1c97a506e9510ba",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "1部",
+          "completeness": "complete",
+          "entryHash": "7288cdcfb5c619f298e387c7f2f9dce12067c92965d443b63cd55f0056a9c675"
+        },
+        {
+          "slotIndex": 1,
+          "label": "2部",
+          "completeness": "complete",
+          "entryHash": "ce57273395c4e192e1c5186e385a2928d6de0f8b1581019f49a40902229d8b66"
+        }
+      ]
+    },
+    "2042919080219545739": {
+      "reviewed": true,
+      "sourceTextHash": "c161bb965fc3da5c900d9e799bcdafd75c969e05fca496a55d24752fd1da5610",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "00ee3cfbfe4906df2974bd81264bb87edca8315a9849b57a5956fc4602f89d60"
+        }
+      ]
+    },
+    "2040801821720223849": {
+      "reviewed": true,
+      "sourceTextHash": "9fcbc516307c2f174edfe441246fe13d49b5126bfc83f21eb264e4f306ada203",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "1部",
+          "completeness": "complete",
+          "entryHash": "22352755be0f4446a51ba8c39dd3959f8e7ed6797bc48f9dff40fbd7fa2b1b27"
+        },
+        {
+          "slotIndex": 1,
+          "label": "2部",
+          "completeness": "complete",
+          "entryHash": "aa111092ebee3517218d02d3ac413127a5728d38df73a8a5a810171268610735"
+        }
+      ]
+    },
+    "2039354389845151906": {
+      "reviewed": true,
+      "sourceTextHash": "5c724031890380fe8fdf1b8fed0844de9348685f3b8dc1b20a7f19950b6d8a23",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "30d91750aaef900d43d9412af6cf7cf8b6ba47ad8e8cd6324aa41dac68b809ae"
+        }
+      ]
+    },
+    "2038248227871588784": {
+      "reviewed": true,
+      "sourceTextHash": "4eae6d9f59907454d5d5df414b131d5995916ce078cf6869fe329f3b65b42cef",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "1部",
+          "completeness": "complete",
+          "entryHash": "1f164f39efd19146e29c3626609cd2f2189c4a9f2f8ddf3b0ac6e9f551671e87"
+        },
+        {
+          "slotIndex": 1,
+          "label": "2部",
+          "completeness": "complete",
+          "entryHash": "04b197ffe763b4a9871eb791a8344be7fc7eb1cb4f9ca8464f54809b2387b939"
+        }
+      ]
+    },
+    "2037858313543799241": {
+      "reviewed": true,
+      "sourceTextHash": "14a88ed3966deb4ece0f41382a7da5ad230dcd5b41afb0c4114d2a14e13667d2",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "1部",
+          "completeness": "complete",
+          "entryHash": "e1a684b1b0293e36ffae70c54b6b769195a29c024df48b9130eee28ff9c02aef"
+        },
+        {
+          "slotIndex": 1,
+          "label": "2部",
+          "completeness": "complete",
+          "entryHash": "e3bf43841a4b9d2579ff15423455c097371838533d081816c1263b7ef09ea9cc"
+        }
+      ]
+    },
+    "2035260371318247582": {
+      "reviewed": true,
+      "sourceTextHash": "d9e421f3846531dd856bcfae1606989067b91a823a5359692d71dfc257d47d0f",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "557fde705693019df6b15d15487599537d691b075f51c328013719e3c482b9f9"
+        }
+      ]
+    },
+    "2034919378031173825": {
+      "reviewed": true,
+      "sourceTextHash": "6f6d146f1dc281cce39b27ea8d38812715c61941610badc4f10b872fe6e6183c",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "95da631b2220a3ac278eebed34c2f2275b5a905fa87b2ab7aebc3c7373d5f5ae"
+        }
+      ]
+    },
+    "2033180799235944721": {
+      "reviewed": true,
+      "sourceTextHash": "675074c35c618399c3aaa3d898873c8928bb924f78388f8888a8e7800faa3fd1",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "1部",
+          "completeness": "complete",
+          "entryHash": "6c77c293fc6003ba6df42f6c7e2c7ebc7e23e60540712dde4d465b084d69630a"
+        },
+        {
+          "slotIndex": 1,
+          "label": "2部",
+          "completeness": "complete",
+          "entryHash": "c870020df1e7e78fccf3150c236835982dce0df8385a86355b10de3d096d546e"
+        }
+      ]
+    },
+    "2032790486277304456": {
+      "reviewed": true,
+      "sourceTextHash": "0d3c570ef07a3c6c52f80e17774db6ba6b644d03fb91ca6798438742c5e044b8",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "1部",
+          "completeness": "complete",
+          "entryHash": "9b6528b6ea830a789775ef586e35bc504dec5020849614118bc6387c894c324f"
+        },
+        {
+          "slotIndex": 1,
+          "label": "2部",
+          "completeness": "complete",
+          "entryHash": "6005d7def8f9c9cc0f883d610e615cb7aa0f50997ede5a677d1cef646a122475"
+        }
+      ]
+    },
+    "2030265312885751914": {
+      "reviewed": true,
+      "sourceTextHash": "b147473cab15e5dd0e444f1c3b160c50d687783368ccb7d44cf071be861b879d",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "1部",
+          "completeness": "complete",
+          "entryHash": "4768d8f970813d0c088012124ef44cead0fd46865a2c03ce86c1350780b24571"
+        },
+        {
+          "slotIndex": 1,
+          "label": "2部",
+          "completeness": "complete",
+          "entryHash": "26d83f11e2f8453c00f2ececa9f3bf5610360145558c0e0bc5964d4a4a6bcafe"
+        }
+      ]
+    },
+    "2027699000938545299": {
+      "reviewed": true,
+      "sourceTextHash": "4fff5e042195ae410b6a00573e5c67619ca318710addeabf62cce4703556aac6",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "d295c17fd7995ca22a7aaa8e72e610950e4e8cb0be4a4c6df539b1b9216e82b2"
+        }
+      ]
+    },
+    "2025848203284042100": {
+      "reviewed": true,
+      "sourceTextHash": "72e17d2118c2149ee14227f172291680140186f5e4d4f841d0968fdd566aea17",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "7f819bb09bda9ba65e6829194d5e7aaa05e525e02e4d500a3a02c0d1709b02f5"
+        }
+      ]
+    },
+    "2025529420648476800": {
+      "reviewed": true,
+      "sourceTextHash": "8d41ff3986b9e1556981fa59fc25fa6403f5fdfe8afb67e22c69e012703d3d23",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "1部",
+          "completeness": "complete",
+          "entryHash": "29e09cda45172b9f76896a4f26cedca28c2a94eb5443cc869935706ac48559cf"
+        },
+        {
+          "slotIndex": 1,
+          "label": "2部",
+          "completeness": "complete",
+          "entryHash": "a36f7cc117e5740eeb7a879fa0733ca6714a951ba2b8ba8ac103c0140c1876b6"
+        }
+      ]
+    },
+    "2025108781638844925": {
+      "reviewed": true,
+      "sourceTextHash": "f49ab9dda0c044e23d1f2c85756ff53e7ade8dd368020abbc3dbc59cc96a7070",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "66cb17b9d13c6611135ffc9de2e16f9c3d4f1ba186cded6ede204a203f54d91b"
+        }
+      ]
+    },
+    "2022951852023943335": {
+      "reviewed": true,
+      "sourceTextHash": "8e0418160e646355d658fcc42535f42d3b45f7b5907c4df32ac1388e53ccfff9",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "1部",
+          "completeness": "complete",
+          "entryHash": "c2a71409d0cb80a33a740f4d1d6f9914a116b042eb48d892227800b08d0d6f2e"
+        },
+        {
+          "slotIndex": 1,
+          "label": "2部",
+          "completeness": "complete",
+          "entryHash": "b76ee8ec9c650ed3baa58454deba30fbe1413e317f42114c7556d1b4f2ae4133"
+        }
+      ]
+    },
+    "2022598168651927910": {
+      "reviewed": true,
+      "sourceTextHash": "45f36d609d5e648caaa418e3088c941aeaf5870c9b330d31875fbd100bbb6f83",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "7ee3150acd9f92756a65a060fd89069f3d26f0c0162fcec38866dd3d862adbdb"
+        }
+      ]
+    },
+    "2021563894079398297": {
+      "reviewed": true,
+      "sourceTextHash": "d6bbdecb997433659de1fceadf748f6d78e0c87debaba60e406ef0a4fabe35e2",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "5f7ac20140ba7de42d1de137b12b31a3edb365319db404cceefc7dd71aceb5a1"
+        }
+      ]
+    },
+    "2020472622765793786": {
+      "reviewed": true,
+      "sourceTextHash": "07792fd34a5f2ea4a4317bf5aa835da915d79d5f9ad3e787468d4ecbf4ffe233",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "1部",
+          "completeness": "complete",
+          "entryHash": "9bfbebd2f8fd97516c3f2cc5e61891f067489dcdf2b3a6a7f858dbcb2f050783"
+        }
+      ]
+    },
+    "2020028345766015447": {
+      "reviewed": true,
+      "sourceTextHash": "9dca667e93d02f2615f26bcc84f070e230923b9cc36504b1107d992592d1a090",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "36d953c4da45974f59e33efb293fd2790ce8c1dde77bf171f58614337d9f3ee1"
+        }
+      ]
+    },
+    "2017977580499173842": {
+      "reviewed": true,
+      "sourceTextHash": "c8d2ddd865a6489b1f280fe134abbe011ab1bc2867e6d54c545f63d5089c333c",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "1部",
+          "completeness": "complete",
+          "entryHash": "f8ba64931b834ad7686c443bdc6a26f88483d599aa99a2001a00db5629f5c747"
+        },
+        {
+          "slotIndex": 1,
+          "label": "2部",
+          "completeness": "complete",
+          "entryHash": "c072729ac93d1cca60aa2778534f2337caec88da304edd97ff91307df9c7a521"
+        }
+      ]
+    },
+    "2015377843015033134": {
+      "reviewed": true,
+      "sourceTextHash": "356d6331886bdc007a29bac809a89792c6c357fcfcbe2def3a2ab1685015ee70",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "d0e3a359afe025cce085cfd2923a2fb7d398b94be615681b629fdc2d228a991b"
+        }
+      ]
+    },
+    "2012799230520279448": {
+      "reviewed": true,
+      "sourceTextHash": "b0fc6aa1a4567f9876231ca0013d897bba9bb723b2978dac1be203d1371983a2",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "8599da968e0af70e3ae67a269b2e4ffa1aa0ae9a2c342a131b551bb8194ca386"
+        }
+      ]
+    },
+    "2012427414006055034": {
+      "reviewed": true,
+      "sourceTextHash": "0f825f53fbb0a79c5776cf3a8634b358fc658df453966f8ac0dcc4ad06949f72",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "671e867075852f2bff06561cc1d710220c1bb7568158b110467beaf00f6e8e80"
+        }
+      ]
+    },
+    "2010322814751171025": {
+      "reviewed": true,
+      "sourceTextHash": "586b7792da505c08b9aecb96b13ba353ca3085064d53138ead7f31fead7f9a26",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "fbe0d019350691346c7049b596bd2161ac19b57267d7b4586194b2176491b73b"
+        }
+      ]
+    },
+    "2009981380336464130": {
+      "reviewed": true,
+      "sourceTextHash": "a964020fa8889cc6f490143415c695361f42c1ace5adbea551488fe003d554d0",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "88e4573bd717eb1412c657d5a48a5e4c7b1eede9201387809eefd8f10f4c132f"
+        }
+      ]
+    },
+    "2006332974766473417": {
+      "reviewed": true,
+      "sourceTextHash": "38e6944f11bbb3d5c9ab47b2be00e7d152b6623b7c0c8b5841d45d6bf4e95e87",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "733aa2373a60b3cf617eec11ed98efe41df222a48a61bfe5c836d0d573d8d96d"
+        }
+      ]
+    },
+    "2004824348256030951": {
+      "reviewed": true,
+      "sourceTextHash": "5fb8108851d2dd2d7d86b7392964544fc7f33a023707ef0ae8e0745dfbf32104",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "ebeb8cb408f220a0e67ce0bcae8f5cd81cba0e6b5c6721320adde869b90cbdfe"
+        }
+      ]
+    },
+    "2002257616660279727": {
+      "reviewed": true,
+      "sourceTextHash": "c317f8e77525332cb59547b1992597ff1d71ce0c19767986e1fc42fc1fe8a8b3",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "1c20e7e27c5b93fb83fd5c955355be0da138d0a787f69acde2fbb2db86ead752"
+        }
+      ]
+    },
+    "1999843127545434486": {
+      "reviewed": true,
+      "sourceTextHash": "b02279ea9988d77cf11bccf467c8f19a36916c53f635e9e753edd5c3121aceca",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "588acf23366ea9f3fb91a6050653a9ed66590a57dea2d6525fb050b425d21b69"
+        }
+      ]
+    },
+    "1997263704317182144": {
+      "reviewed": true,
+      "sourceTextHash": "8a67f90f7b9d21b0ad4186caf70e4f5defbe70347a7c55df2f6296dbd1ab4bcd",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "d530b62ef5bcb3e66017416ce8bb64100bb8df367a4051798b4029532ba7f016"
+        }
+      ]
+    },
+    "1995151874652311619": {
+      "reviewed": true,
+      "sourceTextHash": "5bcd81aaa0eb5fb356698b853bf576778c8440ad2bc0cbaf5457661d75dec363",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "f28c45862986884578d2cf3dd665a41759b89aff99dc6096ea0f5be51a237f58"
+        }
+      ]
+    },
+    "1994689567157621066": {
+      "reviewed": true,
+      "sourceTextHash": "f34880fb6342b7a7a1fe453258fa68cc22a6c203990c3c279bfb5a47a53c2200",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "f5ec1c5df4a8dd3fe44cf9778da4ddfe7e7f0586dd4fbe99eb795bc5cc45922d"
+        }
+      ]
+    },
+    "1992512585053425853": {
+      "reviewed": true,
+      "sourceTextHash": "1f24a952b839c9ba1b49b14539aab8839ec3a9c7f858f9965936604741a1158b",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "ebd2ca5ce8e1514fb5c0a5f3280f5ceabbee7b7c7120dda0a71156a18c15bdb2"
+        }
+      ]
+    },
+    "1987091699248845113": {
+      "reviewed": true,
+      "sourceTextHash": "b5bb12aa471b547a39acf57f2d500b1fb52a349b7f3b7685610fc49cd1cb6d0c",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "e796ab5f6d7de05bb8298fd4344b5a072efa1c2f350f12fa817d781db44eb0e8"
+        }
+      ]
+    },
+    "1985270296627249396": {
+      "reviewed": true,
+      "sourceTextHash": "841e987eb6418e71c68fb288240388778a90b63b0fadf45277c828d793946f0b",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "90fbba22d4eb6b7617752f1d146cddfb9b98c30ec3c7bb4cbdcb973a8b147c16"
+        }
+      ]
+    },
+    "1982447425848807769": {
+      "reviewed": true,
+      "sourceTextHash": "c97b80b8cb60aa55b75d46a9036c0c55ce794f29737f14e7dba80fe5425f8b37",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "6ef5535ff60828b015c76cb2c3cdc1f74d72989b4b226a959d17b556f2933488"
+        }
+      ]
+    },
+    "1979853440064098755": {
+      "reviewed": true,
+      "sourceTextHash": "5a0b4b8cd6fe5f6f3ecc1a224627622be39648d3a15ce867cde2fa981adea05d",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "76a4de9f04af78d2ca6c85433627338a36b7233be57d564e2e99074cbc44fb86"
+        }
+      ]
+    },
+    "1979200951232692500": {
+      "reviewed": true,
+      "sourceTextHash": "9c46757fb4fc9d41c11a380882936fe074017a27a6c5d4dfaf342da5b83ff41c",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "35296e076a0462464d85cf250c15679db2a510695a11af1ce511d56d96501983"
+        }
+      ]
+    },
+    "2116455176387396069": {
+      "reviewed": true,
+      "sourceTextHash": "21d793936378bc7d784e7312823129433c8e8d92c563c708f094f1cb885e04e4",
+      "medium": "image",
+      "imageHash": "a78fa6a384c6795a094c33a0d04049f1f3903e0842018a8dc7608c1e86b17842",
+      "transcriptionHash": "1877e8b9e5b241b3d2fbbe789587a4cc43a5e5481c949cd0d5810ea722a4bd20",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "8b87d721de659660a3f59381cc3069cf010e5207cb1e971b3947cf9178595957"
+        }
+      ]
+    },
+    "2081383142909468869": {
+      "reviewed": true,
+      "sourceTextHash": "8d3a51fb8414289edfb36a1193134bd6f179fff624896e80225674aac6752c5b",
+      "medium": "image",
+      "imageHash": "a8ed7b9b95746fd133a2420d3684d23d64798a4db01db99b90ff1d200b2ea1c0",
+      "transcriptionHash": "5e02473587669e63765259b86bbdb61ac58941c501c9afae23d6d62bacfa3dfb",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "12d04f2220ccb7712094eb187d28081edb1f51eb61b037c76ee557c613ce4f6d"
+        }
+      ]
+    },
+    "2061046448595345684": {
+      "reviewed": true,
+      "sourceTextHash": "ab7f11e417f8603f2c20714bbb1d29771ba4a48587d9ac33ecb36ce90cee9e62",
+      "medium": "image",
+      "imageHash": "a505d088cd96c1e6ea46256edfe8646ef3c36473d3df9f2aa06d95e3d852eabe",
+      "transcriptionHash": "3292afbc193d3568d6b172e83f76125e994a223ca24b20feba4291aa37e9b591",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "c8d43a68df1161b0291d704ab2721d820b9779e57f1d448f5290e686d4a98d52"
+        }
+      ]
+    },
+    "2050234605257863657": {
+      "reviewed": true,
+      "sourceTextHash": "7f395739efa182c87c88e78a2818db58b06a9c5b84d2e681d7b991eee36d5f13",
+      "medium": "image",
+      "imageHash": "9eeaadf73862e71196e0887cf840df616c4d342c9d136a4cb55a8045179dce9b",
+      "transcriptionHash": "080a365fdd230410724b53bbac4a6dae19fb03b21510d195a6009bc9c6149d5d",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "f2c1cbe05003071ab18992ca5ffb8140f7f421e6c72b053bc85b4ffd7a8ddcbb"
+        }
+      ]
+    },
+    "2040451090689503286": {
+      "reviewed": true,
+      "sourceTextHash": "71ee8e0bef9febd52710f7857ef34352e17addd267600811f8579ae3521c6792",
+      "medium": "image",
+      "imageHash": "d73bc8965416ad6dd852279074ed04888df6d514f51509ba20875cfc0d81ed01",
+      "transcriptionHash": "9fe306c24be4064beaebdc478d438c4c1f74a0b64bc49da164e8e1ef6aa29d6d",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "c9ca961c6a694e99457009a7f7c0e513430239112e4da7d6ebf36f1acf216ed1"
+        }
+      ]
+    },
+    "2040449862647603225": {
+      "reviewed": true,
+      "sourceTextHash": "27e72c57979e028c628ac8b523d2a16253595b666dd8a72affe28ad65a18cc45",
+      "medium": "image",
+      "imageHash": "a8efdc2b3cdd2dcce599fd3fceac6f0704401dbd24de6a9b323bec1e5ba01a1c",
+      "transcriptionHash": "d67b59b1f3c2bf3001aaeacbd75382a8f3d09ee54f4f14b3ea7475c2384183b3",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "f048692fedb5638bd0a950adac5a6137b665717144a4780bd0299a232aeb033a"
+        }
+      ]
+    },
+    "2035661775207883213": {
+      "reviewed": true,
+      "sourceTextHash": "85886b9893cd4abf8c66cac1395355d2cca99768e9dc2e361060600139800a5d",
+      "medium": "image",
+      "imageHash": "5c2fdfee9e46920d49ae0217f81fba930d9fbb472bcb90e634ecbdbd2cb14cbf",
+      "transcriptionHash": "c5fd7e9d18523bcd1824e28ecf982831f6f4be2466efd432dadf7b5966fc7594",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "c5b5ef4c2012d30487c02df7bc86976d7ed7c51da9d76d690d72b42e0f08307d"
+        }
+      ]
+    },
+    "2028121347474477452": {
+      "reviewed": true,
+      "sourceTextHash": "91d9b53127b5d8c4c3df6abbc2a8ef632d4b10b4b8cd9834b935067041411f99",
+      "medium": "image",
+      "imageHash": "9928fd93381fdbe9eab3ab147fbe04a3322469ee66b013bb7bbb2d665961c025",
+      "transcriptionHash": "76c00f0376460399d8220c7164ac4c467b15a40766578d48bc98ac845bc2fa82",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "43b9216f093c35928f6fbf2454948a066014c6520b263a371c1e045a8a3f6206"
+        }
+      ]
+    },
+    "1996225995691765932": {
+      "reviewed": true,
+      "sourceTextHash": "932566c230986229c90df7a1856aba841179d70608e1eee8a5c091e8e6f1a0dd",
+      "medium": "image",
+      "imageHash": "841668929b920a517c465b31b2d65f9dc69c36c2cb3c5a7a33dc442b96733da2",
+      "transcriptionHash": "91c4c536b35f5701499d85b05ebf7cbe5e47eefc603ed186a768c18797c3003e",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "41df14432d3f2f3ca4d055bb4fc2ce12ecd92ebb8dfda67b7f58deff47826656"
+        }
+      ]
+    },
+    "1983909267246616846": {
+      "reviewed": true,
+      "sourceTextHash": "c1b2cb0ee4d39a6211d6dd0b93e0989bd77786f5147748cff5d5a230d0a13536",
+      "medium": "image",
+      "imageHash": "d13ea8f94e5f204d040af95a69d7176963ccfb63ded038bb6dd9ccb1b18e4166",
+      "transcriptionHash": "7e17f68873fbdd08149e33ddcb203bc65a2c82e70e821a68b50813d78cc35534",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "fd9ac6e7cbe695302f7f6068ba5fc6d8568923d8a39b1e30ab3cb4542b791b28"
+        }
+      ]
+    },
+    "2116904046221292005": {
+      "reviewed": true,
+      "sourceTextHash": "ccef50aaf5d35e06fdc07ca07c25ff8be5920f9e3e93dee5c784c3fbe956cb29",
+      "medium": "text",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "d294d9bb0be9ffbf0a356e1b690699ec592eaba9756090eb225cd326aa1400fb"
+        }
+      ]
+    }
+  }
+}

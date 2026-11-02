@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "birthdayReviews": [
+    {
+      "eventId": "88ac3c8d-f48e-57b7-ab22-6df7794bec07",
+      "performanceIds": [
+        "a6e387b5-bf34-502f-a434-a21856e8b2be"
+      ],
+      "birthdayMemberId": "rina",
+      "assignments": [
+        {
+          "costumeId": "a490b9b1-70fe-528d-bbc3-24f1420589de",
+          "scope": "pictured-member",
+          "memberIds": [
+            "rina"
+          ]
+        },
+        {
+          "costumeId": "2dfee572-6401-503f-8ad3-8f0c783b54c0",
+          "scope": "other-pictured-participants",
+          "excludedMemberIds": [
+            "rina"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "photoCode": "P109",
+          "sourceUrl": "https://x.com/purelymonster/status/1996219184989233392",
+          "date": "2025-12-03",
+          "basis": "Original official birthday recap and visually inspected group photo; owner-defined birthday member exception",
+          "imageUrl": "https://pbs.twimg.com/media/G7P-wbDbkAA1H1B.jpg"
+        }
+      ],
+      "coverage": "photographed appearance only; no song or full-live duration inferred"
+    },
+    {
+      "eventId": "9aa5c764-8c08-55aa-aeab-9e6966185139",
+      "performanceIds": [
+        "bea059e2-e712-5412-aa9f-b6204ce18d2b"
+      ],
+      "birthdayMemberId": "momo",
+      "assignments": [
+        {
+          "costumeId": "5b5d9e34-4b3a-55e6-b4fa-bda6160f32d0",
+          "scope": "pictured-member",
+          "memberIds": [
+            "momo"
+          ]
+        },
+        {
+          "costumeId": "9d47e0fc-c96f-5c72-ac10-e3825e8f217d",
+          "scope": "other-pictured-participants",
+          "excludedMemberIds": [
+            "momo"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "photoCode": "P013",
+          "sourceUrl": "https://x.com/purelymonster/status/2028133120369905665",
+          "date": "2026-03-01",
+          "basis": "Original official birthday recap and visually inspected group photo; owner-defined birthday member exception",
+          "imageUrl": "https://pbs.twimg.com/media/HCVgPnMasAAqi2D.jpg"
+        }
+      ],
+      "coverage": "photographed appearance only; no song or full-live duration inferred"
+    },
+    {
+      "eventId": "ef96be4b-c3d5-56c6-a3bd-f2886db716aa",
+      "performanceIds": [
+        "a6a5e526-ee61-50ca-ae81-2470b2da1236"
+      ],
+      "birthdayMemberId": "arisa",
+      "assignments": [
+        {
+          "costumeId": "4bf1cd76-8e6d-5f69-b93b-29c5aed577e8",
+          "scope": "pictured-member",
+          "memberIds": [
+            "arisa"
+          ]
+        },
+        {
+          "costumeId": "2dfee572-6401-503f-8ad3-8f0c783b54c0",
+          "scope": "other-pictured-participants",
+          "excludedMemberIds": [
+            "arisa"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "photoCode": "P023",
+          "sourceUrl": "https://x.com/purelymonster/status/2035657971691295155",
+          "date": "2026-03-22",
+          "basis": "Original official birthday recap and visually inspected group photo; owner-defined birthday member exception",
+          "imageUrl": "https://pbs.twimg.com/media/HEAb611bwAAqYUp.jpg"
+        }
+      ],
+      "coverage": "photographed appearance only; no song or full-live duration inferred"
+    },
+    {
+      "eventId": "5f870bc9-a58e-53aa-afa2-3c3db54b92c2",
+      "performanceIds": [
+        "03346322-237b-5811-a746-a5cbe6df4dad"
+      ],
+      "birthdayMemberId": "reina",
+      "assignments": [
+        {
+          "costumeId": "66882e55-8dde-526d-88a9-f435b7880445",
+          "scope": "pictured-member",
+          "memberIds": [
+            "reina"
+          ]
+        },
+        {
+          "costumeId": "5c05c7e2-fb72-56d2-b607-8e3edfd5af81",
+          "scope": "other-pictured-participants",
+          "excludedMemberIds": [
+            "reina"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "photoCode": "P062",
+          "sourceUrl": "https://x.com/purelymonster/status/2061045937250980236",
+          "date": "2026-05-31",
+          "basis": "Original official birthday recap and visually inspected group photo; owner-defined birthday member exception",
+          "imageUrl": "https://pbs.twimg.com/media/HJpOWr8bsAEki6T.jpg"
+        }
+      ],
+      "coverage": "photographed appearance only; no song or full-live duration inferred"
+    }
+  ],
+  "manualReview": [
+    {
+      "date": "2026-02-14",
+      "eventIds": [
+        "015d5e5f-4d9f-5213-affd-c84e21efb7ff"
+      ],
+      "status": "owner-tagging-required",
+      "allowAutomaticAssignment": false,
+      "reason": "Multiple costume sets on the same date: owner will assign exact performance/song scope"
+    },
+    {
+      "date": "2026-04-01",
+      "eventIds": [
+        "3680ad48-15a1-55e8-aaf9-6a306c229081"
+      ],
+      "status": "owner-tagging-required",
+      "allowAutomaticAssignment": false,
+      "reason": "April Fools: owner will assign outfits and song scopes"
+    },
+    {
+      "date": "2026-04-04",
+      "eventIds": [
+        "c004ab48-2c8b-5ff3-a837-5fcb50559bb3",
+        "7f957f59-0469-5af3-a3ac-aebb43427dc5"
+      ],
+      "status": "owner-tagging-required",
+      "allowAutomaticAssignment": false,
+      "reason": "Multiple birthday performances and outfits: owner will assign exact sessions"
+    },
+    {
+      "date": "2026-07-26",
+      "eventIds": [
+        "03e32406-4595-562f-a3ea-52c77433592b"
+      ],
+      "status": "owner-tagging-required",
+      "allowAutomaticAssignment": false,
+      "reason": "Multiple costume sets on the same date: owner will assign exact performance/song scope"
+    },
+    {
+      "date": "2026-08-16",
+      "eventIds": [
+        "7ba324aa-76d8-5061-a50f-d9ef7c870108"
+      ],
+      "status": "owner-tagging-required",
+      "allowAutomaticAssignment": false,
+      "reason": "Multiple costume sets on the same date: owner will assign exact performance/song scope"
+    },
+    {
+      "date": "2026-08-30",
+      "eventIds": [
+        "3b997d09-b3b9-5998-a873-ab256e221fa1"
+      ],
+      "status": "owner-tagging-required",
+      "allowAutomaticAssignment": false,
+      "reason": "Two stage slots; the recap photos do not establish costume coverage for each slot"
+    }
+  ],
+  "ownerOverrides": [
+    {
+      "performanceId": "f07e768b-0dd8-5d0e-a6b5-2cd72774ba49",
+      "date": "2026-05-01",
+      "scope": "encore",
+      "costumeName": "9周年T",
+      "basis": "Owner confirmed anniversary T-shirts during the ninth-anniversary encore."
+    },
+    {
+      "performanceId": "955d4c69-5c34-5290-a2cc-6845cadc3c87",
+      "date": "2026-07-26",
+      "scope": "encore",
+      "costumeName": "メンカラーT",
+      "basis": "Owner confirmed member-color T-shirts during the one-man encore."
+    },
+    {
+      "performanceId": "19cea9a1-9d69-5645-a88d-901257e70d8f",
+      "date": "2026-08-21",
+      "scope": "performance",
+      "costumeName": "メンカラーT",
+      "basis": "Owner confirmed member-color T-shirts for Sendai Anison Night Fever."
+    },
+    {
+      "performanceId": "1e61996c-b606-5150-ab2d-0ad35b5a15d8",
+      "date": "2026-08-21",
+      "scope": "performance",
+      "costumeName": "しゅがぴゅあ",
+      "basis": "Owner confirmed Sugar Pure outfits for the earlier Sendai Kansha Night Fever performance."
+    }
+  ]
+}

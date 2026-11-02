@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "verifiedAt": "2026-11-01",
+  "accounts": [
+    {
+      "memberId": "reina",
+      "name": "安藤鈴菜",
+      "handle": "ReiNa_AnDoh25",
+      "userId": "731488799830642688",
+      "former": false,
+      "source": "https://stand-up-project.jp/purelymonster/profile/",
+      "resolvedAt": "2026-10-31T15:54:06.376Z"
+    },
+    {
+      "memberId": "rina",
+      "name": "勝野里奈",
+      "handle": "rl0x0",
+      "userId": "836170600603230208",
+      "former": false,
+      "source": "https://stand-up-project.jp/purelymonster/profile/",
+      "resolvedAt": "2026-10-31T15:54:06.685Z"
+    },
+    {
+      "memberId": "arisa",
+      "name": "塙有咲",
+      "handle": "arisahanawa",
+      "userId": "1339820209616560134",
+      "former": false,
+      "source": "https://stand-up-project.jp/purelymonster/profile/",
+      "resolvedAt": "2026-10-31T15:54:07.052Z"
+    },
+    {
+      "memberId": "momo",
+      "name": "菅原もも",
+      "handle": "momo_sugawara",
+      "userId": "1696735827525775360",
+      "former": false,
+      "source": "https://stand-up-project.jp/purelymonster/profile/",
+      "resolvedAt": "2026-10-31T15:54:07.345Z"
+    },
+    {
+      "memberId": "moeno",
+      "name": "白城もえの",
+      "handle": "Moeno_Shiraki",
+      "userId": "1493081691296256003",
+      "former": false,
+      "source": "https://stand-up-project.jp/purelymonster/profile/",
+      "resolvedAt": "2026-10-31T15:54:07.679Z"
+    },
+    {
+      "memberId": "shiori",
+      "name": "西門志織",
+      "handle": "xyz__shiori",
+      "userId": "996442013619769344",
+      "former": false,
+      "source": "https://stand-up-project.jp/purelymonster/profile/",
+      "resolvedAt": "2026-10-31T15:54:08.344Z"
+    },
+    {
+      "memberId": "ayumi",
+      "name": "百瀬安由未",
+      "handle": "ayumi_momose_",
+      "userId": "1896411321530454016",
+      "former": false,
+      "source": "https://stand-up-project.jp/purelymonster/profile/",
+      "resolvedAt": "2026-10-31T15:54:08.679Z"
+    },
+    {
+      "memberId": "miyu",
+      "name": "吉咲みゆ",
+      "handle": "miyuyoshizaki",
+      "userId": "1001662038442098688",
+      "former": true,
+      "source": "https://stand-up-project.jp/news/6626",
+      "departureSource": "https://stand-up-project.jp/schedule/39221",
+      "resolvedAt": "2026-10-31T15:54:09.032Z"
+    },
+    {
+      "memberId": "natsumi",
+      "name": "杉田夏海",
+      "handle": "25_naatan",
+      "userId": "2376739441",
+      "former": true,
+      "source": "https://stand-up-project.jp/news/18880",
+      "membershipSource": "https://stand-up-project.jp/purelymonster/discography/?id=wake-up-to-a-brand-new-day",
+      "enabled": true,
+      "verificationStatus": "primary_handle_nickname_and_membership_verified",
+      "aliases": [
+        "杉田夏美"
+      ],
+      "nickname": "なあたん",
+      "resolvedAt": "2026-10-31T22:11:29.041843+00:00",
+      "identityEvidence": [
+        {
+          "sourceUrl": "https://stand-up-project.jp/news/18880",
+          "quote": "杉田夏美\n・ニックネーム 　なあたん\n・誕生日 3月5日\n・血液型 B型\n・出身地 埼玉県\n・趣味 お菓子作り、スパ銭巡り\n・特技 バレーボール\nhttps://twitter.com/25_naatan",
+          "basis": "Official introduction links the handle and nickname; the retained provider profile has the same handle and nickname."
+        },
+        {
+          "sourceUrl": "https://stand-up-project.jp/purelymonster/discography/?id=wake-up-to-a-brand-new-day",
+          "quote": "※参加メンバー：今野優月、吉咲みゆ、安藤鈴菜、勝野里奈、杉田夏海、立川怜奈、塙有咲",
+          "basis": "Later official membership list uses the alternate given-name spelling; the initial spelling remains an alias."
+        }
+      ]
+    },
+    {
+      "memberId": "tachikawa-reina",
+      "name": "立川怜奈",
+      "handle": "reinatachikawa",
+      "userId": null,
+      "former": true,
+      "source": "https://stand-up-project.jp/news/18880",
+      "departureSource": "https://stand-up-project.jp/news/29063",
+      "enabled": false,
+      "verificationStatus": "provider_identity_unavailable"
+    },
+    {
+      "memberId": "mai",
+      "name": "藤本麻依",
+      "handle": "maichu_prj",
+      "userId": null,
+      "former": true,
+      "source": "https://stand-up-project.jp/news/14053",
+      "enabled": false,
+      "verificationStatus": "provider_identity_unavailable"
+    }
+  ],
+  "unresolved": [
+    "華山七彩",
+    "桐生朱音",
+    "仮屋美希",
+    "石飛恵里花",
+    "柳木みり",
+    "船戸ゆり絵",
+    "富沢恵莉",
+    "中島優衣",
+    "今野優月"
+  ]
+}

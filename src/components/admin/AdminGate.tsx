@@ -12,7 +12,7 @@ export function AdminGate() {
   let message = 'このページは管理者専用です。';
   if (isConfigured && profile && !profile.isAdmin) message = '管理者権限がありません';
   else if (isConfigured && !profile) message = 'ログインしてください';
-  else if (!isConfigured) message = 'Supabase設定が必要です';
+  else if (!isConfigured) message = '現在、管理ページを利用できません';
 
   return (
     <Center py="10">
@@ -33,11 +33,7 @@ export function AdminGate() {
           <Stack gap="4">
             {isConfigured && profile && !profile.isAdmin ? (
               <Text color="fg.muted" fontSize="sm" textAlign="center">
-                許可リスト
-                <Box as="code" borderRadius="sm" mx="1" px="1" bgColor="bg.muted">
-                  PUBLIC_ENV__ADMIN_HANDLES
-                </Box>
-                に @handle を追加してください。
+                管理者アカウントに切り替えてください。
               </Text>
             ) : null}
 
@@ -50,7 +46,7 @@ export function AdminGate() {
 
             {!isConfigured ? (
               <Text color="fg.muted" fontSize="sm" textAlign="center">
-                管理機能と画像投稿には Supabase の設定とログインが必要です。
+                管理機能の利用については、サイト管理者に確認してください。
               </Text>
             ) : null}
           </Stack>

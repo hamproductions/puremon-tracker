@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "references": [
+    {
+      "id": "cover-shorthand-2091176525790134319",
+      "sourceType": "owner_supplied_image",
+      "referenceUrl": "https://x.com/ji_youngsoo/status/2091176525790134319",
+      "assetPath": "data/performances/manual-evidence/cover-shorthand-2091176525790134319.png",
+      "assetSha256": "3d695aec820b251c79b03189fbe41b606d8d971e733daee729964d48e630ba28",
+      "reviewStatus": "identified",
+      "tweetIngestionEligible": false,
+      "performanceBinding": {
+        "status": "reviewed",
+        "performanceId": "19cea9a1-9d69-5645-a88d-901257e70d8f",
+        "eventernoteId": "486799",
+        "reviewBasis": "The supplied cover sequence is bound to the August 21 Anison Night Fever event; verified member recaps explicitly identify the separate second karaoke event."
+      },
+      "reviewBasis": "Manual review of the supplied shorthand image and official song-credit sources. The linked fan post is reference context, not an eligible member-authored ingestion source. Singer colors are transcribed independently of song identification; omitted colors do not establish absence.",
+      "entries": [
+        {
+          "position": 1,
+          "rawShorthand": "🐹",
+          "heartColors": [
+            "yellow",
+            "purple"
+          ],
+          "memberIds": [
+            "rina",
+            "shiori"
+          ],
+          "title": "ハム太郎とっとこうた",
+          "originalArtist": "ハムちゃんず",
+          "identificationStatus": "reviewed",
+          "creditEvidence": [
+            {
+              "sourceUrl": "https://columbia.jp/prod-info/COCZ-1107/",
+              "quote": "ハム太郎とっとこうた",
+              "artistQuote": "歌/ハムちゃんず"
+            }
+          ],
+          "lengthVariant": "unspecified",
+          "coverStatus": "cover"
+        },
+        {
+          "position": 2,
+          "rawShorthand": "🦁",
+          "heartColors": [
+            "green",
+            "orange"
+          ],
+          "memberIds": [
+            "arisa",
+            "ayumi"
+          ],
+          "title": "ライオン",
+          "originalArtist": "May’n／中島愛",
+          "identificationStatus": "reviewed",
+          "creditEvidence": [
+            {
+              "sourceUrl": "https://mayn.jp/discography/single/lion/",
+              "quote": "ライオン　（May’n／中島愛）"
+            }
+          ],
+          "lengthVariant": "unspecified",
+          "coverStatus": "cover"
+        },
+        {
+          "position": 3,
+          "rawShorthand": "B",
+          "heartColors": [
+            "yellow",
+            "pink",
+            "orange"
+          ],
+          "memberIds": [
+            "rina",
+            "momo",
+            "ayumi"
+          ],
+          "title": "サインはB",
+          "originalArtist": "B小町",
+          "identificationStatus": "reviewed",
+          "creditEvidence": [
+            {
+              "sourceUrl": "https://ichigoproduction.com/Season3/news/index00390000.html",
+              "quote": "B小町の「サインはB」"
+            }
+          ],
+          "lengthVariant": "unspecified",
+          "coverStatus": "cover"
+        },
+        {
+          "position": 4,
+          "rawShorthand": "悪🫛",
+          "heartColors": [
+            "green",
+            "white",
+            "purple"
+          ],
+          "memberIds": [
+            "arisa",
+            "moeno",
+            "shiori"
+          ],
+          "title": "ワルキューレがとまらない",
+          "originalArtist": "ワルキューレ",
+          "identificationStatus": "reviewed",
+          "creditEvidence": [
+            {
+              "sourceUrl": "https://www.jvcmusic.co.jp/flyingdog/-/Discography/A025373/VTCL-60444.html",
+              "quote": "ワルキューレがとまらない",
+              "artistQuote": "ワルキューレ"
+            }
+          ],
+          "reviewBasis": "Owner-confirmed song identity; official release verifies title and original artist.",
+          "lengthVariant": "unspecified",
+          "coverStatus": "cover"
+        },
+        {
+          "position": 5,
+          "rawShorthand": "百年目",
+          "heartColors": [
+            "green",
+            "pink",
+            "white"
+          ],
+          "memberIds": [
+            "arisa",
+            "momo",
+            "moeno"
+          ],
+          "title": "High Free Spirits",
+          "originalArtist": "TrySail",
+          "identificationStatus": "reviewed",
+          "creditEvidence": [
+            {
+              "sourceUrl": "https://www.sonymusic.co.jp/artist/trysail/discography/buy/SVWC-70151",
+              "quote": "High Free Spirits",
+              "artistQuote": "TrySail"
+            }
+          ],
+          "lengthVariant": "unspecified",
+          "coverStatus": "cover"
+        },
+        {
+          "position": 6,
+          "rawShorthand": "がんばっぺ",
+          "heartColors": [
+            "green",
+            "yellow",
+            "pink",
+            "white",
+            "purple",
+            "orange"
+          ],
+          "memberIds": [
+            "arisa",
+            "rina",
+            "momo",
+            "moeno",
+            "shiori",
+            "ayumi"
+          ],
+          "title": "7 Girls War",
+          "originalArtist": "Wake Up, Girls!",
+          "identificationStatus": "reviewed",
+          "creditEvidence": [
+            {
+              "sourceUrl": "https://www.wakeupgirls.jp/discography/",
+              "quote": "7 Girls War / Wake Up,Girls！"
+            }
+          ],
+          "reviewBasis": "The opening call identifies 7 Girls War; it is distinct from 極上スマイル.",
+          "lengthVariant": "unspecified",
+          "coverStatus": "cover"
+        },
+        {
+          "position": 7,
+          "rawShorthand": "しゅがぴゅあ",
+          "heartColors": [],
+          "memberIds": [],
+          "title": "しゅがぴゅあ",
+          "originalArtist": "ピュアリーモンスター",
+          "identificationStatus": "reviewed",
+          "reviewBasis": "The image names the song directly and provides no singer color annotation for this row.",
+          "lengthVariant": "unspecified",
+          "coverStatus": "original"
+        }
+      ]
+    }
+  ]
+}

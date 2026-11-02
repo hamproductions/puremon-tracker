@@ -29,6 +29,8 @@ interface MemberRow {
   nickname: string;
   color: string;
   order: number;
+  joined_on: string | null;
+  left_on: string | null;
 }
 
 function toMember(r: MemberRow): Member {
@@ -38,7 +40,9 @@ function toMember(r: MemberRow): Member {
     nameKana: r.name_kana,
     nickname: r.nickname,
     color: r.color,
-    order: r.order
+    order: r.order,
+    joinedOn: r.joined_on ?? undefined,
+    leftOn: r.left_on ?? undefined
   };
 }
 
@@ -81,7 +85,9 @@ function fromMember(m: Member): MemberRow {
     name_kana: m.nameKana,
     nickname: m.nickname,
     color: m.color,
-    order: m.order
+    order: m.order,
+    joined_on: m.joinedOn ?? null,
+    left_on: m.leftOn ?? null
   };
 }
 
