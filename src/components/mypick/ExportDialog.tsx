@@ -5,7 +5,6 @@ import { Button } from '~/components/ui/button';
 import { Dialog } from '~/components/ui/dialog';
 import { Heading } from '~/components/ui/heading';
 import { IconButton } from '~/components/ui/icon-button';
-import { Text } from '~/components/ui/text';
 import { useToaster } from '~/context/ToasterContext';
 import type { Catalog, OwnershipMap } from '~/types';
 import { copyTextToClipboard, downloadElementAsImage } from '~/utils/share';
@@ -81,9 +80,6 @@ export function ExportDialog({ open, onOpenChange, catalog, ownership }: ExportD
               <Dialog.Title asChild>
                 <Heading fontSize="lg">画像で保存</Heading>
               </Dialog.Title>
-              <Text color="fg.muted" fontSize="xs">
-                Xに投稿できる画像を作成します。
-              </Text>
             </Stack>
             <Dialog.CloseTrigger asChild>
               <IconButton size="sm" variant="ghost" aria-label="閉じる">

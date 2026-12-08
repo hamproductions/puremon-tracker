@@ -185,7 +185,7 @@ export default function Page() {
     <Stack gap="3" w="full" maxW="7xl" mx="auto" pt="1">
       <Metadata
         title="ライブ・セットリスト"
-        description="ピュアリーモンスターの公演とセットリストを日付順に見られます。"
+        description="ピュアリーモンスターの公演とセットリスト。"
         helmet
       />
       <PerformanceNavigation active="performances" />
@@ -328,14 +328,11 @@ export default function Page() {
       </PerformancePanel>
 
       {catalogQuery.isPending ? (
-        <PerformanceState
-          title="セットリストを読み込んでいます"
-          description="公演情報を読み込んでいます。"
-        />
+        <PerformanceState title="セットリストを読み込んでいます" />
       ) : catalogQuery.isError ? (
         <PerformanceState
           title="セットリストを読み込めませんでした"
-          description="時間をおいて、もう一度お試しください。"
+          description="もう一度お試しください。"
         >
           <Button variant="outline" onClick={() => void catalogQuery.refetch()}>
             <FaArrowRotateRight />
@@ -345,11 +342,6 @@ export default function Page() {
       ) : filtered.length === 0 ? (
         <PerformanceState
           title={queryString ? '条件に合う公演はありません' : '公開されたセットリストはありません'}
-          description={
-            queryString
-              ? '条件を変更するか、クリアしてください。'
-              : '公開された公演がここに表示されます。'
-          }
         >
           {queryString ? (
             <Button variant="outline" onClick={clear}>

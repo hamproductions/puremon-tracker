@@ -75,7 +75,7 @@ export function DraftsPanel({ catalog, drafts, ownership, format, onDelete }: Dr
         borderStyle="dashed"
       >
         <Text color="fg.muted" fontSize="sm">
-          保存した募集はまだありません。「この募集を保存」で複数の募集をこの端末に残せます。
+          保存した募集はありません。
         </Text>
       </Box>
     );
@@ -166,7 +166,7 @@ export function DraftsPanel({ catalog, drafts, ownership, format, onDelete }: Dr
             </HStack>
             {!canPost ? (
               <Text color="red.10" fontSize="xs">
-                Xに投稿できません。文字数と入力内容を確認してください。
+                文字数オーバーか、使えない文字があるため投稿できません。
               </Text>
             ) : null}
           </Stack>

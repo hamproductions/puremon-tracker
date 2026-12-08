@@ -306,9 +306,7 @@ export function EmptyState({ missingOnly }: { missingOnly: boolean }) {
       px="4"
       bgColor="board.panel"
     >
-      <Text fontWeight="bold">
-        {missingOnly ? 'コンプ達成！🎉' : '表示するブロマイドがありません'}
-      </Text>
+      <Text fontWeight="bold">{missingOnly ? 'コンプ！' : 'カードがありません'}</Text>
       {missingOnly ? (
         <Text color="fg.muted" fontSize="sm">
           すべて揃っています。

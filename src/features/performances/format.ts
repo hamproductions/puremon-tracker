@@ -14,14 +14,14 @@ export const EVENT_FORMAT_LABELS: Record<EventFormat, string> = {
   taiban: '対バン',
   festival: '対バン',
   other: 'その他',
-  unknown: '形式未確認'
+  unknown: '形式不明'
 };
 
 export const ORGANIZER_ROLE_LABELS: Record<OrganizerRole, string> = {
   host: '主催',
   cohost: '共催',
   guest: 'ゲスト',
-  unknown: '主催区分未確認'
+  unknown: '主催区分不明'
 };
 
 export const LENGTH_LABELS = {
@@ -30,7 +30,7 @@ export const LENGTH_LABELS = {
   one_chorus: '1コーラス',
   short: 'ショート',
   other: 'その他の長さ',
-  unspecified: '長さ未確認'
+  unspecified: '長さ不明'
 } as const;
 
 export const COVER_LABELS = {
@@ -44,7 +44,7 @@ export const ENTRY_KIND_LABELS: Record<EntryKind, string> = {
   mc: 'MC',
   se: 'SE',
   interlude: 'インタールード',
-  unknown: '内容未確認'
+  unknown: '内容不明'
 };
 
 const OCCASION_LABELS: Record<string, string> = {
@@ -132,7 +132,7 @@ function humanizeVenueName(value: string): string {
 
 export function getSongTitle(catalog: PerformanceCatalog, entry: SetlistEntry): string {
   return (
-    catalog.songs.find((song) => song.id === entry.songId)?.title || entry.rawTitle || '曲名未確認'
+    catalog.songs.find((song) => song.id === entry.songId)?.title || entry.rawTitle || '曲名不明'
   );
 }
 

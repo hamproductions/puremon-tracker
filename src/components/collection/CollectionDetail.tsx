@@ -210,7 +210,7 @@ export function CollectionDetail({
       toast({ title: '不足リストをコピーしました', type: 'success' });
     } catch {
       toast({
-        title: 'コピーに失敗しました。ブラウザのクリップボード権限を確認してください',
+        title: 'コピーできませんでした',
         type: 'error'
       });
     }

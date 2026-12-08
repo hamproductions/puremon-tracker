@@ -114,7 +114,7 @@ export function PreviewCard({
           wordBreak="break-word"
           whiteSpace="pre-wrap"
         >
-          {hasContent ? text : '譲・求を選択するとここに投稿文が表示されます。'}
+          {hasContent ? text : '譲・求を選ぶと投稿文が出ます。'}
         </Box>
 
         <HStack
@@ -158,11 +158,11 @@ export function PreviewCard({
 
       {over ? (
         <Text color="red.10" fontSize="xs">
-          Xの文字数上限を超えています。譲・求を減らすか、コンパクト形式をお試しください。
+          280字を超えています。カードを減らすか、コンパクトにしてください。
         </Text>
       ) : hasContent && !parsed.valid ? (
         <Text color="red.10" fontSize="xs">
-          投稿文に使用できない文字が含まれています。入力内容を確認してください。
+          使えない文字が含まれています。
         </Text>
       ) : null}
     </Stack>

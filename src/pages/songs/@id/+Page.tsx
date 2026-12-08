@@ -80,7 +80,7 @@ const VERSION_LABELS: Record<LengthVariant, string> = {
   one_chorus: '1コーラス',
   short: 'ショート',
   other: 'その他',
-  unspecified: '長さ未確認'
+  unspecified: '長さ不明'
 };
 
 function calendarDayOrdinal(value: string): number | undefined {
@@ -174,10 +174,7 @@ export default function Page() {
     return (
       <Stack gap="5" pt="2">
         <PerformanceNavigation active="songs" />
-        <PerformanceState
-          title="楽曲履歴を読み込んでいます"
-          description="公開中の公演履歴を集計しています。"
-        />
+        <PerformanceState title="楽曲履歴を読み込んでいます" />
       </Stack>
     );
   }
@@ -188,7 +185,7 @@ export default function Page() {
         <PerformanceNavigation active="songs" />
         <PerformanceState
           title="楽曲履歴を読み込めませんでした"
-          description="時間をおいて、もう一度お試しください。"
+          description="もう一度お試しください。"
         >
           <Button variant="outline" onClick={() => void catalogQuery.refetch()}>
             再読み込み
@@ -209,10 +206,7 @@ export default function Page() {
       <Stack gap="5" pt="2">
         <Metadata title="楽曲が見つかりません" helmet />
         <PerformanceNavigation active="songs" />
-        <PerformanceState
-          title="楽曲が見つかりません"
-          description="指定された楽曲は存在しないか、公開履歴がありません。"
-        >
+        <PerformanceState title="楽曲が見つかりません" description="披露記録がありません。">
           <Link
             href={backHref}
             display="inline-flex"
@@ -304,7 +298,7 @@ export default function Page() {
         <Stack gap="3">
           <PerformancePageHeading title={song.title} description={song.reading || undefined} />
           <HStack gap="4" flexWrap="wrap">
-            <Text title="同じ公演で同じ曲を複数回披露した場合も含む披露回数" fontSize="sm">
+            <Text title="同じ公演での複数回を含む" fontSize="sm">
               {hasFilterContext ? '絞り込み · ' : ''}
               <strong>{appearances.length}</strong> 回披露
             </Text>
@@ -328,7 +322,7 @@ export default function Page() {
                 <strong>{daysSinceLatest}日前</strong>
               </Text>
               <Text color="fg.muted" fontSize="xs">
-                公開済みセットリスト内での最終披露を表示しています。
+                公開セットリスト内の最終披露。
               </Text>
             </Stack>
           ) : null}

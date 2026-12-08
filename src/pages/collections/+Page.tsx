@@ -41,7 +41,7 @@ export default function Page() {
               コレクションが見つかりません
             </Heading>
             <Text color="fg.muted" fontSize="sm">
-              指定されたコレクションは存在しないか、削除された可能性があります。
+              削除されたか、URLが間違っています。
             </Text>
             <Link href={toAppUrl('/collections')} _hover={{ textDecoration: 'none' }}>
               <Button variant="outline">
@@ -130,7 +130,7 @@ function CollectionList({
             コレクション
           </Heading>
           <Text color="fg.muted" fontSize={{ base: 'sm', md: 'md' }}>
-            タップしてブロマイドの所持・未所持を記録しよう。新しいコレクションが上に並びます。
+            カードをタップして所持を記録。
           </Text>
         </Stack>
 
@@ -213,7 +213,7 @@ function CollectionList({
             <Text color="fg.muted" fontSize="sm">
               {oshiMemberIds.size
                 ? '推しのカードがあるコレクションはありません。'
-                : '推しメンを選ぶと、該当するコレクションが表示されます。'}
+                : '推しを設定すると表示されます。'}
             </Text>
             <Button variant="outline" onClick={() => setEditorOpen(true)} minH="11">
               <FaHeart />

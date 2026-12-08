@@ -63,7 +63,7 @@ export default function Page() {
       <Stack gap="1">
         <Heading fontSize={{ base: 'xl', md: '2xl' }}>ピュアリーモンスター ブロマイド管理</Heading>
         <Text color="fg.muted" fontSize="sm">
-          所持・不足・ダブりを記録して、コンプを目指そう。ログインすると端末をまたいで同期できます。
+          所持・不足・ダブりを記録。ログインすると端末間で同期します。
         </Text>
       </Stack>
 

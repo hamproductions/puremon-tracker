@@ -153,7 +153,7 @@ export default function Page() {
     <Stack gap="3" w="full" maxW="6xl" mx="auto" pt="1">
       <Metadata
         title={view === 'covers' ? 'カバー履歴' : '楽曲'}
-        description="ピュアリーモンスターの楽曲、各公演のバージョン、カバーと歌唱メンバー。"
+        description="ピュアリーモンスターの楽曲と披露履歴。"
         helmet
       />
       <PerformanceNavigation active="songs" />
@@ -187,15 +187,9 @@ export default function Page() {
         </Stack>
       </PerformancePanel>
       {catalogQuery.isPending ? (
-        <PerformanceState
-          title="楽曲を読み込んでいます"
-          description="公開中の公演から楽曲を集計しています。"
-        />
+        <PerformanceState title="楽曲を読み込んでいます" />
       ) : catalogQuery.isError ? (
-        <PerformanceState
-          title="楽曲を読み込めませんでした"
-          description="時間をおいて、もう一度お試しください。"
-        >
+        <PerformanceState title="楽曲を読み込めませんでした" description="もう一度お試しください。">
           <Button variant="outline" onClick={() => void catalogQuery.refetch()}>
             再読み込み
           </Button>
@@ -209,11 +203,6 @@ export default function Page() {
                 ? '公開中のカバーはありません'
                 : '公開された楽曲はまだありません'
           }
-          description={
-            query
-              ? '曲名・別名・原曲アーティストを変えて検索してください。'
-              : '公演と一緒に公開された楽曲がここに表示されます。'
-          }
         />
       ) : (
         <PerformancePanel>
@@ -222,7 +211,7 @@ export default function Page() {
               {filtered.length} 曲
             </Text>
             <Text color="fg.muted" fontSize="xs">
-              公開済みセットリスト内での最終披露を表示しています。
+              公開セットリスト内の最終披露。
             </Text>
             <Stack gap="0">
               <Grid

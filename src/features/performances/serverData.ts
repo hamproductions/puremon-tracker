@@ -60,7 +60,7 @@ function pageMetadata(
         (Array.isArray(search.view) ? search.view[0] : search.view) === 'covers'
           ? 'カバー履歴'
           : '楽曲',
-      description: 'ピュアリーモンスターの楽曲、各公演のバージョン、カバーと歌唱メンバー。'
+      description: 'ピュアリーモンスターの楽曲と披露履歴。'
     };
   }
   if (/(?:^|\/)stats$/.test(path)) {
@@ -82,7 +82,7 @@ function pageMetadata(
   }
   return {
     title: 'セットリスト',
-    description: 'ピュアリーモンスターの公演とセットリストを日付順に見られます。'
+    description: 'ピュアリーモンスターの公演とセットリスト。'
   };
 }
 

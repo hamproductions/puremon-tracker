@@ -3,8 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { usePageContext } from 'vike-react/usePageContext';
 
 const SITE_NAME = 'ピュアリーモンスター ブロマイド管理';
-const DEFAULT_DESC =
-  'ピュアリーモンスターのブロマイド・コレクション管理＆交換ツール。ログインして所持/未所持を同期し、不足確認と画像投稿ができます。';
+const DEFAULT_DESC = 'ピュアリーモンスターのブロマイド所持管理と交換募集ツール。';
 
 interface MetadataProps {
   title?: string;

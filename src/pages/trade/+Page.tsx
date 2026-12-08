@@ -204,7 +204,7 @@ export default function Page() {
           </Heading>
         </HStack>
         <Text color="fg.muted" fontSize="sm">
-          ダブり（譲）と不足（求）を選ぶだけで、Xにそのまま貼れる募集文ができます。
+          ダブり（譲）と不足（求）からXの募集文を作ります。
         </Text>
       </Stack>
 
@@ -215,7 +215,7 @@ export default function Page() {
             <Stack gap="1">
               <Heading fontSize="lg">ダブりがありません</Heading>
               <Text maxW="md" color="fg.muted" fontSize="sm">
-                コレクションで所持枚数を記録すると、ここに譲れるブロマイドが表示されます。
+                2枚以上記録したカードがここに出ます。
               </Text>
             </Stack>
             <Link href={toAppUrl('/collections')} _hover={{ textDecoration: 'none' }}>
@@ -249,11 +249,7 @@ export default function Page() {
         <Grid gap="6" alignItems="start" columns={{ base: 1, lg: 2 }}>
           <Panel>
             <Stack gap="4">
-              <SectionTitle
-                step="1"
-                title="譲・求を選ぶ"
-                desc="譲りたいカードと、集めたいカードを選びます。"
-              />
+              <SectionTitle step="1" title="譲・求を選ぶ" />
               {mounted ? (
                 <SelectionPanel
                   catalog={catalog}
@@ -277,7 +273,7 @@ export default function Page() {
           <Stack gap="6">
             <Panel>
               <Stack gap="4">
-                <SectionTitle step="2" title="条件を入力" desc="この端末に自動で保存されます。" />
+                <SectionTitle step="2" title="条件を入力" desc="自動保存" />
                 <ConditionsPanel value={conditions} onChange={(next) => setPrefs(next)} />
               </Stack>
             </Panel>
@@ -304,7 +300,7 @@ export default function Page() {
         <Panel>
           <Stack gap="4">
             <HStack gap="2" justifyContent="space-between" alignItems="center" flexWrap="wrap">
-              <SectionTitle step="4" title="マイ募集" desc="保存した募集はこの端末に残ります。" />
+              <SectionTitle step="4" title="マイ募集" desc="この端末に保存" />
               {drafts.length > 0 ? (
                 <Badge size="sm" variant="subtle" colorPalette="pink">
                   {drafts.length} 件

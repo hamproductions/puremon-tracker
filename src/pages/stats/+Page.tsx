@@ -56,7 +56,7 @@ const VERSION_LABELS: Record<LengthVariant, string> = {
   one_chorus: '1コーラス',
   short: 'ショート',
   other: 'その他',
-  unspecified: '長さ未確認'
+  unspecified: '長さ不明'
 };
 const VERSION_ORDER: LengthVariant[] = [
   'full',
@@ -357,10 +357,7 @@ export default function Page() {
     return (
       <Stack gap="5" pt="2">
         <PerformanceNavigation active="stats" />
-        <PerformanceState
-          title="統計を読み込んでいます"
-          description="公開データを集計しています。"
-        />
+        <PerformanceState title="統計を読み込んでいます" />
       </Stack>
     );
   }
@@ -369,10 +366,7 @@ export default function Page() {
     return (
       <Stack gap="5" pt="2">
         <PerformanceNavigation active="stats" />
-        <PerformanceState
-          title="統計を読み込めませんでした"
-          description="時間をおいて、もう一度お試しください。"
-        >
+        <PerformanceState title="統計を読み込めませんでした" description="もう一度お試しください。">
           <Button variant="outline" onClick={() => void catalogQuery.refetch()}>
             再読み込み
           </Button>
@@ -496,10 +490,7 @@ export default function Page() {
       </PerformancePanel>
 
       {performances.length === 0 ? (
-        <PerformanceState
-          title="この条件の公開データはありません"
-          description="条件を変更してください。"
-        />
+        <PerformanceState title="この条件の公開データはありません" />
       ) : (
         <Stack gap="3">
           <PerformancePanel>
@@ -641,10 +632,7 @@ export default function Page() {
                 ) : null}
               </PerformancePanel>
             ) : (
-              <PerformanceState
-                title="楽曲データがありません"
-                description="公開済みセットリストの楽曲を集計します。"
-              />
+              <PerformanceState title="楽曲データがありません" />
             )}
           </Stack>
 
@@ -698,9 +686,6 @@ export default function Page() {
                 <Stack gap="2">
                   <Stack gap="1">
                     <Text fontWeight="bold">ユニット曲の披露</Text>
-                    <Text color="fg.muted" fontSize="xs">
-                      公演で披露されたユニット曲の回数。
-                    </Text>
                   </Stack>
                   {[...(data?.unitCounts.entries() ?? [])]
                     .map(([id, count]) => ({ artist: artistById.get(id), count }))
@@ -733,9 +718,6 @@ export default function Page() {
                 <Stack gap="3" pt="2">
                   <Stack gap="1">
                     <Text fontWeight="bold">カバー履歴</Text>
-                    <Text color="fg.muted" fontSize="xs">
-                      カバーとして披露された回数。
-                    </Text>
                   </Stack>
                   {[...(data?.coverCounts.entries() ?? [])]
                     .map(([id, count]) => ({ song: songById.get(id), count }))
@@ -787,7 +769,7 @@ export default function Page() {
             <Stack id="event-patterns" gap="3" scrollMarginTop="20">
               <PerformancePageHeading
                 title="公演形式・主催区分"
-                description="イベント数と公演枠数は別々に数えています。"
+                description="イベント数と出演枠数は別集計。"
                 level="section"
               />
               <Stack gap="0">
@@ -910,7 +892,7 @@ export default function Page() {
           集計方法
         </Text>
         <Text color="fg.muted" fontSize="xs">
-          披露回数は曲目ごとに数え、同じ公演で同じ曲を複数回披露した場合も数えます。公演数では、同じ公演で同じ曲を複数回披露しても1公演として数えます。ランキングは同数を同順位として表示します。
+          披露回数は同じ公演での複数回も数えます。公演数は1公演1回。同数は同順位。
         </Text>
         <styled.details>
           <styled.summary cursor="pointer" minH="11" fontSize="sm">
@@ -1026,7 +1008,7 @@ function RecencyPanels({
             level="section"
           />
           <Text color="fg.muted" fontSize="xs">
-            衣装が分かる公演のみ集計。楽曲衣装を優先して表示します。
+            衣装が判明した公演のみ。
           </Text>
           <HStack aria-label="衣装の区分" gap="2" flexWrap="wrap">
             {(

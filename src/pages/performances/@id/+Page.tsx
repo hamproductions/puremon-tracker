@@ -54,10 +54,7 @@ export default function Page() {
     return (
       <Stack gap="5" pt="2">
         <PerformanceNavigation active="performances" />
-        <PerformanceState
-          title="公演を読み込んでいます"
-          description="公演情報を読み込んでいます。"
-        />
+        <PerformanceState title="公演を読み込んでいます" />
       </Stack>
     );
   }
@@ -66,10 +63,7 @@ export default function Page() {
     return (
       <Stack gap="5" pt="2">
         <PerformanceNavigation active="performances" />
-        <PerformanceState
-          title="公演を読み込めませんでした"
-          description="時間をおいて、もう一度お試しください。"
-        >
+        <PerformanceState title="公演を読み込めませんでした" description="もう一度お試しください。">
           <Button variant="outline" onClick={() => void catalogQuery.refetch()}>
             再読み込み
           </Button>
@@ -94,7 +88,7 @@ export default function Page() {
         <PerformanceNavigation active="performances" />
         <PerformanceState
           title="公演が見つかりません"
-          description="指定された公演は存在しないか、まだ公開されていません。"
+          description="未公開か、URLが間違っています。"
         >
           <Link
             href={backHref}
@@ -166,7 +160,7 @@ export default function Page() {
       ? undefined
       : performance.durationBasis === 'scheduled'
         ? `予定枠: ${performance.durationMinutes}分`
-        : `出演時間（出典記載）: ${performance.durationMinutes}分`;
+        : `出演時間: ${performance.durationMinutes}分`;
 
   return (
     <Stack gap="3" pt="2">
@@ -261,10 +255,7 @@ export default function Page() {
                   ))}
               </Box>
             ) : (
-              <PerformanceState
-                title="セットリストはありません"
-                description="この公演の曲目は公開されていません。"
-              />
+              <PerformanceState title="セットリストはありません" />
             )}
           </Stack>
         </PerformancePanel>

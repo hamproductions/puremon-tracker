@@ -226,7 +226,7 @@ export function PerformanceState({
   children
 }: {
   title: string;
-  description: string;
+  description?: string;
   children?: ReactNode;
 }) {
   return (
@@ -236,9 +236,11 @@ export function PerformanceState({
           <Heading as="h2" fontSize="md">
             {title}
           </Heading>
-          <Text color="fg.muted" fontSize="sm">
-            {description}
-          </Text>
+          {description ? (
+            <Text color="fg.muted" fontSize="sm">
+              {description}
+            </Text>
+          ) : null}
         </Stack>
         {children}
       </Stack>

@@ -205,22 +205,22 @@ export function OshiMissingCardSummary({
 
       {!mounted || loading ? (
         <Text color="fg.muted" fontSize="sm">
-          コレクション・推し・所持情報を読み込み中…
+          読み込み中…
         </Text>
       ) : error ? (
         <Text color="fg.muted" fontSize="sm">
-          コレクション・推し・所持情報を読み込めませんでした。ページを再読み込みしてください。
+          読み込めませんでした。再読み込みしてください。
         </Text>
       ) : oshiMembers.length > 0 ? (
         summary.collections.length === 0 ? (
           <Text color="fg.muted" fontSize="sm">
-            選択中の推しメンに該当するカードはありません。
+            推しのカードはありません。
           </Text>
         ) : (
           <Stack gap="3">
             {summary.missing === 0 ? (
               <Text color="fg.muted" fontSize="sm">
-                選択中の推しメンのブロマイドはすべて所持しています。
+                推しのカードはすべて所持しています。
               </Text>
             ) : (
               <Text color="fg.muted" fontSize="sm" fontVariantNumeric="tabular-nums">
@@ -237,7 +237,7 @@ export function OshiMissingCardSummary({
             ))}
             {summary.collections.length > summary.visibleCollections.length ? (
               <Text color="fg.muted" fontSize="xs">
-                新しい順に{summary.visibleCollections.length}件を表示中
+                新しい{summary.visibleCollections.length}件
               </Text>
             ) : null}
           </Stack>
@@ -245,7 +245,7 @@ export function OshiMissingCardSummary({
       ) : summary.collections.length > 0 ? (
         <Stack gap="3">
           <Text color="fg.muted" fontSize="sm">
-            推し未選択。最新コレクションの不足カードを表示しています。
+            推し未設定。最新コレクションの不足カード：
           </Text>
           <CollectionRow
             summary={summary.visibleCollections[0]}
@@ -255,7 +255,7 @@ export function OshiMissingCardSummary({
         </Stack>
       ) : (
         <Text color="fg.muted" fontSize="sm">
-          登録済みのカードがありません。コレクションを開いて推しを設定できます。
+          コレクションがありません。
         </Text>
       )}
     </Stack>

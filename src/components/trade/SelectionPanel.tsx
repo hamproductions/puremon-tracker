@@ -1,10 +1,9 @@
 import { useMemo } from 'react';
-import { Box, Grid, HStack, Stack } from 'styled-system/jsx';
+import { Box, Grid, HStack, Stack, styled } from 'styled-system/jsx';
 import { Badge } from '~/components/ui/badge';
 import { Text } from '~/components/ui/text';
 import type { Bromide, Catalog, Collection, OwnershipMap } from '~/types';
 import { duplicateBromides, memberColor, missingBromides, slotLabel } from '~/utils/stats';
-import { SelectableChip } from './chips';
 
 type Side = 'give' | 'want';
 
@@ -112,52 +111,105 @@ function SideSection({
         </Box>
       ) : (
         <Stack gap="4">
-          {groups.map(({ collection, items }) => {
+          {groups.map(({ collection, items }, index) => {
             const groupIds = items.map((i) => i.bromide.id);
             const groupOn = groupIds.every((id) => selected.has(id));
             return (
-              <Stack key={collection.id} gap="2">
-                <HStack gap="2" justifyContent="space-between" alignItems="center">
-                  <Text color="fg.muted" fontSize="2xs" fontWeight="bold" truncate>
-                    {collection.title}
-                  </Text>
-                  <Box
-                    as="button"
-                    onClick={() => onSetMany(groupIds, !groupOn)}
-                    flexShrink="0"
-                    borderColor="board.border"
-                    borderRadius="md"
-                    borderWidth="1px"
-                    py="1"
-                    px="2"
-                    color="fg.muted"
-                    fontSize="xs"
-                    fontWeight="medium"
-                    _hover={{ color: 'accent.text', borderColor: 'accent.default' }}
-                  >
-                    {groupOn ? '解除' : '選択'}
-                  </Box>
-                </HStack>
-                <Grid gap="1.5" columns={{ base: 1, sm: 2 }}>
-                  {items.map(({ bromide, count }) => {
-                    const sizePart = bromide.size ? `${bromide.size}・` : '';
-                    return (
-                      <SelectableChip
-                        key={bromide.id}
-                        label={memberShort(catalog, bromide)}
-                        sub={
-                          side === 'give'
-                            ? `${sizePart}${slotLabel(bromide)} ・ ×${count - 1}`
-                            : `${sizePart}${slotLabel(bromide)}`
-                        }
-                        selected={selected.has(bromide.id)}
-                        onClick={() => onToggle(bromide.id)}
-                        color={memberColor(catalog, bromide.memberId)}
-                      />
-                    );
-                  })}
-                </Grid>
-              </Stack>
+              <styled.details key={collection.id} open={side === 'give' || index === 0}>
+                <styled.summary cursor="pointer" minH="11" py="2" fontSize="xs" fontWeight="bold">
+                  {collection.title}（{items.length}）
+                </styled.summary>
+                <Stack gap="2" pt="1">
+                  <HStack gap="2" justifyContent="flex-end" alignItems="center">
+                    <Box
+                      as="button"
+                      onClick={() => onSetMany(groupIds, !groupOn)}
+                      flexShrink="0"
+                      borderColor="board.border"
+                      borderRadius="md"
+                      borderWidth="1px"
+                      py="1"
+                      px="2"
+                      color="fg.muted"
+                      fontSize="xs"
+                      fontWeight="medium"
+                      _hover={{ color: 'accent.text', borderColor: 'accent.default' }}
+                    >
+                      {groupOn ? '解除' : '選択'}
+                    </Box>
+                  </HStack>
+                  <Stack gap="2.5">
+                    {groupByMember(catalog, items).map((group) => (
+                      <Stack key={group.key} gap="1.5">
+                        <HStack gap="1.5" alignItems="center">
+                          <Box
+                            style={{ backgroundColor: group.color }}
+                            flexShrink="0"
+                            borderRadius="full"
+                            w="2"
+                            h="2"
+                          />
+                          <Text fontSize="xs" fontWeight="bold">
+                            {group.name}
+                          </Text>
+                        </HStack>
+                        {[...new Set(group.items.map(({ bromide }) => bromide.size ?? ''))].map(
+                          (size) => (
+                            <HStack key={size} gap="2" alignItems="start">
+                              {size ? (
+                                <Text
+                                  flexShrink="0"
+                                  w="6"
+                                  pt="3"
+                                  color="fg.muted"
+                                  fontSize="xs"
+                                  fontWeight="bold"
+                                >
+                                  {size}
+                                </Text>
+                              ) : null}
+                              <HStack gap="1.5" flexWrap="wrap">
+                                {group.items
+                                  .filter(({ bromide }) => (bromide.size ?? '') === size)
+                                  .map(({ bromide, count }) => {
+                                    const on = selected.has(bromide.id);
+                                    const slot =
+                                      bromide.label ?? bromide.type ?? String(bromide.no);
+                                    return (
+                                      <styled.button
+                                        key={bromide.id}
+                                        type="button"
+                                        onClick={() => onToggle(bromide.id)}
+                                        aria-pressed={on}
+                                        aria-label={`${group.name} ${size ? `${size} ` : ''}${slotLabel(bromide)}${side === 'give' ? ` ×${count - 1}` : ''}`}
+                                        cursor="pointer"
+                                        borderColor={on ? 'accent.emphasized' : 'board.border'}
+                                        borderRadius="lg"
+                                        borderWidth="1px"
+                                        minW="11"
+                                        minH="11"
+                                        px="2"
+                                        color={on ? 'accent.text' : 'fg.muted'}
+                                        fontSize="sm"
+                                        fontWeight={on ? 'bold' : 'medium'}
+                                        fontVariantNumeric="tabular-nums"
+                                        bgColor={on ? 'accent.subtle' : 'board.tile'}
+                                        _hover={{ borderColor: 'accent.emphasized' }}
+                                      >
+                                        {slot}
+                                        {side === 'give' ? ` ×${count - 1}` : ''}
+                                      </styled.button>
+                                    );
+                                  })}
+                              </HStack>
+                            </HStack>
+                          )
+                        )}
+                      </Stack>
+                    ))}
+                  </Stack>
+                </Stack>
+              </styled.details>
             );
           })}
         </Stack>
@@ -166,10 +218,32 @@ function SideSection({
   );
 }
 
-function memberShort(catalog: Catalog, b: Bromide): string {
-  if (!b.memberId) return '集合';
-  const m = catalog.members.find((x) => x.id === b.memberId);
-  return m?.name ?? slotLabel(b);
+function groupByMember(catalog: Catalog, items: CollectionGroup['items']) {
+  const sizes = [...new Set(items.map((item) => item.bromide.size ?? ''))];
+  const sorted = [...items].sort(
+    (a, b) =>
+      sizes.indexOf(a.bromide.size ?? '') - sizes.indexOf(b.bromide.size ?? '') ||
+      a.bromide.no - b.bromide.no
+  );
+  const keys = [
+    ...catalog.members
+      .map((member) => member.id)
+      .filter((id) => sorted.some((item) => item.bromide.memberId === id)),
+    ...new Set(
+      sorted
+        .map((item) => item.bromide.memberId ?? '')
+        .filter((id) => !catalog.members.some((member) => member.id === id))
+    )
+  ];
+  return keys.map((key) => {
+    const member = catalog.members.find((m) => m.id === key);
+    return {
+      key: key || 'group',
+      name: key ? (member?.name ?? key) : '集合写真',
+      color: memberColor(catalog, key || null),
+      items: sorted.filter((item) => (item.bromide.memberId ?? '') === key)
+    };
+  });
 }
 
 interface SelectionPanelProps {
@@ -203,7 +277,7 @@ export function SelectionPanel({
         collections={collections}
         side="give"
         title="譲（ゆずります）"
-        hint="ダブっているブロマイドです。譲らないカードは選択を外してください。×は譲る枚数です。"
+        hint="譲らないカードは外してください。×は枚数。"
         selected={gives}
         onToggle={onToggleGive}
         onSetMany={onSetGives}
@@ -215,7 +289,7 @@ export function SelectionPanel({
         collections={collections}
         side="want"
         title="求（もとめます）"
-        hint="未所持のブロマイドです。集めたいものだけ選択してください。"
+        hint="集めたいカードを選んでください。"
         selected={wants}
         onToggle={onToggleWant}
         onSetMany={onSetWants}

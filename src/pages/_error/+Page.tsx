@@ -11,9 +11,7 @@ export default function Page() {
   const { is404 } = usePageContext();
 
   const title = is404 ? 'ページが見つかりません' : 'エラーが発生しました';
-  const body = is404
-    ? 'お探しのページは存在しないか、移動した可能性があります。'
-    : '一時的な問題が発生しました。時間をおいて再度お試しください。';
+  const body = is404 ? 'URLが間違っているか、ページが移動しました。' : 'もう一度お試しください。';
 
   return (
     <Center py="16">
