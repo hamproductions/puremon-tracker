@@ -44,7 +44,7 @@ export function PhotoBatchFooter({
       </Text>
       {working ? (
         <Button type="button" variant="outline" onClick={onCancel} minH="11">
-          現在の1枚のアップロード完了後に停止
+          この1枚の完了後に停止
         </Button>
       ) : pendingCount ? (
         <Button type="button" onClick={onUpload} disabled={disabled} minH="11">

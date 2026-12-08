@@ -133,9 +133,7 @@ function PhotoBatchEditor({
           display="none"
         />
         {!editor.targets.length && !editor.photos.length ? (
-          <Text role="status">
-            この条件に登録できる枠はありません。サイズ・メンバー・登録対象を変更してください。
-          </Text>
+          <Text role="status">この条件で登録できるカードはありません。</Text>
         ) : null}
         {editor.error ? (
           <Text role="alert" color="red.11" overflowWrap="anywhere">
@@ -149,12 +147,12 @@ function PhotoBatchEditor({
         ) : null}
         {editor.invalidTargets ? (
           <Text role="alert" color="red.11">
-            登録先が未選択、または重複しています。該当する写真の登録先を変更してください。
+            登録先が未選択か重複している写真があります。
           </Text>
         ) : null}
         {editor.invalidCrops ? (
           <Text role="alert" color="red.11">
-            手動で切り抜いた写真の範囲を確認してください。
+            切り抜き範囲を調整してください。
           </Text>
         ) : null}
         {editor.selected &&

@@ -572,7 +572,7 @@ export default function Page() {
                               </Text>
                             ) : null}
                             <Text color="fg.muted" fontSize="xs">
-                              披露率 {playRate === null ? '—' : `${playRate}%`}（
+                              披露率 {playRate === null ? '-' : `${playRate}%`}（
                               {completeAppearances}/{completePerformanceCount}）
                             </Text>
                           </HStack>

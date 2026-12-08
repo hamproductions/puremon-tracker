@@ -506,7 +506,7 @@ export function PerformanceAdmin() {
       const message = error instanceof Error ? error.message : String(error);
       setActionError(
         /stale|revision|concurrent/i.test(message)
-          ? `競合を検出しました。入力内容は保持しています。最新のリビジョンを読み込んでから、差分を確認してください。詳細: ${message}`
+          ? `他の更新と競合しました。入力内容は残っています。最新版を読み込んで差分を見てください。詳細: ${message}`
           : `下書きを保存できませんでした。入力内容は保持しています。詳細: ${message}`
       );
       throw error;
@@ -547,12 +547,7 @@ export function PerformanceAdmin() {
   }
 
   if (catalogQuery.isPending) {
-    return (
-      <PerformanceState
-        title="管理用カタログを読み込んでいます"
-        description="管理データを読み込んでいます。"
-      />
-    );
+    return <PerformanceState title="管理用カタログを読み込んでいます" />;
   }
   if (catalogQuery.isError) {
     return (
@@ -827,7 +822,7 @@ export function PerformanceAdmin() {
             />
           ) : (
             <PerformanceState
-              title="確認する公演を選択してください"
+              title="公演を選んでください"
               description={
                 selectedId
                   ? '指定された公演枠が見つかりません。一覧から選択してください。'
@@ -875,7 +870,7 @@ export function PerformanceAdmin() {
             />
             {normalizedFilter && !selectedMatchesFilter && selectedPerformance ? (
               <Text color="fg.muted" fontSize="xs">
-                選択中の公演は検索結果外ですが、編集内容はそのまま表示しています。
+                選択中の公演は検索結果に含まれません。
               </Text>
             ) : null}
             <Heading as="h3" fontSize="md">

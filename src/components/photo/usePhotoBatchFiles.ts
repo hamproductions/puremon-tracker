@@ -55,10 +55,7 @@ export function usePhotoBatchFiles(state: PhotoBatchState) {
       () => true,
       () => false
     );
-    if (!detectorReady)
-      state.setError(
-        '自動切り抜きを読み込めませんでした。元画像を使用するか、写真を選んで手動で調整してください。'
-      );
+    if (!detectorReady) state.setError('自動切り抜きを使えません。手動で調整してください。');
     for (const photo of next) {
       if (state.generation.current !== currentGeneration) return;
       try {
@@ -131,8 +128,8 @@ export function usePhotoBatchFiles(state: PhotoBatchState) {
           quad: null,
           status: 'ready',
           error: ambiguous
-            ? 'カード同士が重なる可能性があるため、自動分割を停止しました。切り抜きを確認してください。'
-            : '複数のカードを分離して検出できませんでした。切り抜き位置を手動で選んでください。',
+            ? 'カードが重なっている可能性があります。手動で切り抜いてください。'
+            : 'カードを分けて検出できませんでした。手動で切り抜いてください。',
           decoded: true
         });
         return;

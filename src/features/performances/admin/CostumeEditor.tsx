@@ -62,9 +62,7 @@ export function CostumeEditor({
       name: nextName
     };
     if (assignments.some((assignment) => assignment.costumeId === nextCostume.id)) {
-      setError(
-        'この衣装はすでに設定されています。対象メンバーは、追加済みの衣装の欄で変更してください。'
-      );
+      setError('設定済みの衣装です。対象メンバーは追加済みの欄で変更してください。');
       return;
     }
     const nextCostumes = costume ? costumes : [...costumes, nextCostume];
@@ -148,7 +146,7 @@ export function CostumeEditor({
       </Button>
       {assignments.length === 0 ? (
         <Text color="fg.muted" fontSize="sm">
-          衣装は設定されていません。登録済みの名前を選ぶか、新しい衣装名を入力してください。
+          衣装は未設定です。
         </Text>
       ) : (
         <Stack as="ul" gap="2" m="0" p="0" listStyle="none">

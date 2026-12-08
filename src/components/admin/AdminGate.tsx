@@ -46,7 +46,7 @@ export function AdminGate() {
 
             {!isConfigured ? (
               <Text color="fg.muted" fontSize="sm" textAlign="center">
-                管理機能の利用については、サイト管理者に確認してください。
+                サイト管理者にお問い合わせください。
               </Text>
             ) : null}
           </Stack>

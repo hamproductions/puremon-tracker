@@ -97,8 +97,8 @@ function localizeKeys(value: unknown, names: ReadonlyMap<string, string>): unkno
 }
 
 export function displayValue(value: unknown, names: ReadonlyMap<string, string>) {
-  if (value === undefined) return '—';
-  return JSON.stringify(localizeKeys(value, names), null, 2) ?? '—';
+  if (value === undefined) return '-';
+  return JSON.stringify(localizeKeys(value, names), null, 2) ?? '-';
 }
 
 function changeIdentity(value: Record<string, unknown>) {

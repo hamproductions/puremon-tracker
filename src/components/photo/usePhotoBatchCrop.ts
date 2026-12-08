@@ -84,7 +84,7 @@ export function usePhotoBatchCrop(state: PhotoBatchState) {
       throw new Error('切り抜き範囲を選んでください');
     if (photo.mode === 'none' && !photo.rotation) return photo.file;
     if (photo.mode !== 'corners' && photo.mode !== 'none') {
-      if (!photo.area) throw new Error('切り抜き範囲を確認してください');
+      if (!photo.area) throw new Error('切り抜き範囲を調整してください');
       const crop = await getCroppedBlob(photo.src, photo.area);
       return photo.rotation
         ? cropPhotoQuad(state.objectUrl(crop), null, photo.rotation, preview ? 360 : 2400)

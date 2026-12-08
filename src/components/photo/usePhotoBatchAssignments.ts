@@ -41,9 +41,7 @@ export function usePhotoBatchAssignments(state: PhotoBatchState) {
       targetId = state.targets.slice(start).find((target) => !reserved.has(target.id))?.id ?? '';
     }
     if (!targetId || reserved.has(targetId)) {
-      state.setError(
-        '割り当てできる登録先がありません。登録先を選ぶか、開始位置を変更してください。'
-      );
+      state.setError('割り当て先がありません。開始位置を変えてください。');
       return;
     }
     state.updatePhoto(selected.id, { targetId, uploadedUrl: undefined });

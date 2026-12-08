@@ -6,7 +6,6 @@ import { CollectionEditorConfirmDialogs } from '~/components/admin/CollectionEdi
 import { CollectionEditorFormDialog } from '~/components/admin/CollectionEditorFormDialog';
 import { Button } from '~/components/ui/button';
 import { Heading } from '~/components/ui/heading';
-import { Text } from '~/components/ui/text';
 import { useToaster } from '~/context/ToasterContext';
 import { catalogActions } from '~/hooks/useCatalog';
 import { buildBromides } from '~/data/catalog';
@@ -314,9 +313,6 @@ export function CollectionEditor({
       <HStack justifyContent="space-between" alignItems="center" flexWrap="wrap">
         <Stack gap="0.5">
           <Heading fontSize="md">コレクション管理</Heading>
-          <Text color="fg.muted" fontSize="sm">
-            コレクションのカード構成を設定します。
-          </Text>
         </Stack>
         <Button onClick={startCreate}>
           <FaPlus />

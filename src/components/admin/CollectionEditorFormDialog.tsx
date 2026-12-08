@@ -187,7 +187,7 @@ export function CollectionEditorFormDialog({
               </Stack>
 
               <Text px="3" pb="2.5" color="fg.subtle" fontSize="2xs">
-                選択したメンバー・番号・サイズの組み合わせでカードの登録枠を作成します。画像は後から登録できます。
+                選んだメンバー・番号・サイズで枠を作成します。画像は後から登録できます。
               </Text>
 
               <CollectionEditorItemTable

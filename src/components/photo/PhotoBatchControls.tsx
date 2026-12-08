@@ -107,7 +107,7 @@ export function PhotoBatchControls({
           alignSelf="start"
           minH="11"
         >
-          この条件でまとめて割り当て
+          まとめて割り当て
         </Button>
       ) : null}
       <Box
@@ -127,7 +127,7 @@ export function PhotoBatchControls({
           <Stack gap="1" minW="0">
             <Text fontWeight="semibold">写真を追加</Text>
             <Text color="fg.muted" fontSize="sm">
-              個別の写真をまとめて追加できます。カードを離して並べた写真から、1枚ずつ切り出すこともできます。
+              複数の写真、または並べて撮った1枚から追加できます。
             </Text>
           </Stack>
           <HStack gap="2" flexWrap="wrap">

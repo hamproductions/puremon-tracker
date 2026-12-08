@@ -1,12 +1,12 @@
 const messages: Record<string, string> = {
-  'login required': 'ログインし直してから、もう一度お試しください。',
+  'login required': 'ログインし直してください。',
   'admin required': '画像の登録には管理者権限が必要です。',
-  'supabase required': '画像の保存先に接続できません。ページを再読み込みしてください。',
+  'supabase required': '保存先に接続できません。再読み込みしてください。',
   'image decode failed': '画像を読み込めませんでした。別の画像を選んでください。',
   'image encode failed': '画像を変換できませんでした。別の画像を選んでください。',
-  'canvas unavailable': '画像を編集できません。ページを再読み込みしてください。',
-  'crop failed': '切り抜きに失敗しました。範囲を調整して、もう一度お試しください。',
-  'public url missing': 'アップロードした画像のURLを取得できませんでした。もう一度お試しください。'
+  'canvas unavailable': '画像を編集できません。再読み込みしてください。',
+  'crop failed': '切り抜きに失敗しました。範囲を調整してください。',
+  'public url missing': 'アップロードに失敗しました。もう一度お試しください。'
 };
 
 const editingMessages = new Set([
@@ -19,7 +19,7 @@ const editingMessages = new Set([
   '複数の候補が見つかりました。手動で切り抜いてください。',
   '外枠を検出できませんでした。四隅を調整するか、元画像を使用してください。',
   '切り抜き範囲を選んでください',
-  '切り抜き範囲を確認してください'
+  '切り抜き範囲を調整してください'
 ]);
 
 export function photoErrorMessage(cause: unknown, fallback: string): string {

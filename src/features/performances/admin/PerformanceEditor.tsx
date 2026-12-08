@@ -502,7 +502,7 @@ function EvidenceEditor({
             <Grid gap="2" columns={{ base: 1, sm: 2 }}>
               <TextField
                 label="対象項目の内部キー（任意）"
-                help="保存データの項目名を「.」で区切った形式です。番号は0始まりです。"
+                help="「.」区切り、番号は0始まり。"
                 value={item.fieldPath ?? ''}
                 onChange={(value) => updateEvidence(item.sourceId, { fieldPath: value })}
                 placeholder="entries.0.lengthVariant"
@@ -717,12 +717,7 @@ function SourceLibrary({
         placeholder="タイトル・URL・種類で検索"
         emptyLabel="保存済み出典が見つかりません"
       />
-      {selectedSources.length === 0 ? (
-        <PerformanceState
-          title="表示中の出典はありません"
-          description="検索して保存済み出典を選ぶか、新しい出典を追加してください。"
-        />
-      ) : null}
+      {selectedSources.length === 0 ? <PerformanceState title="表示中の出典はありません" /> : null}
       <Text fontSize="sm" fontWeight="semibold">
         出典リンクを追加
       </Text>
@@ -762,7 +757,7 @@ function SourceLibrary({
         value={excerpt}
         onChange={setExcerpt}
         rows={2}
-        placeholder="根拠の概要。原文の記録は各フィールドの根拠に追加できます。"
+        placeholder="根拠の概要"
       />
       <TextAreaField
         label="添付・根拠画像URL"
@@ -1474,7 +1469,7 @@ function EntryEditor({
                           });
                         }}
                         placeholder="曲名・読み・原曲アーティストを検索"
-                        emptyLabel="一致する曲がありません。未解決のまま保存するか、新規登録してください。"
+                        emptyLabel="一致する曲がありません"
                       />
                       <CreateSongForEntry
                         value={newSongFields}
@@ -1763,7 +1758,7 @@ function EntryEditor({
                         />
                       </Grid>
                       <Text color="fg.muted" fontSize="xs">
-                        ユニット名を選んでも、その構成員は自動追加されません。実際の歌唱メンバーは別に選択してください。
+                        ユニットを選んでもメンバーは自動追加されません。
                       </Text>
                     </Stack>
                   </Stack>
@@ -1969,7 +1964,7 @@ function OriginalEvidence({ draft }: { draft: EditorDraft }) {
       {sources.length === 0 ? (
         <PerformanceState
           title="登録済みの出典はありません"
-          description="メンバー本人の投稿、公式情報、Eventernoteの直接URLを、下の「出典ライブラリ」から追加してください。"
+          description="下の「出典ライブラリ」から追加してください。"
         />
       ) : (
         sources.map((source, index) => (
@@ -2475,7 +2470,7 @@ export function PerformanceEditor({
     });
     updatePerformance('entries', [...draft.performance.entries, ...entries]);
     setSetlistInput('');
-    setStatusMessage(`${entries.length}項目を末尾に追加しました。保存すると下書きに反映されます。`);
+    setStatusMessage(`${entries.length}末尾に追加しました（未保存）。`);
   }
 
   function removeEntry(index: number) {
@@ -2569,8 +2564,8 @@ export function PerformanceEditor({
       onDirtyChange(performance.id, pendingAfterSave || draftChangedAfterSave);
       setStatusMessage(
         pendingAfterSave
-          ? '下書きを保存しました。「追加」を押していない入力は保存されていません。'
-          : '下書きを保存しました。公開前に差分と根拠を確認してください。'
+          ? '下書きを保存しました。「追加」していない入力は含まれません。'
+          : '下書きを保存しました。'
       );
       setFormError([]);
     } catch {
@@ -2619,8 +2614,8 @@ export function PerformanceEditor({
   function unpublish() {
     const actionDraft = draft;
     const message = dirty
-      ? '公開中の版を公開ページから取り下げます。未保存の編集も破棄されます。続行しますか？'
-      : '公開中の版を公開ページから取り下げます。続行しますか？';
+      ? '公開を取り下げます。未保存の編集も破棄されます。続行しますか？'
+      : '公開を取り下げます。続行しますか？';
     if (!window.confirm(message)) return;
     void runAction(
       () => onUnpublish(performance.id),
@@ -2712,7 +2707,7 @@ export function PerformanceEditor({
       </Box>
       {hasPendingCreatorInput ? (
         <Text role="status" color="fg.muted" fontSize="sm">
-          楽曲・アーティスト追加フォームの入力は、追加を実行するまで下書きに含まれません。
+          追加フォームの入力は「追加」するまで保存されません。
         </Text>
       ) : null}
       {formError.length > 0 ? (
@@ -3035,10 +3030,7 @@ export function PerformanceEditor({
 
         <Box>
           <Stack gap="4" pt="3">
-            <SectionCard
-              title="公演枠・所要時間"
-              description="出演枠の予定時間と、出典に記された実績時間を分けて記録します。"
-            >
+            <SectionCard title="公演枠・所要時間">
               <Grid gap="3" columns={{ base: 1, sm: 2 }}>
                 <TextField
                   label="公演枠名"
@@ -3124,7 +3116,7 @@ export function PerformanceEditor({
             <Box id="performance-costumes" scrollMarginTop="40">
               <SectionCard
                 title="公演全体の衣装"
-                description="曲ごとの指定がない場合に使う衣装です。対象メンバーが空欄なら全員に適用します。"
+                description="曲ごとの指定がない曲に適用。メンバー空欄は全員。"
               >
                 <CostumeEditor
                   assignments={draft.performance.costumes ?? []}
@@ -3177,12 +3169,9 @@ export function PerformanceEditor({
             </Box>
 
             <Box id="performance-participation" scrollMarginTop="40">
-              <SectionCard
-                title="メンバー参加状況"
-                description="発表・予定と実際の参加を分け、参加情報ごとに根拠を登録します。歌唱者は各曲項目で別に指定します。"
-              >
+              <SectionCard title="メンバー参加状況" description="歌唱者は各曲で指定します。">
                 <Text color="fg.muted" fontSize="xs">
-                  日付時点の在籍期間で候補を絞っています。期間外の既存記録は残し、要確認として表示します。不明は欠席として集計しません。
+                  公演日の在籍メンバーのみ表示。期間外の既存記録は要確認として残します。不明は欠席に数えません。
                 </Text>
                 <ParticipationEditor
                   catalog={catalog}
@@ -3276,7 +3265,7 @@ export function PerformanceEditor({
               <Box pt="3">
                 <SectionCard
                   title="リビジョン履歴"
-                  description="以前の内容を確認し、復元した場合は新しいリビジョンとして保存します。"
+                  description="復元は新しいリビジョンとして保存されます。"
                 >
                   {revisionsQuery.isPending ? (
                     <Text color="fg.muted" fontSize="sm">
@@ -3366,10 +3355,7 @@ export function PerformanceEditor({
               <OriginalEvidence draft={draft} />
             </Box>
           </styled.details>
-          <SectionCard
-            title="根拠の設定"
-            description="イベントと公演枠に紐づける出典を管理します。"
-          >
+          <SectionCard title="根拠の設定">
             <EvidenceEditor
               label="イベント情報の根拠"
               evidence={draft.event.evidence}

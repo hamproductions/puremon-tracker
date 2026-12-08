@@ -31,7 +31,7 @@ export default function Page() {
         </Heading>
       </HStack>
       <Text color="fg.muted" fontSize="sm">
-        コレクションの作成・編集・削除と、投稿の承認を行います。画像は各コレクションの「画像を管理」から登録・削除できます。
+        画像は各コレクションの「画像を管理」から登録します。
       </Text>
     </Stack>
   );

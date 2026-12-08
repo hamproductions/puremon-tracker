@@ -226,7 +226,7 @@ export function PhotoBatchCropEditor({
       <HStack gap="2" justifyContent="space-between" flexWrap="wrap">
         <HStack gap="2" flexWrap="wrap">
           <Button type="button" variant="outline" loading={applying} onClick={onRedetect} minH="11">
-            外枠を自動検出し直す
+            外枠を再検出
           </Button>
           <Button type="button" variant="outline" onClick={onRotate} minH="11">
             90度回転 · {photo.rotation * 90}°

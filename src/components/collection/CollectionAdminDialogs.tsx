@@ -174,7 +174,7 @@ export function CollectionAdminDialogs({
               </Dialog.Title>
               <Text color="fg.muted" fontSize="sm">
                 {pendingDelete ? slotLabel(pendingDelete.bromide) : ''}
-                {pendingDelete?.kind === 'card' ? ' — この操作は取り消せません。' : ''}
+                {pendingDelete?.kind === 'card' ? '。取り消せません。' : ''}
               </Text>
               <Stack gap="2">
                 {pendingDelete?.kind === 'image' ? (

@@ -21,10 +21,7 @@ export default function Page() {
       <Stack gap="6" pt="2">
         <Metadata title="公演データ管理" helmet />
         {header}
-        <PerformanceState
-          title="管理者を確認しています"
-          description="ログイン状態と権限を確認しています。"
-        />
+        <PerformanceState title="読み込み中" />
       </Stack>
     );
   }
@@ -41,11 +38,7 @@ export default function Page() {
 
   return (
     <Stack gap="3" pt="2">
-      <Metadata
-        title="公演データ管理"
-        description="管理者向けの公演・セットリスト修正、差分確認、公開と復元。"
-        helmet
-      />
+      <Metadata title="公演データ管理" description="公演・セットリストの編集と公開。" helmet />
       {header}
       <PerformanceAdmin />
     </Stack>

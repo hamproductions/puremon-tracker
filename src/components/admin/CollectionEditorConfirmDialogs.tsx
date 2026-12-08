@@ -116,7 +116,7 @@ export function CollectionEditorConfirmDialogs({
                 <Dialog.Description asChild>
                   <Text color="fg.muted" fontSize="sm">
                     この設定変更で{pendingSave?.orphaned}
-                    枚の登録済み画像が現在の枠から切り離されます。所持データも切り離される可能性があります。続行しますか？
+                    枚の画像が枠から外れます。所持データも外れる場合があります。続行しますか？
                   </Text>
                 </Dialog.Description>
               </Stack>
