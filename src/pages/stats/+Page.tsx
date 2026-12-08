@@ -523,7 +523,7 @@ export default function Page() {
           <Stack id="songs-ranked" gap="3" scrollMarginTop="20">
             <PerformancePageHeading
               title="よく披露される楽曲"
-              description="選択範囲の記録です。未収録期間は含みません。披露率は、全曲を確認できた公演のうち、この曲を披露した公演の割合です。"
+              description="選択した条件に合う公開済みセットリストを集計しています。披露率は、全曲を確認できた公演のうち、この曲を披露した公演の割合です。"
               level="section"
             />
             {data?.songs.length ? (

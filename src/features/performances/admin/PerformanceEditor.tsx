@@ -2086,7 +2086,7 @@ function validateDraft(draft: EditorDraft, catalog: PerformanceCatalog) {
     draft.performance.durationMinutes != null &&
     (!Number.isFinite(draft.performance.durationMinutes) || draft.performance.durationMinutes < 0)
   ) {
-    errors.push('公演時間は0以上の数値にしてください。');
+    errors.push('出演時間は0以上の数値にしてください。');
   }
   for (const source of draft.sources) {
     if (!sourceUrlIsHttp(source.url))
