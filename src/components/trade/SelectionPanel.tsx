@@ -203,7 +203,7 @@ export function SelectionPanel({
         collections={collections}
         side="give"
         title="譲（ゆずります）"
-        hint="ダブっているブロマイドです。出したい分だけ選択。×は出せる枚数。"
+        hint="ダブっているブロマイドです。譲らないカードは選択を外してください。×は譲る枚数です。"
         selected={gives}
         onToggle={onToggleGive}
         onSetMany={onSetGives}

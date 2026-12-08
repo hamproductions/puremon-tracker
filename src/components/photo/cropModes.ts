@@ -3,7 +3,7 @@ import { DEFAULT_BROMIDE_ASPECT, LANDSCAPE_BROMIDE_ASPECT } from '~/utils/aspect
 export type CropMode = 'none' | 'portrait' | 'landscape' | 'square' | 'free';
 
 export const CROP_MODES: { value: CropMode; label: string; aspect?: number }[] = [
-  { value: 'none', label: 'クロップなし' },
+  { value: 'none', label: '切り抜かない' },
   { value: 'portrait', label: '縦 (L判)', aspect: DEFAULT_BROMIDE_ASPECT },
   { value: 'landscape', label: '横 (L判)', aspect: LANDSCAPE_BROMIDE_ASPECT },
   { value: 'square', label: '正方形', aspect: 1 },

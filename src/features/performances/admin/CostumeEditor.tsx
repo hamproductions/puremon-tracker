@@ -14,7 +14,10 @@ interface CostumeEditorProps {
   assignments: PerformanceCostumeAssignment[];
   costumes: PerformanceCostume[];
   members: PerformanceCatalog['members'];
-  onAssignmentsChange: (assignments: PerformanceCostumeAssignment[]) => void;
+  onAssignmentsChange: (
+    assignments: PerformanceCostumeAssignment[],
+    costumes: PerformanceCostume[]
+  ) => void;
   onCostumesChange: (costumes: PerformanceCostume[]) => void;
 }
 
@@ -59,11 +62,17 @@ export function CostumeEditor({
       name: nextName
     };
     if (assignments.some((assignment) => assignment.costumeId === nextCostume.id)) {
-      setError('この衣装はすでに設定されています。適用メンバーを既存の設定で変更してください。');
+      setError(
+        'この衣装はすでに設定されています。対象メンバーは、追加済みの衣装の欄で変更してください。'
+      );
       return;
     }
-    if (!costume) onCostumesChange([...costumes, nextCostume]);
-    onAssignmentsChange([...assignments, { costumeId: nextCostume.id, memberIds: [...memberIds] }]);
+    const nextCostumes = costume ? costumes : [...costumes, nextCostume];
+    if (!costume) onCostumesChange(nextCostumes);
+    onAssignmentsChange(
+      [...assignments, { costumeId: nextCostume.id, memberIds: [...memberIds] }],
+      nextCostumes
+    );
     setName('');
     setMemberIds([]);
     setError('');
@@ -73,7 +82,8 @@ export function CostumeEditor({
     onAssignmentsChange(
       assignments.map((assignment, currentIndex) =>
         currentIndex === index ? { ...assignment, ...changes } : assignment
-      )
+      ),
+      costumes
     );
   }
 
@@ -164,7 +174,8 @@ export function CostumeEditor({
                       size="sm"
                       onClick={() =>
                         onAssignmentsChange(
-                          assignments.filter((_, currentIndex) => currentIndex !== index)
+                          assignments.filter((_, currentIndex) => currentIndex !== index),
+                          costumes
                         )
                       }
                       aria-label={`${costumeName}を削除`}

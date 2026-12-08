@@ -121,7 +121,6 @@ if (mode === 'capture') {
     performance.entries = [ ...puremon.slice(0, 5), ...external.slice(0, 4),
       ...puremon.slice(5), ...external.slice(4, 8), external[8]
     ].map((item, index) => ({ ...item, position: index + 1 }));
-    performance.notes = 'Owner-reviewed November 1 program: two Puremon blocks and external repertoire; EX is the five-singer collaboration. External repertoire is inline only.';
   }
   const payload = draftPayload(catalog, performance, event.version, {
     latestDraftId: null, currentRevisionId: before.revisionId, revisionNumber: before.revisionNumber
@@ -146,11 +145,15 @@ if (mode === 'capture') {
     const performance = catalog.performances.find((item) => item.id === review.performanceId);
     const event = catalog.events.find((item) => item.id === performance?.eventId);
     if (!performance || event.date !== review.date) throw new Error('Program event mismatch');
-    if (performance.notes.includes(`Owner program: ${review.performanceId}`)) {
-      const original = previous.find((item) => item.performanceId === performance.id)?.before;
-      if (!original) throw new Error('Original program receipt required');
-      const originalIds = new Set(original.entries.map((entry) => entry.id));
-      performance.entries = performance.entries.filter((entry) => originalIds.has(entry.id));
+    const original = previous.find((item) => item.performanceId === performance.id);
+    if (original) {
+      const originalIds = new Set(original.before.entries.map((entry) => entry.id));
+      const addedIds = new Set(original.expected.entries.map((entry) => entry.id).filter((id) => !originalIds.has(id)));
+      performance.entries = performance.entries.filter((entry) => !addedIds.has(entry.id));
+    }
+    if ([...review.guestEntries, ...review.collaborationEntries].some(({ title }) =>
+      performance.entries.some((entry) => !entry.songId && entry.rawTitle === title))) {
+      throw new Error('Original program receipt required');
     }
     const before = structuredClone(performance);
     const row = (kind, title) => ({ id: randomUUID(), position: 1, kind, songId: null,
@@ -167,8 +170,6 @@ if (mode === 'capture') {
       ...before.entries.slice(0, split), ...external,
       ...collaboration, ...before.entries.slice(split)
     ].map((entry, index) => ({ ...entry, position: index + 1 }));
-    if (!performance.notes.includes(`Owner program: ${review.performanceId}`))
-      performance.notes = [performance.notes, `Owner program: ${review.performanceId}. ${review.reviewBasis}`].filter(Boolean).join('\n');
     const payload = draftPayload(catalog, performance, event.version, {
       latestDraftId: null, currentRevisionId: before.revisionId, revisionNumber: before.revisionNumber
     });
@@ -180,8 +181,9 @@ if (mode === 'capture') {
       p_revision_id: draft.revisionId
     });
     if (publishError) throw publishError;
-    receipt.push({ performanceId: performance.id, before, expected: performance, revisionId: draft.revisionId });
-    await writeFile(input, JSON.stringify(receipt, null, 2));
+    receipt.push({ performanceId: performance.id, before, expected: performance, revisionId: draft.revisionId, reviewBasis: review.reviewBasis });
+    await writeFile(input, JSON.stringify([...receipt,
+      ...previous.filter((item) => !receipt.some((done) => done.performanceId === item.performanceId))], null, 2));
   }
   console.log(JSON.stringify({ mode, published: receipt.filter((item) => !item.unchanged).length }));
 } else {

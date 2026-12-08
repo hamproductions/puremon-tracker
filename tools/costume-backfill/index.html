@@ -199,7 +199,7 @@
           <details class="exceptions" id="exceptions">
             <summary>Member exceptions</summary>
             <div class="exceptions-content">
-              <p class="muted">Leave unchecked to apply to the whole group.</p>
+              <p class="muted">Leave unchecked to apply to every member.</p>
               <div id="default-members" class="members" role="group" aria-label="Members wearing the main costume"></div>
               <div id="extra-assignments"></div>
               <button id="add-assignment" type="button">+ Another costume</button>
@@ -251,6 +251,10 @@
         } catch { return null; }
       }
 
+      function plural(count, noun) {
+        return `${count} ${noun}${count === 1 ? '' : 's'}`;
+      }
+
       function currentImage() {
         return state.images.find((image) => image.id === state.currentId);
       }
@@ -271,7 +275,7 @@
         const labeled = labels.filter((label) => label.status === 'labeled').length;
         const skipped = labels.filter((label) => label.status === 'skipped').length;
         const photos = state.images.reduce((total, group) => total + (group.photos?.length ?? (group.url ? 1 : 0)), 0);
-        element('progress').textContent = `${labeled} labeled · ${skipped} skipped · ${state.images.length} groups · ${photos} photos`;
+        element('progress').textContent = `${labeled} labeled · ${skipped} skipped · ${plural(state.images.length, 'group')} · ${plural(photos, 'photo')}`;
       }
 
       function updateSuggestions() {
@@ -334,7 +338,7 @@
         const input = document.createElement('input');
         input.type = 'text';
         input.required = true;
-        input.maxLength = 200;
+        input.maxLength = 120;
         input.autocomplete = 'off';
         input.setAttribute('list', 'costume-options');
         if (main) input.id = 'costume-name';
@@ -387,7 +391,7 @@
             const remove = document.createElement('button');
             remove.type = 'button';
             remove.className = 'remove';
-            remove.textContent = `Remove costume ${index + 1}`;
+            remove.textContent = `Remove exception ${index}`;
             remove.addEventListener('click', () => {
               state.assignments.splice(index, 1);
               renderAssignments();
@@ -413,7 +417,7 @@
       function updateNavigation() {
         const images = filteredImages();
         const index = images.findIndex((image) => image.id === state.currentId);
-        element('position').textContent = index >= 0 ? `Group ${index + 1} of ${images.length}` : 'Saved group';
+        element('position').textContent = index >= 0 ? `Group ${index + 1} of ${images.length}` : 'Not in this filter';
         element('previous').disabled = state.saving || !neighbor(-1);
         element('next').disabled = state.saving || !neighbor(1);
         const select = element('group-select');
@@ -470,7 +474,7 @@
           const status = saved?.status === 'labeled' ? 'Labeled' : saved?.status === 'skipped' ? 'Skipped' : 'Unlabeled';
           const metadata = document.createElement('p');
           metadata.className = 'muted';
-          metadata.textContent = `${photos.length} photos · ${status}`;
+          metadata.textContent = `${plural(photos.length, 'photo')} · ${status}`;
           card.append(imageRow, heading, metadata);
           if (name && group.title && name !== group.title) {
             const description = document.createElement('p');
@@ -601,7 +605,7 @@
         element('empty').hidden = true;
         element('workspace').hidden = false;
         element('image-title').textContent = image.title || 'Costume group';
-        element('image-meta').textContent = [image.date, `${groupPhotos().length} photos`].filter(Boolean).join(' · ');
+        element('image-meta').textContent = [image.date, plural(groupPhotos().length, 'photo')].filter(Boolean).join(' · ');
         element('exceptions').open = state.assignments.length > 1 || state.assignments[0].memberIds.length > 0;
         renderAssignments();
         updateDirty();

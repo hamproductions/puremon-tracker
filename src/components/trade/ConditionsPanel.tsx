@@ -53,7 +53,7 @@ export function ConditionsPanel({ value, onChange }: ConditionsPanelProps) {
           <Input
             value={value.mailNote}
             onChange={(e) => patch({ mailNote: e.target.value })}
-            placeholder="63円〜 / 送料負担"
+            placeholder="例：送料は各自負担"
             disabled={value.method === 'handover'}
           />
         </Stack>
@@ -72,7 +72,7 @@ export function ConditionsPanel({ value, onChange }: ConditionsPanelProps) {
         <Input
           value={value.contact}
           onChange={(e) => patch({ contact: e.target.value })}
-          placeholder="@your_handle / DMまで"
+          placeholder="@your_handle"
         />
       </Stack>
 
@@ -81,7 +81,7 @@ export function ConditionsPanel({ value, onChange }: ConditionsPanelProps) {
         <Textarea
           value={value.message}
           onChange={(e) => patch({ message: e.target.value })}
-          placeholder="お気軽にお声がけください。郵送のみ対応です等"
+          placeholder="例：お気軽にお声がけください"
           rows={2}
           outline="none"
           borderColor="border.default"

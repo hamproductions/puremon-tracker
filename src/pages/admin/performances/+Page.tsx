@@ -11,7 +11,7 @@ export default function Page() {
   const mounted = useMounted();
   const { isAdmin, isConfigured, loading } = useAuth();
   const header = (
-    <Heading as="h1" fontSize="xl">
+    <Heading as="h1" textStyle="display" fontSize={{ base: '2xl', md: '3xl' }} lineHeight="1.1">
       公演管理
     </Heading>
   );
@@ -23,7 +23,7 @@ export default function Page() {
         {header}
         <PerformanceState
           title="管理者を確認しています"
-          description="認証と公開権限を読み込んでいます。"
+          description="ログイン状態と権限を確認しています。"
         />
       </Stack>
     );

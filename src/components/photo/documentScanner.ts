@@ -1,4 +1,4 @@
-const OPENCV_SRC = 'https://docs.opencv.org/4.x/opencv.js';
+const OPENCV_SRC = '/opencv/4.12.0-release.1/opencv.js';
 const LOAD_TIMEOUT_MS = 15000;
 const MAX_WORK_SIZE = 1600;
 const MIN_AREA_RATIO = 0.2;
@@ -51,6 +51,14 @@ export function loadOpenCv(): Promise<unknown> {
 
     const waitForRuntime = () => {
       const cv = getCv();
+      if (cv && typeof (cv as { then?: unknown }).then === 'function') {
+        (cv as { then: (ready: (value: unknown) => void) => void }).then((value) => {
+          delete (value as { then?: unknown }).then;
+          (window as unknown as { cv: unknown }).cv = value;
+          finish(() => resolve(value));
+        });
+        return;
+      }
       if (isRuntimeReady(cv)) {
         finish(() => resolve(cv));
         return;

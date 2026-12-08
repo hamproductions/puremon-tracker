@@ -56,7 +56,7 @@ const VERSION_LABELS: Record<LengthVariant, string> = {
   one_chorus: '1コーラス',
   short: 'ショート',
   other: 'その他',
-  unspecified: '指定なし'
+  unspecified: '長さ未確認'
 };
 const VERSION_ORDER: LengthVariant[] = [
   'full',
@@ -467,10 +467,10 @@ export default function Page() {
           </HStack>
           <HStack as="nav" aria-label="統計内の項目" gap="3" overflowX="auto">
             {[
-              ['songs-ranked', '演奏回数'],
+              ['songs-ranked', '披露回数'],
               ['songs-sections', '曲順の傾向'],
-              ['songs-recent', '曲の記録間隔'],
-              ['costumes-recent', '衣装の記録間隔'],
+              ['songs-recent', '楽曲の最終披露'],
+              ['costumes-recent', '衣装の最終確認'],
               ['event-patterns', '公演形式'],
               ['month-venue-patterns', '月・会場']
             ].map(([id, label]) => (
@@ -498,7 +498,7 @@ export default function Page() {
       {performances.length === 0 ? (
         <PerformanceState
           title="この条件の公開データはありません"
-          description="条件を変更するか、公開済みセットリストの追加をお待ちください。"
+          description="条件を変更してください。"
         />
       ) : (
         <Stack gap="3">
@@ -522,8 +522,8 @@ export default function Page() {
 
           <Stack id="songs-ranked" gap="3" scrollMarginTop="20">
             <PerformancePageHeading
-              title="よく演奏される楽曲"
-              description="選択範囲の記録です。未収録期間は含みません。演奏率の分母は完全セットリストです。"
+              title="よく披露される楽曲"
+              description="選択範囲の記録です。未収録期間は含みません。披露率は、全曲を確認できた公演のうち、この曲を披露した公演の割合です。"
               level="section"
             />
             {data?.songs.length ? (
@@ -581,8 +581,9 @@ export default function Page() {
                               </Text>
                             ) : null}
                             <Text color="fg.muted" fontSize="xs">
-                              演奏率 {playRate === null ? '—' : `${playRate}%`}（
-                              {completeAppearances}/{completePerformanceCount} 完全公演）
+                              披露率 {playRate === null ? '—' : `${playRate}%`}
+                              （全曲を確認できた公演 {completeAppearances}/
+                              {completePerformanceCount}）
                             </Text>
                           </HStack>
                           <styled.details>
@@ -594,32 +595,28 @@ export default function Page() {
                               color="accent.text"
                               fontSize="xs"
                             >
-                              記録・曲尺の内訳
+                              披露日と曲の長さ
                             </styled.summary>
                             <Text color="fg.muted" fontSize="xs">
                               初回 {compactDate(item.firstDate)} · 最終 {compactDate(item.lastDate)}
                             </Text>
                             {lastRecord ? (
                               <Text color="fg.muted" fontSize="xs">
-                                最終演奏から{lastRecord.latest.gapDays}日
+                                最終披露から{lastRecord.latest.gapDays}日
                               </Text>
                             ) : null}
                             <HStack gap="1.5" pb="1" flexWrap="wrap">
                               {[...item.versions.entries()]
-                                .filter(([version]) => version !== 'unspecified')
+                                .filter(
+                                  ([version]) => version !== 'unspecified' && version !== 'full'
+                                )
                                 .sort(
                                   ([a], [b]) => VERSION_ORDER.indexOf(a) - VERSION_ORDER.indexOf(b)
                                 )
                                 .map(([version, count]) => (
                                   <PerformanceTag
                                     key={version}
-                                    kind={
-                                      version === 'full'
-                                        ? 'full'
-                                        : version === 'half'
-                                          ? 'half'
-                                          : 'neutral'
-                                    }
+                                    kind={version === 'half' ? 'half' : 'neutral'}
                                   >
                                     {VERSION_LABELS[version]} {count}
                                   </PerformanceTag>
@@ -647,7 +644,7 @@ export default function Page() {
             ) : (
               <PerformanceState
                 title="楽曲データがありません"
-                description="公開済みセットリストの曲項目が集計対象です。"
+                description="公開済みセットリストの楽曲を集計します。"
               />
             )}
           </Stack>
@@ -655,13 +652,13 @@ export default function Page() {
           <PerformancePanel>
             <Grid id="songs-sections" gap="4" scrollMarginTop="20" columns={{ base: 1, lg: 2 }}>
               <RankedSongs
-                title="本編のオープナー"
+                title="本編の最初の曲"
                 catalog={publicCatalog}
                 counts={data?.openerCounts ?? new Map()}
                 queryString={queryString}
               />
               <RankedSongs
-                title="本編のクローザー"
+                title="本編の最後の曲"
                 catalog={publicCatalog}
                 counts={data?.closerCounts ?? new Map()}
                 queryString={queryString}
@@ -692,7 +689,7 @@ export default function Page() {
               />
             </Grid>
             <Text mt="3" color="fg.muted" fontSize="xs">
-              曲順が確定した公演の楽曲から、MC・SEを除いて集計しています。アンコールは本編と分けています。
+              全曲を確認できた公演の楽曲から、MC・SEを除いて集計しています。アンコールは本編と分けています。
             </Text>
           </PerformancePanel>
 
@@ -701,9 +698,9 @@ export default function Page() {
               <PerformancePanel>
                 <Stack gap="2">
                   <Stack gap="1">
-                    <Text fontWeight="bold">ユニット演奏</Text>
+                    <Text fontWeight="bold">ユニット曲の披露</Text>
                     <Text color="fg.muted" fontSize="xs">
-                      公演で演奏されたユニット曲の回数。
+                      公演で披露されたユニット曲の回数。
                     </Text>
                   </Stack>
                   {[...(data?.unitCounts.entries() ?? [])]
@@ -723,7 +720,7 @@ export default function Page() {
                         pt="2"
                       >
                         <Text fontSize="sm">{artist.name}</Text>
-                        <PerformanceTag kind="unit">{count} 曲項目</PerformanceTag>
+                        <PerformanceTag kind="unit">{count} 回</PerformanceTag>
                       </HStack>
                     ))}
                 </Stack>
@@ -738,7 +735,7 @@ export default function Page() {
                   <Stack gap="1">
                     <Text fontWeight="bold">カバー履歴</Text>
                     <Text color="fg.muted" fontSize="xs">
-                      カバーとして演奏された回数。
+                      カバーとして披露された回数。
                     </Text>
                   </Stack>
                   {[...(data?.coverCounts.entries() ?? [])]
@@ -914,14 +911,14 @@ export default function Page() {
           集計方法
         </Text>
         <Text color="fg.muted" fontSize="xs">
-          演奏回数は曲目ごとに数え、同じ公演内の再演も含みます。公演数は同じ公演内の再演を1公演として数えます。ランキングは同数を同順位として表示します。
+          披露回数は曲目ごとに数え、同じ公演で同じ曲を複数回披露した場合も数えます。公演数では、同じ公演で同じ曲を複数回披露しても1公演として数えます。ランキングは同数を同順位として表示します。
         </Text>
         <styled.details>
           <styled.summary cursor="pointer" minH="11" fontSize="sm">
             収録範囲
           </styled.summary>
           <Text color="fg.muted" fontSize="xs">
-            選択した{performances.length}公演の記録から集計しています。全曲収録は
+            選択した{performances.length}公演の記録から集計しています。全曲を確認できた公演は
             {metricData?.completenessCounts.complete ?? 0}公演です。記録のない公演は含まれません。
           </Text>
         </styled.details>
@@ -950,7 +947,7 @@ function RecencyPanels({
     { value: 'original', label: 'オリジナル' },
     { value: 'cover', label: 'カバー' },
     ...(songScope === 'unknown' || songs.some((song) => song.coverStatus === 'unknown')
-      ? [{ value: 'unknown' as const, label: 'その他' }]
+      ? [{ value: 'unknown' as const, label: '区分未確認' }]
       : [])
   ];
   const songsInScope = songs.filter((song) => song.coverStatus === songScope);
@@ -965,8 +962,8 @@ function RecencyPanels({
         ) : null}
         <Stack id="songs-recent" gap="3" scrollMarginTop="20">
           <PerformancePageHeading
-            title="しばらく演奏されていない曲"
-            description="日数の多い順。最終公演と記録公演数を表示します。"
+            title="最終披露から日が空いている曲"
+            description="公開済みセットリスト内での最終披露を表示しています。日数の多い順です。"
             level="section"
           />
           <HStack aria-label="楽曲の区分" gap="2" flexWrap="wrap">

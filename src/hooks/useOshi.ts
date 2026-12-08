@@ -10,7 +10,7 @@ const oshiQueryKey = (userId: string | null | undefined) => ['oshi', userId] as 
 
 export function useOshi() {
   const localOshi = useStore(oshiStore);
-  const { profile } = useAuth();
+  const { profile, loading: authLoading } = useAuth();
   const { toast } = useToaster();
   const queryClient = useQueryClient();
   const userId = isSupabaseConfigured && !hasE2EProfile() ? profile?.id : null;
@@ -57,5 +57,11 @@ export function useOshi() {
     );
   };
 
-  return { oshi, isOshi, toggleOshi };
+  return {
+    oshi,
+    isOshi,
+    toggleOshi,
+    loading: authLoading || (remote && remoteQuery.isPending),
+    error: remote && remoteQuery.isError
+  };
 }

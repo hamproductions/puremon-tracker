@@ -3,7 +3,6 @@ import { Box, HStack, Stack } from 'styled-system/jsx';
 import { Heading } from '~/components/ui/heading';
 import { Tabs } from '~/components/ui/tabs';
 import { Text } from '~/components/ui/text';
-import { Link } from '~/components/ui/link';
 import { Metadata } from '~/components/layout/Metadata';
 import { AdminGate } from '~/components/admin/AdminGate';
 import { CollectionEditor } from '~/components/admin/CollectionEditor';
@@ -32,7 +31,7 @@ export default function Page() {
         </Heading>
       </HStack>
       <Text color="fg.muted" fontSize="sm">
-        コレクションの登録先定義、削除、投稿承認を行います。画像は各コレクションの「画像を管理」から登録・削除できます。
+        コレクションの作成・編集・削除と、投稿の承認を行います。画像は各コレクションの「画像を管理」から登録・削除できます。
       </Text>
     </Stack>
   );
@@ -67,8 +66,6 @@ export default function Page() {
     <Stack gap="6" pt="2">
       <Metadata title="管理" helmet />
       {header}
-
-      <Link href="/admin/performances">ライブ・セットリストを管理</Link>
 
       <Tabs.Root defaultValue="collections">
         <Tabs.List>

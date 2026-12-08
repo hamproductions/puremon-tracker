@@ -23,5 +23,6 @@ export const downloadElementAsImage = async (
     backgroundColor: backgroundColor ?? getComputedStyle(document.body).backgroundColor,
     style: { overflow: 'visible' }
   });
-  if (blob) saveAs(blob, filename);
+  if (!blob) throw new Error('画像を作成できませんでした');
+  saveAs(blob, filename);
 };

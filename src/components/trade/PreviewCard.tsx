@@ -1,3 +1,4 @@
+import twitterText from 'twitter-text';
 import { FaRegCopy, FaXTwitter } from 'react-icons/fa6';
 import { Box, HStack, Stack } from 'styled-system/jsx';
 import { Button } from '~/components/ui/button';
@@ -28,8 +29,10 @@ export function PreviewCard({
   hasContent
 }: PreviewCardProps) {
   const { toast } = useToaster();
-  const count = [...text].length;
+  const parsed = twitterText.parseTweet(text);
+  const count = parsed.weightedLength;
   const over = count > TWEET_LIMIT;
+  const canPost = hasContent && parsed.valid;
 
   const copy = async () => {
     try {
@@ -111,7 +114,7 @@ export function PreviewCard({
           wordBreak="break-word"
           whiteSpace="pre-wrap"
         >
-          {hasContent ? text : '譲・求を選択するとここにツイート文が表示されます。'}
+          {hasContent ? text : '譲・求を選択するとここに投稿文が表示されます。'}
         </Box>
 
         <HStack
@@ -137,30 +140,29 @@ export function PreviewCard({
           <FaRegCopy />
           コピー
         </Button>
-        <Button
-          asChild
-          variant="outline"
-          disabled={!hasContent || over}
-          flex={{ base: '1', sm: 'none' }}
-        >
+        <Button asChild variant="outline" disabled={!canPost} flex={{ base: '1', sm: 'none' }}>
           <a
-            href={hasContent && !over ? xShareUrl(text) : undefined}
+            href={canPost ? xShareUrl(text) : undefined}
             target="_blank"
             rel="noreferrer noopener"
-            aria-disabled={!hasContent || over}
+            aria-disabled={!canPost}
             onClick={(e) => {
-              if (!hasContent || over) e.preventDefault();
+              if (!canPost) e.preventDefault();
             }}
           >
             <FaXTwitter />
-            Xでツイート
+            Xに投稿
           </a>
         </Button>
       </HStack>
 
       {over ? (
         <Text color="red.10" fontSize="xs">
-          280文字を超えています。譲・求の数を減らすか、コンパクト形式をお試しください。
+          Xの文字数上限を超えています。譲・求を減らすか、コンパクト形式をお試しください。
+        </Text>
+      ) : hasContent && !parsed.valid ? (
+        <Text color="red.10" fontSize="xs">
+          投稿文に使用できない文字が含まれています。入力内容を確認してください。
         </Text>
       ) : null}
     </Stack>

@@ -50,19 +50,19 @@
   <body>
     <main>
       <header>
-        <nav aria-label="Backfill tools"><a href="/">Costume groups</a><a href="#research">Pending matches</a></nav>
+        <nav aria-label="Backfill tools"><a href="/">Costume groups</a><a href="#research">Unmatched performances</a></nav>
         <h1>Costume matching</h1>
-        <p>Saved names are reused for every confirmed live. No per-live labeling.</p>
+        <p>Saved names are reused for every confirmed performance. You do not need to label each performance.</p>
         <p id="summary" class="summary"></p>
       </header>
       <label for="search">Find a saved costume, event or date</label>
       <input id="search" type="search" autocomplete="off" />
       <p id="count" class="muted" role="status"></p>
       <p id="empty" hidden>No matching costume groups. Clear the search to see all saved groups.</p>
-      <section id="groups" aria-label="Saved costumes and corresponding lives"><p>Loading saved costume matches…</p></section>
+      <section id="groups" aria-label="Saved costumes and matched performances"><p>Loading saved costume matches…</p></section>
       <section id="research" class="research" aria-labelledby="research-title">
-        <h2 id="research-title">Matching still in progress</h2>
-        <p>These matches remain agent work. Your existing costume labels do not need to be entered again.</p>
+        <h2 id="research-title">Not matched yet</h2>
+        <p>These performances have no confirmed costume match. Your existing costume labels do not need to be entered again.</p>
         <details id="unresolved"><summary></summary><ul></ul></details>
         <details id="missing"><summary></summary><ul></ul></details>
       </section>
@@ -76,10 +76,11 @@
         const states = {
           published: 'Published',
           ready: 'Confirmed locally; awaiting publication',
-          session: 'Event found; agent resolving session',
-          held: 'Multiple outfits or song scope; original exception retained',
-          research: 'Agent researching the corresponding photo'
+          session: 'Event photo found; costume or session not confirmed',
+          held: 'Multiple outfits or song-specific scope; needs manual review',
+          research: 'No matching photo yet'
         };
+        const plural = (count, noun, many = noun + 's') => count + ' ' + (count === 1 ? noun : many);
         const element = (tag, text, className) => {
           const node = document.createElement(tag);
           if (text !== undefined) node.textContent = text;
@@ -101,7 +102,7 @@
           return node;
         };
         const summary = data.summary;
-        document.getElementById('summary').textContent = summary.assigned + ' lives published · ' + summary.readyToPublish + ' additional confirmed matches ready locally';
+        document.getElementById('summary').textContent = plural(summary.assigned, 'performance') + ' with published costumes · ' + plural(summary.readyToPublish, 'additional confirmed match', 'additional confirmed matches') + ' ready locally';
         const groups = document.getElementById('groups');
         groups.replaceChildren();
         for (const group of data.groups) {
@@ -124,12 +125,12 @@
           }
           const content = element('div', undefined, 'group-content');
           content.append(element('h2', group.names.join(' / ')));
-          content.append(element('p', group.photos.length + ' reference ' + (group.photos.length === 1 ? 'photo' : 'photos') + ' · ' + rows.length + ' corresponding ' + (rows.length === 1 ? 'live' : 'lives'), 'muted'));
+          content.append(element('p', plural(group.photos.length, 'reference photo') + ' · ' + plural(rows.length, 'matched performance'), 'muted'));
           const pending = rows.filter(row => row.state === 'ready').length;
-          if (pending) content.append(element('p', pending + ' additional confirmed ' + (pending === 1 ? 'match' : 'matches') + ' ready locally', 'ownership'));
+          if (pending) content.append(element('p', plural(pending, 'additional confirmed match', 'additional confirmed matches') + ' ready locally', 'ownership'));
           article.append(content);
           const details = element('details');
-          details.append(element('summary', 'Corresponding lives (' + rows.length + ')'));
+          details.append(element('summary', 'Matched performances (' + rows.length + ')'));
           const list = element('ul');
           for (const row of rows) list.append(rowNode(row));
           details.append(list);
@@ -137,11 +138,11 @@
           groups.append(article);
         }
         for (const [id, rows, title] of [
-          ['unresolved', data.performances.filter(row => row.state === 'session' || row.state === 'held'), 'Event found; exact outfit/session scope unresolved'],
-          ['missing', data.performances.filter(row => row.state === 'research'), 'Corresponding photo still being researched']
+          ['unresolved', data.performances.filter(row => row.state === 'session' || row.state === 'held'), 'Event photo found; costume or session not confirmed'],
+          ['missing', data.performances.filter(row => row.state === 'research'), 'No matching photo yet']
         ]) {
           const details = document.getElementById(id);
-          details.querySelector('summary').textContent = title + ' (' + rows.length + ' lives)';
+          details.querySelector('summary').textContent = title + ' (' + plural(rows.length, 'performance') + ')';
           for (const row of rows) details.querySelector('ul').append(rowNode(row));
           details.hidden = rows.length === 0;
         }
@@ -156,9 +157,9 @@
             for (const row of article.querySelectorAll('li')) row.hidden = Boolean(query) && !article.dataset.name.includes(query) && !row.dataset.search.includes(query);
             const total = article.querySelectorAll('li').length;
             const visible = article.querySelectorAll('li:not([hidden])').length;
-            article.querySelector('summary').textContent = 'Corresponding lives (' + (visible < total ? visible + ' of ' + total : total) + ')';
+            article.querySelector('summary').textContent = 'Matched performances (' + (visible < total ? visible + ' of ' + total : total) + ')';
           }
-          document.getElementById('count').textContent = count + ' saved costume groups';
+          document.getElementById('count').textContent = plural(count, 'saved costume group');
           document.getElementById('empty').hidden = count > 0;
         };
         search.addEventListener('input', filter);

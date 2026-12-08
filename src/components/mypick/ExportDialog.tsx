@@ -82,7 +82,7 @@ export function ExportDialog({ open, onOpenChange, catalog, ownership }: ExportD
                 <Heading fontSize="lg">画像で保存</Heading>
               </Dialog.Title>
               <Text color="fg.muted" fontSize="xs">
-                Twitter / X にそのまま投稿できる画像を作成します。
+                Xに投稿できる画像を作成します。
               </Text>
             </Stack>
             <Dialog.CloseTrigger asChild>

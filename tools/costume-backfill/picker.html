@@ -328,7 +328,7 @@
   <body>
     <header>
       <h1>Choose costumes</h1>
-      <button id="apply" class="primary" disabled>Apply saved</button>
+      <button id="apply" class="primary" disabled>Publish saved choices</button>
       <p id="progress" class="muted">Loading…</p>
     </header>
     <main>
@@ -353,14 +353,14 @@
           /></label>
           <div id="thumbnails" class="thumbnails" aria-label="Event photos"></div>
         </section>
-        <section class="editor" aria-label="Choose an existing costume">
+        <section class="editor" aria-label="Costume choice">
           <label for="costume-name">Costume name</label>
           <input
             id="costume-name"
             type="text"
             list="costume-names"
             autocomplete="off"
-            maxlength="200"
+            maxlength="120"
           />
           <datalist id="costume-names"></datalist>
           <details>
@@ -435,7 +435,7 @@
         el('apply').disabled =
           state.busy ||
           !(state.readyToApply > 0 || state.cases.some((c) => selectionId(c.selection)));
-        el('apply').textContent = state.applying ? 'Applying…' : 'Apply saved';
+        el('apply').textContent = state.applying ? 'Publishing…' : 'Publish saved choices';
         el('upload').disabled = state.busy;
         el('reload').disabled = state.busy;
         for (const button of document.querySelectorAll('#photos button, #thumbnails button'))
@@ -517,7 +517,7 @@
         el('upload-label').hidden = !item || Boolean(item.photos?.length);
         el('empty').hidden = !!item;
         const saved = state.cases.filter((c) => selectionId(c.selection)).length;
-        el('progress').textContent = `${saved} saved / ${state.cases.length} decisions`;
+        el('progress').textContent = `${saved} of ${state.cases.length} saved`;
         el('cases').replaceChildren();
         state.cases.forEach((c, index) => {
           const option = new Option(
@@ -697,7 +697,7 @@
           el('notice').textContent = error.message;
           el('progress').textContent = 'Could not load decisions';
           el('empty').hidden = false;
-          el('empty').firstElementChild.textContent = 'Check local server, then reload.';
+          el('empty').firstElementChild.textContent = 'Check the local server, then reload.';
         }
       }
       el('apply').onclick = async () => {
@@ -709,8 +709,10 @@
         try {
           const result = await request({}, '/api/picker/apply');
           await load(true);
+          const applied = result?.applied ?? 0;
+          const remaining = result?.remaining ?? 0;
           el('notice').textContent =
-            `Applied ${result?.applied ?? 0}. Remaining ${result?.remaining ?? 0}.`;
+            `Published costumes for ${applied} ${applied === 1 ? 'performance' : 'performances'}. ${remaining} ${remaining === 1 ? 'performance still has' : 'performances still have'} no costume.`;
         } catch (error) {
           el('notice').textContent = error.message;
         } finally {

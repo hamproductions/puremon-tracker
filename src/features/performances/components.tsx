@@ -33,7 +33,7 @@ import {
 } from './format';
 
 const PUBLIC_ROUTES = [
-  { path: '/performances', label: '公演一覧', key: 'performances' },
+  { path: '/performances', label: 'ライブ・セットリスト', key: 'performances' },
   { path: '/songs', label: '楽曲', key: 'songs' },
   { path: '/stats', label: '統計', key: 'stats' }
 ] as const;
@@ -590,52 +590,66 @@ export function AbsenceCredits({
   entryId?: string;
   songOnly?: boolean;
 }) {
-  const ids = new Set(
-    participation
-      .filter(
-        (item) =>
-          item.actualStatus === 'absent' &&
-          ((!songOnly && item.scope === 'event') || (entryId && item.scope === `entry:${entryId}`))
-      )
-      .map((item) => item.memberId)
+  const scoped = participation.filter(
+    (item) =>
+      (!songOnly && item.scope === 'event') || (entryId && item.scope === `entry:${entryId}`)
   );
-  const members = catalog.members.filter((member) => ids.has(member.id));
-  if (!members.length) return null;
+  const groups = [false, true].map((announced) => {
+    const records = scoped.filter((item) =>
+      announced
+        ? item.announcedStatus === 'absent' && item.actualStatus === 'unknown'
+        : item.actualStatus === 'absent'
+    );
+    const ids = new Set(records.map((item) => item.memberId));
+    const label = records.some((item) => item.scope === 'event') ? '欠席' : '不参加';
+    return {
+      label: announced ? `${label}の発表` : label,
+      members: catalog.members.filter((member) => ids.has(member.id))
+    };
+  });
+  if (!groups.some((group) => group.members.length)) return null;
   return (
-    <HStack aria-label="欠席メンバー" gap="1.5" fontSize="xs" flexWrap="wrap">
-      <Text color="fg.muted">
-        {songOnly ||
-        !participation.some((item) => item.actualStatus === 'absent' && item.scope === 'event')
-          ? '不参加'
-          : '欠席'}
-      </Text>
-      {members.map((member) => (
-        <HStack key={member.id} gap="1" alignItems="center">
-          <Center
-            aria-hidden="true"
-            style={{ backgroundColor: member.color }}
-            position="relative"
-            flexShrink="0"
-            borderColor="board.border"
-            borderRadius="full"
-            borderWidth="1px"
-            w="3"
-            h="3"
+    <Stack gap="1">
+      {groups
+        .filter((group) => group.members.length)
+        .map(({ label, members }) => (
+          <HStack
+            key={label}
+            aria-label={`${label}メンバー`}
+            gap="1.5"
+            fontSize="xs"
+            flexWrap="wrap"
           >
-            <Box
-              position="absolute"
-              transform="rotate(-45deg)"
-              borderColor="board.panelSolid"
-              borderWidth="1px"
-              w="3.5"
-              h="0.5"
-              bgColor="fg.default"
-            />
-          </Center>
-          <Text color="fg.default">{member.name}</Text>
-        </HStack>
-      ))}
-    </HStack>
+            <Text color="fg.muted">{label}</Text>
+            {members.map((member) => (
+              <HStack key={member.id} gap="1" alignItems="center">
+                <Center
+                  aria-hidden="true"
+                  style={{ backgroundColor: member.color }}
+                  position="relative"
+                  flexShrink="0"
+                  borderColor="board.border"
+                  borderRadius="full"
+                  borderWidth="1px"
+                  w="3"
+                  h="3"
+                >
+                  <Box
+                    position="absolute"
+                    transform="rotate(-45deg)"
+                    borderColor="board.panelSolid"
+                    borderWidth="1px"
+                    w="3.5"
+                    h="0.5"
+                    bgColor="fg.default"
+                  />
+                </Center>
+                <Text color="fg.default">{member.name}</Text>
+              </HStack>
+            ))}
+          </HStack>
+        ))}
+    </Stack>
   );
 }
 
@@ -667,10 +681,6 @@ export function SetlistEntryCard({
     (source) =>
       source.id === entry.evidence.find((item) => item.fieldPath === 'originalArtist')?.sourceId
   );
-  const absentMemberIds = participation
-    .filter((item) => item.actualStatus === 'absent' && item.scope === `entry:${entry.id}`)
-    .map((item) => item.memberId);
-  const absentMembers = catalog.members.filter((member) => absentMemberIds.includes(member.id));
   return (
     <Box
       id={`entry-${entry.id}`}
@@ -717,7 +727,7 @@ export function SetlistEntryCard({
           ))}
           {entry.kind === 'song' &&
           ((entry.lengthVariant !== 'unspecified' && entry.lengthVariant !== 'full') ||
-            entry.coverStatus !== 'unknown') ? (
+            entry.coverStatus === 'cover') ? (
             <HStack gap="1" alignItems="start" flexWrap="wrap">
               {entry.lengthVariant !== 'unspecified' &&
               entry.lengthVariant !== 'full' &&
@@ -736,10 +746,8 @@ export function SetlistEntryCard({
                   {entry.lengthVariant === 'other' ? 'その他' : LENGTH_LABELS[entry.lengthVariant]}
                 </PerformanceTag>
               ) : null}
-              {entry.coverStatus !== 'unknown' ? (
-                <PerformanceTag kind={entry.coverStatus === 'cover' ? 'cover' : 'neutral'}>
-                  {COVER_LABELS[entry.coverStatus]}
-                </PerformanceTag>
+              {entry.coverStatus === 'cover' ? (
+                <PerformanceTag kind="cover">{COVER_LABELS[entry.coverStatus]}</PerformanceTag>
               ) : null}
             </HStack>
           ) : entry.kind !== 'song' &&
@@ -784,14 +792,12 @@ export function SetlistEntryCard({
         </HStack>
         {entry.kind === 'song' ? (
           <>
-            {absentMembers.length > 0 ? (
-              <AbsenceCredits
-                catalog={catalog}
-                participation={participation}
-                entryId={entry.id}
-                songOnly
-              />
-            ) : null}
+            <AbsenceCredits
+              catalog={catalog}
+              participation={participation}
+              entryId={entry.id}
+              songOnly
+            />
             {entry.coverStatus === 'cover' && originalArtist ? (
               <Text color="fg.muted" fontSize="xs">
                 原曲:{' '}
@@ -818,7 +824,7 @@ export function SetlistEntryCard({
         />
         {entry.durationSeconds != null ? (
           <Text color="fg.muted" fontSize="xs">
-            楽曲長: {Math.floor(entry.durationSeconds / 60)}分{entry.durationSeconds % 60}秒
+            曲の長さ:{Math.floor(entry.durationSeconds / 60)}分{entry.durationSeconds % 60}秒
           </Text>
         ) : null}
       </Stack>

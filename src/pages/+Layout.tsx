@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BiMenu, BiX } from 'react-icons/bi';
+import { BiChevronDown, BiMenu, BiX } from 'react-icons/bi';
 import { FaLayerGroup } from 'react-icons/fa6';
 import { usePageContext } from 'vike-react/usePageContext';
 import { Box, Center, Container, HStack, Stack, styled } from 'styled-system/jsx';
@@ -8,6 +8,8 @@ import { ColorModeToggle } from '~/components/layout/ColorModeToggle';
 import { AuthProvider } from '~/context/AuthProvider';
 import { QueryProvider } from '~/context/QueryProvider';
 import { Drawer } from '~/components/ui/drawer';
+import { Button } from '~/components/ui/button';
+import { Menu } from '~/components/ui/menu';
 import { IconButton } from '~/components/ui/styled/icon-button';
 import { Link } from '~/components/ui/link';
 import { useAuth } from '~/hooks/useAuth';
@@ -24,7 +26,7 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { path: '/', label: 'ホーム', exact: true },
   { path: '/collections', label: 'コレクション' },
-  { path: '/performances', label: 'ライブ' },
+  { path: '/performances', label: 'ライブ・セットリスト' },
   { path: '/songs', label: '楽曲' },
   { path: '/stats', label: '統計' },
   { path: '/admin', label: '管理', admin: true }
@@ -80,6 +82,59 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
 
   function NavLink({ item, big }: { item: NavItem; big?: boolean }) {
     const active = isActiveRoute(item.path, currentPath, item.exact);
+    if (item.admin) {
+      return (
+        <Menu.Root positioning={{ placement: big ? 'bottom-start' : 'bottom-end' }}>
+          <Menu.Trigger asChild>
+            <Button
+              type="button"
+              variant="ghost"
+              size={big ? 'md' : 'sm'}
+              aria-label="管理メニュー"
+              justifyContent={big ? 'space-between' : 'center'}
+              w={big ? 'full' : undefined}
+              color={active ? 'accent.default' : 'fg.muted'}
+              fontWeight={active ? 'bold' : 'medium'}
+              bgColor={active ? 'accent.subtle' : 'transparent'}
+            >
+              管理 <BiChevronDown aria-hidden="true" />
+            </Button>
+          </Menu.Trigger>
+          <Menu.Positioner>
+            <Menu.Content minW="48">
+              {[
+                { path: '/admin', label: 'ブロマイド', exact: true },
+                { path: '/admin/performances', label: 'ライブ・セットリスト' }
+              ].map((section) => (
+                <Menu.Item key={section.path} value={section.path} asChild>
+                  <Link
+                    href={toAppUrl(section.path)}
+                    aria-current={
+                      isActiveRoute(section.path, currentPath, section.exact) ? 'page' : undefined
+                    }
+                    onClick={() => setOpen(false)}
+                    minH="11"
+                    color={
+                      isActiveRoute(section.path, currentPath, section.exact)
+                        ? 'accent.text'
+                        : 'fg.default'
+                    }
+                    textDecoration="none"
+                    fontWeight={
+                      isActiveRoute(section.path, currentPath, section.exact)
+                        ? 'semibold'
+                        : 'normal'
+                    }
+                  >
+                    {section.label}
+                  </Link>
+                </Menu.Item>
+              ))}
+            </Menu.Content>
+          </Menu.Positioner>
+        </Menu.Root>
+      );
+    }
     return (
       <Link
         href={toAppUrl(item.path)}

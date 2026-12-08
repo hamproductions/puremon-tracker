@@ -5,6 +5,7 @@ import {
   deleteCollectionRemote,
   fetchRemoteCatalog,
   setBromideImageRemote,
+  setBromideImagesRemote,
   upsertCollectionRemote,
   upsertMemberRemote
 } from '~/data/remote';
@@ -53,7 +54,7 @@ export function buildMergedCatalog(
   return { group: seedCatalog.group, members, collections, bromides };
 }
 
-export function useCatalog(): Catalog {
+export function useCatalog(): Catalog & { loading: boolean; error: boolean } {
   const storedCustomCollections = useStore(customCollectionsStore);
   const storedCustomMembers = useStore(customMembersStore);
   const storedLocalImages = useStore(bromideImagesStore);
@@ -96,23 +97,29 @@ export function useCatalog(): Catalog {
         ? []
         : seedCatalog.collections;
     const baseImages = e2e ? {} : (remote?.images ?? {});
-    return buildMergedCatalog(
-      baseMembers,
-      baseCollections,
-      baseImages,
-      customCollections,
-      customMembers,
-      localImages,
-      deletedCollections,
-      { includeLocalImages: includeLocalState }
-    );
+    return {
+      ...buildMergedCatalog(
+        baseMembers,
+        baseCollections,
+        baseImages,
+        customCollections,
+        customMembers,
+        localImages,
+        deletedCollections,
+        { includeLocalImages: includeLocalState }
+      ),
+      loading: !includeLocalState && remoteQuery.isPending,
+      error: !includeLocalState && remoteQuery.isError
+    };
   }, [
     remote,
     e2e,
     storedCustomCollections,
     storedCustomMembers,
     storedLocalImages,
-    storedDeletedCollections
+    storedDeletedCollections,
+    remoteQuery.isPending,
+    remoteQuery.isError
   ]);
 }
 
@@ -121,50 +128,52 @@ function invalidateCatalog() {
 }
 
 export const catalogActions = {
-  async upsertCollection(collection: Collection) {
-    if (!hasE2EProfile() && isSupabaseConfigured) {
-      try {
+  async setBromideImages(images: Record<string, string>) {
+    if (hasE2EProfile()) {
+      if (!readE2EProfile()?.isAdmin) throw new Error('admin required');
+      bromideImagesStore.update((current) => ({ ...current, ...images }));
+      return;
+    }
+    const sb = getSupabase();
+    if (!sb) throw new Error('supabase required');
+    const {
+      data: { session }
+    } = await sb.auth.getSession();
+    if (!(await resolveProfile(sb, session?.user))?.isAdmin) throw new Error('admin required');
+    await setBromideImagesRemote(images);
+    await invalidateCatalog();
+  },
+  async upsertCollection(collection: Collection): Promise<boolean> {
+    try {
+      if (!hasE2EProfile() && isSupabaseConfigured) {
         await upsertCollectionRemote(collection);
         await invalidateCatalog();
-      } catch (e) {
-        console.error('collections upsert failed', e);
+      } else {
+        deletedCollectionsStore.update((list) => list.filter((id) => id !== collection.id));
+        customCollectionsStore.update((list) => [
+          ...list.filter((item) => item.id !== collection.id),
+          collection
+        ]);
       }
-      return;
-    }
-    deletedCollectionsStore.update((list) => list.filter((d) => d !== collection.id));
-    customCollectionsStore.update((list) => [
-      ...list.filter((c) => c.id !== collection.id),
-      collection
-    ]);
-    if (hasE2EProfile()) return;
-    if (!isSupabaseConfigured) return;
-    try {
-      await upsertCollectionRemote(collection);
-      await invalidateCatalog();
-      customCollectionsStore.update((list) => list.filter((c) => c.id !== collection.id));
-    } catch (e) {
-      console.error('collections upsert failed', e);
+      return true;
+    } catch (error) {
+      console.error('collections upsert failed', error);
+      return false;
     }
   },
-  async deleteCollection(id: string) {
-    if (!hasE2EProfile() && isSupabaseConfigured) {
-      try {
+  async deleteCollection(id: string): Promise<boolean> {
+    try {
+      if (!hasE2EProfile() && isSupabaseConfigured) {
         await deleteCollectionRemote(id);
         await invalidateCatalog();
-      } catch (e) {
-        console.error('collections delete failed', e);
+      } else {
+        customCollectionsStore.update((list) => list.filter((item) => item.id !== id));
+        deletedCollectionsStore.update((list) => (list.includes(id) ? list : [...list, id]));
       }
-      return;
-    }
-    customCollectionsStore.update((list) => list.filter((c) => c.id !== id));
-    deletedCollectionsStore.update((list) => (list.includes(id) ? list : [...list, id]));
-    if (hasE2EProfile()) return;
-    if (!isSupabaseConfigured) return;
-    try {
-      await deleteCollectionRemote(id);
-      await invalidateCatalog();
-    } catch (e) {
-      console.error('collections delete failed', e);
+      return true;
+    } catch (error) {
+      console.error('collections delete failed', error);
+      return false;
     }
   },
   async upsertMember(member: Member) {

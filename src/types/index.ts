@@ -87,6 +87,9 @@ export interface TradeListing {
   wants: string[];
   note?: string;
   contact?: string;
+  method?: 'mail' | 'handover' | 'either';
+  mailNote?: string;
+  deadline?: string;
   createdAt: string;
 }
 

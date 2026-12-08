@@ -116,7 +116,7 @@ def picker_data(inventory):
             if resolution.get('independentlyVerified') and resolution.get('caseId') == identity and set(resolution.get('photoIds', [])) <= {photo['id'] for photo in item['photos']}:
                 item['suggestedCostumeIds'].append(resolution['costumeId'])
         item['suggestedCostumeIds'] = sorted(set(item['suggestedCostumeIds']))
-        item['scopeLabel'] = 'Applies to ' + ('both sessions: ' + ' / '.join(item['slots']) if len(item['performanceIds']) > 1 else item['slots'][0])
+        item['scopeLabel'] = 'Applies to ' + (('both' if len(item['performanceIds']) == 2 else 'all ' + str(len(item['performanceIds']))) + ' sessions: ' + ' / '.join(item['slots']) if len(item['performanceIds']) > 1 else item['slots'][0])
         birthday = next((member for member in catalog['members'] if re.search('birthday|バースデー|生誕', item['title'], re.I) and re.sub(r'\s', '', member['name']) in re.sub(r'\s', '', item['title'])), None)
         if birthday:
             item['scopeLabel'] = 'Choose the other members’ costume. ' + birthday['name'] + ' keeps their birthday outfit.'
@@ -204,7 +204,7 @@ def apply_choices():
         receipt.append({'command': command, 'exitCode': result.returncode, 'stdout': result.stdout, 'stderr': result.stderr})
         (PRIVATE / 'costume-picker-apply-receipt.json').write_text(json.dumps(receipt, ensure_ascii=False, indent=2))
         if result.returncode:
-            raise ValueError('Costume application failed. Saved choices are retained; local application receipt has the error.')
+            raise ValueError('Could not finish publishing costumes. Your choices are saved. See costume-picker-apply-receipt.json for details.')
         if command[-2] == 'apply':
             applied = json.loads(result.stdout)['actions'].get('published', 0)
     from reconcile import reconcile

@@ -17,7 +17,7 @@ export default class ErrorBoundary extends Component<{ children: ReactNode }, St
       return (
         <Stack gap="2" justifyContent="center" alignItems="center" minH="50vh" p="6">
           <p style={{ fontWeight: 700 }}>エラーが発生しました</p>
-          <p style={{ opacity: 0.7, fontSize: '0.875rem' }}>{this.state.error.message}</p>
+          <p style={{ opacity: 0.7, fontSize: '0.875rem' }}>ページを再読み込みしてください。</p>
         </Stack>
       );
     }

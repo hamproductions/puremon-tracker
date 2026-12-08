@@ -173,7 +173,7 @@ export function buildDetailText(input: TradeInput): string {
 
 export function buildCompactText(input: TradeInput): string {
   const { catalog, gives, wants, conditions } = input;
-  const segments: string[] = ['【ぷれもんブロマイド】'];
+  const segments: string[] = ['【ピュアモン ブロマイド】'];
 
   if (gives.length > 0) {
     const give = compactSide(
@@ -207,4 +207,18 @@ export function buildCompactText(input: TradeInput): string {
 
 export function buildTradeText(input: TradeInput, format: TradeFormat): string {
   return format === 'compact' ? buildCompactText(input) : buildDetailText(input);
+}
+
+export function buildMissingListText(
+  catalog: Catalog,
+  collectionId: string,
+  wants: Bromide[]
+): string {
+  const title =
+    catalog.collections.find((collection) => collection.id === collectionId)?.title ?? '';
+  return [
+    title,
+    wants.length ? '求：' : '不足なし',
+    ...wants.map((b) => wantDetail(catalog, b, false))
+  ].join('\n');
 }

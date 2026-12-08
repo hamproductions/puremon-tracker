@@ -32,13 +32,13 @@ export function kindLabel(kind: Collection['kind']): string {
   return '番号のみ';
 }
 
-export function memberCountLabel(collection: Collection): string {
-  if (collection.kind === 'flat') return '番号だけ';
+export function memberCountLabel(collection: Collection): string | null {
+  if (collection.kind === 'flat') return null;
   if (collection.kind === 'mixed') {
     const ids = new Set(
       (collection.items ?? []).map((it) => it.memberId).filter((id): id is string => Boolean(id))
     );
-    return ids.size > 0 ? `${ids.size}人タグ付き` : '自由リスト';
+    return ids.size > 0 ? `${ids.size}人分` : null;
   }
-  return `${collection.memberIds.length}人`;
+  return `${collection.memberIds.length}人分`;
 }

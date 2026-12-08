@@ -169,17 +169,16 @@ export default function Page() {
       toast({ title: '譲・求を選択してください', type: 'warning' });
       return;
     }
-    const noteParts = [
-      conditions.message.trim(),
-      conditions.deadline.trim() ? `〆切 ${conditions.deadline.trim()}` : ''
-    ].filter(Boolean);
     const draft: TradeListing = {
       id: `trade-${Date.now()}`,
       ownerId: profile?.id ?? 'local',
       ownerHandle: profile?.handle,
       gives: giveItems.map((g) => g.bromide.id),
       wants: wantBromides.map((b) => b.id),
-      note: noteParts.join(' / ') || undefined,
+      note: conditions.message.trim() || undefined,
+      method: conditions.method,
+      mailNote: conditions.mailNote.trim() || undefined,
+      deadline: conditions.deadline.trim() || undefined,
       contact: conditions.contact.trim() || undefined,
       createdAt: new Date().toISOString()
     };
@@ -205,7 +204,7 @@ export default function Page() {
           </Heading>
         </HStack>
         <Text color="fg.muted" fontSize="sm">
-          ダブり（譲）と不足（求）を選ぶだけで、X（旧Twitter）にそのまま貼れる募集文ができます。
+          ダブり（譲）と不足（求）を選ぶだけで、Xにそのまま貼れる募集文ができます。
         </Text>
       </Stack>
 
@@ -227,102 +226,101 @@ export default function Page() {
             </Link>
           </Stack>
         </Panel>
-      ) : (
-        <>
-          <Box mx={{ base: '-4', md: '0' }} px={{ base: '4', md: '0' }} overflowX="auto">
-            <HStack gap="1.5" minW="max-content">
+      ) : null}
+      <>
+        <Box mx={{ base: '-4', md: '0' }} px={{ base: '4', md: '0' }} overflowX="auto">
+          <HStack gap="1.5" minW="max-content">
+            <CollectionPill
+              label="すべて"
+              active={collectionId === 'all'}
+              onClick={() => setCollectionId('all')}
+            />
+            {catalog.collections.map((c) => (
               <CollectionPill
-                label="すべて"
-                active={collectionId === 'all'}
-                onClick={() => setCollectionId('all')}
+                key={c.id}
+                label={c.title}
+                active={collectionId === c.id}
+                onClick={() => setCollectionId(c.id)}
               />
-              {catalog.collections.map((c) => (
-                <CollectionPill
-                  key={c.id}
-                  label={c.title}
-                  active={collectionId === c.id}
-                  onClick={() => setCollectionId(c.id)}
-                />
-              ))}
-            </HStack>
-          </Box>
+            ))}
+          </HStack>
+        </Box>
 
-          <Grid gap="6" alignItems="start" columns={{ base: 1, lg: 2 }}>
+        <Grid gap="6" alignItems="start" columns={{ base: 1, lg: 2 }}>
+          <Panel>
+            <Stack gap="4">
+              <SectionTitle
+                step="1"
+                title="譲・求を選ぶ"
+                desc="譲りたいカードと、集めたいカードを選びます。"
+              />
+              {mounted ? (
+                <SelectionPanel
+                  catalog={catalog}
+                  ownership={ownership}
+                  collections={visibleCollections}
+                  gives={gives}
+                  wants={wants}
+                  onToggleGive={toggle(setGives)}
+                  onToggleWant={toggle(setWants)}
+                  onSetGives={setMany(setGives)}
+                  onSetWants={setMany(setWants)}
+                />
+              ) : (
+                <Text color="fg.muted" fontSize="sm">
+                  読み込み中…
+                </Text>
+              )}
+            </Stack>
+          </Panel>
+
+          <Stack gap="6">
             <Panel>
               <Stack gap="4">
-                <SectionTitle
-                  step="1"
-                  title="譲・求を選ぶ"
-                  desc="出すダブりと集めたい不足を選択します。"
-                />
-                {mounted ? (
-                  <SelectionPanel
-                    catalog={catalog}
-                    ownership={ownership}
-                    collections={visibleCollections}
-                    gives={gives}
-                    wants={wants}
-                    onToggleGive={toggle(setGives)}
-                    onToggleWant={toggle(setWants)}
-                    onSetGives={setMany(setGives)}
-                    onSetWants={setMany(setWants)}
-                  />
-                ) : (
-                  <Text color="fg.muted" fontSize="sm">
-                    読み込み中…
-                  </Text>
-                )}
+                <SectionTitle step="2" title="条件を入力" desc="この端末に自動で保存されます。" />
+                <ConditionsPanel value={conditions} onChange={(next) => setPrefs(next)} />
               </Stack>
             </Panel>
 
-            <Stack gap="6">
-              <Panel>
-                <Stack gap="4">
-                  <SectionTitle step="2" title="条件を入力" desc="この端末に自動で保存されます。" />
-                  <ConditionsPanel value={conditions} onChange={(next) => setPrefs(next)} />
-                </Stack>
-              </Panel>
+            <Panel>
+              <Stack gap="4">
+                <SectionTitle step="3" title="プレビュー＆投稿" />
+                <PreviewCard
+                  text={text}
+                  format={format}
+                  onFormatChange={setFormat}
+                  handle={profile?.handle}
+                  hasContent={hasContent}
+                />
+                <Button variant="subtle" onClick={saveDraft} disabled={!hasContent}>
+                  <FaRegBookmark />
+                  この募集を保存
+                </Button>
+              </Stack>
+            </Panel>
+          </Stack>
+        </Grid>
 
-              <Panel>
-                <Stack gap="4">
-                  <SectionTitle step="3" title="プレビュー＆投稿" />
-                  <PreviewCard
-                    text={text}
-                    format={format}
-                    onFormatChange={setFormat}
-                    handle={profile?.handle}
-                    hasContent={hasContent}
-                  />
-                  <Button variant="subtle" onClick={saveDraft} disabled={!hasContent}>
-                    <FaRegBookmark />
-                    この募集を保存
-                  </Button>
-                </Stack>
-              </Panel>
-            </Stack>
-          </Grid>
-
-          <Panel>
-            <Stack gap="4">
-              <HStack gap="2" justifyContent="space-between" alignItems="center" flexWrap="wrap">
-                <SectionTitle step="4" title="マイ募集" desc="保存した募集はこの端末に残ります。" />
-                {drafts.length > 0 ? (
-                  <Badge size="sm" variant="subtle" colorPalette="pink">
-                    {drafts.length} 件
-                  </Badge>
-                ) : null}
-              </HStack>
-              <DraftsPanel
-                catalog={catalog}
-                drafts={mounted ? drafts : []}
-                ownership={ownership}
-                format={format}
-                onDelete={deleteDraft}
-              />
-            </Stack>
-          </Panel>
-        </>
-      )}
+        <Panel>
+          <Stack gap="4">
+            <HStack gap="2" justifyContent="space-between" alignItems="center" flexWrap="wrap">
+              <SectionTitle step="4" title="マイ募集" desc="保存した募集はこの端末に残ります。" />
+              {drafts.length > 0 ? (
+                <Badge size="sm" variant="subtle" colorPalette="pink">
+                  {drafts.length} 件
+                </Badge>
+              ) : null}
+            </HStack>
+            <DraftsPanel
+              catalog={catalog}
+              drafts={mounted ? drafts : []}
+              ownership={ownership}
+              format={format}
+              onDelete={deleteDraft}
+            />
+          </Stack>
+        </Panel>
+      </>
     </Stack>
   );
 }

@@ -221,6 +221,9 @@ export default function Page() {
             <Text role="status" color="fg.muted" fontSize="xs">
               {filtered.length} 曲
             </Text>
+            <Text color="fg.muted" fontSize="xs">
+              公開済みセットリスト内での最終披露を表示しています。
+            </Text>
             <Stack gap="0">
               <Grid
                 hideBelow="md"
@@ -231,8 +234,8 @@ export default function Page() {
                 fontSize="xs"
               >
                 <Text>楽曲</Text>
-                <Text>最終演奏</Text>
-                <Text textAlign="right">演奏回数</Text>
+                <Text>最終披露</Text>
+                <Text textAlign="right">披露回数</Text>
                 <Box />
               </Grid>
               {filtered.map(({ song, count, lastDate, daysSince }, index) => (

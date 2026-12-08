@@ -184,13 +184,13 @@ export default function Page() {
   return (
     <Stack gap="3" w="full" maxW="7xl" mx="auto" pt="1">
       <Metadata
-        title="セットリスト"
+        title="ライブ・セットリスト"
         description="ピュアリーモンスターの公演とセットリストを日付順に見られます。"
         helmet
       />
       <PerformanceNavigation active="performances" />
       <HStack gap="3" justifyContent="space-between" alignItems="center">
-        <PerformancePageHeading title="セットリスト" />
+        <PerformancePageHeading title="ライブ・セットリスト" />
         <Text role="status" aria-live="polite" color="fg.muted" fontSize="sm">
           {catalogQuery.isPending
             ? '読み込み中'

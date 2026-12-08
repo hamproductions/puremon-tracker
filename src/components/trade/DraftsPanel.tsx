@@ -1,3 +1,4 @@
+import twitterText from 'twitter-text';
 import { FaRegCopy, FaRegTrashCan, FaXTwitter } from 'react-icons/fa6';
 import { Box, HStack, Stack } from 'styled-system/jsx';
 import { Badge } from '~/components/ui/badge';
@@ -46,7 +47,14 @@ function regenerate(
       catalog,
       gives,
       wants,
-      conditions: { ...DEFAULT_CONDITIONS, contact: draft.contact ?? '', message: draft.note ?? '' }
+      conditions: {
+        ...DEFAULT_CONDITIONS,
+        method: draft.method ?? DEFAULT_CONDITIONS.method,
+        mailNote: draft.mailNote ?? '',
+        deadline: draft.deadline ?? '',
+        contact: draft.contact ?? '',
+        message: draft.note ?? ''
+      }
     },
     format
   );
@@ -86,6 +94,7 @@ export function DraftsPanel({ catalog, drafts, ownership, format, onDelete }: Dr
     <Stack gap="3">
       {drafts.map((draft) => {
         const text = regenerate(catalog, draft, ownership, format);
+        const canPost = twitterText.parseTweet(text).valid;
         return (
           <Stack
             key={draft.id}
@@ -109,7 +118,7 @@ export function DraftsPanel({ catalog, drafts, ownership, format, onDelete }: Dr
               <IconButton
                 size="xs"
                 variant="ghost"
-                aria-label="削除"
+                aria-label="この募集を削除"
                 onClick={() => onDelete(draft.id)}
               >
                 <FaRegTrashCan />
@@ -138,15 +147,28 @@ export function DraftsPanel({ catalog, drafts, ownership, format, onDelete }: Dr
             <HStack gap="2" flexWrap="wrap">
               <Button size="xs" variant="subtle" onClick={() => copy(text)}>
                 <FaRegCopy />
-                再生成してコピー
+                現在の所持状況でコピー
               </Button>
-              <Button asChild size="xs" variant="ghost">
-                <a href={xShareUrl(text)} target="_blank" rel="noreferrer noopener">
+              <Button asChild size="xs" variant="ghost" disabled={!canPost}>
+                <a
+                  href={canPost ? xShareUrl(text) : undefined}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-disabled={!canPost}
+                  onClick={(event) => {
+                    if (!canPost) event.preventDefault();
+                  }}
+                >
                   <FaXTwitter />
-                  Xでツイート
+                  Xに投稿
                 </a>
               </Button>
             </HStack>
+            {!canPost ? (
+              <Text color="red.10" fontSize="xs">
+                Xに投稿できません。文字数と入力内容を確認してください。
+              </Text>
+            ) : null}
           </Stack>
         );
       })}

@@ -65,7 +65,7 @@ export function ToasterProvider({ children }: { children: ReactNode }) {
                 {title && <Toast.Title>{title}</Toast.Title>}
                 {description && <Toast.Description>{description}</Toast.Description>}
                 <Toast.CloseTrigger asChild>
-                  <IconButton size="sm" variant="link">
+                  <IconButton size="sm" variant="link" aria-label="通知を閉じる">
                     <FaXmark />
                   </IconButton>
                 </Toast.CloseTrigger>

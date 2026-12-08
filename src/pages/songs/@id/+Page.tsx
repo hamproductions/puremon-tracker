@@ -80,7 +80,7 @@ const VERSION_LABELS: Record<LengthVariant, string> = {
   one_chorus: '1コーラス',
   short: 'ショート',
   other: 'その他',
-  unspecified: '指定なし'
+  unspecified: '長さ未確認'
 };
 
 function calendarDayOrdinal(value: string): number | undefined {
@@ -152,11 +152,13 @@ export default function Page() {
   const backHref = hasArchiveContext
     ? `${toAppUrl('/performances')}${searchSuffix(search, ['q', 'month', 'format', 'role', 'occasion'])}${returnAnchor}`
     : `${toAppUrl('/songs')}${searchSuffix(search)}`;
+  const backLabel = hasArchiveContext ? 'ライブ・セットリストへ' : '楽曲一覧へ';
+  const param = (key: string) => [search[key]].flat()[0] ?? '';
   const statFilters: StatFilters = {
-    month: Array.isArray(search.month) ? (search.month[0] ?? '') : (search.month ?? ''),
-    format: Array.isArray(search.format) ? (search.format[0] ?? '') : (search.format ?? ''),
-    role: Array.isArray(search.role) ? (search.role[0] ?? '') : (search.role ?? ''),
-    occasion: Array.isArray(search.occasion) ? (search.occasion[0] ?? '') : (search.occasion ?? '')
+    month: param('month'),
+    format: param('format'),
+    role: param('role'),
+    occasion: param('occasion')
   };
   const hasFilterContext = Boolean(
     statFilters.month || statFilters.format || statFilters.role || statFilters.occasion
@@ -193,7 +195,7 @@ export default function Page() {
           </Button>
         </PerformanceState>
         <Link href={backHref} color="fg.muted" fontSize="sm">
-          {hasArchiveContext ? '公演一覧へ戻る' : '楽曲一覧へ戻る'}
+          {backLabel}戻る
         </Link>
       </Stack>
     );
@@ -224,7 +226,7 @@ export default function Page() {
             _hover={{ textDecoration: 'none', bgColor: 'board.tile' }}
           >
             <FaArrowLeft />
-            {hasArchiveContext ? '公演一覧へ' : '楽曲一覧へ'}
+            {backLabel}
           </Link>
         </PerformanceState>
       </Stack>
@@ -285,8 +287,7 @@ export default function Page() {
       <PerformanceNavigation active="songs" />
       <HStack gap="2" justifyContent="space-between" alignItems="center" flexWrap="wrap">
         <Link href={hasStatsContext ? statsHref : backHref} color="fg.muted" fontSize="sm">
-          <FaArrowLeft />{' '}
-          {hasStatsContext ? '統計へ戻る' : hasArchiveContext ? '公演一覧へ' : '楽曲一覧へ'}
+          <FaArrowLeft /> {hasStatsContext ? '統計へ戻る' : backLabel}
         </Link>
         {hasStatsContext ? (
           <Link href={backHref} color="fg.muted" fontSize="sm">
@@ -295,7 +296,7 @@ export default function Page() {
         ) : null}
         {!hasArchiveContext ? (
           <Link href={toAppUrl('/performances')} color="accent.text" fontSize="sm">
-            公演一覧を見る
+            ライブ・セットリストを見る
           </Link>
         ) : null}
       </HStack>
@@ -303,9 +304,9 @@ export default function Page() {
         <Stack gap="3">
           <PerformancePageHeading title={song.title} description={song.reading || undefined} />
           <HStack gap="4" flexWrap="wrap">
-            <Text title="同じ公演内の繰り返しを含む演奏回数" fontSize="sm">
+            <Text title="同じ公演で同じ曲を複数回披露した場合も含む披露回数" fontSize="sm">
               {hasFilterContext ? '絞り込み · ' : ''}
-              <strong>{appearances.length}</strong> 回演奏
+              <strong>{appearances.length}</strong> 回披露
             </Text>
             {distinctPerformances !== appearances.length ? (
               <Text fontSize="sm">
@@ -319,12 +320,17 @@ export default function Page() {
             ) : null}
           </HStack>
           {latestAppearance && daysSinceLatest !== undefined ? (
-            <Text color="fg.muted" fontSize="sm">
-              最終演奏{' '}
-              <time dateTime={latestAppearance.date}>{formatDate(latestAppearance.date)}</time>
-              {' · '}
-              <strong>{daysSinceLatest}日前</strong>
-            </Text>
+            <Stack gap="0.5">
+              <Text color="fg.muted" fontSize="sm">
+                最終披露{' '}
+                <time dateTime={latestAppearance.date}>{formatDate(latestAppearance.date)}</time>
+                {' · '}
+                <strong>{daysSinceLatest}日前</strong>
+              </Text>
+              <Text color="fg.muted" fontSize="xs">
+                公開済みセットリスト内での最終披露を表示しています。
+              </Text>
+            </Stack>
           ) : null}
           {releasedOn && daysSinceRelease !== undefined ? (
             <Text color="fg.muted" fontSize="sm">
@@ -382,13 +388,7 @@ export default function Page() {
                 {Object.entries(versionCounts).map(([variant, count]) => (
                   <PerformanceTag
                     key={variant}
-                    kind={
-                      variant === 'half' || variant === 'one_chorus' || variant === 'short'
-                        ? 'half'
-                        : variant === 'full'
-                          ? 'full'
-                          : 'neutral'
-                    }
+                    kind={['half', 'one_chorus', 'short'].includes(variant) ? 'half' : 'neutral'}
                   >
                     {VERSION_LABELS[variant as LengthVariant]} · {count}回
                   </PerformanceTag>
@@ -413,7 +413,7 @@ export default function Page() {
                 const hasEntryTags =
                   Boolean(entry.tags?.length) ||
                   (entry.lengthVariant !== 'unspecified' && entry.lengthVariant !== 'full') ||
-                  entry.coverStatus !== 'unknown' ||
+                  entry.coverStatus === 'cover' ||
                   entry.section !== 'main' ||
                   Boolean(entry.arrangement) ||
                   Boolean(entry.medleyGroup);
@@ -498,10 +498,8 @@ export default function Page() {
                                 {VERSION_LABELS[entry.lengthVariant]}
                               </PerformanceTag>
                             ) : null}
-                            {entry.coverStatus !== 'unknown' ? (
-                              <PerformanceTag
-                                kind={entry.coverStatus === 'cover' ? 'cover' : 'neutral'}
-                              >
+                            {entry.coverStatus === 'cover' ? (
+                              <PerformanceTag kind="cover">
                                 {COVER_LABELS[entry.coverStatus]}
                               </PerformanceTag>
                             ) : null}

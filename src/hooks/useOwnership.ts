@@ -27,7 +27,7 @@ export function mergeOwnershipForLogin(
 
 export function useOwnership() {
   const localOwnership = useStore(ownershipStore);
-  const { profile } = useAuth();
+  const { profile, loading: authLoading } = useAuth();
   const { toast } = useToaster();
   const queryClient = useQueryClient();
   const migratedUsers = useRef(new Set<string>());
@@ -141,8 +141,17 @@ export function useOwnership() {
   };
 
   return useMemo(
-    () => ({ ownership, setCount, increment, toggle, clearAll, importMerge }),
-    [ownership, remote]
+    () => ({
+      ownership,
+      setCount,
+      increment,
+      toggle,
+      clearAll,
+      importMerge,
+      loading: authLoading || (remote && remoteQuery.isPending),
+      error: remote && remoteQuery.isError
+    }),
+    [ownership, remote, authLoading, remoteQuery.isPending, remoteQuery.isError]
   );
 }
 

@@ -75,7 +75,7 @@ export default function Page() {
           </Button>
         </PerformanceState>
         <Link href={backHref} color="fg.muted" fontSize="sm">
-          公演一覧へ戻る
+          ライブ・セットリストへ戻る
         </Link>
       </Stack>
     );
@@ -109,7 +109,7 @@ export default function Page() {
             _hover={{ textDecoration: 'none', bgColor: 'board.tile' }}
           >
             <FaArrowLeft />
-            公演一覧へ
+            ライブ・セットリストへ
           </Link>
         </PerformanceState>
       </Stack>
@@ -178,7 +178,7 @@ export default function Page() {
       <PerformanceNavigation active="performances" />
       <HStack gap="3" justifyContent="space-between">
         <Link href={backHref} color="fg.muted" fontSize="sm">
-          <FaArrowLeft /> 公演一覧へ
+          <FaArrowLeft /> ライブ・セットリストへ
         </Link>
         <Link href={toAppUrl('/songs')} color="accent.text" fontSize="sm">
           楽曲を見る

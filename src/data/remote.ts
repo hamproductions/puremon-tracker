@@ -156,6 +156,15 @@ export async function setBromideImageRemote(bromideId: string, url: string | nul
   }
 }
 
+export async function setBromideImagesRemote(images: Record<string, string>): Promise<void> {
+  const sb = getSupabase();
+  if (!sb) throw new Error('supabase required');
+  const rows = Object.entries(images).map(([bromide_id, image_url]) => ({ bromide_id, image_url }));
+  if (!rows.length) return;
+  const { error } = await sb.from('bromide_images').upsert(rows);
+  if (error) throw error;
+}
+
 async function currentUserId(): Promise<string | null> {
   const sb = getSupabase();
   if (!sb) return null;

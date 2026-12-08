@@ -185,7 +185,7 @@ class Viewer(http.server.BaseHTTPRequestHandler):
                     return self.send_json(save_photo(value, self.server.inventory))
             if urllib.parse.urlsplit(self.path).path == '/api/picker/apply':
                 if picker.CHOICES_DB != PRIVATE / 'costume-backfill.sqlite':
-                    raise ValueError('Live application is disabled for isolated verification')
+                    raise ValueError('Publishing is disabled for isolated verification')
                 with WRITE_LOCK:
                     return self.send_json(apply_choices())
             if urllib.parse.urlsplit(self.path).path == '/api/picker':
@@ -230,8 +230,10 @@ class Viewer(http.server.BaseHTTPRequestHandler):
                 if status not in ['labeled', 'skipped', 'unlabeled']:
                     raise ValueError('Unknown label status')
                 assignments = value.get('assignments', []) if status == 'labeled' else []
-                if status == 'labeled' and (not isinstance(assignments, list) or not 1 <= len(assignments) <= 20):
+                if status == 'labeled' and (not isinstance(assignments, list) or not assignments):
                     raise ValueError('Enter a costume name')
+                if len(assignments) > 20:
+                    raise ValueError('A costume group can have at most 20 costume assignments')
                 member_ids = {m['id'] for m in self.server.inventory['members']}
                 clean = []
                 for assignment in assignments:

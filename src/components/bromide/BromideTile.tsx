@@ -16,6 +16,7 @@ interface BromideTileProps {
   onSetCount?: (n: number) => void;
   label?: string;
   showStepper?: boolean;
+  compact?: boolean;
   size?: 'sm' | 'md';
   adminEdit?: boolean;
   imageEdit?: boolean;
@@ -36,6 +37,7 @@ export function BromideTile({
   onSetCount,
   label,
   showStepper = true,
+  compact = false,
   size = 'md',
   adminEdit = false,
   imageEdit = false,
@@ -55,11 +57,147 @@ export function BromideTile({
   const sm = size === 'sm';
   const interactive = Boolean(onToggle);
   const editClickable = adminEdit && Boolean(onEditMember);
-  const ownClickable = !adminEdit && interactive && !owned;
-  const clickable = editClickable || ownClickable;
-  const handleClick = editClickable ? onEditMember : ownClickable ? onToggle : undefined;
+  const toggleClickable = !adminEdit && interactive;
+  const clickable = editClickable || toggleClickable;
+  const handleClick = editClickable ? onEditMember : toggleClickable ? onToggle : undefined;
   const stepper = !adminEdit && owned && showStepper && Boolean(onSetCount);
   const hasImg = Boolean(bromide.imageUrl);
+  const compactStepper = !adminEdit && showStepper && Boolean(onSetCount);
+
+  if (compact && !adminEdit) {
+    return (
+      <HStack
+        gap="2"
+        borderColor={owned ? (member?.color ?? 'accent.default') : 'board.border'}
+        borderRadius="lg"
+        borderWidth="1px"
+        w="full"
+        minW="0"
+        minH="12"
+        p="1"
+        bgColor={owned ? 'board.panelSolid' : 'board.missing'}
+      >
+        {clickable ? (
+          <styled.button
+            type="button"
+            onClick={handleClick}
+            aria-label={`${name}・${owned ? '所持' : '未所持'}、${owned ? '未所持に変更' : '所持に追加'}`}
+            aria-pressed={owned}
+            cursor="pointer"
+            display="flex"
+            flex="1"
+            gap="2"
+            alignItems="center"
+            minW="0"
+            minH="11"
+            px="2"
+            textAlign="left"
+            _hover={{ bgColor: 'bg.muted' }}
+          >
+            {member ? (
+              <Box
+                style={{ backgroundColor: member.color }}
+                flexShrink="0"
+                borderRadius="full"
+                w="2.5"
+                h="2.5"
+              />
+            ) : null}
+            <Text flex="1" minW="0" fontSize="xs" fontWeight="bold" truncate>
+              {label ?? name}
+            </Text>
+            <Text
+              flexShrink="0"
+              color={owned ? 'accent.text' : 'fg.muted'}
+              fontSize="2xs"
+              fontWeight="bold"
+            >
+              {owned ? '所持' : '未所持'}
+            </Text>
+          </styled.button>
+        ) : (
+          <HStack flex="1" gap="2" minW="0" px="2">
+            {member ? (
+              <Box
+                style={{ backgroundColor: member.color }}
+                flexShrink="0"
+                borderRadius="full"
+                w="2.5"
+                h="2.5"
+              />
+            ) : null}
+            <Text flex="1" minW="0" fontSize="xs" fontWeight="bold" truncate>
+              {label ?? name}
+            </Text>
+            <Text
+              flexShrink="0"
+              color={owned ? 'accent.text' : 'fg.muted'}
+              fontSize="2xs"
+              fontWeight="bold"
+            >
+              {owned ? '所持' : '未所持'}
+            </Text>
+            {owned ? (
+              <Text aria-label={`所持${count}枚`} color="fg.muted" fontSize="2xs">
+                {isDup ? `×${count}` : <FaCheck size={11} />}
+              </Text>
+            ) : null}
+          </HStack>
+        )}
+        {compactStepper ? (
+          <HStack gap="2" flexShrink="0">
+            <StepButton
+              type="button"
+              aria-label={`${name}の所持数を減らす`}
+              disabled={count === 0}
+              onClick={() => onSetCount?.(Math.max(0, count - 1))}
+              cursor={count === 0 ? 'not-allowed' : 'pointer'}
+              display="flex"
+              justifyContent="center"
+              alignItems="center"
+              borderColor="board.border"
+              borderRadius="md"
+              borderWidth="1px"
+              minW="11"
+              h="11"
+              color="fg.default"
+              opacity={count === 0 ? 0.45 : 1}
+              _hover={count > 0 ? { bgColor: 'bg.muted' } : undefined}
+            >
+              <FaMinus size={11} />
+            </StepButton>
+            <Text
+              minW="5"
+              color="fg.muted"
+              fontSize="xs"
+              fontVariantNumeric="tabular-nums"
+              textAlign="center"
+            >
+              {count}
+            </Text>
+            <StepButton
+              type="button"
+              aria-label={`${name}の所持数を増やす`}
+              onClick={() => onSetCount?.(count + 1)}
+              cursor="pointer"
+              display="flex"
+              justifyContent="center"
+              alignItems="center"
+              borderColor="board.border"
+              borderRadius="md"
+              borderWidth="1px"
+              minW="11"
+              h="11"
+              color="fg.default"
+              _hover={{ bgColor: 'bg.muted' }}
+            >
+              <FaPlus size={11} />
+            </StepButton>
+          </HStack>
+        ) : null}
+      </HStack>
+    );
+  }
 
   return (
     <Stack gap="1" w="full" minW="0">
@@ -73,7 +211,7 @@ export function BromideTile({
         }
         onClick={handleClick}
         onKeyDown={(e) => {
-          if (!clickable) return;
+          if (!clickable || e.target !== e.currentTarget) return;
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
             handleClick?.();
@@ -157,7 +295,7 @@ export function BromideTile({
           >
             <StepButton
               type="button"
-              aria-label="減らす"
+              aria-label={`${name}の所持数を減らす`}
               onClick={(e) => {
                 e.stopPropagation();
                 onSetCount?.(Math.max(0, count - 1));
@@ -186,7 +324,7 @@ export function BromideTile({
             </Text>
             <StepButton
               type="button"
-              aria-label="増やす"
+              aria-label={`${name}の所持数を増やす`}
               onClick={(e) => {
                 e.stopPropagation();
                 onSetCount?.(count + 1);

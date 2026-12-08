@@ -98,21 +98,25 @@ export function SubmissionReview({ catalog }: { catalog: Catalog }) {
   };
 
   const approve = async (sub: Submission) => {
+    let changed: boolean;
     try {
-      const changed = await setStatus(sub, 'approved');
-      if (!changed) {
-        toast({ title: 'この投稿はすでに処理済みです', type: 'info' });
-        return;
-      }
-      const saved = await catalogActions.setBromideImage(sub.bromideId, sub.imageUrl);
-      toast(
-        saved
-          ? { title: '承認しました', type: 'success' }
-          : { title: '承認に失敗しました', type: 'error' }
-      );
+      changed = await setStatus(sub, 'approved');
     } catch {
-      toast({ title: '承認ステータスの更新に失敗しました', type: 'error' });
+      toast({ title: '承認できませんでした', type: 'error' });
+      return;
     }
+    if (!changed) {
+      toast({ title: 'この投稿はすでに処理済みです', type: 'info' });
+      return;
+    }
+    const saved = await catalogActions
+      .setBromideImage(sub.bromideId, sub.imageUrl)
+      .catch(() => false);
+    toast(
+      saved
+        ? { title: '承認しました', type: 'success' }
+        : { title: '承認しましたが、画像を登録できませんでした', type: 'error' }
+    );
   };
 
   const reject = async (sub: Submission) => {
