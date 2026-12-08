@@ -262,9 +262,6 @@ export function CollectionDetail({
         removeImage={(b) => setPendingDelete({ kind: 'image', bromide: b })}
         gridCellMin={gridCellMin}
         compact={compact}
-        separateGroupPhotos={
-          g.bromides.some((b) => b.memberId === null) && g.bromides.some((b) => b.memberId !== null)
-        }
         onEditItem={
           adminEdit && isMixed ? (b) => setEditTarget({ mode: 'retag', bromide: b }) : undefined
         }

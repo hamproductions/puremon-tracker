@@ -470,7 +470,7 @@ export default function Page() {
               ['songs-ranked', '披露回数'],
               ['songs-sections', '曲順の傾向'],
               ['songs-recent', '楽曲の最終披露'],
-              ['costumes-recent', '衣装の最終確認'],
+              ['costumes-recent', '衣装の最終着用'],
               ['event-patterns', '公演形式'],
               ['month-venue-patterns', '月・会場']
             ].map(([id, label]) => (
@@ -523,7 +523,7 @@ export default function Page() {
           <Stack id="songs-ranked" gap="3" scrollMarginTop="20">
             <PerformancePageHeading
               title="よく披露される楽曲"
-              description="選択した条件に合う公開済みセットリストを集計しています。披露率は、全曲を確認できた公演のうち、この曲を披露した公演の割合です。"
+              description="披露率：全曲記録済みの公演のうち、この曲を披露した割合。"
               level="section"
             />
             {data?.songs.length ? (
@@ -581,9 +581,8 @@ export default function Page() {
                               </Text>
                             ) : null}
                             <Text color="fg.muted" fontSize="xs">
-                              披露率 {playRate === null ? '—' : `${playRate}%`}
-                              （全曲を確認できた公演 {completeAppearances}/
-                              {completePerformanceCount}）
+                              披露率 {playRate === null ? '—' : `${playRate}%`}（
+                              {completeAppearances}/{completePerformanceCount}）
                             </Text>
                           </HStack>
                           <styled.details>
@@ -689,7 +688,7 @@ export default function Page() {
               />
             </Grid>
             <Text mt="3" color="fg.muted" fontSize="xs">
-              全曲を確認できた公演の楽曲から、MC・SEを除いて集計しています。アンコールは本編と分けています。
+              全曲記録済みの公演から集計（MC・SE除く、アンコール別）。
             </Text>
           </PerformancePanel>
 
@@ -918,8 +917,8 @@ export default function Page() {
             収録範囲
           </styled.summary>
           <Text color="fg.muted" fontSize="xs">
-            選択した{performances.length}公演の記録から集計しています。全曲を確認できた公演は
-            {metricData?.completenessCounts.complete ?? 0}公演です。記録のない公演は含まれません。
+            対象{performances.length}公演、うち全曲記録済み
+            {metricData?.completenessCounts.complete ?? 0}公演。記録のない公演は含みません。
           </Text>
         </styled.details>
       </Stack>
@@ -962,8 +961,8 @@ function RecencyPanels({
         ) : null}
         <Stack id="songs-recent" gap="3" scrollMarginTop="20">
           <PerformancePageHeading
-            title="最終披露から日が空いている曲"
-            description="公開済みセットリスト内での最終披露を表示しています。日数の多い順です。"
+            title="最終披露が古い曲"
+            description="公開済みセットリストでの最終披露日順。"
             level="section"
           />
           <HStack aria-label="楽曲の区分" gap="2" flexWrap="wrap">
@@ -1022,8 +1021,8 @@ function RecencyPanels({
           scrollMarginTop="20"
         >
           <PerformancePageHeading
-            title="衣装の最終確認"
-            description="最後に確認できた公演が古い順。確認からの日数と記録公演数を表示します。"
+            title="最終着用が古い衣装"
+            description="記録済み公演での最終着用日順。"
             level="section"
           />
           <Text color="fg.muted" fontSize="xs">
@@ -1065,7 +1064,6 @@ function RecencyPanels({
                     performanceCount={item.performanceCount}
                     latest={item.latest}
                     queryString={queryString}
-                    daysLabel="確認から"
                   />
                 );
               })}
@@ -1099,8 +1097,7 @@ function RecencyRow({
   performanceCount,
   latest,
   queryString,
-  song,
-  daysLabel
+  song
 }: {
   title: string;
   status?: string;
@@ -1108,7 +1105,6 @@ function RecencyRow({
   latest: SongRecency['latest'];
   queryString: string;
   song?: SongRecency['song'];
-  daysLabel?: string;
 }) {
   const lastPerformanceHref = `${toAppUrl(performancePath(latest.performance, latest.event))}${queryString ? `?${queryString}` : ''}`;
   const songHref = song
@@ -1156,8 +1152,7 @@ function RecencyRow({
             fontVariantNumeric="tabular-nums"
             whiteSpace="nowrap"
           >
-            {daysLabel ? `${daysLabel} ` : ''}
-            {latest.daysSince}日
+            {latest.daysSince}日前
           </Text>
         </Grid>
         <HStack gap="2" color="fg.muted" fontSize="xs" flexWrap="wrap">

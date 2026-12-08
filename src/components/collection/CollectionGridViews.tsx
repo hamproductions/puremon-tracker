@@ -58,6 +58,55 @@ function OwnershipHeading({ group }: { group: OwnershipGroup }) {
   );
 }
 
+function groupedTiles(
+  cards: Bromide[],
+  ownership: Record<string, number>,
+  renderTile: (bromide: Bromide) => React.ReactNode
+) {
+  const groups = groupByOwnership(cards, ownership);
+  return groups.flatMap((group) => [
+    ...(groups.length > 1
+      ? [<OwnershipHeading key={`ownership-${group.label}`} group={group} />]
+      : []),
+    ...group.cards.map(renderTile)
+  ]);
+}
+
+function SectionPanel({
+  title,
+  color,
+  cards,
+  ownership,
+  children
+}: {
+  title: string;
+  color?: string;
+  cards: Bromide[];
+  ownership: Record<string, number>;
+  children: React.ReactNode;
+}) {
+  const owned = cards.filter((bromide) => bromideCount(ownership, bromide) > 0).length;
+  return (
+    <Stack
+      gap="3"
+      borderColor="board.border"
+      borderRadius="2xl"
+      borderWidth="1px"
+      p="3.5"
+      bgColor="board.panelSolid"
+    >
+      <HStack gap="2" alignItems="center">
+        {color ? <Box style={{ backgroundColor: color }} borderRadius="full" w="3" h="3" /> : null}
+        <Text fontWeight="bold">{title}</Text>
+        <Text color="fg.muted" fontSize="sm" fontVariantNumeric="tabular-nums">
+          {owned}/{cards.length}
+        </Text>
+      </HStack>
+      {children}
+    </Stack>
+  );
+}
+
 export function MemberGridTable({
   grid,
   ownership,
@@ -291,51 +340,42 @@ export function MemberSections({
           .filter((b): b is Bromide => Boolean(b) && shouldShow(b));
         if (cells.length === 0) return null;
         return (
-          <Stack
+          <SectionPanel
             key={m.id}
-            gap="3"
-            borderColor="board.border"
-            borderRadius="2xl"
-            borderWidth="1px"
-            p="3.5"
-            bgColor="board.panelSolid"
+            title={m.name}
+            cards={cells}
+            ownership={ownership}
+            color={m.color}
           >
-            <HStack gap="2" alignItems="center">
-              <Box style={{ backgroundColor: m.color }} borderRadius="full" w="3" h="3" />
-              <Text fontWeight="bold">{m.name}</Text>
-            </HStack>
             <Grid
               style={{
                 gridTemplateColumns: `repeat(auto-fill, minmax(${compact ? Math.max(gridCellMin, 196) : gridCellMin}px, 1fr))`
               }}
               gap="3"
             >
-              {groupByOwnership(cells, ownership).flatMap((group) => [
-                <OwnershipHeading key={`ownership-${group.label}`} group={group} />,
-                ...group.cards.map((bromide) => (
-                  <Stack key={bromide.id} gap="1.5">
-                    <BromideTile
-                      bromide={bromide}
-                      member={m}
-                      count={bromideCount(ownership, bromide)}
-                      onToggle={() => toggle(bromide.id)}
-                      onSetCount={(n) => setCount(bromide.id, n)}
-                      label={slotLabel(bromide)}
-                      size="md"
-                      showStepper
-                      compact={compact}
-                      adminEdit={adminEdit}
-                      imageEdit={imageEdit}
-                      onPickImage={
-                        canPickImage && pickImage ? (file) => pickImage(bromide, file) : undefined
-                      }
-                      onRemoveImage={removeImage ? () => removeImage(bromide) : undefined}
-                    />
-                  </Stack>
-                ))
-              ])}
+              {groupedTiles(cells, ownership, (bromide) => (
+                <Stack key={bromide.id} gap="1.5">
+                  <BromideTile
+                    bromide={bromide}
+                    member={m}
+                    count={bromideCount(ownership, bromide)}
+                    onToggle={() => toggle(bromide.id)}
+                    onSetCount={(n) => setCount(bromide.id, n)}
+                    label={slotLabel(bromide)}
+                    size="md"
+                    showStepper
+                    compact={compact}
+                    adminEdit={adminEdit}
+                    imageEdit={imageEdit}
+                    onPickImage={
+                      canPickImage && pickImage ? (file) => pickImage(bromide, file) : undefined
+                    }
+                    onRemoveImage={removeImage ? () => removeImage(bromide) : undefined}
+                  />
+                </Stack>
+              ))}
             </Grid>
-          </Stack>
+          </SectionPanel>
         );
       })}
     </Stack>
@@ -345,7 +385,6 @@ export function MemberSections({
 interface FlatGridProps extends GridViewProps {
   catalog: Catalog;
   bromides: Bromide[];
-  separateGroupPhotos?: boolean;
   onEditItem?: (b: Bromide) => void;
   onRemoveItem?: (b: Bromide) => void;
   onAddCard?: () => void;
@@ -365,7 +404,6 @@ export function FlatGridView({
   removeImage,
   gridCellMin,
   compact,
-  separateGroupPhotos = false,
   onEditItem,
   onRemoveItem,
   onAddCard
@@ -376,45 +414,43 @@ export function FlatGridView({
     return <EmptyState missingOnly={bromides.length > 0} />;
   }
   const columnMin = compact ? Math.max(gridCellMin, 196) : gridCellMin;
-  const renderCards = (cards: Bromide[], includeAddCard = false) => (
+  const fullLabel = (bromide: Bromide) => {
+    if (!bromide.memberId) return `集合 ${slotLabel(bromide)}`;
+    const member = mm.get(bromide.memberId);
+    return `${member ? `${member.name} ` : ''}${slotLabel(bromide)}`;
+  };
+  const renderCards = (
+    cards: Bromide[],
+    cardLabel: (bromide: Bromide) => string,
+    includeAddCard = false
+  ) => (
     <Grid
       style={{
         gridTemplateColumns: `repeat(auto-fill, minmax(${columnMin}px, 1fr))`
       }}
       gap="3"
     >
-      {groupByOwnership(cards, ownership).flatMap((group) => [
-        <OwnershipHeading key={`ownership-${group.label}`} group={group} />,
-        ...group.cards.map((bromide) => {
-          const member = bromide.memberId ? (mm.get(bromide.memberId) ?? null) : null;
-          const cardLabel = bromide.memberId
-            ? `${member ? `${member.name} ` : ''}${slotLabel(bromide)}`
-            : `集合 ${slotLabel(bromide)}`;
-          return (
-            <Stack key={bromide.id} gap="1.5">
-              <BromideTile
-                bromide={bromide}
-                member={member}
-                count={bromideCount(ownership, bromide)}
-                onToggle={() => toggle(bromide.id)}
-                onSetCount={(n) => setCount(bromide.id, n)}
-                label={cardLabel}
-                size="md"
-                showStepper
-                compact={compact}
-                adminEdit={adminEdit}
-                imageEdit={imageEdit}
-                onPickImage={
-                  canPickImage && pickImage ? (file) => pickImage(bromide, file) : undefined
-                }
-                onRemoveImage={removeImage ? () => removeImage(bromide) : undefined}
-                onEditMember={onEditItem ? () => onEditItem(bromide) : undefined}
-                onRemoveCard={onRemoveItem ? () => onRemoveItem(bromide) : undefined}
-              />
-            </Stack>
-          );
-        })
-      ])}
+      {groupedTiles(cards, ownership, (bromide) => (
+        <Stack key={bromide.id} gap="1.5">
+          <BromideTile
+            bromide={bromide}
+            member={bromide.memberId ? (mm.get(bromide.memberId) ?? null) : null}
+            count={bromideCount(ownership, bromide)}
+            onToggle={() => toggle(bromide.id)}
+            onSetCount={(n) => setCount(bromide.id, n)}
+            label={cardLabel(bromide)}
+            size="md"
+            showStepper
+            compact={compact}
+            adminEdit={adminEdit}
+            imageEdit={imageEdit}
+            onPickImage={canPickImage && pickImage ? (file) => pickImage(bromide, file) : undefined}
+            onRemoveImage={removeImage ? () => removeImage(bromide) : undefined}
+            onEditMember={onEditItem ? () => onEditItem(bromide) : undefined}
+            onRemoveCard={onRemoveItem ? () => onRemoveItem(bromide) : undefined}
+          />
+        </Stack>
+      ))}
       {includeAddCard && onAddCard ? (
         <styled.button
           type="button"
@@ -445,25 +481,34 @@ export function FlatGridView({
     </Grid>
   );
 
-  if (!separateGroupPhotos) return renderCards(visible, true);
-
   const memberCards = visible.filter((b) => b.memberId !== null);
+  if (memberCards.length === 0) return renderCards(visible, fullLabel, true);
+
+  const memberSections = catalog.members
+    .map((member) => ({ member, cards: memberCards.filter((b) => b.memberId === member.id) }))
+    .filter((section) => section.cards.length > 0);
+  const unmatchedCards = memberCards.filter((b) => b.memberId !== null && !mm.has(b.memberId));
   const groupCards = visible.filter((b) => b.memberId === null);
   return (
     <Stack gap="4">
-      {memberCards.length > 0 ? (
-        <Stack gap="2">
-          <Text fontWeight="bold">メンバー写真</Text>
-          {renderCards(memberCards)}
-        </Stack>
-      ) : null}
+      {memberSections.map(({ member, cards }) => (
+        <SectionPanel
+          key={member.id}
+          title={member.name}
+          cards={cards}
+          ownership={ownership}
+          color={member.color}
+        >
+          {renderCards(cards, slotLabel)}
+        </SectionPanel>
+      ))}
+      {unmatchedCards.length > 0 ? renderCards(unmatchedCards, fullLabel) : null}
       {groupCards.length > 0 ? (
-        <Stack gap="2">
-          <Text fontWeight="bold">集合写真</Text>
-          {renderCards(groupCards)}
-        </Stack>
+        <SectionPanel title="集合写真" cards={groupCards} ownership={ownership}>
+          {renderCards(groupCards, slotLabel)}
+        </SectionPanel>
       ) : null}
-      {onAddCard ? renderCards([], true) : null}
+      {onAddCard ? renderCards([], fullLabel, true) : null}
     </Stack>
   );
 }
