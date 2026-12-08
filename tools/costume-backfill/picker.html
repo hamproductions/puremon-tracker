@@ -31,6 +31,10 @@
         justify-content: space-between;
         align-items: center;
         gap: 16px;
+        flex-wrap: wrap;
+      }
+      #apply {
+        white-space: nowrap;
       }
       h1 {
         font-size: 1.25rem;
@@ -679,7 +683,7 @@
             if (index >= 0) state.index = index;
           }
           render();
-          if (draft?.id === current()?.id) {
+          if (draft?.id && draft.id === current()?.id) {
             state.baseline = draft.baseline;
             state.selected = draft.selected;
             el('costume-name').value = state.selected || '';
