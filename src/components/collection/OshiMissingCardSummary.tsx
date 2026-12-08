@@ -32,13 +32,6 @@ function collectionTimestamp(collection: Collection) {
       : 0;
 }
 
-function cardLabel(bromide: Bromide) {
-  const parts = [`No.${bromide.no}`, bromide.size, bromide.type, bromide.label].filter(
-    (part): part is string => Boolean(part)
-  );
-  return Array.from(new Set(parts)).join('・');
-}
-
 function MissingCards({
   cards,
   members,
@@ -48,28 +41,42 @@ function MissingCards({
   members: Map<string, Member>;
   limit: number;
 }) {
-  const visible = cards.slice(0, limit);
+  const rows = [
+    ...cards
+      .reduce((groups, bromide) => {
+        const key = `${bromide.memberId ?? ''}:${bromide.size ?? ''}`;
+        const row = groups.get(key) ?? {
+          key,
+          name: bromide.memberId
+            ? (members.get(bromide.memberId)?.name ?? 'メンバー未設定')
+            : '集合',
+          size: bromide.size ?? '',
+          slots: [] as string[]
+        };
+        row.slots.push(bromide.type || bromide.label || String(bromide.no));
+        return groups.set(key, row);
+      }, new Map<string, { key: string; name: string; size: string; slots: string[] }>())
+      .values()
+  ];
+  const visible = rows.slice(0, limit);
+  const hidden = rows.slice(limit).reduce((sum, row) => sum + row.slots.length, 0);
 
   return (
     <Stack gap="1">
-      {visible.map((bromide) => (
-        <Grid key={bromide.id} gap="2" alignItems="start" gridTemplateColumns="minmax(0, 1fr) auto">
-          <Text minW="0" color="fg.muted" fontSize="xs" truncate>
-            {bromide.memberId ? (members.get(bromide.memberId)?.name ?? 'メンバー未設定') : '集合'}
+      {visible.map((row) => (
+        <Grid key={row.key} gap="2" alignItems="start" gridTemplateColumns="auto minmax(0, 1fr)">
+          <Text color="fg.muted" fontSize="xs" whiteSpace="nowrap">
+            {row.name}
+            {row.size ? ` ${row.size}` : ''}
           </Text>
-          <Text
-            color="fg.default"
-            fontSize="xs"
-            fontVariantNumeric="tabular-nums"
-            textAlign="right"
-          >
-            {cardLabel(bromide)}
+          <Text color="fg.default" fontSize="xs" fontVariantNumeric="tabular-nums">
+            {row.slots.join(', ')}
           </Text>
         </Grid>
       ))}
-      {cards.length > visible.length ? (
+      {hidden > 0 ? (
         <Text color="fg.muted" fontSize="xs">
-          ほか{cards.length - visible.length}枚
+          ほか{hidden}枚
         </Text>
       ) : null}
     </Stack>

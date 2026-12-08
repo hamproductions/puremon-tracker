@@ -103,6 +103,7 @@ function groupByMember(
 ): MemberGroup[] {
   const order = new Map<string, number>();
   catalog.members.forEach((m, i) => order.set(m.id, i));
+  const sizeOrder = [...new Set(entries.map((e) => e.bromide.size ?? ''))];
   const groups = new Map<string, MemberGroup>();
   for (const { bromide, suffix } of entries) {
     const key = `${bromide.memberId ?? '__group__'}:${bromide.size ?? ''}`;
@@ -121,7 +122,7 @@ function groupByMember(
     const oa = a.memberId ? (order.get(a.memberId) ?? Infinity) : Infinity;
     const ob = b.memberId ? (order.get(b.memberId) ?? Infinity) : Infinity;
     if (oa !== ob) return oa - ob;
-    return (a.size ?? '').localeCompare(b.size ?? '');
+    return sizeOrder.indexOf(a.size ?? '') - sizeOrder.indexOf(b.size ?? '');
   });
 }
 
@@ -216,9 +217,12 @@ export function buildMissingListText(
 ): string {
   const title =
     catalog.collections.find((collection) => collection.id === collectionId)?.title ?? '';
-  return [
-    title,
-    wants.length ? '求：' : '不足なし',
-    ...wants.map((b) => wantDetail(catalog, b, false))
-  ].join('\n');
+  const numbered = wants.every((b) => (b.label ?? b.type ?? String(b.no)) === String(b.no));
+  const lines = numbered
+    ? groupByMember(
+        catalog,
+        wants.map((bromide) => ({ bromide, suffix: '' }))
+      ).map((g) => `${g.name} ${g.parts.join(',')}`)
+    : wants.map((b) => wantDetail(catalog, b, false));
+  return [title, wants.length ? '求：' : '不足なし', ...lines].join('\n');
 }
