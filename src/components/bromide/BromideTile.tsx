@@ -86,11 +86,11 @@ export function BromideTile({
             cursor="pointer"
             display="flex"
             flex="1"
-            gap="2"
+            gap={compactStepper ? '1.5' : '2'}
             alignItems="center"
             minW="0"
             minH="11"
-            px="2"
+            px={compactStepper ? '1' : '2'}
             textAlign="left"
             _hover={{ bgColor: 'bg.muted' }}
           >
@@ -106,14 +106,16 @@ export function BromideTile({
             <Text flex="1" minW="0" fontSize="xs" fontWeight="bold" truncate>
               {label ?? name}
             </Text>
-            <Text
-              flexShrink="0"
-              color={owned ? 'accent.text' : 'fg.muted'}
-              fontSize="2xs"
-              fontWeight="bold"
-            >
-              {owned ? '所持' : '未所持'}
-            </Text>
+            {compactStepper ? null : (
+              <Text
+                flexShrink="0"
+                color={owned ? 'accent.text' : 'fg.muted'}
+                fontSize="2xs"
+                fontWeight="bold"
+              >
+                {owned ? '所持' : '未所持'}
+              </Text>
+            )}
           </styled.button>
         ) : (
           <HStack flex="1" gap="2" minW="0" px="2">
