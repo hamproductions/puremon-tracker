@@ -21,11 +21,12 @@
 - Remaining 6 findings: catalog.mjs never applies eventProgramReviews (b86afff5, d55d6fa5, 6122db61); production holds those entries. Positions are not derivable from review data alone; not implemented.
 - Checks: bun install --frozen-lockfile (node_modules absent), bun test 55/55 concurrency 2, node --check, git diff --check pass.
 
-## FxTwitter collection source — 2026-12-21 (local, verified; deploy pending)
-- Owner directed FxTwitter as replacement. scripts/performances/fxtwitter.mjs: /2/profile/id:<userId>/statuses?with_replies=1 (without with_replies -> 404/500; @25_naatan handle -> 404, numeric id -> 200), /2/status/<id> for parents, browser UA, retry 404/429/5xx x4, 15-page cap; incomplete/failed timeline throws before job attempts advance.
-- automation.mjs: paid TwitterAPI search/parent calls and tweet_page cursor paging removed; old ledger responses still read as parent cache. docs/performance-automation.md updated. scripts/performances/twitterapi-budget.mjs now unused; deletion blocked by org rm policy.
-- Live read-only run since 2026-12-12: 9/9 enabled accounts complete. New post 2134204483043574229 (@ReiNa_AnDoh25, parent 2134204479184752885) matches event 500341 MARQUEE祭mini Vol.364, 5 songs resolved, まだ誰も知らない明日へ half, 0 unresolved. Dec12 post 2131744364011602418 already archived.
-- Checks: bun test 55/55, tsc 0, oxlint 0, diff-check. Production unaffected until deploy.
+## FxTwitter collection source — 2026-12-21 (deployed, verified)
+- Owner approved commit+deploy. Commit de04c4f (all pending fixes + FxTwitter). public/performances/catalog.json refreshed from production get_performance_catalog (120 perf). Build: data/performances/private/deploy-2026-12-21/build.py. Netlify deploy 6b28bbfd ready, published 2026-12-21T05:55:21Z (interrupted once, resumed with --resume). Deployed update-performances-background digest 56a44406 = local build; bundle contains api.fxtwitter.com, no api.twitterapi.io.
+- scripts/performances/fxtwitter.mjs: /2/profile/id:<userId>/statuses?with_replies=1, /2/status/<id>, retry 404/429/5xx x4, 15-page cap; incomplete timeline throws before attempts advance. twitterapi-budget.mjs unused, untracked, not committed (rm blocked by org policy).
+- Production run 2026-12-21T05:55:54Z (eventIds 500341): partial, 10 FxTwitter requests, drafted 65a20013. Draft rev a4800d0b matched source 2134204483043574229 exactly (5 songs, まだ誰も知らない明日へ half, participation empty, no invented absences). Published via publish_performance_revision (same RPC as 公開する; admin UI login is owner X OAuth only).
+- Browser (prod, logged out): list shows Dec19 5曲, inline 01-05 with 1ハーフ, detail page source links parent+setlist posts, 教えてダーウィン history 79 latest Dec19. Tab closed.
+- Remaining: next hourly runs use FxTwitter automatically. 93 unknown ledger rows untouched. Undeployed list now empty.
 
 ## Weekly audit — 2026-12-21 (complete; deploy approval pending)
 - Evidence: data/performances/private/weekly-2026-12-21/{audit.md,live.json,summary.json,reconciliation.json,draft-eligibility.json}. Routing: ask-matt Continue.
@@ -33,7 +34,7 @@
 - Sources/extractions/accounts byte-identical to 12-14 (209/104/6); prior participation ledger still applies. Discovery 135/135 window complete. Drafts 11: 10 empty (past Dec19 MARQUEE no source; Dec21 cheki today; rest future), c86bcd72 owner costume-only re-edit (not new songs). Eligible 0, published 0.
 - 459641 only ■1部 in source; 459351 unmarked setlist not assignable to karaoke 1部. Withdrawn Nov1 93b9d454 unpublished, public search returns merged b86afff5 only; admin UI not re-driven this week.
 - Browser (prod, logged out): list 120, Nov22 absence, Dec5 inline solos, Secret Story history 33, source links, missing copy 39/40, want/have and want-only text. Local test ownership removed; tab closed.
-- Next: deploy approval for undeployed fixes (Nov24 absence logic, Dec7 transcription, Dec21 costume/completeness, Dec21 FxTwitter source).
+- Deployed 2026-12-21 (de04c4f / Netlify 6b28bbfd).
 
 ## December 12 Christmas live correction — published 2026-12-13
 - Authorization completed: normal guarded draft/save/publish for Eventernote500513/performance dcc2e7e6-fbe6-51e0-a0cb-fb44680a5392. Revision3 c411b651-bfa9-4010-873d-19d7fac94fa1;13entries(11songs+2MC). Secret Story immediately follows Snow halation (entry9/song07). No deploy/commit/push/paidcalls/unrelatedwrites.

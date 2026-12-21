@@ -50,7 +50,7 @@ payload = {
     'files': files,
     'functions': {name: entry['sha256'] for name, entry in functions.items()},
     'function_schedules': [{'name': name, 'cron': entry['schedule']} for name, entry in functions.items() if entry.get('schedule')],
-    'title': 'Home missing cards, collection ownership views and batch photo cropping'
+    'title': 'FxTwitter setlist collection and pending performance fixes'
 }
 deploy = (request('/deploys/' + args.resume) if args.resume else
           request('/sites/' + site_id + '/deploys', json.dumps(payload).encode(), 'POST'))
