@@ -23,14 +23,15 @@
 
 ## FxTwitter collection source — 2026-12-21 (deployed, verified)
 - Owner approved commit+deploy. Commit de04c4f (all pending fixes + FxTwitter). public/performances/catalog.json refreshed from production get_performance_catalog (120 perf). Build: data/performances/private/deploy-2026-12-21/build.py. Netlify deploy 6b28bbfd ready, published 2026-12-21T05:55:21Z (interrupted once, resumed with --resume). Deployed update-performances-background digest 56a44406 = local build; bundle contains api.fxtwitter.com, no api.twitterapi.io.
-- scripts/performances/fxtwitter.mjs: /2/profile/id:<userId>/statuses?with_replies=1, /2/status/<id>, retry 404/429/5xx x4, 15-page cap; incomplete timeline throws before attempts advance. twitterapi-budget.mjs unused, untracked, not committed (rm blocked by org policy).
+- scripts/performances/fxtwitter.mjs: /2/profile/id:<userId>/statuses?with_replies=1, /2/status/<id>, retry 404/429/5xx x4, 15-page cap; incomplete timeline throws before attempts advance. Unused untracked twitterapi-budget.mjs removed during final cleanup after verifying no imports or open handles.
 - Production run 2026-12-21T05:55:54Z (eventIds 500341): partial, 10 FxTwitter requests, drafted 65a20013. Draft rev a4800d0b matched source 2134204483043574229 exactly (5 songs, まだ誰も知らない明日へ half, participation empty, no invented absences). Published via publish_performance_revision (same RPC as 公開する; admin UI login is owner X OAuth only).
 - Browser (prod, logged out): list shows Dec19 5曲, inline 01-05 with 1ハーフ, detail page source links parent+setlist posts, 教えてダーウィン history 79 latest Dec19. Tab closed.
-- Remaining: next hourly runs use FxTwitter automatically. 93 unknown ledger rows untouched. Undeployed list now empty.
+- Scheduled proof: 06:01:18–06:01:26 UTC hourly run completed, no due requests; runs.txt retains exact result. 93 historical unknown ledger rows untouched. Undeployed list empty.
+- Cleanup/GYST: canonical record and unused module read1–EOF; stale approval/obsolete-module state corrected. ask-matt and phase-boundaries read1–EOF, Continue scoped closeout. No application behavior changed. Production HTTP200 currently includes event500341/performance65a20013; no project file handles beyond harness cwd observed. All owned browser tabs already closed; no command sessions remain. Six local dataset-builder findings remain recorded in weekly follow-up, outside this migration cleanup.
 
-## Weekly audit — 2026-12-21 (complete; deploy approval pending)
+## Weekly audit — 2026-12-21 (complete; deployed)
 - Evidence: data/performances/private/weekly-2026-12-21/{audit.md,live.json,summary.json,reconciliation.json,draft-eligibility.json}. Routing: ask-matt Continue.
-- TwitterAPI.io permanently discontinued 2026-12-19 (HTTP 410). Ledger +93 unknown rows x300 = 27,900 local reserved credits, not confirmed billing. REPLACED locally by free FxTwitter (see section below).
+- TwitterAPI.io permanently discontinued 2026-12-19 (HTTP 410). Ledger +93 unknown rows x300 = 27,900 local reserved credits, not confirmed billing. Replaced in production by free FxTwitter (deployment section above).
 - Sources/extractions/accounts byte-identical to 12-14 (209/104/6); prior participation ledger still applies. Discovery 135/135 window complete. Drafts 11: 10 empty (past Dec19 MARQUEE no source; Dec21 cheki today; rest future), c86bcd72 owner costume-only re-edit (not new songs). Eligible 0, published 0.
 - 459641 only ■1部 in source; 459351 unmarked setlist not assignable to karaoke 1部. Withdrawn Nov1 93b9d454 unpublished, public search returns merged b86afff5 only; admin UI not re-driven this week.
 - Browser (prod, logged out): list 120, Nov22 absence, Dec5 inline solos, Secret Story history 33, source links, missing copy 39/40, want/have and want-only text. Local test ownership removed; tab closed.
