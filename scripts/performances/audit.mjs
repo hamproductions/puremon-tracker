@@ -4,7 +4,7 @@ import { args, hash, privateDir, readJson, root, usageSummary, writeJson } from 
 import { DEBUT_SONG_TITLES } from '../../src/features/performances/entryTags.ts';
 
 const options = args();
-for (const key of Object.keys(options)) if (key !== 'published') throw new Error(`Unsupported option: --${key}`);
+for (const key of Object.keys(options)) if (!['published', 'offline'].includes(key)) throw new Error(`Unsupported option: --${key}`);
 const publishedFile = options.published ? path.resolve(root, options.published) : null;
 const [posts, extracted, reviewed, accountConfig, contexts, catalog, resolutions, unresolvedReviews, coverage, live] = await Promise.all([
   readJson(path.join(privateDir, 'posts.json'), {}),
@@ -21,6 +21,7 @@ const [posts, extracted, reviewed, accountConfig, contexts, catalog, resolutions
 if (!catalog || (publishedFile && !live)) throw new Error('Required generated or published catalog is missing.');
 const setlistReviews = await readJson(path.join(root, 'data/performances/setlist-reviews.json'), { posts: {} });
 const imageTranscriptions = await readJson(path.join(root, 'data/performances/image-transcriptions.json'), {});
+const manualEntries = await readJson(path.join(root, 'data/performances/manual-entry-reviews.json'), { eventProgramReviews: [] });
 const uuid = (value) => {
   const h = hash(value);
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;
@@ -76,6 +77,8 @@ for (const [postId, review] of Object.entries(setlistReviews.posts)) {
 }
 const citationValid = (evidence, sourceIds) => {
   const source = sources.get(evidence?.sourceId);
+  if (source && sourceIds.includes(source.id) && evidence.fieldPath === 'costumes' && !evidence.quote)
+    return Number.isInteger(evidence.mediaIndex) && evidence.mediaIndex >= 0 && Boolean(source.mediaUrls?.[evidence.mediaIndex]);
   if (!evidence?.quote || !source || !sourceIds.includes(source.id)) return false;
   if (evidence.mediaIndex == null) return `${source.title}\n${source.excerpt ?? ''}`.includes(evidence.quote);
   const postId = source.url.match(/\/status\/(\d+)/)?.[1];
@@ -104,10 +107,25 @@ const rows = slots.map(({ post, slot, index, key }) => {
     for (const id of match.contextPostIds ?? []) check(authorValid(contexts[id], contexts[id]?.memberId), `Unverified context ${id} for ${key}.`);
   }
   if (performance) {
+    const program = manualEntries.eventProgramReviews?.find((review) => review.performanceId === performance.id && review.reviewed && review.reviewBasis?.trim());
+    const externalEntries = program ? [...(program.externalEntries ?? []), ...(program.guestEntries ?? []), ...(program.collaborationEntries ?? [])] : [];
+    const sourceEntryById = new Map(slot.entries.map((entry) => [uuid(`entry:${entry.id}`), entry]));
+    const addedEntries = performance.entries.filter((entry) => !sourceEntryById.has(entry.id));
+    if (program) {
+      check(slot.entries.every((entry) => performance.entries.some((item) => item.id === uuid(`entry:${entry.id}`))), `Reviewed program lost source entries for ${key}.`);
+      check(addedEntries.length === externalEntries.length && addedEntries.every((entry, index) => entry.rawTitle === (externalEntries[index].title) && (externalEntries[index].cover == null || entry.coverStatus === (externalEntries[index].cover ? 'cover' : 'unknown'))), `Reviewed guest program differs for ${key}.`);
+      for (const [index, entry] of addedEntries.entries()) {
+        const review = externalEntries[index];
+        const singerNames = entry.memberIds.map((id) => catalog.members.find((member) => member.id === id)?.name);
+        const artistNames = entry.artistIds.map((id) => catalog.artists.find((artist) => artist.id === id)?.name);
+        if (review?.artist) check(digest(sorted(artistNames)) === digest([review.artist]), `Reviewed guest artist differs for ${key}:${entry.position}.`);
+        if (review?.singers) check(digest(sorted([...singerNames, ...artistNames])) === digest(sorted(review.singers)), `Reviewed guest singers differ for ${key}:${entry.position}.`);
+      }
+    }
     check((performance.sourceSlots ?? []).some((binding) => binding.sourceId === uuid(post.source.id) && binding.slotIndex === index), `Missing exact source-slot binding for ${key}.`);
     check(performance.completeness === (completenessReviewed ? slotReview.completeness : 'unknown'), `Unreviewed completeness classification for ${key}.`);
     if (performance.completeness !== 'unknown') check((performance.evidence ?? []).some((e) => e.fieldPath === 'completeness' && citationValid(e, performance.sourceIds)), `Missing completeness citation for ${key}.`);
-    check(performance.entries.length === slot.entries.length, `Entry count differs for ${key}.`);
+    check(performance.entries.length === slot.entries.length + externalEntries.length, `Entry count differs for ${key}.`);
     for (const field of ['format', 'organizerRole', 'access']) {
       if (event[field] && event[field] !== 'unknown') check(event.evidence.some((e) => e.fieldPath === field && citationValid(e, performance.sourceIds)), `Missing ${field} tag citation for ${key}.`);
     }
@@ -118,11 +136,12 @@ const rows = slots.map(({ post, slot, index, key }) => {
     for (const entry of performance.entries) {
       check((entry.tags ?? []).every((tag) => tag === 'debut') && new Set(entry.tags ?? []).size === (entry.tags ?? []).length, `Invalid song-entry tags for ${key}:${entry.position}.`);
       if (entry.tags?.includes('debut')) check(entry.kind === 'song' && DEBUT_SONG_TITLES.has(songs.get(entry.songId)?.title) && entry.evidence.some((evidence) => evidence.fieldPath === 'tags.debut' && /初披露|初お披露目|新曲[\s\S]*お披露目/.test(evidence.quote ?? '') && citationValid(evidence, performance.sourceIds)), `Missing first-performance citation for ${key}:${entry.position}.`);
-      check(entry.evidence.length > 0 && entry.evidence.every((e) => citationValid(e, performance.sourceIds)), `Invalid generated entry citation for ${key}.`);
+      const manualEntry = program && addedEntries.includes(entry);
+      check((entry.evidence.length > 0 || manualEntry) && entry.evidence.every((e) => citationValid(e, performance.sourceIds)), `Invalid generated entry citation for ${key}.`);
       check(entry.memberIds.every((id) => members.has(id)) && entry.artistIds.every((id) => artists.has(id)), `Unknown singer or artist for ${key}.`);
-      const sourceEntry = slot.entries.find((e) => e.position === entry.position);
+      const sourceEntry = program ? sourceEntryById.get(entry.id) : slot.entries.find((e) => e.position === entry.position);
       const expectedTitle = sourceEntry && !sourceEntry.originalArtist ? aliases.get(sourceEntry.rawTitle) ?? sourceEntry.rawTitle : sourceEntry?.rawTitle;
-      if (entry.kind === 'song') check(songs.get(entry.songId)?.title === expectedTitle, `Canonical song or alias differs for ${key}:${entry.position}.`);
+      if (entry.kind === 'song' && !manualEntry) check(songs.get(entry.songId)?.title === expectedTitle, `Canonical song or alias differs for ${key}:${entry.position}.`);
       if (entry.coverStatus === 'cover' && songs.get(entry.songId)?.originalArtist) check(entry.evidence.some((evidence) => evidence.fieldPath === 'originalArtist' && citationValid(evidence, performance.sourceIds)), `Missing original artist citation for ${key}:${entry.position}.`);
     }
     for (const evidence of [...(performance.evidence ?? []), ...event.evidence, ...performance.participation.flatMap((m) => m.evidence)]) check(citationValid(evidence, performance.sourceIds), `Invalid field citation for ${key}.`);
@@ -146,7 +165,7 @@ for (const key of matches.keys()) check(slotKeys.has(key), `Reviewed source slot
 const expectedIds = new Set(rows.filter((r) => r.performanceId).map((r) => r.performanceId));
 const recapReviews = await readJson(path.join(root, 'data/performances/event-recap-reviews.json'), { reviews: [] });
 const manualReferences = await readJson(path.join(root, 'data/performances/manual-cover-references.json'), { references: [] });
-for (const review of recapReviews.reviews) {
+for (const review of recapReviews.reviews.filter((review) => !review.draftOnly)) {
   const id = uuid(`performance:${review.postId}:${review.slotIndex ?? 0}`);
   const performance = performances.get(id);
   const reference = manualReferences.references.find((item) => item.id === review.manualReferenceId);
@@ -155,7 +174,7 @@ for (const review of recapReviews.reviews) {
   check(review.reviewed === true && Boolean(review.matchBasis?.trim()) && authorValid(context, context?.memberId) && context.text.includes(review.eventQuote), `Invalid reviewed event recap ${review.postId}.`);
   check(Boolean(reference && reference.reviewStatus === 'identified' && reference.performanceBinding?.status === 'reviewed' && reference.performanceBinding.eventernoteId === review.eventernoteId && reference.tweetIngestionEligible === false && hash(await readFile(path.join(root, reference.assetPath))) === reference.assetSha256), `Invalid manual setlist reference ${review.postId}.`);
   check(Boolean(performance?.manualSetlist?.reviewed && performance.manualSetlist.assetSha256 === reference?.assetSha256 && performance.manualSetlist.referenceUrl === reference?.referenceUrl && event?.eventernoteUrl === `https://www.eventernote.com/events/${review.eventernoteId}`), `Missing manual provenance ${review.postId}.`);
-  check(Boolean(performance && performance.entries.length === reference?.entries.length && performance.entries.every((entry, index) => { const original = reference.entries[index]; return entry.position === original.position && entry.rawTitle === original.title && digest(entry.memberIds) === digest(original.memberIds) && entry.coverStatus === original.coverStatus && entry.lengthVariant === (original.lengthVariant === 'unspecified' ? 'full' : original.lengthVariant); })), `Manual setlist transcription differs ${review.postId}.`);
+  check(Boolean(performance && performance.entries.length === reference?.entries.length && performance.entries.every((entry, index) => { const original = reference.entries[index]; return entry.position === original.position && entry.rawTitle === original.title && digest(sorted(entry.memberIds)) === digest(sorted(original.memberIds)) && entry.coverStatus === original.coverStatus && entry.lengthVariant === (original.lengthVariant === 'unspecified' ? 'full' : original.lengthVariant); })), `Manual setlist transcription differs ${review.postId}.`);
   if (performance && event) for (const evidence of [...performance.evidence, ...event.evidence]) check(citationValid(evidence, performance.sourceIds), `Invalid recap field citation ${review.postId}.`);
   check(!expectedIds.has(id), `Duplicate manual performance ${review.postId}.`);
   expectedIds.add(id);
@@ -193,13 +212,13 @@ const tagCoverage = Object.fromEntries(['format', 'organizerRole', 'access'].map
   if (unresolvedEventIds.length) warnings.push(`${unresolvedEventIds.length} events lack source-backed ${field} classification.`);
   return [field, { values, classified: catalog.events.length - unresolvedEventIds.length, total: catalog.events.length, unresolvedEventIds }];
 }));
-const usage = await usageSummary();
+const usage = options.offline ? { status: 'not_checked_offline' } : await usageSummary();
 const report = {
   generatedAt: new Date().toISOString(), schemaVersion: 4,
   tagCoverage,
   validation: { status: errors.length ? 'needs_attention' : 'consistent', errors, warnings },
   publication: { status: live ? 'compared_supplied_published_snapshot' : 'generated_catalog_only', snapshot: publishedFile ? path.relative(root, publishedFile) : null, snapshotDigest: live ? digest(live) : null },
-  counts: { manualSetlists: recapReviews.reviews.length, sourcePosts: extracted.length, extractedSlots: slots.length, reviewedMatches: reviewed.length, reviewedPosts: new Set(reviewed.map((m) => m.postId)).size, matchedSlots: rows.length - unresolvedSlots.length, unresolvedSlots: unresolvedSlots.length, publishedPerformances: live?.performances.length ?? null },
+  counts: { manualSetlists: recapReviews.reviews.filter((review) => !review.draftOnly).length, draftOnlyManualSetlists: recapReviews.reviews.filter((review) => review.draftOnly).length, sourcePosts: extracted.length, extractedSlots: slots.length, reviewedMatches: reviewed.length, reviewedPosts: new Set(reviewed.map((m) => m.postId)).size, matchedSlots: rows.length - unresolvedSlots.length, unresolvedSlots: unresolvedSlots.length, publishedPerformances: live?.performances.length ?? null },
   generated: Object.fromEntries(['performances', 'events', 'songs', 'sources'].map((kind) => [kind, catalog[kind].length])),
   coverage: { historicalRosterEnumerationRequired: false, enabledVerifiedAuthors: enabledAccounts.map((a) => ({ memberId: a.memberId, userId: a.userId })), unverifiedAccounts, unresolvedFormerNames: accountConfig.unresolved ?? [], queries: coverage },
   provider: { ...usage, billingConfirmed: false },

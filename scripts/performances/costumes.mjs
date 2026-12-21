@@ -11,6 +11,10 @@ function sourceId(url) {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-5${hex.slice(13, 16)}-a${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
 }
 
+function isCostumeSource(source) {
+  return source.id === sourceId(source.url) || (source.mediaUrls?.length === 1 && source.id === sourceId(`${source.url}#${source.mediaUrls[0]}`));
+}
+
 export function costumeBackfill(catalog, labels, reviews) {
   const heldDates = new Set(
     reviews.manualReview
@@ -59,18 +63,19 @@ export function costumeBackfill(catalog, labels, reviews) {
       )
         throw new Error('Invalid costume backfill assignment');
     }
-    const archived = catalog.sources.find((source) => source.url === reference.sourceUrl);
-    const id = archived?.id ?? sourceId(reference.sourceUrl);
-    sources.set(
-      id,
-      archived ?? {
-        id,
+    const known = [...catalog.sources, ...sources.values()].filter((source) => source.url === reference.sourceUrl);
+    const costumeSources = known.filter(isCostumeSource);
+    const source =
+      known.find((candidate) => !isCostumeSource(candidate)) ??
+      costumeSources.find((candidate) => !reference.imageUrl || candidate.mediaUrls.includes(reference.imageUrl)) ?? {
+        id: costumeSources.length ? sourceId(`${reference.sourceUrl}#${reference.imageUrl}`) : sourceId(reference.sourceUrl),
         kind: 'official',
         url: reference.sourceUrl,
         title: '衣装写真',
         mediaUrls: reference.imageUrl ? [reference.imageUrl] : []
-      }
-    );
+      };
+    const id = source.id;
+    sources.set(id, source);
     let candidate = candidates.get(performanceId);
     if (!candidate || replace) {
       candidate = {
@@ -103,8 +108,10 @@ export function costumeBackfill(catalog, labels, reviews) {
     }
   }
 
+  const archivedImages = new Set(catalog.sources.flatMap((source) => source.mediaUrls ?? []));
   for (const group of labels.groups) {
-    for (const reference of group.references) {
+    const references = [...group.references].sort((a, b) => archivedImages.has(b.imageUrl) - archivedImages.has(a.imageUrl));
+    for (const reference of references) {
       if (!reference.eventIds.length || reference.eventIds.length !== 1) continue;
       for (const id of reference.performanceIds) {
         if (performances.get(id)?.eventId !== reference.eventIds[0])

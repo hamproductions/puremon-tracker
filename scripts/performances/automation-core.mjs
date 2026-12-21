@@ -61,11 +61,24 @@ export function parseAutomaticSetlist(post, catalog) {
     .split(/\r?\n/)
     .map((s) => s.trim())
     .filter((s) => s && !s.startsWith('#') && !/^https?:/.test(s));
+  let competition = false;
   for (const line of lines) {
+    if (/^応援合戦[📣📢!！]*$/u.test(line)) {
+      unresolved.push(`プログラム見出しを確認: ${line}`);
+      continue;
+    }
+    if (line === '競技') {
+      competition = true;
+      continue;
+    }
     if (/^[①-⑳]$/u.test(line)) continue;
     const parsed = parseTitleAnnotations(line);
     const title = parsed.title.replace(/^(?:[①-⑳]|\d+[.．、]\s*)/u, '').trim();
     const song = songs.get(title.normalize('NFKC').toLocaleLowerCase());
+    if (competition && !song) {
+      unresolved.push(`競技プログラムを確認: ${line}`);
+      continue;
+    }
     const kind = /^(?:MC|SMC|shortMC)$/i.test(title) ? 'mc' : 'song';
     if (!song && kind === 'song') unresolved.push(line);
     entries.push({
@@ -109,9 +122,172 @@ export function parseAutomaticSetlist(post, catalog) {
 
 const normalize = (s) =>
   String(s ?? '')
+    .replace(/&amp;/gi, '&')
     .normalize('NFKC')
     .toLocaleLowerCase()
     .replace(/[^\p{L}\p{N}]/gu, '');
+
+export function automaticDraftCandidate(queued, post, parent, extraction, catalog) {
+  const sourceId = uuid(`tweet-${post.id}`);
+  const parentId = uuid(`tweet-${parent.id}`);
+  const candidate = structuredClone(queued);
+  candidate.entries = extraction.slots
+    .flatMap((slot) => slot.entries)
+    .map((entry) => ({
+      ...entry,
+      evidence: entry.evidence.map((item) => ({ ...item, sourceId }))
+    }));
+  candidate.sourceIds = [...new Set([...candidate.sourceIds, sourceId, parentId])];
+  candidate.sourceSlots = extraction.slots.length ? [{ sourceId, slotIndex: 0 }] : [];
+  candidate.notes = extraction.unresolved.length
+    ? `確認事項: ${extraction.unresolved.join(' / ')}`
+    : '自動取得したセットリストです。公演情報・会場・分類を確認して公開してください。';
+  if (parent.authorId !== post.authorId) return candidate;
+  const aliases = { rina: ['りなちゃん'] };
+  const statements = parent.text
+    .split(/[\r\n。！？!?]+|(?=明日|あした|翌日|次回|今度|昨日|先日|前回)/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+  let otherEvent = false;
+  for (const statement of statements) {
+    if (/今日|本日|今回/.test(statement)) otherEvent = false;
+    if (/明日|あした|翌日|次回|今度|予定|昨日|先日|前回/.test(statement)) otherEvent = true;
+    if (otherEvent) continue;
+    if (/ではな|じゃな|ません|取り消|撤回/.test(statement)) continue;
+    const compact = statement.normalize('NFKC').replace(/\s/g, '');
+    for (const member of catalog.members) {
+      const names = [member.name, member.nameKana, member.nickname, ...(aliases[member.id] ?? [])]
+        .filter(Boolean)
+        .map((name) => name.normalize('NFKC').replace(/\s/g, ''));
+      const absent = names.some((name) => {
+        const index = compact.indexOf(name);
+        return (
+          index >= 0 &&
+          /^(?:ちゃん|さん)?(?:が|は)?(?:おやすみ|お休み|欠席|休演|不参加)(?=の|で|し(?:て|ま)|$|[、,])/.test(
+            compact.slice(index + name.length)
+          )
+        );
+      });
+      if (!absent) continue;
+      const existing = candidate.participation.find((item) => item.memberId === member.id);
+      if (existing) {
+        if (
+          existing.actualStatus === 'unknown' &&
+          existing.announcedStatus === 'absent' &&
+          existing.scope === 'event'
+        ) {
+          existing.actualStatus = 'absent';
+          existing.evidence.push({ sourceId: parentId, quote: statement });
+        }
+        continue;
+      }
+      candidate.participation.push({
+        memberId: member.id,
+        announcedStatus: 'unknown',
+        actualStatus: 'absent',
+        reason: '',
+        scope: 'event',
+        evidence: [{ sourceId: parentId, quote: statement }]
+      });
+    }
+    if (/[1-9１-９][人名](?:での?|の)(?:出演|パフォーマンス|ステージ)/.test(statement))
+      candidate.notes += `\n参加状況を確認: ${statement}`;
+  }
+  return candidate;
+}
+
+export function matchDraftEvent(post, parent, events) {
+  const exact = matchAutomaticEvent(post, parent, events);
+  if (exact) return exact;
+  if (!parent || parent.authorId !== post.authorId) return null;
+  const local = new Date(Date.parse(post.postedAt) + 9 * 3600000);
+  const dates = [local.toISOString().slice(0, 10)];
+  if (local.getUTCHours() < 6)
+    dates.push(new Date(local.getTime() - 86400000).toISOString().slice(0, 10));
+  const heading = normalize(parent.text.split(/\r?\n/).find((line) => line.trim()));
+  const recapText = normalize(parent.text.replace(/さん(?=定期公演)/g, ''));
+  const candidates = events.filter((event) => {
+    const parts = event.title
+      .split(/[〜～~]/)
+      .map(normalize)
+      .filter((part) => part.length >= 6);
+    const multiline =
+      parts.length >= 2 &&
+      parts.every((part) => recapText.includes(part)) &&
+      normalize(event.venue ?? '').length >= 4 &&
+      recapText.includes(normalize(event.venue));
+    return (
+      dates.includes(event.date) &&
+      normalize(event.title).length >= 6 &&
+      (normalize(parent.text).includes(normalize(event.title)) ||
+        (heading.length >= 10 && normalize(event.title).includes(heading)) ||
+        multiline)
+    );
+  });
+  return candidates.length === 1 ? candidates[0] : null;
+}
+
+export function automaticEventDraft(event, now = new Date()) {
+  if (!event.title || !event.venue || !/^\d{4}-\d{2}-\d{2}$/.test(event.date))
+    throw new Error('Event title, date and venue require review');
+  const sourceId = uuid(`eventernote-listing:${event.id}`);
+  const eventId = uuid(`event:${event.id}`);
+  return {
+    event: {
+      id: eventId,
+      title: event.title,
+      date: event.date,
+      venueName: event.venue,
+      region: '',
+      format: 'unknown',
+      organizerRole: 'unknown',
+      occasions: [],
+      access: 'unknown',
+      status:
+        event.date < new Date(now.getTime() + 9 * 3600000).toISOString().slice(0, 10)
+          ? 'completed'
+          : 'scheduled',
+      ...(event.doorsTime ? { doorsAt: `${event.date}T${event.doorsTime}:00+09:00` } : {}),
+      ...(event.startTime ? { startsAt: `${event.date}T${event.startTime}:00+09:00` } : {}),
+      eventernoteUrl: event.detailUrl,
+      version: 0,
+      evidence: [
+        { sourceId, quote: event.title },
+        { sourceId, fieldPath: 'venueName', quote: event.venue }
+      ]
+    },
+    performance: {
+      id: uuid(`automation-queue:${event.id}`),
+      eventId,
+      label: '',
+      status: 'draft',
+      revisionId: null,
+      revisionNumber: 0,
+      entries: [],
+      participation: [],
+      durationBasis: 'unknown',
+      completeness: 'unknown',
+      sourceSlots: [],
+      sourceIds: [sourceId],
+      evidence: [],
+      notes: 'Eventernoteから自動作成。内容を確認して公開してください。',
+      updatedAt: now.toISOString()
+    },
+    sources: [
+      {
+        id: sourceId,
+        kind: 'eventernote',
+        url: event.detailUrl,
+        title: event.title,
+        excerpt: `${event.title}\n${event.date}\n${event.venue}`,
+        mediaUrls: []
+      }
+    ],
+    songs: [],
+    artists: [],
+    expectedEventVersion: 0
+  };
+}
 
 export function matchAutomaticEvent(post, parent, events) {
   if (!parent || parent.authorId !== post.authorId) return null;

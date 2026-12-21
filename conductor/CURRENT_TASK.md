@@ -1,11 +1,48 @@
-# Current task — release closed / housekeeping
+# Current task
 
-- Latest request: finish local housekeeping, clean working tree, and handoff. Local commit authorized; no push/new deploy/new DB writes.
-- Published production: https://purelymonster-bromide.netlify.app ; Netlify6ae87e3edf753c5b1d716031 ready/published2026-11-02T12:16:28.363Z. SSR + prerender;355documents;107publishedperformances.
-- Shipped: inline singers/member colors, original cover credits, plain external titles andVIP filming remark, persistent public query cache, song-costume defaultstats, event-specific OGPNG,10Osaka/Sendai遠征tags. Exact live ordering/costume corrections and restrictions: docs/HANDOFF_2026-11-02.md sections5/8.
-- Verification: typecheck/scopedlint/build/14existingtests pass; productiondesktop/390browser checked; generatedOG200PNG visuallyinspected; browsercache survivesreload. Scheduler/SSR/background/imagefunctions preserved.
-- Current source and full operational handoff: docs/HANDOFF_2026-11-02.md. Handoffskill1–EOF and previoushandoff1–125/126–250 read. OldNovember1handoff is historical, not currentauthority.
-- Task-owned PID53741/port3000 andPID7809/port8768 stopped. Browser sessions closed. Python bytecode removed/ignored. Privateownerlabels/archive/receipts remain ignored and preserved; finalbuild artifacts retained.
-- Sourcefeature changes, revieweddata, tooling and designhistory are included in the housekeepingcommit. Run gitlog to identify it; no remote/CI parityclaim.
-- Final action for this closeout: scopedlocalcommit, gitstatusclean proof, nolisteners/browser proof. Once clean, no furtherworkwithoutnewrequest.
-- Limits: socialplatformunfurlcache, Supabasequotameter/functionmeter, manualauthenticatedadminbrowseredit/restore remain unverified. Legacyfilmingremarkstorage andone-offcostumetaxonomy not implemented. ExistingSSRfullcatalogfetch not centrallycached. These do not authorize morework.
+## Project maintenance — 2026-12-17
+- Scope: only regenerable inactive development artifacts in this checkout; preserve all collected/private data, media, evidence, source and open files. No worktree/branch changes.
+- Before: Data volume available32577424KiB. node_modules/dist/Vite caches absent. Only main dirty checkout, preserved. lsof project scan shows cwd handles only, no candidate files open.
+- Safe deletion: ignored/untracked styled-system2280KiB; panda.config.ts declares outdir and package.json prepare=panda codegen. Rebuild: bun install --frozen-lockfile, then bun run prepare.
+- Preserve: .netlify/functions-prepared35460KiB includes exact deployed-function evidence; data/performances/private217568KiB and dogfood-output39576KiB are protected evidence/data. Deleted styled-system only,absence verified. After available32618348KiB;volume-wide delta+40924KiB includes concurrent activity and is not attributed entirely to this2280KiB deletion. Maintenance complete.
+
+## Production data fixes — 2026-12-21 (published, verified)
+- Owner approved this turn: Nov22 absence, guest artist credits, costume citations via normal save_performance_draft + publish_performance_revision. No deploy/commit/push.
+- Published: 8853bd59 rev4 rina absent scope=event (source 5113ccdc quote 「りなちゃんおやすみの6人でのパフォーマンスでしたが」); d55d6fa5 rev16 5 songs → guest ルミナスウィッチーズ be7cf991; 6122db61 rev15 6 songs → new guest artist 前橋ウィッチーズ cfd884f2 (MATSURI day PARTY!! left uncredited per review); a9a73f99 rev10, 7503f2ef rev11 costume evidence moved to own-photo sources 54a37081/8d0d41fa (old evidence cited a photo labeled for another event).
+- Correction: production already had mediaIndex 0 on all 5 costume citations; only 2 were wrong-photo. Production sources immutable (on conflict do nothing), so generator now creates one costume source per additional photo and prefers archived photos.
+- Verified: before/after admin catalog 131/131, 0 unrelated performance changes, events/songs/costumes hashes equal; only intended fields changed. Logged-out production pages show 欠席 勝野里奈, ルミナスウィッチーズ ×5, 前橋ウィッチーズ ×6. Preview tab closed. c86bcd72 has an unrelated newer owner draft; untouched.
+- Evidence: data/performances/private/fix-2026-12-21/{fix.mjs,run.py,live-before.json,live-after.json,applied.json}.
+
+## Weekly audit follow-up — 2026-12-21 (local work complete)
+- Scope: finish open audit items without push/deploy/production writes. Evidence: data/performances/private/weekly-2026-12-14/followup-2026-12-21/.
+- Discovery: local `discover.mjs --refresh --max-pages 10` read 7 live Eventernote pages, cutoff crossed (oldest 2025-09-21), window complete: 135 events since 2025-10-17. 784 is the actor's all-time total, not the window denominator. 134/134 audited IDs present; 1 new future event 504670 (2027-01-17). Production checkpoint state not modified.
+- Dataset audit: 1,218 findings came from the excerpt-stripped Dec 7 snapshot in public/performances/catalog.json plus 93-post local cache. Matched inputs (regenerated catalog, then snapshot restored byte-identical sha cd3d9407) gave 27; after repairs 6.
+- Repairs: setlist-reviews.json record for Dec 5 image post 2129215652145807797 (image inspected ①–⑩ + 2 MC, complete). costume-backfill.json regenerated from admin-catalog-2026-12-14.json: 3 citations gain mediaIndex 0, 2 move to new single-photo sources; no existing source changed.
+- Remaining 6 findings: catalog.mjs never applies eventProgramReviews (b86afff5, d55d6fa5, 6122db61); production holds those entries. Positions are not derivable from review data alone; not implemented.
+- Checks: bun install --frozen-lockfile (node_modules absent), bun test 55/55 concurrency 2, node --check, git diff --check pass.
+
+## FxTwitter collection source — 2026-12-21 (local, verified; deploy pending)
+- Owner directed FxTwitter as replacement. scripts/performances/fxtwitter.mjs: /2/profile/id:<userId>/statuses?with_replies=1 (without with_replies -> 404/500; @25_naatan handle -> 404, numeric id -> 200), /2/status/<id> for parents, browser UA, retry 404/429/5xx x4, 15-page cap; incomplete/failed timeline throws before job attempts advance.
+- automation.mjs: paid TwitterAPI search/parent calls and tweet_page cursor paging removed; old ledger responses still read as parent cache. docs/performance-automation.md updated. scripts/performances/twitterapi-budget.mjs now unused; deletion blocked by org rm policy.
+- Live read-only run since 2026-12-12: 9/9 enabled accounts complete. New post 2134204483043574229 (@ReiNa_AnDoh25, parent 2134204479184752885) matches event 500341 MARQUEE祭mini Vol.364, 5 songs resolved, まだ誰も知らない明日へ half, 0 unresolved. Dec12 post 2131744364011602418 already archived.
+- Checks: bun test 55/55, tsc 0, oxlint 0, diff-check. Production unaffected until deploy.
+
+## Weekly audit — 2026-12-21 (complete; deploy approval pending)
+- Evidence: data/performances/private/weekly-2026-12-21/{audit.md,live.json,summary.json,reconciliation.json,draft-eligibility.json}. Routing: ask-matt Continue.
+- TwitterAPI.io permanently discontinued 2026-12-19 (HTTP 410). Ledger +93 unknown rows x300 = 27,900 local reserved credits, not confirmed billing. REPLACED locally by free FxTwitter (see section below).
+- Sources/extractions/accounts byte-identical to 12-14 (209/104/6); prior participation ledger still applies. Discovery 135/135 window complete. Drafts 11: 10 empty (past Dec19 MARQUEE no source; Dec21 cheki today; rest future), c86bcd72 owner costume-only re-edit (not new songs). Eligible 0, published 0.
+- 459641 only ■1部 in source; 459351 unmarked setlist not assignable to karaoke 1部. Withdrawn Nov1 93b9d454 unpublished, public search returns merged b86afff5 only; admin UI not re-driven this week.
+- Browser (prod, logged out): list 120, Nov22 absence, Dec5 inline solos, Secret Story history 33, source links, missing copy 39/40, want/have and want-only text. Local test ownership removed; tab closed.
+- Next: deploy approval for undeployed fixes (Nov24 absence logic, Dec7 transcription, Dec21 costume/completeness, Dec21 FxTwitter source).
+
+## December 12 Christmas live correction — published 2026-12-13
+- Authorization completed: normal guarded draft/save/publish for Eventernote500513/performance dcc2e7e6-fbe6-51e0-a0cb-fb44680a5392. Revision3 c411b651-bfa9-4010-873d-19d7fac94fa1;13entries(11songs+2MC). Secret Story immediately follows Snow halation (entry9/song07). No deploy/commit/push/paidcalls/unrelatedwrites.
+- Mistake corrected: original tweet omitted owner-confirmed song; explicit parent outfit evidence was left unassigned. Secret Story has manual owner provenance with no fabricated tweet quote. Performance outfit canonicalらぶティカル☆パレード ID2dfee572-6401-503f-8ad3-8f0c783b54c0, common scope explicitly owner-confirmed. Redcape retained in source quote/note, no invented costumeidentity.
+- Preserved:12existingentries unchanged exceptposition;119otherpublicperformancehashes identical;all archivedposts/extractions/jobs/budget/ledgerhashes identical. Job500513 remainsreview_needed/stalenote;no unpaidboundarychange.
+- Evidence: data/performances/private/dec12-teiki4-2026-12-12/correction1/{receipt.json,03-09png}. Parent read fullreceipt and independently inspected live logged-out detail13/13, outfitheader, Snow→Secretsequence, SecretStoryhistory33 withDec12latest+outfit. No consoleerrors. Parent screenshots07-09 inspected;ownedpreviewclosed.
+- GYST1–EOF executed:source/retainedoutcome/correction reconciled,wrongsource-onlyassumptionfixed,normalproductioncorrectionverified. Existingmanualprovenance/outfitrules adequate;executionrepaired,no duplicaterule. ask-matt Continue. UsageCodex30%OK(asof12-13 23:40JST),Claudelimitunknown/5h231087billed;sideSonnet5.5medium,zeroColab. Correctionround1complete,no replacementagents.
+- Next: correction complete; preserve unrelated tasksections. Source posts2131744364011602418/parent2131744360316449232 immutable;sourceweblookupfailed,workerfreeembedmatchedcache. Ownerconfirmationauthoritative foradditional song andcostumescope.
+
+
+## Completed application work
+- December8 application copy/grouping fixes delivered through4be66b0 and Netlify6b17bbbd. Historical evidence private/weekly-2026-12-07/ and private/copy-audit-2026-12-08.md. Current audit supersedes historical health claims. Preserve full-name credits, owner provenance, source-slot registration and local-only collection fixtures per AGENTS.md.

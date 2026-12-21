@@ -1,15 +1,20 @@
+import argparse
 import concurrent.futures
 import hashlib
 import json
 import pathlib
 import urllib.parse
 import urllib.request
+import urllib.error
 
 root = pathlib.Path(__file__).resolve().parent.parent
 site_id = json.loads((root / '.netlify/state.json').read_text())['siteId']
 config = json.loads((pathlib.Path.home() / 'Library/Preferences/netlify/config.json').read_text())
 token = config['users'][config['userId']]['auth']['token']
 api = 'https://api.netlify.com/api/v1'
+parser = argparse.ArgumentParser()
+parser.add_argument('--resume')
+args = parser.parse_args()
 
 
 def request(path, data=None, method='GET', content_type='application/json'):
@@ -17,9 +22,18 @@ def request(path, data=None, method='GET', content_type='application/json'):
         'Authorization': 'Bearer ' + token,
         'Content-Type': content_type
     })
-    with urllib.request.urlopen(req, timeout=120) as response:
-        body = response.read()
-        return json.loads(body) if body else None
+    attempts = 3 if method in ('GET', 'PUT') else 1
+    for attempt in range(attempts):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as response:
+                body = response.read()
+                return json.loads(body) if body else None
+        except urllib.error.HTTPError as error:
+            if error.code not in (429, 500, 502, 503, 504) or attempt + 1 == attempts:
+                raise
+        except (urllib.error.URLError, ConnectionError, TimeoutError):
+            if attempt + 1 == attempts:
+                raise
 
 
 files = {}
@@ -36,9 +50,15 @@ payload = {
     'files': files,
     'functions': {name: entry['sha256'] for name, entry in functions.items()},
     'function_schedules': [{'name': name, 'cron': entry['schedule']} for name, entry in functions.items() if entry.get('schedule')],
-    'title': 'Setlist previews, inline singers, persistent catalog cache and costume statistics'
+    'title': 'Home missing cards, collection ownership views and batch photo cropping'
 }
-deploy = request('/sites/' + site_id + '/deploys', json.dumps(payload).encode(), 'POST')
+deploy = (request('/deploys/' + args.resume) if args.resume else
+          request('/sites/' + site_id + '/deploys', json.dumps(payload).encode(), 'POST'))
+if deploy.get('site_id') != site_id:
+    raise RuntimeError('Deployment belongs to another site')
+if args.resume and deploy.get('state') == 'uploading':
+    deploy = request('/sites/' + site_id + '/deploys/' + args.resume,
+                     json.dumps(payload).encode(), 'PUT')
 receipt_path = root / 'data/performances/private/automation-deploy.json'
 receipt = {key: deploy.get(key) for key in ['id', 'state', 'deploy_ssl_url', 'ssl_url']}
 receipt['function_schedules'] = payload['function_schedules']

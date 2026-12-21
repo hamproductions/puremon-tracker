@@ -44,6 +44,19 @@
         }
       ],
       "eventQuote": "🌈仙台・アニソンナイトフィーバー"
+    },
+    {
+      "reviewed": true,
+      "draftOnly": true,
+      "performanceId": "f8c9c52c-5b0c-56ee-a2ca-e54a8099da4b",
+      "postId": "2000080476380577903",
+      "eventernoteId": "454364",
+      "slotIndex": 0,
+      "slotLabel": "",
+      "matchBasis": "来場者の返信投稿に記載された曲順を確認。返信先は2025/12/14 アイコレ、TFTホールと明記。同一アカウントの返信関係により公演を照合。歌唱メンバーは推測せず、Secret Storyの1half表記を保持。",
+      "manualReferenceId": "attendee-setlist-2001183357208588643",
+      "contextPostIds": [],
+      "eventQuote": "アイコレ"
     }
   ]
 }

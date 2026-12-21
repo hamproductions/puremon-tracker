@@ -2,12 +2,15 @@ import { createClient } from '@supabase/supabase-js';
 import { createHash, randomUUID } from 'node:crypto';
 import accounts from '../../data/performances/accounts.json' with { type: 'json' };
 import eventAliases from '../../data/performances/event-aliases.json' with { type: 'json' };
-import { parseEvents, parseDetail } from './discover.mjs';
+import { parseEvents } from './discover.mjs';
 import { prepareInbox, applyInbox } from './inbox.mjs';
-import { normalizedCatalog, draftPayload } from './import.mjs';
+import { draftPayload } from './import.mjs';
+import { enrichEventParticipation } from './event-participation.mjs';
+import { createFxTwitter } from './fxtwitter.mjs';
 import {
-  automaticCatalog,
-  matchAutomaticEvent,
+  automaticDraftCandidate,
+  automaticEventDraft,
+  matchDraftEvent,
   nextSetlistCheck,
   parseAutomaticSetlist,
   uuid,
@@ -31,13 +34,73 @@ async function request(url) {
   return response.text();
 }
 
-export async function runAutomaticUpdate({ now = new Date(), dryRun = false } = {}) {
+export async function runAutomaticUpdate({ now = new Date(), dryRun = false, eventIds = [] } = {}) {
+  if (
+    !Array.isArray(eventIds) ||
+    eventIds.length > 10 ||
+    eventIds.some((id) => typeof id !== 'string' || !/^\d+$/.test(id))
+  )
+    throw new Error('Event IDs must be an array of at most ten numeric strings');
   const url = process.env.PUBLIC_ENV__SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) throw new Error('Automation Supabase configuration is missing');
   const service = createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false }
   });
+  if (dryRun) {
+    const catalog = check(await service.rpc('get_performance_catalog'));
+    const drafts = check(
+      await service
+        .from('performance_revisions')
+        .select('performance_id,event_snapshot')
+        .eq('status', 'draft')
+    );
+    const events = [];
+    const today = new Date(now.getTime() + 9 * 3600000).toISOString().slice(0, 10);
+    for (let page = 1; page <= 3; page++) {
+      const html = await request(`${actor}${page}`);
+      if (!html.includes('gb_event_list') || !html.includes('ピュアリーモンスターのイベント'))
+        throw new Error('Eventernote listing source validation failed');
+      const found = parseEvents(html, page);
+      events.push(...found);
+      if (
+        !found.length ||
+        found.some((event) => event.date < today) ||
+        !html.includes(`page=${page + 1}`)
+      )
+        break;
+      if (page === 3)
+        throw new Error('Discovery page cap reached before current events; review coverage');
+    }
+    const cutoff = new Date(now.getTime() + 9 * 3600000 - 7 * 86400000).toISOString().slice(0, 10);
+    return {
+      status: 'dry_run',
+      dryRun: true,
+      databaseWrites: 0,
+      providerRequests: 0,
+      discovered: events.length,
+      queue: events
+        .filter((event) => event.date >= cutoff)
+        .map((event) => ({
+          externalEventId: event.id,
+          title: event.title,
+          date: event.date,
+          action: catalog.events.some((item) => item.eventernoteUrl === event.detailUrl)
+            ? 'published'
+            : drafts.some((item) => item.event_snapshot.eventernoteUrl === event.detailUrl)
+              ? 'draft_exists'
+              : eventAliases.aliases.some(
+                    (alias) => alias.reviewed && alias.externalEventId === event.id
+                  )
+                ? 'reviewed_alias'
+                : /中止|キャンセル|延期/.test(event.title)
+                  ? 'cancelled'
+                  : !event.venue
+                    ? 'requires_review'
+                    : 'create_unpublished_draft'
+        }))
+    };
+  }
   const owner = randomUUID();
   const acquired = check(
     await service.rpc('performance_automation_acquire_tick_lock', {
@@ -53,7 +116,37 @@ export async function runAutomaticUpdate({ now = new Date(), dryRun = false } = 
     await service.rpc('performance_automation_release_tick_lock', { p_owner: owner });
     throw error;
   }
-  const result = { discovered: 0, published: [], reviewNeeded: [], providerRequests: 0, dryRun };
+  const result = {
+    discovered: 0,
+    queued: [],
+    drafted: [],
+    published: [],
+    reviewNeeded: [],
+    retryScheduled: [],
+    providerRequests: 0,
+    dryRun
+  };
+  let admin;
+  let adminCatalog;
+  const getAdmin = async () => {
+    if (!admin) {
+      const auth = createClient(url, key, {
+        auth: { persistSession: false, autoRefreshToken: false }
+      });
+      const login = check(
+        await auth.auth.signInWithPassword({
+          email: process.env.PERFORMANCE_AUTOMATION_EMAIL,
+          password: process.env.PERFORMANCE_AUTOMATION_PASSWORD
+        })
+      );
+      admin = createClient(url, key, {
+        auth: { persistSession: false, autoRefreshToken: false },
+        global: { headers: { Authorization: `Bearer ${login.session.access_token}` } }
+      });
+      adminCatalog = check(await admin.rpc('get_performance_admin_catalog'));
+    }
+    return admin;
+  };
   const state = async (name) =>
     check(
       await service
@@ -68,60 +161,17 @@ export async function runAutomaticUpdate({ now = new Date(), dryRun = false } = 
         .from('performance_automation_state')
         .upsert({ key: name, value, updated_at: new Date().toISOString() })
     );
-  const paid = async (endpoint, params) => {
-    const queryHash = hash(JSON.stringify({ endpoint, params }));
-    const prior = check(
-      await service
-        .from('performance_automation_budget_ledger')
-        .select('status,response')
-        .eq('provider', 'twitterapi')
-        .eq('endpoint', endpoint)
-        .eq('query_hash', queryHash)
-        .maybeSingle()
-    );
-    if (prior) {
-      if (prior.status === 'succeeded' && prior.response) return prior.response;
-      throw new Error('Prior provider request is unresolved; no duplicate charge requested');
-    }
-    if (!process.env.TWITTERAPI_IO_API_KEY) throw new Error('TwitterAPI configuration is missing');
-    const reservation = check(
-      await service.rpc('performance_automation_reserve_budget', {
-        p_provider: 'twitterapi',
-        p_endpoint: endpoint,
-        p_query_hash: queryHash,
-        p_reserved_credits: 300
-      })
-    );
-    try {
-      const target = new URL(endpoint, 'https://api.twitterapi.io');
-      for (const [k, v] of Object.entries(params)) target.searchParams.set(k, v);
-      const response = await fetch(target, {
-        headers: { 'X-API-Key': process.env.TWITTERAPI_IO_API_KEY },
-        signal: AbortSignal.timeout(25000)
-      });
-      if (!response.ok) throw new Error(`Provider returned HTTP ${response.status}`);
-      const data = await response.json();
-      if (!Array.isArray(data.tweets) || data.tweets.length > 20)
-        throw new Error('Provider response exceeds reserved page size');
-      check(
-        await service.rpc('performance_automation_settle_budget', {
-          p_reservation_id: reservation,
-          p_actual_credits: Math.max(15, data.tweets.length * 15),
-          p_status: 'succeeded',
-          p_response: data
-        })
-      );
+  const fx = createFxTwitter();
+  const memberTimelines = async (since) => {
+    const tweets = [];
+    for (const account of accounts.accounts.filter((a) => a.enabled !== false && a.userId)) {
+      const timeline = await fx.timeline(account.userId, since * 1000);
       result.providerRequests++;
-      return data;
-    } catch (error) {
-      await service.rpc('performance_automation_settle_budget', {
-        p_reservation_id: reservation,
-        p_actual_credits: 300,
-        p_status: 'unknown',
-        p_response: null
-      });
-      throw error;
+      if (!timeline.complete)
+        throw new Error(`FxTwitter timeline for @${account.handle} did not reach ${new Date(since * 1000).toISOString()}`);
+      tweets.push(...timeline.tweets);
     }
+    return { tweets, has_next_page: false };
   };
   try {
     const catalog = check(await service.rpc('get_performance_catalog'));
@@ -201,90 +251,252 @@ export async function runAutomaticUpdate({ now = new Date(), dryRun = false } = 
       result.discovered = discovered.length;
       if (!dryRun) await saveState('discovery', { date: today, events: discovered.length });
     }
-    if (dryRun) {
-      result.status = 'dry_run';
-      return result;
+    const queueJobs = check(
+      await service.from('performance_automation_jobs').select('*').neq('status', 'cancelled')
+    );
+    const queueCutoff = new Date(now.getTime() + 9 * 3600000 - 7 * 86400000)
+      .toISOString()
+      .slice(0, 10);
+    const evidenceBlocked = new Set();
+    for (const job of queueJobs) {
+      if (
+        job.event_snapshot.date < queueCutoff ||
+        eventAliases.aliases.some(
+          (alias) => alias.reviewed && alias.externalEventId === job.external_event_id
+        ) ||
+        catalog.events.some((event) => event.eventernoteUrl === job.event_snapshot.detailUrl)
+      )
+        continue;
+      if (!job.event_snapshot.title || !job.event_snapshot.venue) {
+        result.reviewNeeded.push(job.external_event_id);
+        check(
+          await service
+            .from('performance_automation_jobs')
+            .update({
+              status: 'review_needed',
+              last_error: 'Event title or venue missing; draft creation withheld'
+            })
+            .eq('external_event_id', job.external_event_id)
+        );
+        continue;
+      }
+      await getAdmin();
+      const existingEvent = adminCatalog.events.find(
+        (event) => event.eventernoteUrl === job.event_snapshot.detailUrl
+      );
+      let performance = adminCatalog.performances.find(
+        (performance) => performance.eventId === existingEvent?.id
+      );
+      const untouched =
+        !performance ||
+        (performance.status === 'draft' &&
+          !performance.entries.length &&
+          performance.notes === 'Eventernoteから自動作成。内容を確認して公開してください。');
+      if (untouched) {
+        const base = performance
+          ? draftPayload(adminCatalog, performance, existingEvent.version, {
+              currentRevisionId: null,
+              latestDraftId: performance.revisionId,
+              revisionNumber: performance.revisionNumber
+            })
+          : automaticEventDraft(job.event_snapshot, now);
+        let enriched;
+        try {
+          enriched = await enrichEventParticipation(
+            job.event_snapshot,
+            base,
+            adminCatalog,
+            request,
+            now
+          );
+          job.event_snapshot = { ...job.event_snapshot, participationDetail: enriched.detail };
+          check(
+            await service
+              .from('performance_automation_jobs')
+              .update({
+                event_snapshot: job.event_snapshot
+              })
+              .eq('external_event_id', job.external_event_id)
+          );
+          if (enriched.detail.warnings.length) {
+            result.reviewNeeded.push(job.external_event_id);
+            evidenceBlocked.add(job.external_event_id);
+          }
+        } catch (error) {
+          evidenceBlocked.add(job.external_event_id);
+          result.reviewNeeded.push(job.external_event_id);
+          check(
+            await service
+              .from('performance_automation_jobs')
+              .update({
+                last_error: `Event participation evidence: ${error.message}`
+              })
+              .eq('external_event_id', job.external_event_id)
+          );
+          if (!performance) continue;
+        }
+        const payload = enriched?.payload ?? base;
+        if (
+          !performance ||
+          JSON.stringify(payload.performance.participation) !==
+            JSON.stringify(performance.participation)
+        ) {
+          const created = !performance;
+          performance = check(
+            await admin.rpc('save_performance_draft', {
+              p_payload: payload,
+              p_expected_revision: null
+            })
+          );
+          if (created) {
+            adminCatalog.events.push(payload.event);
+            adminCatalog.performances.push(performance);
+            result.queued.push(performance.id);
+          } else {
+            adminCatalog.performances = adminCatalog.performances.map((item) =>
+              item.id === performance.id ? performance : item
+            );
+          }
+          for (const source of payload.sources)
+            if (!adminCatalog.sources.some((item) => item.id === source.id))
+              adminCatalog.sources.push(source);
+        }
+      }
+      if (job.performance_id !== performance.id)
+        check(
+          await service
+            .from('performance_automation_jobs')
+            .update({ performance_id: performance.id })
+            .eq('external_event_id', job.external_event_id)
+        );
     }
-    const jobs = check(
-      await service
-        .from('performance_automation_jobs')
-        .select('*')
-        .eq('status', 'pending')
-        .lte('due_at', now.toISOString())
-        .lt('attempts', 3)
-    );
+    let jobQuery = service
+      .from('performance_automation_jobs')
+      .select('*')
+      .eq('status', 'pending')
+      .lt('attempts', 3);
+    jobQuery = eventIds.length
+      ? jobQuery.in('external_event_id', eventIds)
+      : jobQuery.lte('due_at', now.toISOString());
+    const jobs = check(await jobQuery);
     const dueJobs = jobs.filter(
-      (job) => !job.retry_at || Date.parse(job.retry_at) <= now.getTime()
+      (job) =>
+        !evidenceBlocked.has(job.external_event_id) &&
+        (eventIds.length || !job.retry_at || Date.parse(job.retry_at) <= now.getTime())
     );
-    let page = await state('tweet_page');
     if (!dueJobs.length) {
-      if (page?.cursor) await saveState('tweet_page', {});
+      if (evidenceBlocked.size) {
+        result.status = 'partial';
+        return result;
+      }
       result.status = 'no_due_events';
       return result;
     }
-    if (!page?.cursor) {
-      const startDate = dueJobs.map((j) => j.event_snapshot.date).sort()[0];
-      const authors = accounts.accounts
-        .filter((a) => a.enabled !== false && a.userId)
-        .map((a) => `from:${a.handle}`)
-        .join(' OR ');
-      const since = Math.floor(Date.parse(`${startDate}T00:00:00+09:00`) / 1000);
-      const until = Math.floor(now.getTime() / 1000);
-      page = {
-        query: `#ピュアモンセトリ (${authors}) since_time:${since} until_time:${until}`,
-        cursor: '',
-        pages: 0
-      };
-    }
-    if (page.query.length > 1024) throw new Error('Verified author query exceeds limit');
-    const response = await paid('/twitter/tweet/advanced_search', {
-      query: page.query,
-      queryType: 'Latest',
-      cursor: page.cursor
-    });
-    const posts = response.tweets
-      .map((tweet) => verifiedPost(tweet, accounts))
-      .filter((p) => p?.text.includes('#ピュアモンセトリ'));
-    const parents = {};
-    for (const post of posts) {
-      if (!post.inReplyToId) continue;
-      const cached = check(
-        await service
-          .from('performance_source_posts')
-          .select('raw_payload')
-          .eq('post_id', post.inReplyToId)
-          .maybeSingle()
+    const since = Math.floor(
+      Date.parse(`${dueJobs.map((j) => j.event_snapshot.date).sort()[0]}T00:00:00+09:00`) / 1000
+    );
+    const cached = check(
+      await service
+        .from('performance_source_posts')
+        .select('raw_payload')
+        .gte(
+          'posted_at',
+          `${dueJobs.map((job) => job.event_snapshot.date).sort()[0]}T00:00:00+09:00`
+        )
+        .order('posted_at', { ascending: false })
+        .limit(100)
+    );
+    const cachedPosts = cached
+      .map((item) => item.raw_payload)
+      .filter(
+        (post) =>
+          post?.text?.includes('#ピュアモンセトリ') &&
+          accounts.accounts.some(
+            (account) => account.enabled !== false && String(account.userId) === post.authorId
+          ) &&
+          !catalog.sources.some((source) => source.kind === 'tweet' && source.url === post.url)
       );
-      if (cached?.raw_payload) parents[post.inReplyToId] = cached.raw_payload;
-    }
-    const missing = [
-      ...new Set(posts.map((p) => p.inReplyToId).filter((id) => id && !parents[id]))
-    ];
-    if (missing.length) {
-      const parentResponse = await paid('/twitter/tweets', { tweet_ids: missing.join(',') });
-      for (const tweet of parentResponse.tweets) {
+    const allEvents = queueJobs
+      .map((job) => job.event_snapshot)
+      .filter(
+        (event) =>
+          !eventAliases.aliases.some(
+            (alias) => alias.reviewed && alias.externalEventId === event.id
+          )
+      );
+    const parents = {};
+    let parentRequestUsed = false;
+    const loadParents = async (posts) => {
+      for (const post of posts) {
+        if (!post.inReplyToId || parents[post.inReplyToId]) continue;
+        const cached = check(
+          await service
+            .from('performance_source_posts')
+            .select('raw_payload')
+            .eq('post_id', post.inReplyToId)
+            .maybeSingle()
+        );
+        if (cached?.raw_payload) parents[post.inReplyToId] = cached.raw_payload;
+      }
+      let missing = [
+        ...new Set(posts.map((post) => post.inReplyToId).filter((id) => id && !parents[id]))
+      ];
+      if (!missing.length) return;
+      const responses = check(
+        await service
+          .from('performance_automation_budget_ledger')
+          .select('response')
+          .eq('provider', 'twitterapi')
+          .eq('endpoint', '/twitter/tweets')
+          .eq('status', 'succeeded')
+          .order('created_at', { ascending: false })
+          .limit(100)
+      );
+      for (const cached of responses) {
+        for (const tweet of cached.response?.tweets ?? []) {
+          const parent = verifiedPost(tweet, accounts);
+          if (parent && missing.includes(parent.id)) parents[parent.id] = parent;
+        }
+      }
+      missing = missing.filter((id) => !parents[id]);
+      if (!missing.length || parentRequestUsed) return;
+      missing = missing.slice(0, 20);
+      parentRequestUsed = true;
+      result.providerRequests++;
+      for (const tweet of await fx.statuses(missing)) {
         const parent = verifiedPost(tweet, accounts);
         if (parent && missing.includes(parent.id)) parents[parent.id] = parent;
       }
-    }
-    const allEvents = check(
-      await service
-        .from('performance_automation_jobs')
-        .select('event_snapshot')
-        .neq('status', 'cancelled')
-    )
-      .map((j) => j.event_snapshot)
-      .filter(
-        (event) => !eventAliases.aliases.some((a) => a.reviewed && a.externalEventId === event.id)
-      );
-    let adminToken;
+    };
+    await loadParents(cachedPosts);
+    const covered = new Set(
+      cachedPosts.map((post) => matchDraftEvent(post, parents[post.inReplyToId], allEvents)?.id)
+    );
+    const response = dueJobs.every((job) => covered.has(job.external_event_id))
+      ? null
+      : await memberTimelines(since);
+    const posts = [
+      ...new Map(
+        [
+          ...cachedPosts,
+          ...(response?.tweets ?? [])
+            .map((tweet) => verifiedPost(tweet, accounts))
+            .filter((post) => post?.text.includes('#ピュアモンセトリ'))
+        ].map((post) => [post.id, post])
+      ).values()
+    ];
+    await loadParents(posts);
     const retriedEvents = new Set();
     for (const post of posts) {
       const already = catalog.sources.some((s) => s.kind === 'tweet' && s.url === post.url);
       if (already) continue;
       const extraction = parseAutomaticSetlist(post, catalog);
       const parent = parents[post.inReplyToId];
-      const event = matchAutomaticEvent(post, parent, allEvents);
+      const event = matchDraftEvent(post, parent, allEvents);
+      if (event && evidenceBlocked.has(event.id)) {
+        result.reviewNeeded.push(post.id);
+        continue;
+      }
       const extractionWithEntries = extraction.slots.length > 0;
       if (extractionWithEntries)
         await applyInbox(
@@ -294,92 +506,85 @@ export async function runAutomaticUpdate({ now = new Date(), dryRun = false } = 
           accounts.verifiedAt
         );
       else await archiveImagePost(service, post, extraction);
-      if (!event || extraction.unresolved.length) {
+      if (!event) {
         result.reviewNeeded.push(post.id);
-        if (event)
+        continue;
+      }
+      try {
+        await getAdmin();
+        const draftEvent = adminCatalog.events.find(
+          (item) => item.eventernoteUrl === event.detailUrl
+        );
+        const queued = adminCatalog.performances.find((item) => item.eventId === draftEvent?.id);
+        if (
+          !queued ||
+          queued.status !== 'draft' ||
+          queued.entries.length ||
+          queued.notes !== 'Eventernoteから自動作成。内容を確認して公開してください。'
+        ) {
+          retriedEvents.add(event.id);
           check(
             await service
               .from('performance_automation_jobs')
               .update({
                 status: 'review_needed',
-                last_error:
-                  extraction.unresolved.join('; ') || 'Exact event identity requires review'
+                last_error: 'Existing draft requires owner review; automatic changes withheld'
               })
               .eq('external_event_id', event.id)
           );
-        continue;
-      }
-      try {
-        const detail = parseDetail(await request(event.detailUrl), event);
-        if (detail.date !== event.date || detail.title !== event.title)
-          throw new Error('Event detail identity changed');
-        const candidate = normalizedCatalog(
-          automaticCatalog(post, parent, event, detail, extraction, catalog),
-          { [post.id]: post, [parent.id]: parent }
-        );
+          result.reviewNeeded.push(post.id);
+          continue;
+        }
         await archiveImagePost(service, parent, null);
-        if (!adminToken) {
-          const auth = createClient(url, key, {
-            auth: { persistSession: false, autoRefreshToken: false }
-          });
-          const login = check(
-            await auth.auth.signInWithPassword({
-              email: process.env.PERFORMANCE_AUTOMATION_EMAIL,
-              password: process.env.PERFORMANCE_AUTOMATION_PASSWORD
-            })
-          );
-          adminToken = login.session.access_token;
-        }
-        const admin = createClient(url, key, {
-          auth: { persistSession: false, autoRefreshToken: false },
-          global: { headers: { Authorization: `Bearer ${adminToken}` } }
-        });
-        for (const source of candidate.sources) {
-          const exists = check(
-            await service.from('performance_sources').select('id').eq('id', source.id).maybeSingle()
-          );
-          if (!exists)
-            check(
-              await service.from('performance_sources').insert({
-                id: source.id,
-                kind: source.kind,
-                url: source.url,
-                title: source.title,
-                author_member_id: source.authorMemberId ?? null,
-                posted_at: source.postedAt ?? null,
-                excerpt: source.excerpt ?? null,
-                media_urls: source.mediaUrls
-              })
-            );
-        }
-        const payload = draftPayload(candidate, candidate.performances[0], 0, {
+        const sourceId = uuid(`tweet-${post.id}`);
+        const parentId = uuid(`tweet-${parent.id}`);
+        const candidate = automaticDraftCandidate(queued, post, parent, extraction, adminCatalog);
+        const sources = [
+          ...new Map(
+            [
+              ...adminCatalog.sources,
+              { ...extraction.source, id: sourceId },
+              {
+                id: parentId,
+                kind: 'tweet',
+                url: parent.url,
+                title: `@${parent.handle}`,
+                authorMemberId: parent.memberId,
+                postedAt: parent.postedAt,
+                excerpt: parent.text,
+                mediaUrls: parent.mediaUrls
+              }
+            ].map((source) => [source.id, source])
+          ).values()
+        ];
+        const payload = draftPayload({ ...adminCatalog, sources }, candidate, draftEvent.version, {
           currentRevisionId: null,
-          latestDraftId: null,
-          revisionNumber: 0
+          latestDraftId: queued.revisionId,
+          revisionNumber: queued.revisionNumber
         });
-        const draft = check(
+        const saved = check(
           await admin.rpc('save_performance_draft', {
             p_payload: payload,
             p_expected_revision: null
           })
         );
-        const published = check(
-          await admin.rpc('publish_performance_revision', { p_revision_id: draft.revisionId })
-        );
         check(
           await service
             .from('performance_automation_jobs')
             .update({
-              status: 'completed',
-              performance_id: published.id,
-              last_error: '',
+              status: 'review_needed',
+              performance_id: saved.id,
+              last_error: extraction.unresolved.join('; ') || 'Unpublished draft ready for review',
               updated_at: now.toISOString()
             })
             .eq('external_event_id', event.id)
         );
-        result.published.push(published.id);
-        catalog.performances.push(published);
-        catalog.events.push(candidate.events[0]);
+        result.drafted.push(saved.id);
+        result.reviewNeeded.push(post.id);
+        retriedEvents.add(event.id);
+        adminCatalog.performances = adminCatalog.performances.map((item) =>
+          item.id === saved.id ? saved : item
+        );
       } catch (error) {
         const needsReview = /requires manual review|identity changed|Existing event/.test(
           error.message
@@ -387,6 +592,7 @@ export async function runAutomaticUpdate({ now = new Date(), dryRun = false } = 
         const job = dueJobs.find((j) => j.external_event_id === event.id);
         const attempts = (job?.attempts ?? 0) + 1;
         if (needsReview || attempts >= 3) result.reviewNeeded.push(post.id);
+        else result.retryScheduled.push(event.id);
         retriedEvents.add(event.id);
         check(
           await service
@@ -403,43 +609,36 @@ export async function runAutomaticUpdate({ now = new Date(), dryRun = false } = 
         );
       }
     }
-    const nextCursor = response.has_next_page !== false ? response.next_cursor : '';
-    const more =
-      nextCursor && nextCursor !== page.cursor && response.tweets.length > 0 && page.pages < 2;
-    await saveState(
-      'tweet_page',
-      more ? { ...page, cursor: nextCursor, pages: page.pages + 1 } : {}
-    );
-    if (!more) {
-      for (const job of dueJobs) {
-        if (retriedEvents.has(job.external_event_id)) continue;
-        const current = check(
-          await service
-            .from('performance_automation_jobs')
-            .select('status')
-            .eq('external_event_id', job.external_event_id)
-            .single()
-        );
-        if (current.status !== 'pending') continue;
-        const attempts = job.attempts + 1;
-        check(
-          await service
-            .from('performance_automation_jobs')
-            .update({
-              attempts,
-              status: attempts >= 3 ? 'review_needed' : 'pending',
-              retry_at: new Date(
-                now.getTime() + (attempts === 1 ? 24 : 72) * 3600000
-              ).toISOString(),
-              last_error: nextCursor
-                ? 'Collection page cap reached; review remaining posts'
-                : 'No unambiguous member setlist found'
-            })
-            .eq('external_event_id', job.external_event_id)
-        );
-      }
+    await saveState('tweet_page', {});
+    for (const job of dueJobs) {
+      if (retriedEvents.has(job.external_event_id)) continue;
+      const current = check(
+        await service
+          .from('performance_automation_jobs')
+          .select('status')
+          .eq('external_event_id', job.external_event_id)
+          .single()
+      );
+      if (current.status !== 'pending') continue;
+      const attempts = job.attempts + 1;
+      if (attempts >= 3) result.reviewNeeded.push(job.external_event_id);
+      else result.retryScheduled.push(job.external_event_id);
+      check(
+        await service
+          .from('performance_automation_jobs')
+          .update({
+            attempts,
+            status: attempts >= 3 ? 'review_needed' : 'pending',
+            retry_at: new Date(
+              now.getTime() + (attempts === 1 ? 24 : 72) * 3600000
+            ).toISOString(),
+            last_error: 'No unambiguous member setlist found'
+          })
+          .eq('external_event_id', job.external_event_id)
+      );
     }
-    result.status = result.reviewNeeded.length ? 'partial' : 'completed';
+    result.status =
+      result.reviewNeeded.length || result.retryScheduled.length ? 'partial' : 'completed';
     return result;
   } catch (error) {
     result.status = 'failed';
@@ -464,7 +663,7 @@ export async function runAutomaticUpdate({ now = new Date(), dryRun = false } = 
   }
 }
 
-async function archiveImagePost(service, post, extraction) {
+export async function archiveImagePost(service, post, extraction) {
   const account = check(
     await service
       .from('performance_member_accounts')

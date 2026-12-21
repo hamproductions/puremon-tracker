@@ -2824,5 +2824,16 @@
       "sourceUrl": "https://ticketdive.com/event/alamodepetite_140",
       "quote": "開場時刻 10:00 / 開演時刻 10:10"
     }
+  },
+  {
+    "postId": "2129215652145807797",
+    "slotIndex": 0,
+    "slotLabel": "",
+    "eventernoteId": "496339",
+    "reviewed": true,
+    "matchBasis": "The setlist post replies to the recap naming 勝野里奈 バースデーライブ2026 at GOTANDA G2. Eventernote 496339 matches the title, date 2026-12-05, and venue.",
+    "contextPostIds": [
+      "2129206985904259339"
+    ]
   }
 ]

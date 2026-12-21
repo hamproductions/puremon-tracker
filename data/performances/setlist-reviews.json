@@ -1301,6 +1301,21 @@
           "entryHash": "d294d9bb0be9ffbf0a356e1b690699ec592eaba9756090eb225cd326aa1400fb"
         }
       ]
+    },
+    "2129215652145807797": {
+      "reviewed": true,
+      "sourceTextHash": "0d021d8414a3ee790534d45566a2f1efb0b8149c44ff5c5e643cb064d72540a2",
+      "medium": "image",
+      "imageHash": "e8ba9d20976bcbdbb2db57937aa325d6b97c35b24483ccf5ad499562991d46d5",
+      "transcriptionHash": "903168aeeb6c2fc8bbcbb328ccef02a3b7b129a49055952496c3e735f3493358",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "label": "",
+          "completeness": "complete",
+          "entryHash": "7e63fb65d8ab2fc363ed0efe74fc66dcfcc2ac8f601fe85c090b1f8e26af362e"
+        }
+      ]
     }
   }
 }

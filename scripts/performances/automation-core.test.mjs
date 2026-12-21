@@ -1,10 +1,14 @@
 import { describe, expect, test } from 'bun:test';
 import {
+  automaticDraftCandidate,
+  automaticEventDraft,
   matchAutomaticEvent,
+  matchDraftEvent,
   nextSetlistCheck,
   parseAutomaticSetlist,
   verifiedPost
 } from './automation-core.mjs';
+import { enrichEventParticipation } from './event-participation.mjs';
 
 const songs = [
   'PURE×PURE×PURE',
@@ -39,6 +43,146 @@ const parent = {
 };
 
 describe('automatic member setlists', () => {
+  test('sports recap matches multiline title and keeps competitions out of songs', () => {
+    const recap = {
+      ...post,
+      postedAt: '2026-11-23T12:32:31Z',
+      text: '#ピュアモンセトリ\n応援合戦📣\nしゅがぴゅあ\n競技\n①握力対決\n💚、🤍\n②この中身はなんだろう\n♥️、🤍\n③万歩計リレー\n💚、🍑、🧡'
+    };
+    const sports = {
+      id: '500510',
+      date: '2026-11-23',
+      title: 'エラバレシ定期公演〜エラバレシ vs ピュアリーモンスター',
+      venue: 'W:IKE329'
+    };
+    const context = {
+      ...parent,
+      text: 'エラバレシさん定期公演\nエラバレシ vs ピュアリーモンスター 秋の大運動会\n@池袋W:IKE329'
+    };
+    expect(matchDraftEvent(recap, context, [sports])?.id).toBe('500510');
+    expect(matchDraftEvent(recap, context, [sports, { ...sports, id: 'other' }])).toBeNull();
+    const extraction = parseAutomaticSetlist(recap, { songs });
+    expect(extraction.slots[0].entries.map((entry) => entry.rawTitle)).toEqual(['しゅがぴゅあ']);
+    expect(extraction.unresolved).toContain('競技プログラムを確認: ①握力対決');
+  });
+  test('draft carries named recap absence with its source without inventing singers', () => {
+    const value = automaticDraftCandidate(
+      { entries: [], participation: [], sourceIds: [] },
+      post,
+      {
+        ...parent,
+        id: '2124478687664091449',
+        text: 'りなちゃんおやすみの6人でのパフォーマンスでした'
+      },
+      parseAutomaticSetlist(post, { songs }),
+      { members: [{ id: 'rina', name: '勝野里奈', nickname: 'りなりー' }] }
+    );
+    expect(value.participation).toHaveLength(1);
+    expect(value.participation[0]).toMatchObject({
+      memberId: 'rina',
+      actualStatus: 'absent',
+      announcedStatus: 'unknown',
+      scope: 'event'
+    });
+    expect(value.participation[0].evidence[0].quote).toContain('りなちゃんおやすみ');
+    expect(value.entries.every((entry) => entry.memberIds.length === 0)).toBe(true);
+  });
+  test('unnamed reduced lineup is flagged without borrowing tomorrow absence', () => {
+    const value = automaticDraftCandidate(
+      { entries: [], participation: [], sourceIds: [] },
+      post,
+      {
+        ...parent,
+        id: '2124144464671408537',
+        text: '5人での出演となりまして\n明日はりなちゃんおやすみで6人です'
+      },
+      parseAutomaticSetlist(post, { songs }),
+      { members: [{ id: 'rina', name: '勝野里奈', nickname: 'りなりー' }] }
+    );
+    expect(value.participation).toEqual([]);
+    expect(value.notes).toContain('5人での出演となりまして');
+    expect(value.notes).toContain('参加状況');
+  });
+  test('draft preserves reviewed participation and rejects negated or foreign absence claims', () => {
+    const reviewed = { memberId: 'rina', actualStatus: 'partial', scope: 'event', evidence: [] };
+    const queued = { entries: [], participation: [reviewed], sourceIds: [] };
+    const catalog = { members: [{ id: 'rina', name: '勝野里奈' }] };
+    const extraction = parseAutomaticSetlist(post, { songs });
+    expect(
+      automaticDraftCandidate(
+        queued,
+        post,
+        {
+          ...parent,
+          id: 'parent',
+          text: '勝野里奈は欠席'
+        },
+        extraction,
+        catalog
+      ).participation
+    ).toEqual([reviewed]);
+    for (const text of [
+      '勝野里奈は欠席ではない',
+      '明日は勝野里奈がお休み',
+      '勝野里奈は欠席の予定',
+      '明日のライブは\nりなちゃんおやすみで6人です',
+      '昨日はりなちゃんおやすみでした',
+      'りなちゃんおやすみ明けのステージでした',
+      'りなちゃんは欠席かと思ったけど出演しました'
+    ]) {
+      expect(
+        automaticDraftCandidate(
+          { ...queued, participation: [] },
+          post,
+          {
+            ...parent,
+            id: 'parent',
+            text
+          },
+          extraction,
+          catalog
+        ).participation
+      ).toEqual([]);
+    }
+    expect(
+      automaticDraftCandidate(
+        { ...queued, participation: [] },
+        post,
+        {
+          authorId: 'other',
+          id: 'parent',
+          text: '勝野里奈は欠席'
+        },
+        extraction,
+        catalog
+      ).participation
+    ).toEqual([]);
+    expect(
+      automaticDraftCandidate(
+        { ...queued, participation: [] },
+        post,
+        {
+          ...parent,
+          id: 'parent',
+          text: '本日はりなちゃんおやすみで、明日は運動会です'
+        },
+        extraction,
+        catalog
+      ).participation[0]?.memberId
+    ).toBe('rina');
+    const photos = automaticDraftCandidate(
+      { ...queued, participation: [] },
+      post,
+      {
+        ...parent,
+        id: 'parent',
+        text: '出演後に5人で写真を撮りました'
+      },
+      extraction,
+      catalog
+    );
+    expect(photos.notes).not.toContain('参加状況');
+  });
   test('same live remains one ordered setlist with exact lengths', () => {
     const value = parseAutomaticSetlist(post, { songs });
     expect(value.slots).toHaveLength(1);
@@ -73,6 +217,41 @@ describe('automatic member setlists', () => {
       matchAutomaticEvent({ ...post, postedAt: '2026-11-01T22:00:00Z' }, parent, [event])
     ).toBeNull();
   });
+  test('draft matching accepts unique abbreviated event headings from the same author', () => {
+    const recap = { ...post, postedAt: '2026-11-08T14:37:10.000Z' };
+    const events = [
+      {
+        id: '496772',
+        date: '2026-11-08',
+        title: 'Yupiteru presents お台場痛車天国2026 AUTUMN 痛天SPECIAL LIVE',
+        venue: 'お台場・青海特設会場'
+      },
+      {
+        id: '498151',
+        date: '2026-11-08',
+        title: '【振替】ピュアリーモンスター 百瀬安由未 Birthday Live2026',
+        venue: 'GOTANDA G7'
+      }
+    ];
+    const outdoor = {
+      authorId: post.authorId,
+      text: '#お台場痛車天国2026AUTUMN\n@お台場野外特設会場\nありがとうございました'
+    };
+    const birthday = {
+      authorId: post.authorId,
+      text: '百瀬安由未 Birthday Live2026\n@ GOTANDA G7\nありがとうございました'
+    };
+    expect(matchDraftEvent(recap, outdoor, events)?.id).toBe('496772');
+    expect(matchDraftEvent(recap, birthday, events)?.id).toBe('498151');
+    expect(matchAutomaticEvent(recap, outdoor, events)).toBeNull();
+    expect(matchDraftEvent(recap, { ...outdoor, authorId: 'other' }, events)).toBeNull();
+    expect(
+      matchDraftEvent(recap, outdoor, [...events, { ...events[0], id: 'another-session' }])
+    ).toBeNull();
+    expect(
+      matchDraftEvent(recap, { authorId: post.authorId, text: 'ありがとうございました' }, events)
+    ).toBeNull();
+  });
   test('only immutable allowed member IDs accepted', () => {
     const accounts = {
       accounts: [{ enabled: true, userId: post.authorId, memberId: 'reina', handle: post.handle }]
@@ -86,6 +265,109 @@ describe('automatic member setlists', () => {
     expect(verifiedPost(tweet, accounts)?.memberId).toBe('reina');
     expect(verifiedPost({ ...tweet, author: { id: 'fan' } }, accounts)).toBeNull();
     expect(verifiedPost({ ...tweet, isRetweet: true }, accounts)).toBeNull();
+  });
+});
+
+describe('event-bound announced participation', () => {
+  test('new and untouched drafts retain both named absences and real notice citation', async () => {
+    const event = {
+      id: '500510',
+      date: '2026-11-23',
+      title: 'エラバレシ定期公演〜エラバレシ vs ピュアリーモンスター',
+      venue: 'W:IKE329',
+      detailUrl: 'https://www.eventernote.com/events/500510'
+    };
+    const notice = '※勝野里奈、西門志織 はお休みとなります。';
+    const officialUrl = 'https://stand-up-project.jp/schedule/45609';
+    const detail = `<div class="gb_events_detail_title"><h2>${event.title}</h2></div><table><tr><td>開催日時</td><td>${event.date}</td></tr><tr><td>関連リンク</td><td><a href="${officialUrl}">公式</a></td></tr><tr><td><img src="/images/events/500510.jpg"></td><td>${notice}</td></tr></table>`;
+    const official = `<article><p class="title">${event.title} 秋の大運動会</p><p class="date">2026.11.23</p>${notice}</article>`;
+    const catalog = {
+      members: [
+        { id: 'rina', name: '勝野里奈' },
+        { id: 'shiori', name: '西門志織' }
+      ]
+    };
+    const now = new Date('2026-11-24T01:00:00Z');
+    const read = async (url) => (url === event.detailUrl ? detail : official);
+    const fresh = await enrichEventParticipation(
+      event,
+      automaticEventDraft(event),
+      catalog,
+      read,
+      now
+    );
+    expect(fresh.payload.performance.participation.map((item) => item.memberId)).toEqual([
+      'rina',
+      'shiori'
+    ]);
+    expect(
+      fresh.payload.performance.participation.every(
+        (item) => item.announcedStatus === 'absent' && item.actualStatus === 'unknown'
+      )
+    ).toBe(true);
+    const source = fresh.payload.sources.find((source) => source.url === officialUrl);
+    expect(source.excerpt).toContain(notice);
+    expect(fresh.payload.performance.participation[0].evidence[0].sourceId).toBe(source.id);
+    const cached = { ...event, participationDetail: fresh.detail };
+    const detailOnly = await enrichEventParticipation(
+      event,
+      automaticEventDraft(event),
+      catalog,
+      async (url) =>
+        url === event.detailUrl ? detail : official.replace(notice, '出演者: 安藤鈴菜'),
+      now
+    );
+    expect(detailOnly.payload.performance.participation).toHaveLength(2);
+    expect(
+      detailOnly.payload.performance.participation[0].evidence.every(
+        (item) =>
+          detailOnly.payload.sources.find((source) => source.id === item.sourceId)?.kind ===
+          'eventernote'
+      )
+    ).toBe(true);
+    await expect(
+      enrichEventParticipation(
+        event,
+        automaticEventDraft(event),
+        catalog,
+        async () => detail.replace(`<h2>${event.title}</h2>`, '<h2>別の同日公演</h2>'),
+        now
+      )
+    ).rejects.toThrow('identity differs');
+    const existing = await enrichEventParticipation(
+      cached,
+      fresh.payload,
+      catalog,
+      async () => {
+        throw Error('unexpected refetch');
+      },
+      now
+    );
+    expect(existing.payload).toEqual(fresh.payload);
+    const reviewed = structuredClone(fresh.payload);
+    reviewed.performance.participation[0].actualStatus = 'partial';
+    expect(
+      (await enrichEventParticipation(cached, reviewed, catalog, read, now)).payload.performance
+        .participation[0].actualStatus
+    ).toBe('partial');
+    await expect(
+      enrichEventParticipation(
+        { ...event, date: '2026-11-22' },
+        automaticEventDraft(event),
+        catalog,
+        read,
+        now
+      )
+    ).rejects.toThrow('identity differs');
+    const missingNotice = await enrichEventParticipation(
+      event,
+      automaticEventDraft(event),
+      catalog,
+      async (url) =>
+        (url === event.detailUrl ? detail : official).replaceAll(notice, '出演者: 安藤鈴菜'),
+      now
+    );
+    expect(missingNotice.payload.performance.participation).toEqual([]);
   });
 });
 

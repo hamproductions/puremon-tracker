@@ -187,6 +187,74 @@
           "coverStatus": "original"
         }
       ]
+    },
+    {
+      "id": "attendee-setlist-2001183357208588643",
+      "sourceType": "owner_supplied_post",
+      "referenceUrl": "https://x.com/kyonana/status/2001183357208588643",
+      "assetPath": "data/performances/manual-evidence/attendee-setlist-2001183357208588643.json",
+      "assetSha256": "ab803f969902fe2cda70cc04f04da3a6cbacdcd7f0b7abccb302ae0b2802ac64",
+      "reviewStatus": "identified",
+      "tweetIngestionEligible": false,
+      "performanceBinding": {
+        "status": "reviewed",
+        "performanceId": "f8c9c52c-5b0c-56ee-a2ca-e54a8099da4b",
+        "eventernoteId": "454364",
+        "reviewBasis": "来場者の返信投稿に記載された曲順を確認。返信先は2025/12/14 アイコレ、TFTホールと明記。同一アカウントの返信関係により公演を照合。歌唱メンバーは推測せず、Secret Storyの1half表記を保持。"
+      },
+      "reviewBasis": "来場者の返信投稿に記載された曲順を確認。返信先は2025/12/14 アイコレ、TFTホールと明記。同一アカウントの返信関係により公演を照合。歌唱メンバーは推測せず、Secret Storyの1half表記を保持。",
+      "entries": [
+        {
+          "position": 1,
+          "kind": "song",
+          "title": "教えてダーウィン",
+          "rawShorthand": "教えてダーウィン",
+          "memberIds": [],
+          "identificationStatus": "reviewed",
+          "lengthVariant": "full",
+          "coverStatus": "original"
+        },
+        {
+          "position": 2,
+          "kind": "mc",
+          "title": "MC",
+          "rawShorthand": "MC",
+          "memberIds": [],
+          "identificationStatus": "reviewed",
+          "lengthVariant": "full",
+          "coverStatus": "unknown"
+        },
+        {
+          "position": 3,
+          "kind": "song",
+          "title": "Secret Story",
+          "rawShorthand": "Secret Story(1half)",
+          "memberIds": [],
+          "identificationStatus": "reviewed",
+          "lengthVariant": "half",
+          "coverStatus": "original"
+        },
+        {
+          "position": 4,
+          "kind": "song",
+          "title": "Over the Future",
+          "rawShorthand": "Over the Future",
+          "memberIds": [],
+          "identificationStatus": "reviewed",
+          "lengthVariant": "full",
+          "coverStatus": "original"
+        },
+        {
+          "position": 5,
+          "kind": "song",
+          "title": "PURE×PURE×PURE",
+          "rawShorthand": "PURE×PURE×PURE",
+          "memberIds": [],
+          "identificationStatus": "reviewed",
+          "lengthVariant": "full",
+          "coverStatus": "unknown"
+        }
+      ]
     }
   ]
 }

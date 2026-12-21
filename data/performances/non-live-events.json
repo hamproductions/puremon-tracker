@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "exclusions": [
+    {
+      "externalEventId": "459342",
+      "reviewed": true,
+      "kind": "photo-session",
+      "sourceUrl": "https://www.eventernote.com/events/459342",
+      "officialUrl": "https://stand-up-project.jp/schedule/42476",
+      "basis": "Published program lists a mini talk and group phone photo at 18:00, then individual cheki at 18:15. No musical performance is listed.",
+      "reviewedAt": "2026-11-16"
+    },
+    {
+      "externalEventId": "489145",
+      "reviewed": true,
+      "kind": "sports",
+      "sourceUrl": "https://www.eventernote.com/events/489145",
+      "officialUrl": "https://atjam.jp/news/detail/XRv2M0IGqIRRanNB5XWx",
+      "basis": "Published program specifies four sports competitions in the gymnasium: group rope jumping, ball throwing, candy race and cardboard relay.",
+      "reviewedAt": "2026-11-16"
+    }
+  ]
+}

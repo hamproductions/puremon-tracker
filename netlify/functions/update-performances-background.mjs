@@ -8,7 +8,24 @@ export async function handler(event) {
   ) {
     return { statusCode: 403, body: 'Forbidden' };
   }
-  const result = await runAutomaticUpdate();
+  let options;
+  try {
+    options = event.body ? JSON.parse(event.body) : {};
+    if (
+      !options ||
+      typeof options !== 'object' ||
+      Array.isArray(options) ||
+      Object.keys(options).some((key) => key !== 'eventIds') ||
+      (options.eventIds !== undefined &&
+        (!Array.isArray(options.eventIds) ||
+          options.eventIds.length > 10 ||
+          options.eventIds.some((id) => typeof id !== 'string' || !/^\d+$/.test(id))))
+    )
+      throw new Error('Invalid update options');
+  } catch {
+    return { statusCode: 400, body: 'Invalid update options' };
+  }
+  const result = await runAutomaticUpdate(options);
   console.log(JSON.stringify(result));
   return { statusCode: 200, body: JSON.stringify(result) };
 }
