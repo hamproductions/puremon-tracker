@@ -74,7 +74,7 @@ const TAG_COLOR_CLASSES = {
 export function PerformanceNavigation({ active }: { active: string }) {
   return (
     <HStack
-      hideFrom="md"
+      hideFrom="lg"
       gap="4"
       justifyContent="space-between"
       borderColor="board.border"

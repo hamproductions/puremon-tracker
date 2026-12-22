@@ -27,6 +27,7 @@ import {
   PerformanceSelect as NativeSelect,
   PerformanceState
 } from '~/features/performances/components';
+import { useAttendanceToggle } from '~/features/attendance/useAttendanceToggle';
 import { usePerformanceCatalog } from '~/features/performances/usePerformanceCatalog';
 import { usePerformanceUrlState } from '~/features/performances/usePerformanceUrlState';
 import type { EventFormat, OrganizerRole, PerformanceCatalog } from '~/types/performance';
@@ -110,6 +111,7 @@ function matchesFilters(catalog: PerformanceCatalog, filters: PerformanceFilters
 
 export default function Page() {
   const catalogQuery = usePerformanceCatalog();
+  const { attended, toggle, loading: attendanceLoading } = useAttendanceToggle();
   const [filters, setFilters, filtersReady] = usePerformanceUrlState(readFilters);
   const [advancedOpen, setAdvancedOpen] = useState(() => Boolean(filters.role || filters.occasion));
   const catalog = catalogQuery.data;
@@ -338,6 +340,9 @@ export default function Page() {
           catalog={catalog as PerformanceCatalog}
           performances={filtered}
           queryString={queryString}
+          attended={attended}
+          attendanceLoading={attendanceLoading}
+          onToggleAttended={toggle}
           onOpenPerformance={() =>
             sessionStorage.setItem(ARCHIVE_SCROLL_KEY, String(window.scrollY))
           }

@@ -16,6 +16,7 @@ export interface PersistedStore<T> {
 function createPersistedStore<T>(key: string, initial: T): PersistedStore<T> {
   let value: T = initial;
   let hydrated = false;
+  let persisted = true;
   const listeners = new Set<Listener>();
 
   const read = (): T => {
@@ -28,11 +29,14 @@ function createPersistedStore<T>(key: string, initial: T): PersistedStore<T> {
     }
   };
 
+  const refresh = () => {
+    if (!persisted || typeof window === 'undefined') return;
+    value = read();
+    hydrated = true;
+  };
+
   const ensureHydrated = () => {
-    if (!hydrated && typeof window !== 'undefined') {
-      value = read();
-      hydrated = true;
-    }
+    if (!hydrated) refresh();
   };
 
   const set = (next: T) => {
@@ -41,7 +45,9 @@ function createPersistedStore<T>(key: string, initial: T): PersistedStore<T> {
     if (typeof window !== 'undefined') {
       try {
         localStorage.setItem(key, JSON.stringify(next));
+        persisted = true;
       } catch {
+        persisted = false;
         /* quota / private mode — keep in-memory */
       }
     }
@@ -56,10 +62,11 @@ function createPersistedStore<T>(key: string, initial: T): PersistedStore<T> {
     },
     set,
     update(fn) {
-      set(fn(this.get()));
+      refresh();
+      set(fn(value));
     },
     subscribe(listener) {
-      ensureHydrated();
+      if (listeners.size === 0) refresh();
       listeners.add(listener);
       const onStorage = (e: StorageEvent) => {
         if (e.key !== key) return;
@@ -125,3 +132,4 @@ export const remoteCatalogStore = createMemoryStore<RemoteCatalog | null>(
   null
 );
 export const oshiStore = createPersistedStore<string[]>('puremon:oshi', []);
+export const attendanceStore = createPersistedStore<string[]>('puremon:attendance', []);

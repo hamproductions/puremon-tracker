@@ -8,6 +8,7 @@ import { Text } from '~/components/ui/text';
 import { CollectionCard } from '~/components/collection/CollectionCard';
 import { OshiMissingCardSummary } from '~/components/collection/OshiMissingCardSummary';
 import { ExportDialog } from '~/components/mypick/ExportDialog';
+import { HomeLive } from '~/features/attendance/HomeLive';
 import { PerformancePageHeading } from '~/features/performances/components';
 import { useCatalog } from '~/hooks/useCatalog';
 import { useMounted } from '~/hooks/useMounted';
@@ -62,9 +63,11 @@ export default function Page() {
   return (
     <Stack gap="4">
       <PerformancePageHeading
-        title="ピュアリーモンスター ブロマイド管理"
-        description="所持・不足・ダブりを記録。ログインすると端末間で同期します。"
+        title="ピュアリーモンスター"
+        description="セットリスト、参戦記録、ブロマイドの所持・不足・ダブり。ログインすると端末間で同期します。"
       />
+
+      <HomeLive />
 
       <OshiMissingCardSummary
         catalog={catalog}

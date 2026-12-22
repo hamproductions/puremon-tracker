@@ -17,6 +17,7 @@ import {
   getPerformanceVenue,
   sourceUrlIsHttp
 } from '~/features/performances/format';
+import { AttendButton, attendTitle } from '~/features/attendance/AttendButton';
 import type {
   PerformanceCatalog,
   PerformanceEvent,
@@ -35,11 +36,17 @@ export function PerformanceArchive({
   catalog,
   performances,
   queryString,
+  attended,
+  attendanceLoading,
+  onToggleAttended,
   onOpenPerformance
 }: {
   catalog: PerformanceCatalog;
   performances: PerformanceRecord[];
   queryString: string;
+  attended: ReadonlySet<string>;
+  attendanceLoading: boolean;
+  onToggleAttended: (id: string, attended: boolean) => void;
   onOpenPerformance: () => void;
 }) {
   const eventById = useMemo(
@@ -182,6 +189,9 @@ export function PerformanceArchive({
                         catalog={catalog}
                         record={record}
                         queryString={queryString}
+                        attended={attended.has(record.performance.id)}
+                        attendanceLoading={attendanceLoading}
+                        onToggleAttended={onToggleAttended}
                         onOpenPerformance={onOpenPerformance}
                       />
                     ))}
@@ -200,11 +210,17 @@ function ArchivePerformance({
   catalog,
   record,
   queryString,
+  attended,
+  attendanceLoading,
+  onToggleAttended,
   onOpenPerformance
 }: {
   catalog: PerformanceCatalog;
   record: ArchiveRecord;
   queryString: string;
+  attended: boolean;
+  attendanceLoading: boolean;
+  onToggleAttended: (id: string, attended: boolean) => void;
   onOpenPerformance: () => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -242,6 +258,7 @@ function ArchivePerformance({
     <Box
       as="article"
       id={anchorId}
+      position="relative"
       borderColor="board.border"
       borderBottomWidth="1px"
       scrollMarginTop={{ base: '28', md: '20' }}
@@ -264,12 +281,13 @@ function ArchivePerformance({
           );
         }}
       >
-        <styled.summary cursor="pointer" py="3" listStyle="none">
+        <styled.summary cursor="pointer" py="3" pr="24" listStyle="none">
           <Stack
             display={{ base: 'flex', md: 'grid' }}
             gap={{ base: '2', md: '3' }}
             alignItems={{ md: 'center' }}
-            gridTemplateColumns={{ md: '164px minmax(0, 1fr) minmax(180px, 0.5fr) 140px' }}
+            gridTemplateColumns={{ md: '164px minmax(0, 1fr) minmax(180px, 0.5fr) 56px' }}
+            minH={{ md: '9' }}
           >
             <Heading
               as="h4"
@@ -368,6 +386,14 @@ function ArchivePerformance({
           </Box>
         ) : null}
       </styled.details>
+      <Box position="absolute" top="2.5" right="0">
+        <AttendButton
+          attended={attended}
+          disabled={attendanceLoading}
+          title={attendTitle(performance, event)}
+          onToggle={(next) => onToggleAttended(performance.id, next)}
+        />
+      </Box>
       {open ? (
         <Stack gap="2" pb="3">
           <Link

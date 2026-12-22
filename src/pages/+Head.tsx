@@ -13,6 +13,8 @@ export function Head() {
       <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
       <link rel="manifest" href={toAppUrl('/manifest.webmanifest')} />
       <link rel="icon" href={toAppUrl('/favicon.svg')} type="image/svg+xml" />
+      <link rel="apple-touch-icon" href={toAppUrl('/apple-touch-icon.png')} />
+      <meta name="apple-mobile-web-app-title" content="ピュアモン" />
       <meta name="theme-color" content="#36c5f0" />
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

@@ -4,3 +4,8 @@ html {
   scroll-snap-type: y proximity;
 }
 
+@media (max-width: 1023.98px) {
+  [data-scope='toast'][data-part='group'] {
+    bottom: calc(4.5rem + env(safe-area-inset-bottom)) !important;
+  }
+}

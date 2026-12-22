@@ -4,7 +4,7 @@ import { withCostumePreview } from './costumePreview';
 import { readPerformanceSnapshotForPrerender } from './prerender';
 import { performanceSearch, type PerformanceSearch } from './searchState';
 import { performanceRouteId } from './urls';
-import { formatDate, getPerformanceVenue } from './format';
+import { formatDate, getPerformanceVenue, getPublishedPerformances } from './format';
 import type { PerformanceCatalog } from '~/types/performance';
 import {
   performanceDatasetScope,
@@ -109,10 +109,39 @@ async function loadLivePageData() {
   return publicPageData(catalog);
 }
 
-export async function performancePageData(pageContext: PageContextServer) {
-  const data = pageContext.isPrerendering
+async function loadPageData(pageContext: PageContextServer) {
+  return pageContext.isPrerendering
     ? await (prerenderData ??= loadPrerenderData())
     : await loadLivePageData();
+}
+
+export async function homePageData(pageContext: PageContextServer) {
+  const { performanceCatalog, performanceCatalogFetchedAt } = await loadPageData(pageContext);
+  const performances = getPublishedPerformances(performanceCatalog).slice(0, 3);
+  const eventIds = new Set(performances.map((performance) => performance.eventId));
+  const songIds = new Set(
+    performances.flatMap((performance) => performance.entries.map((entry) => entry.songId))
+  );
+  const homeCatalog: PerformanceCatalog = {
+    ...performanceCatalog,
+    performances: performances.map((performance) => ({
+      ...performance,
+      evidence: [],
+      entries: performance.entries.map((entry) => ({ ...entry, evidence: [] }))
+    })),
+    events: performanceCatalog.events
+      .filter((event) => eventIds.has(event.id))
+      .map((event) => ({ ...event, evidence: [] })),
+    songs: performanceCatalog.songs.filter((song) => songIds.has(song.id)),
+    artists: [],
+    sources: [],
+    costumes: []
+  };
+  return { homeCatalog, performanceCatalogFetchedAt };
+}
+
+export async function performancePageData(pageContext: PageContextServer) {
+  const data = await loadPageData(pageContext);
   const search = performanceSearch(pageContext.urlParsed.search);
   const datasetScope = performanceDatasetScope(pageContext.urlPathname, pageContext.routeParams.id);
   const metadata = pageMetadata(pageContext, data.performanceCatalog, search);

@@ -3,6 +3,7 @@ import { BiChevronDown, BiMenu, BiX } from 'react-icons/bi';
 import { FaLayerGroup } from 'react-icons/fa6';
 import { usePageContext } from 'vike-react/usePageContext';
 import { Box, Center, Container, HStack, Stack, styled } from 'styled-system/jsx';
+import { BottomNav } from '~/components/layout/BottomNav';
 import { AuthButton } from '~/components/layout/AuthButton';
 import { ColorModeToggle } from '~/components/layout/ColorModeToggle';
 import { AuthProvider } from '~/context/AuthProvider';
@@ -29,6 +30,7 @@ const NAV_ITEMS: NavItem[] = [
   { path: '/performances', label: 'ライブ・セットリスト' },
   { path: '/songs', label: '楽曲' },
   { path: '/stats', label: '統計' },
+  { path: '/attendance', label: '参戦記録' },
   { path: '/admin', label: '管理', admin: true }
 ];
 
@@ -183,7 +185,7 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
               >
                 <Brand />
               </Link>
-              <HStack hideBelow="md" gap="0.5">
+              <HStack hideBelow="lg" gap="0.5">
                 {items.map((i) => (
                   <NavLink key={i.path} item={i} />
                 ))}
@@ -191,10 +193,10 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
             </HStack>
             <HStack gap="1" flexShrink="0">
               <AuthButton />
-              <Box hideBelow="md">
+              <Box hideBelow="lg">
                 <ColorModeToggle />
               </Box>
-              <Box hideFrom="md">
+              <Box hideFrom="lg">
                 <IconButton
                   variant="ghost"
                   size="sm"
@@ -209,9 +211,17 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
         </Container>
       </Box>
 
-      <Container flex="1" w="full" py="5" px="4">
+      <Container
+        flex="1"
+        w="full"
+        px="4"
+        pt="5"
+        pb={{ base: 'calc(5rem + env(safe-area-inset-bottom))', lg: '5' }}
+      >
         {children}
       </Container>
+
+      <BottomNav currentPath={currentPath} />
 
       <Drawer.Root open={open} onOpenChange={(e) => setOpen(e.open)}>
         <Drawer.Backdrop />

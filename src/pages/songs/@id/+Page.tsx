@@ -25,6 +25,7 @@ import {
   getPerformanceVenue,
   getPublishedPerformances
 } from '~/features/performances/format';
+import { useAttendance } from '~/features/attendance/useAttendance';
 import { usePerformanceCatalog } from '~/features/performances/usePerformanceCatalog';
 import { usePerformanceToday } from '~/features/performances/usePerformanceToday';
 import { usePerformanceAnchor } from '~/features/performances/usePerformanceAnchor';
@@ -138,6 +139,7 @@ export default function Page() {
   const pageContext = usePageContext();
   const songId = performanceRouteId(pageContext.routeParams.id);
   const catalogQuery = usePerformanceCatalog();
+  const { attended } = useAttendance();
   const today = usePerformanceToday();
   const [search, searchReady] = usePerformanceSearch();
   usePerformanceAnchor(Boolean(catalogQuery.data) && searchReady);
@@ -264,6 +266,11 @@ export default function Page() {
       : undefined;
   const distinctPerformances = new Set(appearances.map((appearance) => appearance.performanceId))
     .size;
+  const heardCount = new Set(
+    allAppearances
+      .map((appearance) => appearance.performanceId)
+      .filter((performanceId) => attended.has(performanceId))
+  ).size;
   const versionCounts = appearances.reduce<Record<string, number>>((counts, appearance) => {
     const variant = appearance.entry.lengthVariant;
     if (variant !== 'unspecified' && variant !== 'full')
@@ -305,6 +312,17 @@ export default function Page() {
             {distinctPerformances !== appearances.length ? (
               <Text fontSize="sm">
                 <strong>{distinctPerformances}</strong> 公演
+              </Text>
+            ) : null}
+            {attended.size > 0 ? (
+              <Text fontSize="sm">
+                {heardCount > 0 ? (
+                  <>
+                    <strong>{heardCount}</strong> 公演で聴いた
+                  </>
+                ) : (
+                  'まだ聴いていない'
+                )}
               </Text>
             ) : null}
             {song.originalArtist ? (
@@ -468,6 +486,9 @@ export default function Page() {
                         >
                           {appearance.eventTitle}
                         </Link>
+                        {attended.has(appearance.performanceId) ? (
+                          <PerformanceTag kind="eventLive">行った</PerformanceTag>
+                        ) : null}
                         {hasEntryTags ? (
                           <HStack gap="1.5" flexWrap="wrap">
                             {entry.tags?.map((tag) => (

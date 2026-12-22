@@ -298,3 +298,46 @@ export async function setPreferenceRemote<T>(key: string, value: T): Promise<voi
   });
   if (error) throw error;
 }
+
+const ATTENDANCE_PREFIX = 'attended:';
+const PAGE_SIZE = 1000;
+
+export async function fetchAttendanceRemote(): Promise<string[]> {
+  const sb = getSupabase();
+  if (!sb) return [];
+  const userId = await currentUserId();
+  if (!userId) return [];
+  const ids: string[] = [];
+  for (let from = 0; ; from += PAGE_SIZE) {
+    const { data, error } = await sb
+      .from('user_preferences')
+      .select('key')
+      .eq('user_id', userId)
+      .like('key', `${ATTENDANCE_PREFIX}%`)
+      .order('key')
+      .range(from, from + PAGE_SIZE - 1);
+    if (error) throw error;
+    const rows = (data ?? []) as { key: string }[];
+    ids.push(...rows.map((row) => row.key.slice(ATTENDANCE_PREFIX.length)));
+    if (rows.length < PAGE_SIZE) return ids;
+  }
+}
+
+export async function setAttendanceRemote(ids: string[], attended: boolean): Promise<void> {
+  const sb = getSupabase();
+  if (!sb || ids.length === 0) return;
+  const userId = await currentUserId();
+  if (!userId) throw new Error('login required');
+  const keys = ids.map((id) => `${ATTENDANCE_PREFIX}${id}`);
+  const { error } = attended
+    ? await sb.from('user_preferences').upsert(
+        keys.map((key) => ({
+          user_id: userId,
+          key,
+          value: true,
+          updated_at: new Date().toISOString()
+        }))
+      )
+    : await sb.from('user_preferences').delete().eq('user_id', userId).in('key', keys);
+  if (error) throw error;
+}

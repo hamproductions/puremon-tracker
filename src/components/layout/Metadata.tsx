@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { usePageContext } from 'vike-react/usePageContext';
 
 const SITE_NAME = 'ピュアリーモンスター ブロマイド管理';
+export const SITE_ORIGIN = 'https://purelymonster-bromide.netlify.app';
 const DEFAULT_DESC = 'ピュアリーモンスターのブロマイド所持管理と交換募集ツール。';
 
 interface MetadataProps {
@@ -18,9 +19,8 @@ export function Metadata({ title, description, helmet, imagePath, imageAlt }: Me
   const preview = (
     data as { performanceMetadata?: { imagePath?: string; imageAlt?: string } } | undefined
   )?.performanceMetadata;
-  const origin = 'https://purelymonster-bromide.netlify.app';
-  const url = new URL(urlPathname, origin).href;
-  const image = new URL(imagePath ?? preview?.imagePath ?? '/social-preview.png', origin).href;
+  const url = new URL(urlPathname, SITE_ORIGIN).href;
+  const image = new URL(imagePath ?? preview?.imagePath ?? '/social-preview.png', SITE_ORIGIN).href;
   const alt =
     imageAlt ?? preview?.imageAlt ?? 'ピュアリーモンスター 公演・セットリスト・楽曲データベース';
   const fullTitle = title ? `${title}｜${SITE_NAME}` : SITE_NAME;

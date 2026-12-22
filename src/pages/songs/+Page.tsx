@@ -20,6 +20,8 @@ import {
   getPublishedPerformances,
   normalizePerformanceSearch
 } from '~/features/performances/format';
+import { countHeardSongs } from '~/features/attendance/stats';
+import { useAttendance } from '~/features/attendance/useAttendance';
 import { usePerformanceCatalog } from '~/features/performances/usePerformanceCatalog';
 import { usePerformanceToday } from '~/features/performances/usePerformanceToday';
 import { usePerformanceUrlState } from '~/features/performances/usePerformanceUrlState';
@@ -96,12 +98,22 @@ function matchesSong(song: PerformanceSong, query: string) {
 
 export default function Page() {
   const catalogQuery = usePerformanceCatalog();
+  const { attended } = useAttendance();
   const today = usePerformanceToday();
   const [filters, setFilters, filtersReady] = usePerformanceUrlState(readSongFilters);
   const { query, view } = filters;
   const setQuery = (query: string) => setFilters((current) => ({ ...current, query }));
   const setView = (view: SongView) => setFilters((current) => ({ ...current, view }));
   const catalog = catalogQuery.data;
+  const heard = useMemo(
+    () =>
+      countHeardSongs(
+        (catalog?.performances ?? []).filter(
+          (performance) => performance.status === 'published' && attended.has(performance.id)
+        )
+      ),
+    [attended, catalog]
+  );
   const songs = useMemo(
     () => (catalog ? publicSongs(catalog, view, today) : []),
     [catalog, view, today]
@@ -256,6 +268,13 @@ export default function Page() {
                         <styled.span color="accent.text" fontSize="md" fontWeight="semibold">
                           {song.title}
                         </styled.span>
+                        {heard.size > 0 ? (
+                          <Text color="fg.muted" fontSize="xs">
+                            {heard.has(song.id)
+                              ? `${heard.get(song.id)}公演で聴いた`
+                              : 'まだ聴いていない'}
+                          </Text>
+                        ) : null}
                         {song.originalArtist ? (
                           <Text color="fg.muted" fontSize="xs" overflowWrap="anywhere">
                             原曲: {song.originalArtist}

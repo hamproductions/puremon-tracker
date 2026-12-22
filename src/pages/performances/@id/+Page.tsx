@@ -1,4 +1,4 @@
-import { FaArrowLeft } from 'react-icons/fa6';
+import { FaArrowLeft, FaXTwitter } from 'react-icons/fa6';
 import { usePageContext } from 'vike-react/usePageContext';
 import { Box, HStack, Stack } from 'styled-system/jsx';
 import { Button } from '~/components/ui/button';
@@ -25,11 +25,15 @@ import {
   getPerformanceSources,
   getPublishedPerformances
 } from '~/features/performances/format';
+import { AttendButton, attendTitle } from '~/features/attendance/AttendButton';
+import { useAttendanceToggle } from '~/features/attendance/useAttendanceToggle';
 import { usePerformanceCatalog } from '~/features/performances/usePerformanceCatalog';
 import { usePerformanceAnchor } from '~/features/performances/usePerformanceAnchor';
 import { usePerformanceSearch } from '~/features/performances/usePerformanceUrlState';
 import type { PerformanceCatalog, PerformanceSource } from '~/types/performance';
-import { performanceRouteId } from '~/features/performances/urls';
+import { performancePath, performanceRouteId } from '~/features/performances/urls';
+import { xShareUrl } from '~/utils/share';
+import { SITE_ORIGIN } from '~/components/layout/Metadata';
 import { toAppUrl } from '~/utils/url';
 
 function searchSuffix(search: Record<string, string | string[] | undefined>) {
@@ -46,6 +50,7 @@ export default function Page() {
   const pageContext = usePageContext();
   const performanceId = performanceRouteId(pageContext.routeParams.id);
   const catalogQuery = usePerformanceCatalog();
+  const { attended, toggle, loading } = useAttendanceToggle();
   const [search, searchReady] = usePerformanceSearch();
   usePerformanceAnchor(Boolean(catalogQuery.data) && searchReady);
   const backHref = `${toAppUrl('/performances')}${searchSuffix(search)}`;
@@ -155,6 +160,10 @@ export default function Page() {
       ])
     ).values()
   ];
+  const shareHref = xShareUrl(
+    `${event.date.replaceAll('-', '/')} ${event.title}${attended.has(performance.id) ? ' に行きました' : ' セットリスト'}\n#ピュアリーモンスター`,
+    new URL(toAppUrl(performancePath(performance, event)), SITE_ORIGIN).href
+  );
   const durationText =
     performance.durationMinutes == null || performance.durationBasis === 'unknown'
       ? undefined
@@ -218,6 +227,20 @@ export default function Page() {
             ) : null}
             <CostumeCredits catalog={catalog} assignments={performance.costumes} />
             <AbsenceCredits catalog={catalog} participation={performance.participation} />
+            <HStack gap="2" pt="1" flexWrap="wrap">
+              <AttendButton
+                attended={attended.has(performance.id)}
+                disabled={loading}
+                title={attendTitle(performance, event)}
+                onToggle={(next) => toggle(performance.id, next)}
+              />
+              <Button asChild size="sm" variant="outline" borderRadius="full" minH="10">
+                <a href={shareHref} target="_blank" rel="noopener noreferrer">
+                  <FaXTwitter />
+                  Xに投稿
+                </a>
+              </Button>
+            </HStack>
           </Stack>
         </PerformancePanel>
 
