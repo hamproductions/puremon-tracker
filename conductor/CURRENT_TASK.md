@@ -1,6 +1,6 @@
 # Current task
 
-## Reasons to come back: attendance record, live Home, mobile tab bar — 2026-12-22 (local work complete; not deployed)
+## Reasons to come back: attendance record, live Home, mobile tab bar — 2026-12-22 (deployed, verified)
 - Requested: make the public site good enough that fans want to use it and keep reusing it. Routing: ask-matt, idea → implement in this session.
 - Decisions: Home previously showed bromides only, while about ten setlists a month are the content that changes → Home now opens with the latest setlists, shows added since the last visit, attendance progress and the next lives; every earlier Home section is kept. The site knew the group's history but nothing personal → 行った/行く marks on lives feed /attendance (songs heard, songs not yet heard, X post, image). Primary routes were behind a drawer → bottom tab bar below lg; the drawer still lists every route.
 - Storage: logged out in localStorage `puremon:attendance`; logged in one `user_preferences` row per live, key `attended:<performanceId>`. Local marks move to the account at login. No new table.
@@ -8,15 +8,16 @@
 - Repertoire total = original songs that appear in published setlists; covers are excluded. Counts are lives, not repeats within a live.
 - Marks made without a connection stay in localStorage and upload on reconnect; writes are serialized so a fast on/off ends in the last state. Cancelled or postponed drafts are hidden from upcoming lives; dates come from the Eventernote snapshot, which is fresher than an untouched draft.
 - Verification: throwaway Postgres+PostgREST with all 22 migrations, login sync, row-level security, offline, query-missing fallback, both themes, 320 to 1440 px. 64/64 tests, 400 pages built. Two independent review rounds: 11 + 2 findings, fixed except draft-edited titles/dates in the upcoming list, kept on Eventernote data by decision.
-- Push target is the public hamproductions/puremon-tracker repository; pushing and deploying need the owner's explicit word.
+- Released with owner approval: migrations 0021 and 0022 applied to production, Netlify deploy 6b2a3fd91f089ff3ff13d41e published 2026-12-22T09:20:35Z (rollback 6b28bbfd627c8bb1abaf752e), main pushed. GitHub workflow Deploy to Netlify is disabled because it would publish static files without functions; release with scripts/deploy-netlify.py.
+- Production check, logged out: Home, upcoming lives, marking, /attendance and the list work with no page errors; the update function rejects unauthenticated calls (403). Account sync was verified on the test database only.
 - Skipped gate: UIZZE free search returned no results for four queries. antislop mode: during (global preference).
 
-## Back office + public UI consistency, automation repair — 2026-12-22 (local work complete; not pushed, not deployed)
+## Back office + public UI consistency, automation repair — 2026-12-22 (deployed; first scheduled run not yet observed)
 - Requested: tidy back office UI inconsistencies, repair the updating flow/schedule/automation; then extend the same pass to the public pages. Preserve every existing control and datum.
 - Automation findings (production, read-only): 16/16 setlists were posted the same night, first check ran 07:00 next day, misses waited 24h/72h then dead-ended; 96 failed runs Dec 19-21 were invisible in the admin.
 - Automation change: first check at event end; misses retry hourly for 14h, then 6-hourly to 72h, then review_needed. One failing account or post no longer aborts a run. Migration 0021 adds admin-only status and retry/dismiss RPCs; netlify/functions/request-performance-update.mjs lets an admin trigger a run.
 - Editor: split into admin/editor/*; tabs; one-click save+publish; automation review notes are stripped from public notes on publish; unpublished shows can be saved again (expected revision is null); citations sharing one source are edited independently.
-- Release order: apply migrations 0021 and 0022 to production BEFORE deploying the app and functions. None of this has been done; it needs explicit approval. Push to main also triggers the failing GitHub deploy workflow, which would publish static files without functions if it ever passed.
+- Release: see the deployment line in the section above.
 - Verification: throwaway Postgres+PostgREST with all 21 migrations, real function handlers, live Eventernote/FxTwitter reads. No production writes.
 - Public pages: one page heading, full container width, shared FilterChip/Disclosure/LabeledField, plain accent links, green and amber palettes registered so existing badges render. No route, filter or datum removed.
 - Independent review round 1: 8 findings, all confirmed and fixed; risky ones reproduced in the running app. 61/61 tests, build 399 pages, 5 functions bundled.
