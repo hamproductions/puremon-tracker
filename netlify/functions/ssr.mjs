@@ -1,6 +1,8 @@
 import '../../dist/server/entry.mjs';
 import { renderPage } from 'vike/server';
 
+const PAGE_CACHE = 'public, durable, max-age=60, stale-while-revalidate=86400';
+
 export async function handler(event) {
   if (event.httpMethod !== 'GET' && event.httpMethod !== 'HEAD') {
     return { statusCode: 405, headers: { Allow: 'GET, HEAD' }, body: '' };
@@ -36,7 +38,13 @@ export async function handler(event) {
   if (!response) return { statusCode: 404, body: 'Not Found' };
   return {
     statusCode: response.statusCode,
-    headers: { ...Object.fromEntries(response.headers), 'Cache-Control': 'no-store' },
+    headers: {
+      ...Object.fromEntries(response.headers),
+      'Cache-Control': 'no-store',
+      ...(event.httpMethod === 'GET' && response.statusCode === 200
+        ? { 'Netlify-CDN-Cache-Control': PAGE_CACHE }
+        : {})
+    },
     body: event.httpMethod === 'HEAD' ? '' : await response.getBody()
   };
 }
