@@ -3,6 +3,7 @@ import concurrent.futures
 import hashlib
 import json
 import pathlib
+import subprocess
 import urllib.parse
 import urllib.request
 import urllib.error
@@ -50,7 +51,7 @@ payload = {
     'files': files,
     'functions': {name: entry['sha256'] for name, entry in functions.items()},
     'function_schedules': [{'name': name, 'cron': entry['schedule']} for name, entry in functions.items() if entry.get('schedule')],
-    'title': 'FxTwitter setlist collection and pending performance fixes'
+    'title': subprocess.check_output(['git', 'log', '-1', '--format=%h %s'], cwd=root, text=True).strip()
 }
 deploy = (request('/deploys/' + args.resume) if args.resume else
           request('/sites/' + site_id + '/deploys', json.dumps(payload).encode(), 'POST'))
