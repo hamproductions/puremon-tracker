@@ -8,6 +8,7 @@ import { Text } from '~/components/ui/text';
 import { CollectionCard } from '~/components/collection/CollectionCard';
 import { OshiMissingCardSummary } from '~/components/collection/OshiMissingCardSummary';
 import { ExportDialog } from '~/components/mypick/ExportDialog';
+import { PerformancePageHeading } from '~/features/performances/components';
 import { useCatalog } from '~/hooks/useCatalog';
 import { useMounted } from '~/hooks/useMounted';
 import { useOshi } from '~/hooks/useOshi';
@@ -59,13 +60,11 @@ export default function Page() {
   );
 
   return (
-    <Stack gap="5">
-      <Stack gap="1">
-        <Heading fontSize={{ base: 'xl', md: '2xl' }}>ピュアリーモンスター ブロマイド管理</Heading>
-        <Text color="fg.muted" fontSize="sm">
-          所持・不足・ダブりを記録。ログインすると端末間で同期します。
-        </Text>
-      </Stack>
+    <Stack gap="4">
+      <PerformancePageHeading
+        title="ピュアリーモンスター ブロマイド管理"
+        description="所持・不足・ダブりを記録。ログインすると端末間で同期します。"
+      />
 
       <OshiMissingCardSummary
         catalog={catalog}
@@ -78,8 +77,10 @@ export default function Page() {
 
       {mounted && almostThere.length > 0 ? (
         <Stack gap="2.5">
-          <HStack gap="2" alignItems="baseline" px="1">
-            <Heading fontSize="md">コンプに近い順</Heading>
+          <HStack gap="2" alignItems="baseline">
+            <Heading as="h2" fontSize="lg">
+              コンプに近い順
+            </Heading>
           </HStack>
           <Grid gap="3" alignItems="start" columns={{ base: 1, sm: 2, lg: 3 }}>
             {almostThere.map(({ c }) => (
@@ -104,7 +105,9 @@ export default function Page() {
         bgColor="board.panelSolid"
       >
         <HStack justifyContent="space-between" alignItems="baseline">
-          <Heading fontSize="md">メンバー別</Heading>
+          <Heading as="h2" fontSize="lg">
+            メンバー別
+          </Heading>
           <Text color="fg.muted" fontSize="xs" fontVariantNumeric="tabular-nums">
             全体{' '}
             {mounted
@@ -160,8 +163,10 @@ export default function Page() {
       </Stack>
 
       <Stack gap="2.5">
-        <HStack justifyContent="space-between" alignItems="baseline" px="1">
-          <Heading fontSize="md">コレクション</Heading>
+        <HStack justifyContent="space-between" alignItems="baseline">
+          <Heading as="h2" fontSize="lg">
+            コレクション
+          </Heading>
           <Link href={toAppUrl('/collections')} color="accent.text" fontSize="sm" fontWeight="bold">
             すべて見る →
           </Link>

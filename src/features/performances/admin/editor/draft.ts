@@ -332,3 +332,19 @@ export function validateDraft(draft: EditorDraft, catalog: PerformanceCatalog): 
   }
   return [...new Map(errors.map((error) => [error.message, error])).values()];
 }
+
+export function baseRevision(performance: PerformanceRecord) {
+  if (performance.status === 'published') return performance.revisionId;
+  return performance.status === 'draft' ? (performance.baseRevisionId ?? null) : null;
+}
+
+export function withRevision(draft: EditorDraft, saved: PerformanceRecord): EditorDraft {
+  return {
+    ...draft,
+    performance: {
+      ...draft.performance,
+      revisionId: saved.revisionId,
+      revisionNumber: saved.revisionNumber
+    }
+  };
+}

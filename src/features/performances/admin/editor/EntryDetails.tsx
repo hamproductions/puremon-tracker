@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Grid, Stack } from 'styled-system/jsx';
-import { Disclosure } from '~/components/admin/Disclosure';
+import { Disclosure } from '~/components/ui/disclosure';
 import { Switch } from '~/components/ui/switch';
 import { Text } from '~/components/ui/text';
 import { canTagDebut } from '~/features/performances/entryTags';
@@ -256,6 +256,7 @@ function SongDetails({
               onChange({
                 ...entry,
                 songId: song.id,
+                coverStatus: catalogCoverStatus(song),
                 tags: canTagDebut(song) ? entry.tags : [],
                 evidence: canTagDebut(song)
                   ? entry.evidence

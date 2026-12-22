@@ -392,6 +392,14 @@ describe('setlist check schedule', () => {
       '2026-11-01T23:00:00.000Z'
     );
   });
+  test('single-digit and past-midnight hours are accepted', () => {
+    expect(nextSetlistCheck({ date: '2026-11-01', startTime: '9:00', endTime: '11:00' })).toBe(
+      '2026-11-01T02:00:00.000Z'
+    );
+    expect(nextSetlistCheck({ date: '2026-11-01', startTime: '22:00', endTime: '25:00' })).toBe(
+      '2026-11-01T16:00:00.000Z'
+    );
+  });
   test('ambiguous overnight event is not silently scheduled', () => {
     expect(nextSetlistCheck({ date: '2026-11-01', startTime: '23:00' })).toBeNull();
   });

@@ -172,7 +172,7 @@ export default function Page() {
 
   if (catalogQuery.isPending) {
     return (
-      <Stack gap="5" pt="2">
+      <Stack gap="4">
         <PerformanceNavigation active="songs" />
         <PerformanceState title="楽曲履歴を読み込んでいます" />
       </Stack>
@@ -181,7 +181,7 @@ export default function Page() {
 
   if (catalogQuery.isError) {
     return (
-      <Stack gap="5" pt="2">
+      <Stack gap="4">
         <PerformanceNavigation active="songs" />
         <PerformanceState
           title="楽曲履歴を読み込めませんでした"
@@ -203,7 +203,7 @@ export default function Page() {
 
   if (!song) {
     return (
-      <Stack gap="5" pt="2">
+      <Stack gap="4">
         <Metadata title="楽曲が見つかりません" helmet />
         <PerformanceNavigation active="songs" />
         <PerformanceState title="楽曲が見つかりません" description="披露記録がありません。">
@@ -272,7 +272,7 @@ export default function Page() {
   }, {});
 
   return (
-    <Stack gap="3" pt="1">
+    <Stack gap="4">
       <Metadata
         title={song.title}
         description={`${song.title}のバージョン、カバーと公演履歴。`}
@@ -461,12 +461,10 @@ export default function Page() {
                         <Link
                           href={`${toAppUrl(performancePath({ id: appearance.performanceId, label: appearance.performanceLabel }, { date: appearance.date, title: appearance.eventTitle }))}${searchSuffix(search)}#entry-${entry.id}`}
                           color="accent.text"
-                          textDecoration="underline"
                           fontSize="md"
                           fontWeight="semibold"
-                          textUnderlineOffset="2px"
                           overflowWrap="anywhere"
-                          _hover={{ color: 'accent.default', textDecoration: 'none' }}
+                          _hover={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}
                         >
                           {appearance.eventTitle}
                         </Link>

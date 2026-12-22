@@ -22,7 +22,7 @@ export function AdminPage({
   const allowed = !pending && isAdmin;
 
   return (
-    <Stack gap="4" pt="2">
+    <Stack gap="4">
       <Metadata title={`${title}の管理`} helmet />
       <HStack gap="3" justifyContent="space-between" minH="10" flexWrap="wrap">
         <Heading

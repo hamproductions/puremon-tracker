@@ -281,7 +281,7 @@ export function CollectionDetail({
   };
 
   return (
-    <Stack gap="5">
+    <Stack gap="4">
       <Stack gap="3">
         <Link
           href={toAppUrl('/collections')}
@@ -356,7 +356,12 @@ export function CollectionDetail({
                 : ''}
             </Text>
           ) : null}
-          <Heading textStyle="display" fontSize={{ base: '2xl', md: '3xl' }} lineHeight="1.15">
+          <Heading
+            as="h1"
+            textStyle="display"
+            fontSize={{ base: '2xl', md: '3xl' }}
+            lineHeight="1.35"
+          >
             {collection.title}
           </Heading>
           {collection.description ? (
@@ -366,7 +371,9 @@ export function CollectionDetail({
           ) : null}
           <HStack gap="3" color="fg.subtle" fontSize="xs" flexWrap="wrap">
             {date ? <Text fontSize="xs">{date}</Text> : null}
-            <Text fontSize="xs">{memberCountLabel(collection)}</Text>
+            {memberCountLabel(collection) ? (
+              <Text fontSize="xs">{memberCountLabel(collection)}</Text>
+            ) : null}
             <Text fontSize="xs">全 {stats.total} 枚</Text>
           </HStack>
         </Stack>

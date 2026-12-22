@@ -39,14 +39,14 @@ export function parseSetlistText(text: string, songs: PerformanceSong[], startPo
       const exact = findSongByTitle(songs, line);
       const parsed = parseTitleAnnotations(line);
       const song = exact ?? findSongByTitle(songs, parsed.title);
-      if (!song) return { ...entry, rawTitle: line };
+      const annotated = !exact && parsed.lengthVariant !== 'unspecified';
+      if (!song && !annotated) return { ...entry, rawTitle: line };
       return {
         ...entry,
         rawTitle: exact ? line : parsed.title,
-        songId: song.id,
+        songId: song?.id ?? null,
         coverStatus: catalogCoverStatus(song),
-        lengthVariant:
-          exact || parsed.lengthVariant === 'unspecified' ? 'full' : parsed.lengthVariant,
+        lengthVariant: annotated ? parsed.lengthVariant : 'full',
         arrangement: exact ? '' : parsed.arrangement
       };
     });

@@ -11,7 +11,7 @@ export function composeEventTime(date: string, time: string, after?: string) {
   if (!time) return undefined;
   if (!DATE_PATTERN.test(date)) return time;
   const value = `${date}T${time}:00+09:00`;
-  return after && Date.parse(value) <= Date.parse(after)
+  return after && time < '12:00' && Date.parse(value) < Date.parse(after)
     ? `${shiftDate(date, 1)}T${time}:00+09:00`
     : value;
 }

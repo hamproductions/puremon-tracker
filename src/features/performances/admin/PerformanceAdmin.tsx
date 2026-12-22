@@ -325,6 +325,7 @@ function PerformanceWorkspace({ catalog }: { catalog: PerformanceCatalog }) {
             event={event}
             isNew={Boolean(draft?.isNew)}
             actionError={actionError}
+            onReset={() => setUnsaved((current) => (current?.isNew ? current : null))}
             onDirtyChange={handleDirtyChange}
             onSave={(payload, expectedRevision) =>
               runAction(async () => {

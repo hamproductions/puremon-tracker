@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { FaArrowRotateRight, FaXmark } from 'react-icons/fa6';
-import { Box, HStack, Stack, styled } from 'styled-system/jsx';
+import { HStack, Stack } from 'styled-system/jsx';
 import { Button } from '~/components/ui/button';
+import { Disclosure } from '~/components/ui/disclosure';
+import { FilterChip } from '~/components/ui/filter-chip';
 import { Metadata } from '~/components/layout/Metadata';
 import { Text } from '~/components/ui/text';
 import { PerformanceArchive } from '~/features/performances/PerformanceArchive';
@@ -182,7 +184,7 @@ export default function Page() {
   const clear = () => setFilters(EMPTY_FILTERS);
 
   return (
-    <Stack gap="3" w="full" maxW="7xl" mx="auto" pt="1">
+    <Stack gap="4">
       <Metadata
         title="ライブ・セットリスト"
         description="ピュアリーモンスターの公演とセットリスト。"
@@ -231,98 +233,80 @@ export default function Page() {
 
           {formatCounts.length > 0 ? (
             <HStack as="nav" aria-label="公演の絞り込み" gap="1.5" py="0.5" flexWrap="wrap">
-              <FormatFilter
-                label="すべて"
+              <FilterChip
                 active={!filters.format && !filters.occasion}
                 onClick={() => setFilters((current) => ({ ...current, format: '', occasion: '' }))}
-              />
-              <FormatFilter
-                label="定期公演"
+              >
+                すべて
+              </FilterChip>
+              <FilterChip
                 active={filters.occasion === 'regular'}
                 onClick={() => update('occasion', filters.occasion === 'regular' ? '' : 'regular')}
-              />
-              <FormatFilter
-                label="リリース"
+              >
+                定期公演
+              </FilterChip>
+              <FilterChip
                 active={filters.occasion === 'release event'}
                 onClick={() =>
                   update('occasion', filters.occasion === 'release event' ? '' : 'release event')
                 }
-              />
+              >
+                リリース
+              </FilterChip>
               {formatCounts.map(([format, count]) => (
-                <FormatFilter
+                <FilterChip
                   key={format}
-                  label={EVENT_FORMAT_LABELS[format]}
                   active={filters.format === format}
                   count={count}
                   onClick={() => update('format', filters.format === format ? '' : format)}
-                />
+                >
+                  {EVENT_FORMAT_LABELS[format]}
+                </FilterChip>
               ))}
+              {queryString ? (
+                <Button type="button" variant="ghost" size="sm" onClick={clear} minH="10">
+                  <FaXmark /> 条件をクリア
+                </Button>
+              ) : null}
             </HStack>
           ) : null}
 
           {occasions.length > 0 || ROLES.length > 0 ? (
-            <Box position="relative">
-              <styled.details
-                open={advancedOpen}
-                onToggle={(event) => setAdvancedOpen(event.currentTarget.open)}
-              >
-                <styled.summary
-                  cursor="pointer"
-                  display="inline-flex"
-                  alignItems="center"
-                  minH="11"
-                  pr="36"
-                  color="accent.text"
-                  fontSize="xs"
-                  fontWeight="semibold"
+            <Disclosure
+              title="ほかの条件"
+              divider={false}
+              open={advancedOpen}
+              onToggle={setAdvancedOpen}
+            >
+              <HStack gap="2.5" alignItems="end" flexWrap="wrap">
+                <NativeSelect
+                  label="主催区分"
+                  value={filters.role}
+                  onChange={(value) => update('role', value)}
                 >
-                  ほかの条件
-                </styled.summary>
-                <HStack gap="2.5" alignItems="end" py="2" flexWrap="wrap">
+                  <option value="">すべて</option>
+                  {ROLES.map((role) => (
+                    <option key={role} value={role}>
+                      {ORGANIZER_ROLE_LABELS[role]}
+                    </option>
+                  ))}
+                </NativeSelect>
+                {occasions.length > 0 ? (
                   <NativeSelect
-                    label="主催区分"
-                    value={filters.role}
-                    onChange={(value) => update('role', value)}
+                    label="公演タグ"
+                    value={filters.occasion}
+                    onChange={(value) => update('occasion', value)}
                   >
                     <option value="">すべて</option>
-                    {ROLES.map((role) => (
-                      <option key={role} value={role}>
-                        {ORGANIZER_ROLE_LABELS[role]}
+                    {occasions.map((occasion) => (
+                      <option key={occasion} value={occasion}>
+                        {getOccasionLabel(occasion) || occasion}
                       </option>
                     ))}
                   </NativeSelect>
-                  {occasions.length > 0 ? (
-                    <NativeSelect
-                      label="公演タグ"
-                      value={filters.occasion}
-                      onChange={(value) => update('occasion', value)}
-                    >
-                      <option value="">すべて</option>
-                      {occasions.map((occasion) => (
-                        <option key={occasion} value={occasion}>
-                          {getOccasionLabel(occasion) || occasion}
-                        </option>
-                      ))}
-                    </NativeSelect>
-                  ) : null}
-                </HStack>
-              </styled.details>
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                onClick={clear}
-                disabled={!queryString}
-                aria-hidden={!queryString}
-                visibility={queryString ? 'visible' : 'hidden'}
-                position="absolute"
-                top="0"
-                right="0"
-                minH="11"
-              >
-                <FaXmark /> 条件をクリア
-              </Button>
-            </Box>
+                ) : null}
+              </HStack>
+            </Disclosure>
           ) : null}
         </Stack>
       </PerformancePanel>
@@ -360,43 +344,5 @@ export default function Page() {
         />
       )}
     </Stack>
-  );
-}
-
-function FormatFilter({
-  label,
-  active,
-  count,
-  onClick
-}: {
-  label: string;
-  active: boolean;
-  count?: number;
-  onClick: () => void;
-}) {
-  return (
-    <styled.button
-      type="button"
-      aria-pressed={active}
-      onClick={onClick}
-      flexShrink="0"
-      borderColor={active ? 'accent.default' : 'board.border'}
-      borderRadius="full"
-      borderWidth="1px"
-      minH="10"
-      px="2"
-      color={active ? 'accent.text' : 'fg.muted'}
-      fontSize="sm"
-      fontWeight={active ? 'semibold' : 'medium'}
-      bgColor={active ? 'accent.subtle' : 'bg.default'}
-      _hover={{ bgColor: active ? 'accent.subtle' : 'board.tile' }}
-    >
-      {label}
-      {count === undefined ? null : (
-        <styled.span display="inline-block" minW="2ch" ml="1" fontVariantNumeric="tabular-nums">
-          {count}
-        </styled.span>
-      )}
-    </styled.button>
   );
 }

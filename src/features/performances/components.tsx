@@ -138,6 +138,8 @@ export function PerformancePageHeading({
             fontSize={level === 'page' ? { base: '2xl', md: '3xl' } : { base: 'lg', md: 'xl' }}
             fontWeight={level === 'section' ? 'semibold' : undefined}
             lineHeight={level === 'page' ? '1.35' : '1.4'}
+            wordBreak="keep-all"
+            overflowWrap="anywhere"
           >
             {title}
           </Heading>
@@ -190,7 +192,7 @@ export function PerformanceSelect({
           value={value}
           onChange={(event) => onChange(event.currentTarget.value)}
           appearance="none"
-          borderColor="board.border"
+          borderColor="border.default"
           borderRadius="l2"
           borderWidth="1px"
           w="full"
@@ -712,9 +714,7 @@ export function SetlistEntryCard({
               <Link
                 href={`${toAppUrl(songPath(song))}?${songParams}`}
                 color="accent.text"
-                textDecoration="underline"
-                textUnderlineOffset="3px"
-                _hover={{ color: 'accent.default' }}
+                _hover={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}
               >
                 {song.title}
               </Link>

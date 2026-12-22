@@ -7,15 +7,18 @@ export const uuid = (value) => {
 };
 
 const HOUR = 3600000;
-const jst = (date, time) => Date.parse(`${date}T${time}:00+09:00`);
+const jst = (date, time) => {
+  const [hours, minutes] = time.split(':').map(Number);
+  return Date.parse(`${date}T00:00:00+09:00`) + hours * HOUR + minutes * 60000;
+};
 
 export function nextSetlistCheck(event) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(event.date ?? '')) throw new Error('Invalid event date');
   const start = event.startTime ?? '';
   const end = event.endTime ?? '';
-  if ((!end && /^2[23]:/.test(start)) || (!start && /^0[0-6]:/.test(end))) return null;
+  if ((!end && /^2[23]:/.test(start)) || (!start && /^0?[0-6]:/.test(end))) return null;
   if (end) {
-    const overnight = start && end <= start;
+    const overnight = start && jst(event.date, end) <= jst(event.date, start);
     return new Date(jst(event.date, end) + (overnight ? 24 * HOUR : 0)).toISOString();
   }
   return new Date(start ? jst(event.date, start) + 3 * HOUR : jst(event.date, '22:00')).toISOString();

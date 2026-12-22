@@ -1,7 +1,9 @@
 import { defineConfig } from '@pandacss/dev';
 import { createPreset } from '@park-ui/panda-preset';
 import { theme } from './src/theme';
+import amber from '@park-ui/panda-preset/colors/amber';
 import blue from '@park-ui/panda-preset/colors/blue';
+import green from '@park-ui/panda-preset/colors/green';
 import slate from '@park-ui/panda-preset/colors/slate';
 
 const config = defineConfig({
@@ -26,7 +28,21 @@ const config = defineConfig({
   exclude: [],
 
   theme: {
-    extend: theme
+    extend: {
+      ...theme,
+      tokens: {
+        ...theme.tokens,
+        colors: { ...theme.tokens?.colors, amber: amber.tokens, green: green.tokens }
+      },
+      semanticTokens: {
+        ...theme.semanticTokens,
+        colors: {
+          ...theme.semanticTokens?.colors,
+          amber: amber.semanticTokens,
+          green: green.semanticTokens
+        }
+      }
+    }
   },
 
   jsxFramework: 'react',

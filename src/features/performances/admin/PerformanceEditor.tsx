@@ -16,11 +16,13 @@ import type {
 import { toAppUrl } from '~/utils/url';
 import { CostumesTab } from './editor/CostumesTab';
 import {
+  baseRevision,
   draftChanges,
   draftPayload,
   makeDraft,
   referencedSourceIds,
   validateDraft,
+  withRevision,
   type DraftError,
   type EditorDraft,
   type EditorTab
@@ -50,6 +52,7 @@ interface PerformanceEditorProps {
   event: PerformanceEvent;
   isNew: boolean;
   actionError: string;
+  onReset: () => void;
   onDirtyChange: (performanceId: string, dirty: boolean) => void;
   onSave: (
     payload: PerformanceDraftPayload,
@@ -72,22 +75,6 @@ const TABS: { value: EditorTab; label: string }[] = [
 
 const STATUS_LABELS = { draft: '下書き', published: '公開中', unpublished: '非公開' };
 
-function baseRevision(performance: PerformanceRecord) {
-  if (performance.status === 'published') return performance.revisionId;
-  return performance.status === 'draft' ? (performance.baseRevisionId ?? null) : null;
-}
-
-function withRevision(draft: EditorDraft, saved: PerformanceRecord): EditorDraft {
-  return {
-    ...draft,
-    performance: {
-      ...draft.performance,
-      revisionId: saved.revisionId,
-      revisionNumber: saved.revisionNumber
-    }
-  };
-}
-
 export function PerformanceEditor({
   catalog,
   performance,
@@ -95,6 +82,7 @@ export function PerformanceEditor({
   event,
   isNew,
   actionError,
+  onReset,
   onDirtyChange,
   onSave,
   onPublish,
@@ -116,6 +104,8 @@ export function PerformanceEditor({
   const [working, setWorking] = useState(false);
   const [setlistInput, setSetlistInput] = useState('');
   const [errors, setErrors] = useState<DraftError[]>([]);
+  const discardEdits = useRef(false);
+  const [resetRequest, setResetRequest] = useState(0);
   const errorRef = useRef<HTMLDivElement>(null);
   const revisionsQuery = usePerformanceRevisions(performance.id, !isNew);
   const memberNames = useMemo(
@@ -128,8 +118,10 @@ export function PerformanceEditor({
   );
   const relevantSourceIds = useMemo(() => referencedSourceIds(draft), [draft]);
   const hasPendingSetlist = Boolean(setlistInput.trim());
-  const hasPendingCreator = draft.performance.entries.some((entry) =>
-    hasPendingCreatorFields(creatorEntries[entry.id] ?? EMPTY_ENTRY_CREATOR_FIELDS)
+  const hasPendingCreator = draft.performance.entries.some(
+    (entry) =>
+      entry.kind === 'song' &&
+      hasPendingCreatorFields(creatorEntries[entry.id] ?? EMPTY_ENTRY_CREATOR_FIELDS)
   );
   const dirty = changes.length > 0 || hasPendingCreator || hasPendingSetlist;
 
@@ -146,7 +138,8 @@ export function PerformanceEditor({
   }, [actionError, errors]);
 
   useEffect(() => {
-    if (dirty) return;
+    if (dirty && !discardEdits.current) return;
+    discardEdits.current = false;
     const next = makeDraft(catalog, performance, event);
     setInitialDraft(makeDraft(catalog, baselinePerformance ?? performance, event));
     setBaseRevisionId(baseRevision(performance));
@@ -156,6 +149,7 @@ export function PerformanceEditor({
   }, [
     catalog,
     dirty,
+    resetRequest,
     event.version,
     performance.id,
     performance.status,
@@ -199,14 +193,11 @@ export function PerformanceEditor({
   }
 
   function resetDraft() {
-    const next = makeDraft(catalog, performance, event);
     setCreatorEntries({});
     setSetlistInput('');
-    setDraft(next);
-    setInitialDraft(next);
-    setBaseRevisionId(baseRevision(performance));
-    setResetVersion((version) => version + 1);
-    setErrors([]);
+    discardEdits.current = true;
+    setResetRequest((request) => request + 1);
+    onReset();
   }
 
   function isValid() {
@@ -278,7 +269,12 @@ export function PerformanceEditor({
       const needsSave = dirty || isNew || performance.status !== 'draft' || next !== draft;
       const revisionId = needsSave ? (await persist(next)).revisionId : performance.revisionId;
       if (!revisionId) throw new Error('Saved revision is missing.');
-      await onPublish(revisionId);
+      try {
+        await onPublish(revisionId);
+      } catch (error) {
+        if (next !== draft) updatePerformance('notes', notes);
+        throw error;
+      }
     }, '公開しました');
   }
 

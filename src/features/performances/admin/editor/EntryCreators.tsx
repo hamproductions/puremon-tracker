@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FaPlus } from 'react-icons/fa6';
 import { Stack } from 'styled-system/jsx';
-import { Disclosure } from '~/components/admin/Disclosure';
+import { Disclosure } from '~/components/ui/disclosure';
 import { Button } from '~/components/ui/button';
 import { Text } from '~/components/ui/text';
 import type { PerformanceArtist, PerformanceCatalog, PerformanceSong } from '~/types/performance';

@@ -52,7 +52,9 @@ export function PreviewCard({
         <SegmentGroup.Root
           value={format}
           onValueChange={(e) => onFormatChange(e.value as TradeFormat)}
+          orientation="horizontal"
           size="sm"
+          aria-label="文面の形式"
         >
           <SegmentGroup.Indicator />
           {FORMAT_ITEMS.map((item) => (
@@ -69,9 +71,8 @@ export function PreviewCard({
         borderColor="board.border"
         borderRadius="2xl"
         borderWidth="1px"
-        p={{ base: '4', md: '5' }}
+        p="4"
         bgColor="board.panelSolid"
-        boxShadow="0 8px 28px -18px rgba(155, 27, 63, 0.35)"
       >
         <HStack gap="3" alignItems="center" mb="3">
           <Box
@@ -82,12 +83,10 @@ export function PreviewCard({
             borderRadius="full"
             w="10"
             h="10"
-            bgGradient="to-br"
-            gradientFrom="accent.default"
-            gradientTo="accent.emphasized"
             color="accent.fg"
             fontSize="sm"
             fontWeight="bold"
+            bgColor="accent.default"
           >
             {handle ? handle.charAt(0).toUpperCase() : 'P'}
           </Box>

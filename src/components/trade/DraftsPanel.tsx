@@ -106,7 +106,7 @@ export function DraftsPanel({ catalog, drafts, ownership, format, onDelete }: Dr
             bgColor="board.panel"
           >
             <HStack gap="2" justifyContent="space-between" alignItems="flex-start">
-              <Text color="fg.subtle" fontSize="2xs" fontVariantNumeric="tabular-nums">
+              <Text color="fg.muted" fontSize="xs" fontVariantNumeric="tabular-nums">
                 {new Date(draft.createdAt).toLocaleString('ja-JP', {
                   year: 'numeric',
                   month: 'numeric',
@@ -127,7 +127,7 @@ export function DraftsPanel({ catalog, drafts, ownership, format, onDelete }: Dr
 
             <Stack gap="1.5">
               <HStack gap="2" alignItems="baseline" minW="0">
-                <Badge size="sm" variant="solid" colorPalette="pink" flexShrink="0">
+                <Badge size="sm" variant="solid" flexShrink="0">
                   譲 {draft.gives.length}
                 </Badge>
                 <Text color="fg.muted" fontSize="xs" truncate>
@@ -145,11 +145,11 @@ export function DraftsPanel({ catalog, drafts, ownership, format, onDelete }: Dr
             </Stack>
 
             <HStack gap="2" flexWrap="wrap">
-              <Button size="xs" variant="subtle" onClick={() => copy(text)}>
+              <Button size="sm" variant="subtle" onClick={() => copy(text)}>
                 <FaRegCopy />
                 現在の所持状況でコピー
               </Button>
-              <Button asChild size="xs" variant="ghost" disabled={!canPost}>
+              <Button asChild size="sm" variant="ghost" disabled={!canPost}>
                 <a
                   href={canPost ? xShareUrl(text) : undefined}
                   target="_blank"

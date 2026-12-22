@@ -5,14 +5,24 @@ import { Box, styled } from 'styled-system/jsx';
 export function Disclosure({
   title,
   open,
+  divider = true,
+  onToggle,
   children
 }: {
   title: ReactNode;
   open?: boolean;
+  divider?: boolean;
+  onToggle?: (open: boolean) => void;
   children: ReactNode;
 }) {
   return (
-    <styled.details open={open} borderColor="board.border" borderTopWidth="1px" minW="0">
+    <styled.details
+      open={open}
+      onToggle={(event) => onToggle?.(event.currentTarget.open)}
+      borderColor="board.border"
+      borderTopWidth={divider ? '1px' : '0'}
+      minW="0"
+    >
       <styled.summary
         cursor="pointer"
         display="flex"

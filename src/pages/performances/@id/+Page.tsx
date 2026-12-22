@@ -52,7 +52,7 @@ export default function Page() {
 
   if (catalogQuery.isPending) {
     return (
-      <Stack gap="5" pt="2">
+      <Stack gap="4">
         <PerformanceNavigation active="performances" />
         <PerformanceState title="公演を読み込んでいます" />
       </Stack>
@@ -61,7 +61,7 @@ export default function Page() {
 
   if (catalogQuery.isError) {
     return (
-      <Stack gap="5" pt="2">
+      <Stack gap="4">
         <PerformanceNavigation active="performances" />
         <PerformanceState title="公演を読み込めませんでした" description="もう一度お試しください。">
           <Button variant="outline" onClick={() => void catalogQuery.refetch()}>
@@ -83,7 +83,7 @@ export default function Page() {
 
   if (!performance || !event) {
     return (
-      <Stack gap="5" pt="2">
+      <Stack gap="4">
         <Metadata title="公演が見つかりません" helmet />
         <PerformanceNavigation active="performances" />
         <PerformanceState
@@ -163,7 +163,7 @@ export default function Page() {
         : `出演時間: ${performance.durationMinutes}分`;
 
   return (
-    <Stack gap="3" pt="2">
+    <Stack gap="4">
       <Metadata
         title={event.title}
         description={`${formatDate(event.date)} ${getPerformanceVenue(performance, event)} のセットリスト。`}
@@ -178,7 +178,7 @@ export default function Page() {
           楽曲を見る
         </Link>
       </HStack>
-      <Stack gap="3">
+      <Stack gap="4">
         <PerformancePanel>
           <Stack gap="2">
             <HStack gap="2.5" alignItems="baseline" flexWrap="wrap">

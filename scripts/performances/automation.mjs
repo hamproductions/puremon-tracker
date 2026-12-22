@@ -282,6 +282,7 @@ export async function runAutomaticUpdate({
       .toISOString()
       .slice(0, 10);
     const evidenceBlocked = new Set();
+    const blockedErrors = [];
     for (const job of queueJobs) {
       if (
         job.event_snapshot.date < queueCutoff ||
@@ -344,10 +345,16 @@ export async function runAutomaticUpdate({
           );
           if (enriched.detail.warnings.length) {
             result.reviewNeeded.push(job.external_event_id);
-            evidenceBlocked.add(job.external_event_id);
+            check(
+              await service
+                .from('performance_automation_jobs')
+                .update({
+                  last_error: `Event participation evidence: ${enriched.detail.warnings.join('; ')}`
+                })
+                .eq('external_event_id', job.external_event_id)
+            );
           }
         } catch (error) {
-          evidenceBlocked.add(job.external_event_id);
           result.reviewNeeded.push(job.external_event_id);
           check(
             await service
@@ -357,7 +364,11 @@ export async function runAutomaticUpdate({
               })
               .eq('external_event_id', job.external_event_id)
           );
-          if (!performance) continue;
+          if (!performance) {
+            evidenceBlocked.add(job.external_event_id);
+            blockedErrors.push(`${job.external_event_id}: ${error.message}`);
+            continue;
+          }
         }
         const payload = enriched?.payload ?? base;
         if (
@@ -409,6 +420,7 @@ export async function runAutomaticUpdate({
     );
     if (!dueJobs.length) {
       if (evidenceBlocked.size) {
+        result.error = blockedErrors.join('; ');
         result.status = 'partial';
         return result;
       }
@@ -661,7 +673,7 @@ export async function runAutomaticUpdate({
           .eq('external_event_id', job.external_event_id)
       );
     }
-    result.error = [...(response?.failures ?? []), ...postErrors].join('; ');
+    result.error = [...blockedErrors, ...(response?.failures ?? []), ...postErrors].join('; ');
     result.status =
       result.error || result.reviewNeeded.length || result.retryScheduled.length
         ? 'partial'

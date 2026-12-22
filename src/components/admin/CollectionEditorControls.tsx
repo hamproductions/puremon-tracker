@@ -1,25 +1,6 @@
-import { useId, type ReactNode } from 'react';
 import { FaSort, FaSortDown, FaSortUp } from 'react-icons/fa6';
-import { HStack, Stack, styled } from 'styled-system/jsx';
+import { HStack, styled } from 'styled-system/jsx';
 import { Table } from '~/components/ui/table';
-
-export function LabeledField({
-  label,
-  children
-}: {
-  label: string;
-  children: (id: string) => ReactNode;
-}) {
-  const id = `field-${useId()}`;
-  return (
-    <Stack gap="1.5" minW="0">
-      <styled.label htmlFor={id} fontSize="sm" fontWeight="semibold">
-        {label}
-      </styled.label>
-      {children(id)}
-    </Stack>
-  );
-}
 
 export function SortHeader({
   label,

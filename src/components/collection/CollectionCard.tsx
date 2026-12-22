@@ -19,6 +19,7 @@ interface CollectionCardProps {
 export function CollectionCard({ catalog, collection, ownership, mounted }: CollectionCardProps) {
   const stats = collectionStats(catalog, collection.id, ownership);
   const colors = collectionColors(catalog, collection).slice(0, 7);
+  const members = memberCountLabel(collection);
   const date = formatReleaseDate(collection.releaseDate);
 
   return (
@@ -37,25 +38,24 @@ export function CollectionCard({ catalog, collection, ownership, mounted }: Coll
         transition="border-color 0.15s, transform 0.15s"
         _hover={{ borderColor: 'accent.default', transform: 'translateY(-2px)' }}
       >
-        <HStack gap="2" justifyContent="space-between" alignItems="flex-start">
-          <HStack gap="1.5" flexWrap="wrap">
-            {mounted && stats.percent === 100 ? (
-              <Badge size="sm" variant="solid" colorPalette="green">
-                コンプ!
-              </Badge>
-            ) : null}
-          </HStack>
-          <HStack gap="0.5" flexShrink="0" pt="1">
-            {colors.map((c, i) => (
-              <Box key={i} style={{ backgroundColor: c }} borderRadius="full" w="2" h="2" />
-            ))}
-          </HStack>
-        </HStack>
-
         <Stack gap="1">
-          <Text fontSize="md" fontWeight="bold" lineHeight="1.3">
-            {collection.title}
-          </Text>
+          <HStack gap="3" justifyContent="space-between" alignItems="center">
+            <HStack gap="2" minW="0">
+              <Text fontSize="md" fontWeight="bold" lineHeight="1.3">
+                {collection.title}
+              </Text>
+              {mounted && stats.percent === 100 ? (
+                <Badge size="sm" variant="solid" colorPalette="green" flexShrink="0">
+                  コンプ!
+                </Badge>
+              ) : null}
+            </HStack>
+            <HStack gap="0.5" flexShrink="0">
+              {colors.map((c, i) => (
+                <Box key={i} style={{ backgroundColor: c }} borderRadius="full" w="2" h="2" />
+              ))}
+            </HStack>
+          </HStack>
           {collection.description ? (
             <Text color="fg.muted" fontSize="xs" lineHeight="1.4" truncate>
               {collection.description}
@@ -63,14 +63,14 @@ export function CollectionCard({ catalog, collection, ownership, mounted }: Coll
           ) : null}
         </Stack>
 
-        <HStack gap="3" color="fg.subtle" fontSize="xs" flexWrap="wrap">
+        <HStack gap="3" color="fg.muted" fontSize="xs" flexWrap="wrap">
           {date ? (
             <HStack gap="1">
               <FaCalendar size={11} />
               <Text fontSize="xs">{date}</Text>
             </HStack>
           ) : null}
-          <Text fontSize="xs">{memberCountLabel(collection)}</Text>
+          {members ? <Text fontSize="xs">{members}</Text> : null}
           <Text fontSize="xs">全 {stats.total} 枚</Text>
         </HStack>
 

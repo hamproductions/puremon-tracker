@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FaPlus } from 'react-icons/fa6';
 import { Box, Grid, HStack, Stack, styled } from 'styled-system/jsx';
-import { Disclosure } from '~/components/admin/Disclosure';
+import { Disclosure } from '~/components/ui/disclosure';
 import { Button } from '~/components/ui/button';
 import { Menu } from '~/components/ui/menu';
 import { Text } from '~/components/ui/text';

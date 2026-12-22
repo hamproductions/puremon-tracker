@@ -1,6 +1,8 @@
 import { useMemo } from 'react';
 import { Box, Grid, HStack, Stack, styled } from 'styled-system/jsx';
 import { Badge } from '~/components/ui/badge';
+import { Button } from '~/components/ui/button';
+import { Disclosure } from '~/components/ui/disclosure';
 import { Text } from '~/components/ui/text';
 import type { Bromide, Catalog, Collection, OwnershipMap } from '~/types';
 import { duplicateBromides, memberColor, missingBromides, slotLabel } from '~/utils/stats';
@@ -39,7 +41,6 @@ interface SideSectionProps {
   side: Side;
   title: string;
   hint: string;
-  colorPalette: 'pink' | 'gray';
   selected: Set<string>;
   onToggle: (id: string) => void;
   onSetMany: (ids: string[], on: boolean) => void;
@@ -52,7 +53,6 @@ function SideSection({
   side,
   title,
   hint,
-  colorPalette,
   selected,
   onToggle,
   onSetMany
@@ -73,25 +73,18 @@ function SideSection({
           <Text fontSize="sm" fontWeight="bold">
             {title}
           </Text>
-          <Badge size="sm" variant="subtle" colorPalette={colorPalette}>
+          <Badge size="sm" variant="subtle">
             {selectedCount}
           </Badge>
         </HStack>
         {allIds.length > 0 ? (
-          <Box
-            as="button"
-            onClick={() => onSetMany(allIds, !allOn)}
-            color="accent.text"
-            fontSize="xs"
-            fontWeight="medium"
-            _hover={{ textDecoration: 'underline' }}
-          >
+          <Button type="button" size="sm" variant="ghost" onClick={() => onSetMany(allIds, !allOn)}>
             {allOn ? '全解除' : '全選択'}
-          </Box>
+          </Button>
         ) : null}
       </HStack>
 
-      <Text color="fg.muted" fontSize="2xs">
+      <Text color="fg.muted" fontSize="xs">
         {hint}
       </Text>
 
@@ -110,33 +103,27 @@ function SideSection({
           </Text>
         </Box>
       ) : (
-        <Stack gap="4">
+        <Stack gap="0">
           {groups.map(({ collection, items }, index) => {
             const groupIds = items.map((i) => i.bromide.id);
             const groupOn = groupIds.every((id) => selected.has(id));
             return (
-              <styled.details key={collection.id} open={side === 'give' || index === 0}>
-                <styled.summary cursor="pointer" minH="11" py="2" fontSize="xs" fontWeight="bold">
-                  {collection.title}（{items.length}）
-                </styled.summary>
-                <Stack gap="2" pt="1">
+              <Disclosure
+                key={collection.id}
+                title={`${collection.title}（${items.length}）`}
+                divider={index > 0}
+                open={side === 'give' || index === 0}
+              >
+                <Stack gap="2">
                   <HStack gap="2" justifyContent="flex-end" alignItems="center">
-                    <Box
-                      as="button"
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
                       onClick={() => onSetMany(groupIds, !groupOn)}
-                      flexShrink="0"
-                      borderColor="board.border"
-                      borderRadius="md"
-                      borderWidth="1px"
-                      py="1"
-                      px="2"
-                      color="fg.muted"
-                      fontSize="xs"
-                      fontWeight="medium"
-                      _hover={{ color: 'accent.text', borderColor: 'accent.default' }}
                     >
-                      {groupOn ? '解除' : '選択'}
-                    </Box>
+                      {groupOn ? 'まとめて解除' : 'まとめて選択'}
+                    </Button>
                   </HStack>
                   <Stack gap="2.5">
                     {groupByMember(catalog, items).map((group) => (
@@ -209,7 +196,7 @@ function SideSection({
                     ))}
                   </Stack>
                 </Stack>
-              </styled.details>
+              </Disclosure>
             );
           })}
         </Stack>
@@ -281,7 +268,6 @@ export function SelectionPanel({
         selected={gives}
         onToggle={onToggleGive}
         onSetMany={onSetGives}
-        colorPalette="pink"
       />
       <SideSection
         catalog={catalog}
@@ -293,7 +279,6 @@ export function SelectionPanel({
         selected={wants}
         onToggle={onToggleWant}
         onSetMany={onSetWants}
-        colorPalette="gray"
       />
     </Grid>
   );

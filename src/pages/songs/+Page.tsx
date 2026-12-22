@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { FaChevronRight, FaXmark } from 'react-icons/fa6';
 import { Box, Grid, HStack, Stack, styled } from 'styled-system/jsx';
 import { Button } from '~/components/ui/button';
+import { FilterChip } from '~/components/ui/filter-chip';
 import { Link } from '~/components/ui/link';
 import { Metadata } from '~/components/layout/Metadata';
 import { Text } from '~/components/ui/text';
@@ -150,7 +151,7 @@ export default function Page() {
   }, [query, view, filtersReady]);
 
   return (
-    <Stack gap="3" w="full" maxW="6xl" mx="auto" pt="1">
+    <Stack gap="4">
       <Metadata
         title={view === 'covers' ? 'カバー履歴' : '楽曲'}
         description="ピュアリーモンスターの楽曲と披露履歴。"
@@ -168,15 +169,14 @@ export default function Page() {
             placeholder="曲名、読み、別名、原曲アーティスト"
           />
           <HStack gap="2" justifyContent="space-between" alignItems="center" flexWrap="wrap">
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              aria-pressed={view === 'covers'}
-              onClick={() => setView(view === 'covers' ? 'repertoire' : 'covers')}
-            >
-              {view === 'covers' ? '楽曲へ戻る' : 'カバー履歴を見る'}
-            </Button>
+            <HStack gap="1.5">
+              <FilterChip active={view !== 'covers'} onClick={() => setView('repertoire')}>
+                楽曲
+              </FilterChip>
+              <FilterChip active={view === 'covers'} onClick={() => setView('covers')}>
+                カバー履歴
+              </FilterChip>
+            </HStack>
             {query ? (
               <Button type="button" variant="ghost" size="sm" onClick={() => setQuery('')}>
                 <FaXmark />
@@ -207,16 +207,16 @@ export default function Page() {
       ) : (
         <PerformancePanel>
           <Stack gap="2">
-            <Text role="status" color="fg.muted" fontSize="xs">
-              {filtered.length} 曲
-            </Text>
-            <Text color="fg.muted" fontSize="xs">
-              公開セットリスト内の最終披露。
-            </Text>
+            <HStack gap="3" justifyContent="space-between" color="fg.muted" flexWrap="wrap">
+              <Text role="status" fontSize="sm">
+                {filtered.length}曲
+              </Text>
+              <Text fontSize="xs">公開セットリスト内の最終披露。</Text>
+            </HStack>
             <Stack gap="0">
               <Grid
                 hideBelow="md"
-                gap="4"
+                gap="3"
                 gridTemplateColumns="minmax(0, 1fr) 180px 80px 20px"
                 py="2"
                 color="fg.muted"
@@ -253,13 +253,7 @@ export default function Page() {
                       }}
                     >
                       <Stack gap="1" minW="0">
-                        <styled.span
-                          color="accent.text"
-                          textDecoration="underline"
-                          fontSize="md"
-                          fontWeight="semibold"
-                          textUnderlineOffset="3px"
-                        >
+                        <styled.span color="accent.text" fontSize="md" fontWeight="semibold">
                           {song.title}
                         </styled.span>
                         {song.originalArtist ? (

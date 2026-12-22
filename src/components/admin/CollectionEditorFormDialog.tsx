@@ -6,13 +6,14 @@ import { Button } from '~/components/ui/button';
 import { Dialog } from '~/components/ui/dialog';
 import { Heading } from '~/components/ui/heading';
 import { Input } from '~/components/ui/input';
+import { LabeledField } from '~/components/ui/labeled-field';
 import { NumberInput } from '~/components/ui/number-input';
 import { Text } from '~/components/ui/text';
 import { Textarea } from '~/components/ui/textarea';
 import type { Collection, Member } from '~/types';
 import type { CollectionEditorActions, FormState, SortState } from './collectionEditorModel';
 import { PRESETS } from './collectionEditorModel';
-import { LabeledField, Segment, Toggle } from './CollectionEditorControls';
+import { Segment, Toggle } from './CollectionEditorControls';
 
 export function CollectionEditorFormDialog({
   open,

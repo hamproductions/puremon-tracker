@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { FaArrowRightArrowLeft, FaLayerGroup, FaRegBookmark } from 'react-icons/fa6';
+import { FaLayerGroup, FaRegBookmark } from 'react-icons/fa6';
 import { Box, Grid, HStack, Stack } from 'styled-system/jsx';
 import { Badge } from '~/components/ui/badge';
 import { Button } from '~/components/ui/button';
@@ -7,7 +7,12 @@ import { Heading } from '~/components/ui/heading';
 import { Link } from '~/components/ui/link';
 import { Text } from '~/components/ui/text';
 import { Metadata } from '~/components/layout/Metadata';
-import { CollectionPill } from '~/components/trade/chips';
+import { FilterChip } from '~/components/ui/filter-chip';
+import {
+  PerformancePageHeading,
+  PerformancePanel,
+  PerformanceState
+} from '~/features/performances/components';
 import { ConditionsPanel } from '~/components/trade/ConditionsPanel';
 import { DraftsPanel } from '~/components/trade/DraftsPanel';
 import { PreviewCard } from '~/components/trade/PreviewCard';
@@ -32,22 +37,6 @@ import { toAppUrl } from '~/utils/url';
 
 const PREFS_KEY = 'puremon:trade-prefs';
 
-function Panel({ children, ...rest }: { children: React.ReactNode } & Record<string, unknown>) {
-  return (
-    <Box
-      borderColor="board.border"
-      borderRadius="2xl"
-      borderWidth="1px"
-      p={{ base: '4', md: '6' }}
-      bgColor="board.panel"
-      backdropFilter="blur(8px)"
-      {...rest}
-    >
-      {children}
-    </Box>
-  );
-}
-
 function SectionTitle({ step, title, desc }: { step: string; title: string; desc?: string }) {
   return (
     <Stack gap="1">
@@ -67,7 +56,9 @@ function SectionTitle({ step, title, desc }: { step: string; title: string; desc
         >
           {step}
         </Box>
-        <Heading fontSize="md">{title}</Heading>
+        <Heading as="h2" fontSize="lg">
+          {title}
+        </Heading>
       </HStack>
       {desc ? (
         <Text pl="8" color="fg.muted" fontSize="xs">
@@ -191,63 +182,52 @@ export default function Page() {
   const empty = mounted && allDuplicates.length === 0;
 
   return (
-    <Stack gap="6" pt="2">
+    <Stack gap="4">
       <Metadata title="譲渡テキスト作成" helmet />
 
-      <Stack gap="1">
-        <HStack gap="2" alignItems="center">
-          <Box color="accent.default" fontSize="lg">
-            <FaArrowRightArrowLeft />
-          </Box>
-          <Heading textStyle="display" fontSize={{ base: '2xl', md: '3xl' }} lineHeight="1.1">
-            譲渡テキスト作成
-          </Heading>
-        </HStack>
-        <Text color="fg.muted" fontSize="sm">
-          ダブり（譲）と不足（求）からXの募集文を作ります。
-        </Text>
-      </Stack>
+      <PerformancePageHeading
+        title="譲渡テキスト作成"
+        description="ダブり（譲）と不足（求）からXの募集文を作ります。"
+      />
 
       {empty ? (
-        <Panel>
-          <Stack gap="4" alignItems="center" py="6" textAlign="center">
-            <Box fontSize="4xl">🔁</Box>
-            <Stack gap="1">
-              <Heading fontSize="lg">ダブりがありません</Heading>
-              <Text maxW="md" color="fg.muted" fontSize="sm">
-                2枚以上記録したカードがここに出ます。
-              </Text>
-            </Stack>
-            <Link href={toAppUrl('/collections')} _hover={{ textDecoration: 'none' }}>
-              <Button>
-                <FaLayerGroup />
-                コレクションを記録する
-              </Button>
+        <PerformanceState
+          title="ダブりがありません"
+          description="2枚以上記録したカードがここに出ます。"
+        >
+          <Button asChild>
+            <Link
+              href={toAppUrl('/collections')}
+              color="accent.fg"
+              fontWeight="semibold"
+              _hover={{ textDecoration: 'none' }}
+            >
+              <FaLayerGroup />
+              コレクションを記録する
             </Link>
-          </Stack>
-        </Panel>
+          </Button>
+        </PerformanceState>
       ) : null}
       <>
         <Box mx={{ base: '-4', md: '0' }} px={{ base: '4', md: '0' }} overflowX="auto">
           <HStack gap="1.5" minW="max-content">
-            <CollectionPill
-              label="すべて"
-              active={collectionId === 'all'}
-              onClick={() => setCollectionId('all')}
-            />
+            <FilterChip active={collectionId === 'all'} onClick={() => setCollectionId('all')}>
+              すべて
+            </FilterChip>
             {catalog.collections.map((c) => (
-              <CollectionPill
+              <FilterChip
                 key={c.id}
-                label={c.title}
                 active={collectionId === c.id}
                 onClick={() => setCollectionId(c.id)}
-              />
+              >
+                {c.title}
+              </FilterChip>
             ))}
           </HStack>
         </Box>
 
-        <Grid gap="6" alignItems="start" columns={{ base: 1, lg: 2 }}>
-          <Panel>
+        <Grid gap="4" alignItems="start" columns={{ base: 1, lg: 2 }}>
+          <PerformancePanel>
             <Stack gap="4">
               <SectionTitle step="1" title="譲・求を選ぶ" />
               {mounted ? (
@@ -268,17 +248,17 @@ export default function Page() {
                 </Text>
               )}
             </Stack>
-          </Panel>
+          </PerformancePanel>
 
-          <Stack gap="6">
-            <Panel>
+          <Stack gap="4">
+            <PerformancePanel>
               <Stack gap="4">
                 <SectionTitle step="2" title="条件を入力" desc="自動保存" />
                 <ConditionsPanel value={conditions} onChange={(next) => setPrefs(next)} />
               </Stack>
-            </Panel>
+            </PerformancePanel>
 
-            <Panel>
+            <PerformancePanel>
               <Stack gap="4">
                 <SectionTitle step="3" title="プレビュー＆投稿" />
                 <PreviewCard
@@ -293,16 +273,16 @@ export default function Page() {
                   この募集を保存
                 </Button>
               </Stack>
-            </Panel>
+            </PerformancePanel>
           </Stack>
         </Grid>
 
-        <Panel>
+        <PerformancePanel>
           <Stack gap="4">
             <HStack gap="2" justifyContent="space-between" alignItems="center" flexWrap="wrap">
               <SectionTitle step="4" title="マイ募集" desc="この端末に保存" />
               {drafts.length > 0 ? (
-                <Badge size="sm" variant="subtle" colorPalette="pink">
+                <Badge size="sm" variant="subtle">
                   {drafts.length} 件
                 </Badge>
               ) : null}
@@ -315,7 +295,7 @@ export default function Page() {
               onDelete={deleteDraft}
             />
           </Stack>
-        </Panel>
+        </PerformancePanel>
       </>
     </Stack>
   );

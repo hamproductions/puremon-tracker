@@ -39,7 +39,19 @@ export function SlotTab({ draft, onUpdate }: { draft: EditorDraft; onUpdate: Upd
             label="出演開始"
             type="time"
             value={formatTime(performance.scheduledStart) ?? ''}
-            onChange={(time) => onUpdate('scheduledStart', composeEventTime(event.date, time))}
+            onChange={(time) => {
+              const start = composeEventTime(event.date, time, event.startsAt);
+              onUpdate('scheduledStart', start);
+              if (performance.scheduledEnd)
+                onUpdate(
+                  'scheduledEnd',
+                  composeEventTime(
+                    event.date,
+                    formatTime(performance.scheduledEnd) ?? '',
+                    start ?? event.startsAt
+                  )
+                );
+            }}
           />
           <TextField
             label="出演終了"
@@ -48,7 +60,7 @@ export function SlotTab({ draft, onUpdate }: { draft: EditorDraft; onUpdate: Upd
             onChange={(time) =>
               onUpdate(
                 'scheduledEnd',
-                composeEventTime(event.date, time, performance.scheduledStart)
+                composeEventTime(event.date, time, performance.scheduledStart ?? event.startsAt)
               )
             }
           />

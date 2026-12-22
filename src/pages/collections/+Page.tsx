@@ -9,6 +9,7 @@ import { Text } from '~/components/ui/text';
 import { CollectionCard } from '~/components/collection/CollectionCard';
 import { CollectionDetail } from '~/components/collection/CollectionDetail';
 import { Metadata } from '~/components/layout/Metadata';
+import { PerformancePageHeading } from '~/features/performances/components';
 import { useAuth } from '~/hooks/useAuth';
 import { useCatalog } from '~/hooks/useCatalog';
 import { useMounted } from '~/hooks/useMounted';
@@ -37,7 +38,7 @@ export default function Page() {
         <>
           <Metadata title="コレクションが見つかりません" helmet />
           <Stack gap="4" alignItems="center" py="16" textAlign="center">
-            <Heading textStyle="display" fontSize="2xl">
+            <Heading as="h1" textStyle="display" fontSize="2xl">
               コレクションが見つかりません
             </Heading>
             <Text color="fg.muted" fontSize="sm">
@@ -124,15 +125,8 @@ function CollectionList({
   return (
     <>
       <Metadata title="コレクション" helmet />
-      <Stack gap="5">
-        <Stack gap="1.5">
-          <Heading textStyle="display" fontSize={{ base: '2xl', md: '3xl' }} lineHeight="1.1">
-            コレクション
-          </Heading>
-          <Text color="fg.muted" fontSize={{ base: 'sm', md: 'md' }}>
-            カードをタップして所持を記録。
-          </Text>
-        </Stack>
+      <Stack gap="4">
+        <PerformancePageHeading title="コレクション" description="カードをタップして所持を記録。" />
 
         <Stack
           zIndex="20"
@@ -150,7 +144,7 @@ function CollectionList({
               variant={oshiOnly ? 'solid' : 'outline'}
               aria-pressed={oshiOnly}
               onClick={() => updateOshiOnly((value) => !value)}
-              flex="1"
+              flex={{ base: '1', md: 'none' }}
               minH="11"
             >
               <FaHeart />
@@ -221,7 +215,7 @@ function CollectionList({
             </Button>
           </Stack>
         ) : (
-          <Grid gap="3.5" columns={{ base: 1, sm: 2, lg: 3 }}>
+          <Grid gap="3" columns={{ base: 1, sm: 2, lg: 3 }}>
             {visibleCollections.map((collection) => (
               <CollectionCard
                 key={collection.id}

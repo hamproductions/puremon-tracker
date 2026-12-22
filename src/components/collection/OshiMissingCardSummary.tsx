@@ -191,7 +191,7 @@ export function OshiMissingCardSummary({
       bgColor="board.panelSolid"
     >
       <HStack gap="2" justifyContent="space-between" alignItems="center" flexWrap="wrap">
-        <Heading fontSize="md">
+        <Heading as="h2" fontSize="lg">
           {oshiMembers.length > 0 ? '推しの不足カード' : '不足カード'}
         </Heading>
         {mounted && !loading && !error ? (
@@ -200,7 +200,6 @@ export function OshiMissingCardSummary({
             display="inline-flex"
             alignItems="center"
             minH="11"
-            px="2"
             color="accent.text"
             fontSize="sm"
             fontWeight="bold"

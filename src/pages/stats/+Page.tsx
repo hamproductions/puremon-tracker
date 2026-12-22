@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Box, Grid, HStack, Stack, styled } from 'styled-system/jsx';
 import { Button } from '~/components/ui/button';
+import { Disclosure } from '~/components/ui/disclosure';
+import { FilterChip } from '~/components/ui/filter-chip';
 import { Link } from '~/components/ui/link';
 import { Metadata } from '~/components/layout/Metadata';
 import { Text } from '~/components/ui/text';
@@ -355,7 +357,7 @@ export default function Page() {
 
   if (catalogQuery.isPending) {
     return (
-      <Stack gap="5" pt="2">
+      <Stack gap="4">
         <PerformanceNavigation active="stats" />
         <PerformanceState title="統計を読み込んでいます" />
       </Stack>
@@ -364,7 +366,7 @@ export default function Page() {
 
   if (catalogQuery.isError) {
     return (
-      <Stack gap="5" pt="2">
+      <Stack gap="4">
         <PerformanceNavigation active="stats" />
         <PerformanceState title="統計を読み込めませんでした" description="もう一度お試しください。">
           <Button variant="outline" onClick={() => void catalogQuery.refetch()}>
@@ -389,10 +391,10 @@ export default function Page() {
     ([, a], [, b]) => b.slots - a.slots
   );
   return (
-    <Stack gap="3" pt="1">
+    <Stack gap="4">
       <Metadata title="統計" description="セットリストから集計した楽曲・公演統計。" helmet />
       <PerformanceNavigation active="stats" />
-      <PerformancePageHeading title="公演統計" />
+      <PerformancePageHeading title="統計" />
       <PerformancePanel>
         <Stack gap="3">
           <Grid
@@ -461,10 +463,10 @@ export default function Page() {
           </HStack>
           <HStack as="nav" aria-label="統計内の項目" gap="3" overflowX="auto">
             {[
-              ['songs-ranked', '披露回数'],
-              ['songs-sections', '曲順の傾向'],
               ['songs-recent', '楽曲の最終披露'],
               ['costumes-recent', '衣装の最終着用'],
+              ['songs-ranked', '披露回数'],
+              ['songs-sections', '曲順の傾向'],
               ['event-patterns', '公演形式'],
               ['month-venue-patterns', '月・会場']
             ].map(([id, label]) => (
@@ -480,7 +482,7 @@ export default function Page() {
                 alignItems="center"
                 minH="11"
                 color="accent.text"
-                fontSize="xs"
+                fontSize="sm"
               >
                 {label}
               </Link>
@@ -492,7 +494,7 @@ export default function Page() {
       {performances.length === 0 ? (
         <PerformanceState title="この条件の公開データはありません" />
       ) : (
-        <Stack gap="3">
+        <Stack gap="4">
           <PerformancePanel>
             <Grid gap="3" columns={2}>
               <StatCard label="公演数" value={performances.length} note="条件に合う公演の数。" />
@@ -558,9 +560,8 @@ export default function Page() {
                           <Link
                             href={`${toAppUrl(songPath(item.song))}${queryString ? `?${queryString}` : ''}`}
                             color="accent.text"
-                            textDecoration="underline"
                             fontWeight="semibold"
-                            textUnderlineOffset="3px"
+                            _hover={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}
                           >
                             {item.song.title}
                           </Link>
@@ -711,14 +712,8 @@ export default function Page() {
               </PerformancePanel>
             ) : null}
             <PerformancePanel>
-              <styled.details>
-                <styled.summary cursor="pointer" minH="11" fontWeight="semibold">
-                  カバー履歴
-                </styled.summary>
-                <Stack gap="3" pt="2">
-                  <Stack gap="1">
-                    <Text fontWeight="bold">カバー履歴</Text>
-                  </Stack>
+              <Disclosure title="カバー履歴" divider={false}>
+                <Stack gap="3">
                   {[...(data?.coverCounts.entries() ?? [])]
                     .map(([id, count]) => ({ song: songById.get(id), count }))
                     .filter(
@@ -740,9 +735,8 @@ export default function Page() {
                           <Link
                             href={`${toAppUrl(songPath(song))}${queryString ? `?${queryString}` : ''}`}
                             color="accent.text"
-                            textDecoration="underline"
                             fontSize="sm"
-                            textUnderlineOffset="3px"
+                            _hover={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}
                           >
                             {song.title}
                           </Link>
@@ -761,7 +755,7 @@ export default function Page() {
                     </Text>
                   ) : null}
                 </Stack>
-              </styled.details>
+              </Disclosure>
             </PerformancePanel>
           </Grid>
 
@@ -829,10 +823,9 @@ export default function Page() {
                       <Link
                         href={archiveHref(queryString, { month })}
                         color="accent.text"
-                        textDecoration="underline"
                         fontSize="sm"
                         fontWeight="semibold"
-                        textUnderlineOffset="3px"
+                        _hover={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}
                       >
                         {month}
                       </Link>
@@ -863,10 +856,9 @@ export default function Page() {
                       <Link
                         href={archiveHref(queryString, { q: venue })}
                         color="accent.text"
-                        textDecoration="underline"
                         fontSize="sm"
                         fontWeight="semibold"
-                        textUnderlineOffset="3px"
+                        _hover={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}
                       >
                         {venue}
                       </Link>
@@ -951,16 +943,14 @@ function RecencyPanels({
             {songScopes.map((option) => {
               const count = songs.filter((song) => song.coverStatus === option.value).length;
               return (
-                <Button
+                <FilterChip
                   key={option.value}
-                  type="button"
-                  variant={songScope === option.value ? 'outline' : 'ghost'}
-                  size="sm"
-                  aria-pressed={songScope === option.value}
+                  active={songScope === option.value}
+                  count={count}
                   onClick={() => setSongScope(option.value)}
                 >
-                  {option.label} · {count}
-                </Button>
+                  {option.label}
+                </FilterChip>
               );
             })}
           </HStack>
@@ -1004,12 +994,9 @@ function RecencyPanels({
         >
           <PerformancePageHeading
             title="最終着用が古い衣装"
-            description="記録済み公演での最終着用日順。"
+            description="記録済み公演での最終着用日順。衣装が判明した公演のみ。"
             level="section"
           />
-          <Text color="fg.muted" fontSize="xs">
-            衣装が判明した公演のみ。
-          </Text>
           <HStack aria-label="衣装の区分" gap="2" flexWrap="wrap">
             {(
               [
@@ -1017,19 +1004,16 @@ function RecencyPanels({
                 { value: 'all', label: 'すべて' }
               ] as const
             ).map((option) => (
-              <Button
+              <FilterChip
                 key={option.value}
-                type="button"
-                variant={costumeScope === option.value ? 'outline' : 'ghost'}
-                size="sm"
-                aria-pressed={costumeScope === option.value}
+                active={costumeScope === option.value}
                 onClick={() => {
                   setCostumeScope(option.value);
                   setShowAllCostumes(false);
                 }}
               >
                 {option.label}
-              </Button>
+              </FilterChip>
             ))}
           </HStack>
           {costumesInScope.length > 0 ? (
@@ -1108,11 +1092,10 @@ function RecencyRow({
               <Link
                 href={songHref}
                 color="accent.text"
-                textDecoration="underline"
                 fontSize="sm"
                 fontWeight="semibold"
-                textUnderlineOffset="3px"
                 overflowWrap="anywhere"
+                _hover={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}
               >
                 {title}
               </Link>
@@ -1140,19 +1123,17 @@ function RecencyRow({
         <HStack gap="2" color="fg.muted" fontSize="xs" flexWrap="wrap">
           <time dateTime={latest.date}>{formatDate(latest.date)}</time>
           <Text>{performanceCount}公演</Text>
+          <Link
+            href={lastPerformanceHref}
+            color="accent.text"
+            fontSize="xs"
+            overflowWrap="anywhere"
+            _hover={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}
+          >
+            最終公演: {latest.event.title}
+            {latest.performance.label ? ` · ${latest.performance.label}` : ''}
+          </Link>
         </HStack>
-        <Link
-          href={lastPerformanceHref}
-          display="block"
-          color="accent.text"
-          textDecoration="underline"
-          fontSize="xs"
-          textUnderlineOffset="3px"
-          overflowWrap="anywhere"
-        >
-          最終公演: {latest.event.title}
-          {latest.performance.label ? ` · ${latest.performance.label}` : ''}
-        </Link>
       </Stack>
     </Box>
   );
@@ -1160,7 +1141,7 @@ function RecencyRow({
 
 function StatCard({ label, value, note }: { label: string; value: ReactNode; note: string }) {
   return (
-    <Stack gap="1" py="3">
+    <Stack gap="1">
       <Text title={note} color="fg.muted" fontSize="xs">
         {label}
       </Text>
@@ -1215,9 +1196,8 @@ function RankedSongs({
                 <Link
                   href={`${toAppUrl(songPath(item.song))}${queryString ? `?${queryString}` : ''}`}
                   color="accent.text"
-                  textDecoration="underline"
                   fontSize="sm"
-                  textUnderlineOffset="3px"
+                  _hover={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}
                 >
                   {item.song.title}
                 </Link>

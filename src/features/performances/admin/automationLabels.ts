@@ -23,12 +23,15 @@ export function jobLabel(job: PerformanceAutomationJob, hasSetlist: boolean) {
     return job.lastError === 'dismissed' ? '対象外' : '中止・延期のため対象外';
   if (job.status === 'review_needed') {
     if (job.lastError.startsWith('Event title or venue')) return 'イベント名か会場が不明';
-    if (job.lastError.startsWith('Overnight timing')) return '終演時刻が不明のため自動確認できません';
+    if (job.lastError.startsWith('Overnight timing'))
+      return '終演時刻が不明のため自動確認できません';
     if (job.lastError.startsWith('Existing draft')) return '編集済みのため自動反映していません';
     if (job.lastError.startsWith('No unambiguous')) return 'セットリスト投稿が見つかりませんでした';
     return job.lastError || '確認が必要です';
   }
   const when = `${formatRunTime(nextCheckAt(job))} に確認`;
+  if (job.lastError.startsWith('Event participation evidence'))
+    return `出演者情報を確認できませんでした · 次は ${when}`;
   return job.attempts > 0 ? `${job.attempts}回確認して未投稿 · 次は ${when}` : when;
 }
 

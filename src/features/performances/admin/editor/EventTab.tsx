@@ -54,7 +54,15 @@ export function EventTab({
               label="開演"
               type="time"
               value={formatTime(event.startsAt) ?? ''}
-              onChange={(time) => update('startsAt', composeEventTime(event.date, time))}
+              onChange={(time) => {
+                const startsAt = composeEventTime(event.date, time);
+                update('startsAt', startsAt);
+                if (event.endsAt)
+                  update(
+                    'endsAt',
+                    composeEventTime(event.date, formatTime(event.endsAt) ?? '', startsAt)
+                  );
+              }}
             />
             <TextField
               label="終演"

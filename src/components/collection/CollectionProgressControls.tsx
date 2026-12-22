@@ -47,9 +47,8 @@ export function CollectionProgressControls({
       borderColor="board.border"
       borderRadius="2xl"
       borderWidth="1px"
-      p={{ base: '3.5', md: '4' }}
-      bgColor="board.panel"
-      backdropFilter="blur(8px)"
+      p="4"
+      bgColor="board.panelSolid"
     >
       <HStack gap="3" justifyContent="space-between" alignItems="baseline">
         <Text fontSize="sm" fontWeight="bold">
