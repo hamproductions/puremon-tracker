@@ -1,6 +1,10 @@
-import { Box, HStack, Stack, styled } from 'styled-system/jsx';
+import { FaPlus, FaTrashCan } from 'react-icons/fa6';
+import { Box, HStack, styled } from 'styled-system/jsx';
 import { CollectionItemMemberSelect } from '~/components/admin/CollectionItemMemberSelect';
+import { ToggleChevron } from '~/components/admin/ToggleChevron';
 import { Button } from '~/components/ui/button';
+import { IconButton } from '~/components/ui/icon-button';
+import { Menu } from '~/components/ui/menu';
 import { Table } from '~/components/ui/table';
 import { Text } from '~/components/ui/text';
 import type { Member } from '~/types';
@@ -60,8 +64,9 @@ export function CollectionEditorItemTable({
         px="3"
         flexWrap="wrap"
       >
-        <Button size="xs" variant="outline" onClick={() => actions.addRows(10)}>
-          ＋10行
+        <Button size="sm" variant="outline" onClick={() => actions.addRows(10)}>
+          <FaPlus />
+          10行追加
         </Button>
         <Box w="1px" h="4" bgColor="board.border" />
         {selected.size > 0 ? (
@@ -69,92 +74,66 @@ export function CollectionEditorItemTable({
             <Text color="accent.text" fontSize="xs" fontWeight="bold">
               {selected.size}件選択中
             </Text>
-            <Box position="relative">
-              <Button
-                size="xs"
-                variant="outline"
-                onClick={() => onBulkMemberOpenChange(!bulkMemberOpen)}
-              >
-                メンバーを一括変更 ▾
-              </Button>
-              {bulkMemberOpen ? (
-                <Stack
-                  zIndex="10"
-                  position="absolute"
-                  top="full"
-                  left="0"
-                  gap="0.5"
-                  borderColor="board.border"
-                  borderRadius="lg"
-                  borderWidth="1px"
-                  minW="36"
-                  maxH="56"
-                  mt="1"
-                  p="1"
-                  bgColor="bg.default"
-                  boxShadow="lg"
-                  overflowY="auto"
-                >
-                  {[...selectableMembers, null].map((member) => {
-                    const memberId = member?.id ?? null;
-                    return (
-                      <HStack
-                        as="button"
-                        key={memberId ?? GROUP_VALUE}
-                        onClick={() => {
-                          actions.applyToSelected({ memberId });
-                          onBulkMemberOpenChange(false);
-                        }}
-                        cursor="pointer"
-                        gap="1.5"
-                        borderRadius="md"
-                        py="1"
-                        px="2"
-                        _hover={{ bgColor: 'bg.muted' }}
-                      >
-                        <Box
-                          style={{ backgroundColor: member?.color ?? '#cbd5e1' }}
-                          flexShrink="0"
-                          borderRadius="full"
-                          w="2"
-                          h="2"
-                        />
-                        <Text fontSize="xs">{member ? member.name : '集合'}</Text>
-                      </HStack>
-                    );
-                  })}
-                </Stack>
-              ) : null}
-            </Box>
+            <Menu.Root
+              open={bulkMemberOpen}
+              onOpenChange={(details) => onBulkMemberOpenChange(details.open)}
+            >
+              <Menu.Trigger asChild>
+                <Button size="sm" variant="outline">
+                  メンバーを一括変更
+                  <ToggleChevron open={bulkMemberOpen} />
+                </Button>
+              </Menu.Trigger>
+              <Menu.Positioner>
+                <Menu.Content maxH="56" overflowY="auto">
+                  {[...selectableMembers, null].map((member) => (
+                    <Menu.Item
+                      key={member?.id ?? GROUP_VALUE}
+                      value={member?.id ?? GROUP_VALUE}
+                      onClick={() => actions.applyToSelected({ memberId: member?.id ?? null })}
+                      gap="2"
+                    >
+                      <Box
+                        style={{ backgroundColor: member?.color ?? '#cbd5e1' }}
+                        borderRadius="full"
+                        w="2"
+                        h="2"
+                      />
+                      {member?.name ?? '集合'}
+                    </Menu.Item>
+                  ))}
+                </Menu.Content>
+              </Menu.Positioner>
+            </Menu.Root>
             <Button
-              size="xs"
+              size="sm"
               variant="outline"
               onClick={() => actions.applyToSelected({ size: 'L' })}
             >
               サイズ L
             </Button>
             <Button
-              size="xs"
+              size="sm"
               variant="outline"
               onClick={() => actions.applyToSelected({ size: '2L' })}
             >
               サイズ 2L
             </Button>
             <Button
-              size="xs"
+              size="sm"
               variant="outline"
               onClick={() => actions.applyToSelected({ aspect: DEFAULT_BROMIDE_ASPECT })}
             >
               向き 縦
             </Button>
             <Button
-              size="xs"
+              size="sm"
               variant="outline"
               onClick={() => actions.applyToSelected({ aspect: LANDSCAPE_ASPECT })}
             >
               向き 横
             </Button>
-            <Button size="xs" variant="ghost" onClick={actions.deleteSelected} colorPalette="red">
+            <Button size="sm" variant="ghost" onClick={actions.deleteSelected} colorPalette="red">
               選択を削除
             </Button>
           </>
@@ -179,6 +158,7 @@ export function CollectionEditorItemTable({
               <Table.Header w="9" textAlign="center">
                 <styled.input
                   type="checkbox"
+                  aria-label="すべて選択"
                   checked={form.items.length > 0 && selected.size === form.items.length}
                   onChange={actions.toggleSelectAll}
                   cursor="pointer"
@@ -187,20 +167,20 @@ export function CollectionEditorItemTable({
               <Table.Header w="7" />
               <SortHeader
                 label="メンバー"
-                active={sort?.key === 'member'}
                 onClick={() => actions.sortItems('member')}
+                direction={sort?.key === 'member' ? sort.dir : undefined}
               />
               <SortHeader
                 label="番号"
-                active={sort?.key === 'no'}
                 onClick={() => actions.sortItems('no')}
                 w="20"
+                direction={sort?.key === 'no' ? sort.dir : undefined}
               />
               <SortHeader
                 label="サイズ"
-                active={sort?.key === 'size'}
                 onClick={() => actions.sortItems('size')}
                 w="24"
+                direction={sort?.key === 'size' ? sort.dir : undefined}
               />
               <Table.Header w="28">向き</Table.Header>
               <Table.Header w="9" />
@@ -220,6 +200,7 @@ export function CollectionEditorItemTable({
                   <Table.Cell textAlign="center">
                     <styled.input
                       type="checkbox"
+                      aria-label={`${index + 1}行目を選択`}
                       checked={isSelected}
                       onChange={() => actions.toggleSelect(index)}
                       cursor="pointer"
@@ -247,6 +228,7 @@ export function CollectionEditorItemTable({
                   <Table.Cell>
                     <styled.input
                       type="number"
+                      aria-label={`${index + 1}行目の番号`}
                       min={1}
                       value={item.no}
                       onChange={(event) =>
@@ -283,7 +265,6 @@ export function CollectionEditorItemTable({
                   <Table.Cell>
                     <Toggle
                       single
-                      orientation
                       options={[
                         { value: 'p', label: '縦', on: !isLandscape(item.aspect) },
                         { value: 'l', label: '横', on: isLandscape(item.aspect) }
@@ -296,17 +277,16 @@ export function CollectionEditorItemTable({
                     />
                   </Table.Cell>
                   <Table.Cell textAlign="center">
-                    <styled.button
+                    <IconButton
                       type="button"
-                      aria-label="削除"
+                      size="xs"
+                      variant="ghost"
+                      aria-label={`${index + 1}行目を削除`}
                       onClick={() => actions.removeItem(index)}
-                      cursor="pointer"
-                      color="fg.subtle"
-                      fontSize="xs"
-                      _hover={{ color: 'red.10' }}
+                      color="fg.muted"
                     >
-                      ✕
-                    </styled.button>
+                      <FaTrashCan />
+                    </IconButton>
                   </Table.Cell>
                 </Table.Row>
               );
@@ -315,7 +295,7 @@ export function CollectionEditorItemTable({
               <Table.Row>
                 <Table.Cell colSpan={7}>
                   <Text py="4" color="fg.subtle" fontSize="xs" textAlign="center">
-                    「登録枠を作成」または「＋10行」でカードを追加してください
+                    「登録枠を作成」または「10行追加」でカードを追加してください
                   </Text>
                 </Table.Cell>
               </Table.Row>

@@ -13,10 +13,13 @@ import {
   matchDraftEvent,
   nextSetlistCheck,
   parseAutomaticSetlist,
+  QUEUED_NOTE,
+  retryAfterMiss,
   uuid,
   verifiedPost
 } from './automation-core.mjs';
 
+const DISMISSED = 'dismissed';
 const actor =
   'https://www.eventernote.com/actors/%E3%83%94%E3%83%A5%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%A2%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC/27945/events?actor_id=27945&limit=20&page=';
 const hash = (s) => createHash('sha256').update(s).digest('hex');
@@ -34,7 +37,12 @@ async function request(url) {
   return response.text();
 }
 
-export async function runAutomaticUpdate({ now = new Date(), dryRun = false, eventIds = [] } = {}) {
+export async function runAutomaticUpdate({
+  now = new Date(),
+  dryRun = false,
+  eventIds = [],
+  force = false
+} = {}) {
   if (
     !Array.isArray(eventIds) ||
     eventIds.length > 10 ||
@@ -164,21 +172,30 @@ export async function runAutomaticUpdate({ now = new Date(), dryRun = false, eve
   const fx = createFxTwitter();
   const memberTimelines = async (since) => {
     const tweets = [];
-    for (const account of accounts.accounts.filter((a) => a.enabled !== false && a.userId)) {
-      const timeline = await fx.timeline(account.userId, since * 1000);
+    const failures = [];
+    const active = accounts.accounts.filter((a) => a.enabled !== false && a.userId);
+    for (const account of active) {
       result.providerRequests++;
-      if (!timeline.complete)
-        throw new Error(`FxTwitter timeline for @${account.handle} did not reach ${new Date(since * 1000).toISOString()}`);
-      tweets.push(...timeline.tweets);
+      try {
+        const timeline = await fx.timeline(account.userId, since * 1000);
+        tweets.push(...timeline.tweets);
+        if (!timeline.complete)
+          failures.push(
+            `FxTwitter timeline for @${account.handle} did not reach ${new Date(since * 1000).toISOString()}`
+          );
+      } catch (error) {
+        failures.push(`@${account.handle}: ${error.message}`);
+      }
     }
-    return { tweets, has_next_page: false };
+    if (failures.length === active.length) throw new Error(failures.join('; '));
+    return { tweets, failures };
   };
   try {
     const catalog = check(await service.rpc('get_performance_catalog'));
     const today = new Date(now.getTime() + 9 * 3600000).toISOString().slice(0, 10);
     const discovered = [];
     const lastDiscovery = await state('discovery');
-    if (lastDiscovery?.date !== today || dryRun) {
+    if (lastDiscovery?.date !== today || dryRun || force) {
       for (let page = 1; page <= 3; page++) {
         const html = await request(`${actor}${page}`);
         if (!html.includes('gb_event_list') || !html.includes('ピュアリーモンスターのイベント'))
@@ -229,7 +246,14 @@ export async function runAutomaticUpdate({ now = new Date(), dryRun = false, eve
           ['date', 'venue', 'startTime', 'endTime', 'title'].some(
             (k) => prior.event_snapshot[k] !== event[k]
           );
-        if (!prior || changed || existing || status === 'cancelled') {
+        if (prior?.status === 'cancelled' && prior.last_error === DISMISSED) continue;
+        const rescheduled =
+          prior?.status === 'pending' &&
+          prior.attempts === 0 &&
+          due &&
+          Date.parse(prior.due_at) > now.getTime() &&
+          Date.parse(prior.due_at) !== Date.parse(due);
+        if (!prior || changed || rescheduled || existing || status === 'cancelled') {
           if (!dryRun)
             check(
               await service.from('performance_automation_jobs').upsert({
@@ -291,7 +315,7 @@ export async function runAutomaticUpdate({ now = new Date(), dryRun = false, eve
         !performance ||
         (performance.status === 'draft' &&
           !performance.entries.length &&
-          performance.notes === 'Eventernoteから自動作成。内容を確認して公開してください。');
+          performance.notes === QUEUED_NOTE);
       if (untouched) {
         const base = performance
           ? draftPayload(adminCatalog, performance, existingEvent.version, {
@@ -373,8 +397,7 @@ export async function runAutomaticUpdate({ now = new Date(), dryRun = false, eve
     let jobQuery = service
       .from('performance_automation_jobs')
       .select('*')
-      .eq('status', 'pending')
-      .lt('attempts', 3);
+      .eq('status', 'pending');
     jobQuery = eventIds.length
       ? jobQuery.in('external_event_id', eventIds)
       : jobQuery.lte('due_at', now.toISOString());
@@ -382,7 +405,7 @@ export async function runAutomaticUpdate({ now = new Date(), dryRun = false, eve
     const dueJobs = jobs.filter(
       (job) =>
         !evidenceBlocked.has(job.external_event_id) &&
-        (eventIds.length || !job.retry_at || Date.parse(job.retry_at) <= now.getTime())
+        (eventIds.length || force || !job.retry_at || Date.parse(job.retry_at) <= now.getTime())
     );
     if (!dueJobs.length) {
       if (evidenceBlocked.size) {
@@ -487,6 +510,7 @@ export async function runAutomaticUpdate({ now = new Date(), dryRun = false, eve
     ];
     await loadParents(posts);
     const retriedEvents = new Set();
+    const postErrors = [];
     for (const post of posts) {
       const already = catalog.sources.some((s) => s.kind === 'tweet' && s.url === post.url);
       if (already) continue;
@@ -497,20 +521,19 @@ export async function runAutomaticUpdate({ now = new Date(), dryRun = false, eve
         result.reviewNeeded.push(post.id);
         continue;
       }
-      const extractionWithEntries = extraction.slots.length > 0;
-      if (extractionWithEntries)
-        await applyInbox(
-          prepareInbox(accounts, { [post.id]: post }, [extraction]),
-          url,
-          key,
-          accounts.verifiedAt
-        );
-      else await archiveImagePost(service, post, extraction);
-      if (!event) {
-        result.reviewNeeded.push(post.id);
-        continue;
-      }
       try {
+        if (extraction.slots.length)
+          await applyInbox(
+            prepareInbox(accounts, { [post.id]: post }, [extraction]),
+            url,
+            key,
+            accounts.verifiedAt
+          );
+        else await archiveImagePost(service, post, extraction);
+        if (!event) {
+          result.reviewNeeded.push(post.id);
+          continue;
+        }
         await getAdmin();
         const draftEvent = adminCatalog.events.find(
           (item) => item.eventernoteUrl === event.detailUrl
@@ -520,7 +543,7 @@ export async function runAutomaticUpdate({ now = new Date(), dryRun = false, eve
           !queued ||
           queued.status !== 'draft' ||
           queued.entries.length ||
-          queued.notes !== 'Eventernoteから自動作成。内容を確認して公開してください。'
+          queued.notes !== QUEUED_NOTE
         ) {
           retriedEvents.add(event.id);
           check(
@@ -562,6 +585,7 @@ export async function runAutomaticUpdate({ now = new Date(), dryRun = false, eve
           latestDraftId: queued.revisionId,
           revisionNumber: queued.revisionNumber
         });
+        if (payload.event.status === 'scheduled') payload.event.status = 'completed';
         const saved = check(
           await admin.rpc('save_performance_draft', {
             p_payload: payload,
@@ -586,23 +610,24 @@ export async function runAutomaticUpdate({ now = new Date(), dryRun = false, eve
           item.id === saved.id ? saved : item
         );
       } catch (error) {
+        postErrors.push(`${post.url}: ${error.message}`);
+        if (!event) continue;
         const needsReview = /requires manual review|identity changed|Existing event/.test(
           error.message
         );
-        const job = dueJobs.find((j) => j.external_event_id === event.id);
+        const job = queueJobs.find((j) => j.external_event_id === event.id);
         const attempts = (job?.attempts ?? 0) + 1;
-        if (needsReview || attempts >= 3) result.reviewNeeded.push(post.id);
+        const retryAt = needsReview || !job ? null : retryAfterMiss(job.due_at, now);
+        if (!retryAt) result.reviewNeeded.push(post.id);
         else result.retryScheduled.push(event.id);
         retriedEvents.add(event.id);
         check(
           await service
             .from('performance_automation_jobs')
             .update({
-              status: needsReview || attempts >= 3 ? 'review_needed' : 'pending',
+              status: retryAt ? 'pending' : 'review_needed',
               attempts,
-              retry_at: new Date(
-                now.getTime() + (attempts === 1 ? 24 : 72) * 3600000
-              ).toISOString(),
+              retry_at: retryAt,
               last_error: error.message
             })
             .eq('external_event_id', event.id)
@@ -620,25 +645,27 @@ export async function runAutomaticUpdate({ now = new Date(), dryRun = false, eve
           .single()
       );
       if (current.status !== 'pending') continue;
-      const attempts = job.attempts + 1;
-      if (attempts >= 3) result.reviewNeeded.push(job.external_event_id);
+      const attempts = job.attempts + (response?.failures.length ? 0 : 1);
+      const retryAt = retryAfterMiss(job.due_at, now);
+      if (!retryAt) result.reviewNeeded.push(job.external_event_id);
       else result.retryScheduled.push(job.external_event_id);
       check(
         await service
           .from('performance_automation_jobs')
           .update({
             attempts,
-            status: attempts >= 3 ? 'review_needed' : 'pending',
-            retry_at: new Date(
-              now.getTime() + (attempts === 1 ? 24 : 72) * 3600000
-            ).toISOString(),
-            last_error: 'No unambiguous member setlist found'
+            status: retryAt ? 'pending' : 'review_needed',
+            retry_at: retryAt,
+            last_error: response?.failures.join('; ') || 'No unambiguous member setlist found'
           })
           .eq('external_event_id', job.external_event_id)
       );
     }
+    result.error = [...(response?.failures ?? []), ...postErrors].join('; ');
     result.status =
-      result.reviewNeeded.length || result.retryScheduled.length ? 'partial' : 'completed';
+      result.error || result.reviewNeeded.length || result.retryScheduled.length
+        ? 'partial'
+        : 'completed';
     return result;
   } catch (error) {
     result.status = 'failed';

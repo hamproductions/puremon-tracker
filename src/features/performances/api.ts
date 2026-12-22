@@ -1,5 +1,6 @@
 import { getSupabase, isSupabaseConfigured } from '~/lib/supabase';
 import type {
+  PerformanceAutomationStatus,
   PerformanceCatalog,
   PerformanceDraftPayload,
   PerformanceInboxPost,
@@ -147,4 +148,31 @@ export async function restorePerformanceRevision(revisionId: string): Promise<vo
     p_revision_id: revisionId
   });
   if (error) throw new Error(error.message);
+}
+
+export async function fetchPerformanceAutomationStatus(): Promise<PerformanceAutomationStatus> {
+  const { data, error } = await requireSupabase().rpc('get_performance_automation_status');
+  if (error) throw new Error(error.message);
+  return data as PerformanceAutomationStatus;
+}
+
+export async function updatePerformanceAutomationJob(
+  eventId: string,
+  action: 'retry' | 'dismiss'
+): Promise<void> {
+  const { error } = await requireSupabase().rpc('update_performance_automation_job', {
+    p_event_id: eventId,
+    p_action: action
+  });
+  if (error) throw new Error(error.message);
+}
+
+export async function requestPerformanceUpdate(eventIds?: string[]): Promise<void> {
+  const { data } = await requireSupabase().auth.getSession();
+  const response = await fetch('/.netlify/functions/request-performance-update', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${data.session?.access_token ?? ''}` },
+    body: JSON.stringify(eventIds ? { eventIds } : {})
+  });
+  if (!response.ok) throw new Error(`Update request failed (${response.status}).`);
 }

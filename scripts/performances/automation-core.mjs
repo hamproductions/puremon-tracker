@@ -6,14 +6,25 @@ export const uuid = (value) => {
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;
 };
 
+const HOUR = 3600000;
+const jst = (date, time) => Date.parse(`${date}T${time}:00+09:00`);
+
 export function nextSetlistCheck(event) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(event.date ?? '')) throw new Error('Invalid event date');
   const start = event.startTime ?? '';
   const end = event.endTime ?? '';
   if ((!end && /^2[23]:/.test(start)) || (!start && /^0[0-6]:/.test(end))) return null;
-  const overnight = start && end && end <= start;
-  const days = overnight && end > '07:00' ? 2 : 1;
-  return new Date(Date.parse(`${event.date}T07:00:00+09:00`) + days * 86400000).toISOString();
+  if (end) {
+    const overnight = start && end <= start;
+    return new Date(jst(event.date, end) + (overnight ? 24 * HOUR : 0)).toISOString();
+  }
+  return new Date(start ? jst(event.date, start) + 3 * HOUR : jst(event.date, '22:00')).toISOString();
+}
+
+export function retryAfterMiss(dueAt, now) {
+  const elapsed = now.getTime() - Date.parse(dueAt);
+  if (elapsed >= 72 * HOUR) return null;
+  return new Date(now.getTime() + (elapsed < 14 * HOUR ? 50 / 60 : 6) * HOUR).toISOString();
 }
 
 export function verifiedPost(tweet, accounts) {
@@ -126,6 +137,8 @@ const normalize = (s) =>
     .normalize('NFKC')
     .toLocaleLowerCase()
     .replace(/[^\p{L}\p{N}]/gu, '');
+
+export const QUEUED_NOTE = 'Eventernoteから自動作成。内容を確認して公開してください。';
 
 export function automaticDraftCandidate(queued, post, parent, extraction, catalog) {
   const sourceId = uuid(`tweet-${post.id}`);
@@ -270,7 +283,7 @@ export function automaticEventDraft(event, now = new Date()) {
       sourceSlots: [],
       sourceIds: [sourceId],
       evidence: [],
-      notes: 'Eventernoteから自動作成。内容を確認して公開してください。',
+      notes: QUEUED_NOTE,
       updatedAt: now.toISOString()
     },
     sources: [

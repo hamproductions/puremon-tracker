@@ -24,7 +24,13 @@ export function CollectionEditorCollectionTable({
   onDelete: (collection: Collection) => void;
 }) {
   return (
-    <Box borderColor="board.border" borderRadius="lg" borderWidth="1px" overflowX="auto">
+    <Box
+      borderColor="board.border"
+      borderRadius="2xl"
+      borderWidth="1px"
+      bgColor="board.panelSolid"
+      overflowX="auto"
+    >
       <Table.Root minW="760px">
         <Table.Head>
           <Table.Row>
@@ -66,7 +72,7 @@ export function CollectionEditorCollectionTable({
                 </Table.Cell>
                 <Table.Cell>
                   <Text fontSize="sm" whiteSpace="nowrap">
-                    {memberCountLabel(collection)}
+                    {memberCountLabel(collection) ?? '集合'}
                   </Text>
                 </Table.Cell>
                 <Table.Cell>

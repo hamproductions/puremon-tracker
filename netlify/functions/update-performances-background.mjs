@@ -15,7 +15,8 @@ export async function handler(event) {
       !options ||
       typeof options !== 'object' ||
       Array.isArray(options) ||
-      Object.keys(options).some((key) => key !== 'eventIds') ||
+      Object.keys(options).some((key) => key !== 'eventIds' && key !== 'force') ||
+      (options.force !== undefined && typeof options.force !== 'boolean') ||
       (options.eventIds !== undefined &&
         (!Array.isArray(options.eventIds) ||
           options.eventIds.length > 10 ||

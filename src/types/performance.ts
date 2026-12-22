@@ -208,3 +208,26 @@ export const EMPTY_PERFORMANCE_CATALOG: PerformanceCatalog = {
   sources: [],
   updatedAt: ''
 };
+
+export interface PerformanceAutomationJob {
+  eventId: string;
+  performanceId: string | null;
+  title: string;
+  date: string;
+  dueAt: string;
+  retryAt: string | null;
+  status: 'pending' | 'review_needed' | 'cancelled';
+  attempts: number;
+  lastError: string;
+}
+
+export interface PerformanceAutomationStatus {
+  running: boolean;
+  lastRunAt: string | null;
+  lastSuccessAt: string | null;
+  failedRuns: number;
+  failingSince: string | null;
+  lastError: string;
+  discoveredOn: string | null;
+  jobs: PerformanceAutomationJob[];
+}

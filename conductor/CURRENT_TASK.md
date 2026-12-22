@@ -1,5 +1,14 @@
 # Current task
 
+## Back office + public UI consistency, automation repair — 2026-12-22 (in progress, not deployed)
+- Requested: tidy back office UI inconsistencies, repair the updating flow/schedule/automation; then extend the same pass to the public pages. Preserve every existing control and datum.
+- Automation findings (production, read-only): 16/16 setlists were posted the same night, first check ran 07:00 next day, misses waited 24h/72h then dead-ended; 96 failed runs Dec 19-21 were invisible in the admin.
+- Automation change: first check at event end; misses retry hourly for 14h, then 6-hourly to 72h, then review_needed. One failing account or post no longer aborts a run. Migration 0021 adds admin-only status and retry/dismiss RPCs; netlify/functions/request-performance-update.mjs lets an admin trigger a run.
+- Editor: split into admin/editor/*; tabs; one-click save+publish; automation review notes are stripped from public notes on publish; unpublished shows can be saved again (expected revision is null); citations sharing one source are edited independently.
+- Release order: apply migration 0021 to production BEFORE deploying the app and functions. Neither has been done; both need explicit approval. Push to main also triggers the failing GitHub deploy workflow, which would publish static files without functions if it ever passed.
+- Verification: throwaway Postgres+PostgREST with all 21 migrations, real function handlers, live Eventernote/FxTwitter reads. No production writes.
+- Skipped gates: UIZZE lookup and antislop mode (network/config access denied on this account).
+
 ## Project maintenance — 2026-12-17
 - Scope: only regenerable inactive development artifacts in this checkout; preserve all collected/private data, media, evidence, source and open files. No worktree/branch changes.
 - Before: Data volume available32577424KiB. node_modules/dist/Vite caches absent. Only main dirty checkout, preserved. lsof project scan shows cwd handles only, no candidate files open.

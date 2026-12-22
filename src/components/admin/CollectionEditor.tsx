@@ -5,7 +5,7 @@ import { CollectionEditorCollectionTable } from '~/components/admin/CollectionEd
 import { CollectionEditorConfirmDialogs } from '~/components/admin/CollectionEditorConfirmDialogs';
 import { CollectionEditorFormDialog } from '~/components/admin/CollectionEditorFormDialog';
 import { Button } from '~/components/ui/button';
-import { Heading } from '~/components/ui/heading';
+import { Text } from '~/components/ui/text';
 import { useToaster } from '~/context/ToasterContext';
 import { catalogActions } from '~/hooks/useCatalog';
 import { buildBromides } from '~/data/catalog';
@@ -311,9 +311,9 @@ export function CollectionEditor({
   return (
     <Stack gap="4">
       <HStack justifyContent="space-between" alignItems="center" flexWrap="wrap">
-        <Stack gap="0.5">
-          <Heading fontSize="md">コレクション管理</Heading>
-        </Stack>
+        <Text color="fg.muted" fontSize="sm">
+          画像は各コレクションの「画像を管理」から登録します。
+        </Text>
         <Button onClick={startCreate}>
           <FaPlus />
           新規作成

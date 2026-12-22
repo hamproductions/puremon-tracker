@@ -1,101 +1,32 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { FaCheck, FaXmark } from 'react-icons/fa6';
 import { Box, Grid, HStack, Stack, styled } from 'styled-system/jsx';
 import { Button } from '~/components/ui/button';
 import { Heading } from '~/components/ui/heading';
 import { Text } from '~/components/ui/text';
+import { PerformanceState } from '~/features/performances/components';
 import { StatusBadge } from '~/components/submit/StatusBadge';
 import { useToaster } from '~/context/ToasterContext';
 import { catalogActions } from '~/hooks/useCatalog';
-import { submissionsStore, useStore } from '~/data/store';
-import { hasE2EProfile } from '~/lib/e2eAuth';
+import type { SubmissionQueue } from '~/hooks/useSubmissionQueue';
 import { deleteBromideImage } from '~/lib/storage';
-import { getSupabase } from '~/lib/supabase';
-import type { Catalog, Submission, SubmissionStatus } from '~/types';
+import type { Catalog, Submission } from '~/types';
 import { DEFAULT_BROMIDE_ASPECT, bromideAspectRatio } from '~/utils/aspect';
 import { bromideLabel } from '~/utils/stats';
 
 const Img = styled('img');
 
-interface RemoteRow {
-  id: string;
-  bromide_id: string;
-  image_url: string;
-  status: SubmissionStatus;
-  note: string | null;
-  submitted_by: string;
-  submitted_handle: string | null;
-  created_at: string;
-}
-
-function fromRemote(r: RemoteRow): Submission {
-  return {
-    id: r.id,
-    bromideId: r.bromide_id,
-    imageUrl: r.image_url,
-    status: r.status,
-    note: r.note ?? undefined,
-    submittedBy: r.submitted_by,
-    submittedHandle: r.submitted_handle ?? undefined,
-    createdAt: r.created_at
-  };
-}
-
-export function SubmissionReview({ catalog }: { catalog: Catalog }) {
+export function SubmissionReview({ catalog, queue }: { catalog: Catalog; queue: SubmissionQueue }) {
   const { toast } = useToaster();
-  const local = useStore(submissionsStore);
-  const [remote, setRemote] = useState<Submission[]>([]);
+  const { pending, processed, setStatus } = queue;
+  const [workingId, setWorkingId] = useState('');
+  const byId = new Map(catalog.bromides.map((bromide) => [bromide.id, bromide]));
 
-  useEffect(() => {
-    const sb = getSupabase();
-    if (!sb) return;
-    let active = true;
-    void (async () => {
-      try {
-        const { data } = await sb
-          .from('submissions')
-          .select('*')
-          .eq('status', 'pending')
-          .order('created_at', { ascending: false });
-        if (active && data) setRemote((data as RemoteRow[]).map(fromRemote));
-      } catch {
-        /* best-effort */
-      }
-    })();
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const merged = mergeById(local, remote);
-  const byId = new Map(catalog.bromides.map((b) => [b.id, b]));
-  const pending = merged.filter((s) => s.status === 'pending');
-  const processed = merged.filter((s) => s.status !== 'pending').slice(0, 12);
-
-  const setStatus = async (sub: Submission, status: SubmissionStatus): Promise<boolean> => {
-    const sb = getSupabase();
-    if (sb && !hasE2EProfile()) {
-      const { data, error } = await sb
-        .from('submissions')
-        .update({ status })
-        .eq('id', sub.id)
-        .eq('status', 'pending')
-        .select('id');
-      if (error) throw error;
-      if (!data || data.length === 0) {
-        setRemote((prev) => prev.filter((s) => s.id !== sub.id));
-        return false;
-      }
-    }
-
-    submissionsStore.update((prev) => {
-      const exists = prev.some((s) => s.id === sub.id);
-      if (exists) return prev.map((s) => (s.id === sub.id ? { ...s, status } : s));
-      return [{ ...sub, status }, ...prev];
-    });
-    setRemote((prev) => prev.filter((s) => s.id !== sub.id));
-    return true;
-  };
+  async function review(submission: Submission, action: (submission: Submission) => Promise<void>) {
+    setWorkingId(submission.id);
+    await action(submission);
+    setWorkingId('');
+  }
 
   const approve = async (sub: Submission) => {
     let changed: boolean;
@@ -142,21 +73,16 @@ export function SubmissionReview({ catalog }: { catalog: Catalog }) {
           </Text>
         </HStack>
 
-        {pending.length === 0 ? (
-          <Box
-            borderColor="board.border"
-            borderRadius="lg"
-            borderWidth="1px"
-            py="8"
-            textAlign="center"
-            borderStyle="dashed"
-          >
-            <Text color="fg.muted" fontSize="sm">
-              承認待ちの投稿はありません。
-            </Text>
-          </Box>
+        {queue.error ? (
+          <PerformanceState title="投稿を読み込めませんでした">
+            <Button variant="outline" onClick={() => void queue.refetch()}>
+              再読み込み
+            </Button>
+          </PerformanceState>
+        ) : pending.length === 0 ? (
+          <PerformanceState title="承認待ちの投稿はありません" />
         ) : (
-          <Grid gap="3" columns={{ base: 1, sm: 2, lg: 3 }}>
+          <Grid gap="3" gridTemplateColumns="repeat(auto-fill, minmax(min(11rem, 100%), 1fr))">
             {pending.map((s) => {
               const bromide = byId.get(s.bromideId);
               return (
@@ -164,9 +90,9 @@ export function SubmissionReview({ catalog }: { catalog: Catalog }) {
                   key={s.id}
                   gap="0"
                   borderColor="board.border"
-                  borderRadius="xl"
+                  borderRadius="2xl"
                   borderWidth="1px"
-                  bgColor="board.panel"
+                  bgColor="board.panelSolid"
                   overflow="hidden"
                 >
                   <Box
@@ -203,14 +129,21 @@ export function SubmissionReview({ catalog }: { catalog: Catalog }) {
                     <HStack gap="2" pt="1">
                       <Button
                         size="sm"
-                        onClick={() => void approve(s)}
-                        colorPalette="green"
+                        loading={workingId === s.id}
+                        disabled={Boolean(workingId)}
+                        onClick={() => void review(s, approve)}
                         flex="1"
                       >
                         <FaCheck />
                         承認
                       </Button>
-                      <Button size="sm" variant="outline" onClick={() => void reject(s)} flex="1">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        disabled={Boolean(workingId)}
+                        onClick={() => void review(s, reject)}
+                        flex="1"
+                      >
                         <FaXmark />
                         却下
                       </Button>
@@ -237,7 +170,7 @@ export function SubmissionReview({ catalog }: { catalog: Catalog }) {
                   borderRadius="lg"
                   borderWidth="1px"
                   p="2.5"
-                  bgColor="board.panel"
+                  bgColor="board.panelSolid"
                 >
                   <Box
                     style={{
@@ -265,11 +198,4 @@ export function SubmissionReview({ catalog }: { catalog: Catalog }) {
       ) : null}
     </Stack>
   );
-}
-
-function mergeById(local: Submission[], remote: Submission[]): Submission[] {
-  const map = new Map<string, Submission>();
-  for (const r of remote) map.set(r.id, r);
-  for (const l of local) map.set(l.id, l);
-  return [...map.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }

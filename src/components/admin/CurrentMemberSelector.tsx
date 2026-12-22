@@ -46,7 +46,7 @@ export function CurrentMemberSelector({
               minH="11"
               py="1"
               px="2.5"
-              bgColor="board.panel"
+              bgColor={selected ? 'accent.subtle' : 'board.panelSolid'}
               _active={{ bgColor: 'board.tile' }}
               _hover={{ bgColor: 'board.tile' }}
             >

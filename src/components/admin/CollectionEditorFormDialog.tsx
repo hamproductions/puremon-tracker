@@ -12,7 +12,7 @@ import { Textarea } from '~/components/ui/textarea';
 import type { Collection, Member } from '~/types';
 import type { CollectionEditorActions, FormState, SortState } from './collectionEditorModel';
 import { PRESETS } from './collectionEditorModel';
-import { FieldLabel, Segment, Toggle } from './CollectionEditorControls';
+import { LabeledField, Segment, Toggle } from './CollectionEditorControls';
 
 export function CollectionEditorFormDialog({
   open,
@@ -57,7 +57,9 @@ export function CollectionEditorFormDialog({
         <Dialog.Content w="full" minW="0" maxW="720px" maxH="90vh" p="4" overflowY="auto">
           <Stack gap="4" minW="0">
             <HStack justifyContent="space-between" alignItems="center">
-              <Heading fontSize="md">{editing ? 'コレクションを編集' : '新規コレクション'}</Heading>
+              <Heading as="h2" fontSize="lg">
+                {editing ? 'コレクションを編集' : '新規コレクション'}
+              </Heading>
               {editing ? (
                 <Button size="sm" variant="ghost" onClick={onSwitchToCreate}>
                   新規作成へ
@@ -65,40 +67,46 @@ export function CollectionEditorFormDialog({
               ) : null}
             </HStack>
 
-            <Stack gap="1.5">
-              <FieldLabel>タイトル</FieldLabel>
-              <Input
-                value={form.title}
-                onChange={(event) => actions.patch({ title: event.target.value })}
-                placeholder="2025 夏フェス ブロマイド"
-              />
-            </Stack>
+            <LabeledField label="タイトル">
+              {(id) => (
+                <Input
+                  id={id}
+                  value={form.title}
+                  onChange={(event) => actions.patch({ title: event.target.value })}
+                  placeholder="2025 夏フェス ブロマイド"
+                />
+              )}
+            </LabeledField>
 
-            <Stack gap="1.5">
-              <FieldLabel>説明</FieldLabel>
-              <Textarea
-                value={form.description}
-                onChange={(event) => actions.patch({ description: event.target.value })}
-                placeholder="会場限定ランダムブロマイド（全○種）"
-                rows={2}
-                outline="none"
-                borderColor="border.default"
-                borderRadius="l2"
-                borderWidth="1px"
-                py="2"
-                px="3"
-              />
-            </Stack>
+            <LabeledField label="説明">
+              {(id) => (
+                <Textarea
+                  id={id}
+                  value={form.description}
+                  onChange={(event) => actions.patch({ description: event.target.value })}
+                  placeholder="会場限定ランダムブロマイド（全○種）"
+                  rows={2}
+                  outline="none"
+                  borderColor="border.default"
+                  borderRadius="l2"
+                  borderWidth="1px"
+                  py="2"
+                  px="3"
+                />
+              )}
+            </LabeledField>
 
             <Grid gap="3" columns={{ base: 1, sm: 2 }}>
-              <Stack gap="1.5">
-                <FieldLabel>発売日</FieldLabel>
-                <Input
-                  type="date"
-                  value={form.releaseDate}
-                  onChange={(event) => actions.patch({ releaseDate: event.target.value })}
-                />
-              </Stack>
+              <LabeledField label="発売日">
+                {(id) => (
+                  <Input
+                    id={id}
+                    type="date"
+                    value={form.releaseDate}
+                    onChange={(event) => actions.patch({ releaseDate: event.target.value })}
+                  />
+                )}
+              </LabeledField>
             </Grid>
 
             <Stack
@@ -168,7 +176,6 @@ export function CollectionEditorFormDialog({
                   </Text>
                   <Toggle
                     single
-                    orientation
                     options={[
                       { value: 'p', label: '縦', on: !form.seedLandscape },
                       { value: 'l', label: '横', on: form.seedLandscape }
@@ -178,7 +185,7 @@ export function CollectionEditorFormDialog({
                   <Button
                     size="sm"
                     onClick={() => (form.items.length > 0 ? onRequestSeed() : actions.seedGrid())}
-                    colorPalette="accent"
+                    variant="outline"
                     ml="auto"
                   >
                     登録枠を作成
@@ -186,7 +193,7 @@ export function CollectionEditorFormDialog({
                 </HStack>
               </Stack>
 
-              <Text px="3" pb="2.5" color="fg.subtle" fontSize="2xs">
+              <Text px="3" pb="2.5" color="fg.muted" fontSize="xs">
                 選んだメンバー・番号・サイズで枠を作成します。画像は後から登録できます。
               </Text>
 

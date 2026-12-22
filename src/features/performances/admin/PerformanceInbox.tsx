@@ -57,6 +57,16 @@ function slotIsAttached(
   );
 }
 
+function postHeading(post: PerformanceInboxPost) {
+  return (
+    post.text
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .find((line) => line && !line.startsWith('#') && !/^(?:https?:|[①-⑳]$)/u.test(line)) ??
+    '画像のみの投稿'
+  );
+}
+
 function unassignedSummary(
   post: PerformanceInboxPost,
   attachedSourceSlots?: { sourceId: string; slotIndex: number }[]
@@ -90,8 +100,7 @@ export function PerformanceInbox({
 
   return (
     <PerformancePanel
-      title="メンバー投稿"
-      headingAs="h3"
+      title="未割当のメンバー投稿"
       headerExtra={
         <Text color="fg.muted" fontSize="xs">
           {posts.length}
@@ -120,44 +129,38 @@ export function PerformanceInbox({
         </Text>
       ) : null}
       {posts.length > 0 ? (
-        <Stack gap="1.5" maxH="64" overflowY="auto">
-          {posts.map((post) => {
-            const postAuthor = post.source.authorMemberId
-              ? members.find((member) => member.id === post.source.authorMemberId)
-              : undefined;
+        <Stack gap="0" maxH="64" overflowY="auto">
+          {posts.map((post, index) => {
+            const active = selectedPostId === post.postId;
+            const postAuthor = members.find((member) => member.id === post.source.authorMemberId);
             return (
-              <Button
+              <styled.button
                 key={post.postId}
                 type="button"
-                variant="outline"
-                aria-pressed={selectedPostId === post.postId}
+                aria-expanded={active}
                 onClick={() => onSelect(post.postId)}
-                justifyContent="start"
-                borderColor={selectedPostId === post.postId ? 'accent.default' : 'board.border'}
-                h="auto"
-                minH="0"
-                py="2"
-                px="3"
+                cursor="pointer"
+                flexShrink="0"
+                borderColor="board.border"
+                borderTopWidth={index === 0 ? '0' : '1px'}
+                py="2.5"
+                px="2"
                 textAlign="left"
-                bgColor={selectedPostId === post.postId ? 'accent.subtle' : undefined}
-                whiteSpace="normal"
+                bgColor={active ? 'accent.subtle' : 'transparent'}
+                _hover={active ? undefined : { bgColor: 'bg.muted' }}
               >
-                <Stack gap="0.5" alignItems="start" w="full" minW="0">
-                  <Text fontSize="sm" fontWeight="semibold" lineClamp="2">
-                    {post.source.title || post.text.slice(0, 72)}
-                  </Text>
-                  <Text color="fg.muted" fontSize="xs">
-                    {[postAuthor?.name ?? '投稿', formatDateTime(post.postedAt)]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </Text>
-                  {post.slots?.length ? (
-                    <Text color="fg.muted" fontSize="xs">
-                      {unassignedSummary(post, attachedSourceSlots)}
-                    </Text>
-                  ) : null}
-                </Stack>
-              </Button>
+                <Text color="fg.muted" fontSize="xs">
+                  {[postAuthor?.name, formatDateTime(post.postedAt)].filter(Boolean).join(' · ')}
+                </Text>
+                <Text fontSize="sm" fontWeight="semibold" lineClamp="1">
+                  {postHeading(post)}
+                </Text>
+                <Text color="fg.muted" fontSize="xs">
+                  {post.slots?.length
+                    ? unassignedSummary(post, attachedSourceSlots)
+                    : '曲順を読み取れませんでした'}
+                </Text>
+              </styled.button>
             );
           })}
         </Stack>

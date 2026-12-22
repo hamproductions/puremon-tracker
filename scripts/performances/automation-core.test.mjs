@@ -6,6 +6,7 @@ import {
   matchDraftEvent,
   nextSetlistCheck,
   parseAutomaticSetlist,
+  retryAfterMiss,
   verifiedPost
 } from './automation-core.mjs';
 import { enrichEventParticipation } from './event-participation.mjs';
@@ -371,24 +372,33 @@ describe('event-bound announced participation', () => {
   });
 });
 
-describe('next-day 07:00 JST', () => {
-  test('normal event waits until next morning', () => {
+describe('setlist check schedule', () => {
+  test('first check runs when the event ends', () => {
     expect(nextSetlistCheck({ date: '2026-11-01', startTime: '18:30', endTime: '22:00' })).toBe(
-      '2026-11-01T22:00:00.000Z'
+      '2026-11-01T13:00:00.000Z'
     );
   });
-  test('overnight event waits until after its ending', () => {
-    expect(nextSetlistCheck({ date: '2026-11-01', startTime: '23:00', endTime: '02:00' })).toBe(
-      '2026-11-01T22:00:00.000Z'
+  test('missing times fall back to start plus three hours, then 22:00 JST', () => {
+    expect(nextSetlistCheck({ date: '2026-11-01', startTime: '18:30' })).toBe(
+      '2026-11-01T12:30:00.000Z'
     );
-    expect(nextSetlistCheck({ date: '2026-11-01', startTime: '23:00', endTime: '07:00' })).toBe(
-      '2026-11-01T22:00:00.000Z'
+    expect(nextSetlistCheck({ date: '2026-11-01' })).toBe('2026-11-01T13:00:00.000Z');
+  });
+  test('overnight event waits until its next-day ending', () => {
+    expect(nextSetlistCheck({ date: '2026-11-01', startTime: '23:00', endTime: '02:00' })).toBe(
+      '2026-11-01T17:00:00.000Z'
     );
     expect(nextSetlistCheck({ date: '2026-11-01', startTime: '23:00', endTime: '08:00' })).toBe(
-      '2026-11-02T22:00:00.000Z'
+      '2026-11-01T23:00:00.000Z'
     );
   });
   test('ambiguous overnight event is not silently scheduled', () => {
     expect(nextSetlistCheck({ date: '2026-11-01', startTime: '23:00' })).toBeNull();
+  });
+  test('misses retry hourly overnight, then every six hours, then stop after three days', () => {
+    const due = '2026-11-01T13:00:00.000Z';
+    expect(retryAfterMiss(due, new Date('2026-11-01T14:01:00Z'))).toBe('2026-11-01T14:51:00.000Z');
+    expect(retryAfterMiss(due, new Date('2026-11-02T04:01:00Z'))).toBe('2026-11-02T10:01:00.000Z');
+    expect(retryAfterMiss(due, new Date('2026-11-04T13:00:00Z'))).toBeNull();
   });
 });
