@@ -257,7 +257,9 @@ export default function Page() {
       .filter((item): item is typeof item & { song: NonNullable<typeof item.song> } =>
         Boolean(item.song)
       )
-      .sort((a, b) => b.occurrences - a.occurrences || a.song.title.localeCompare(b.song.title, 'ja'));
+      .sort(
+        (a, b) => b.occurrences - a.occurrences || a.song.title.localeCompare(b.song.title, 'ja')
+      );
     const eventCounts = new Map<string, { events: Set<string>; slots: Set<string> }>();
     for (const performance of performances) {
       const event = getEvent(catalog, performance.eventId);

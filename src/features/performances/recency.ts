@@ -180,7 +180,8 @@ export function getPerformanceRecency(
     }))
     .sort(
       (a, b) =>
-        b.latest.daysSince - a.latest.daysSince || a.costume.name.localeCompare(b.costume.name, 'ja')
+        b.latest.daysSince - a.latest.daysSince ||
+        a.costume.name.localeCompare(b.costume.name, 'ja')
     );
 
   return { songs, costumes };
