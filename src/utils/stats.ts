@@ -127,6 +127,33 @@ export function collectionStats(
   return statsFor(bromidesByCollection(catalog, collectionId, size), ownership);
 }
 
+export interface MemberProgress {
+  key: string;
+  member: Member | null;
+  total: number;
+  owned: number;
+}
+
+export function memberProgress(
+  catalog: Catalog,
+  collectionId: string,
+  ownership: OwnershipMap
+): MemberProgress[] {
+  const parts = new Map<string, MemberProgress>();
+  const members = memberMap(catalog);
+  for (const bromide of bromidesByCollection(catalog, collectionId)) {
+    const member = (bromide.memberId && members.get(bromide.memberId)) || null;
+    const key = member?.id ?? 'group';
+    const part = parts.get(key) ?? { key, member, total: 0, owned: 0 };
+    part.total += 1;
+    if (bromideCount(ownership, bromide) > 0) part.owned += 1;
+    parts.set(key, part);
+  }
+  return [...parts.values()].sort(
+    (a, b) => (a.member?.order ?? Infinity) - (b.member?.order ?? Infinity)
+  );
+}
+
 export function overallStats(catalog: Catalog, ownership: OwnershipMap): OwnStats {
   return statsFor(catalog.bromides, ownership);
 }

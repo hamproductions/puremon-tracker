@@ -1,511 +1,244 @@
 import { FaPlus } from 'react-icons/fa6';
 import { Box, Grid, HStack, Stack, styled } from 'styled-system/jsx';
-import { Text } from '~/components/ui/text';
 import { BromideTile } from '~/components/bromide/BromideTile';
-import type { Bromide, Catalog, Member } from '~/types';
+import { Text } from '~/components/ui/text';
+import type { Bromide } from '~/types';
 import { DEFAULT_BROMIDE_ASPECT, bromideAspectRatio } from '~/utils/aspect';
-import { bromideCount, memberMap, slotLabel } from '~/utils/stats';
+import { bromideCount, slotLabel, type MemberGrid } from '~/utils/stats';
+import type { CardActions } from './NumberSheet';
+import { ownedCount, splitByOwnership, type CardSection } from './sections';
 
-interface GridViewProps {
-  ownership: Record<string, number>;
-  toggle: (id: string) => void;
-  setCount: (id: string, n: number) => void;
-  shouldShow: (bromide?: Bromide) => boolean;
-  adminEdit?: boolean;
-  imageEdit?: boolean;
-  canPickImage?: boolean;
-  pickImage?: (b: Bromide, file: File) => void | Promise<void>;
-  removeImage?: (b: Bromide) => void;
+export interface PhotoActions extends CardActions {
   gridCellMin: number;
-  compact: boolean;
+  adminEdit: boolean;
+  imageEdit: boolean;
+  canPickImage: boolean;
+  pickImage: (bromide: Bromide, file: File) => void | Promise<void>;
+  removeImage: (bromide: Bromide) => void;
+  onEditItem?: (bromide: Bromide) => void;
+  onRemoveItem?: (bromide: Bromide) => void;
 }
 
-interface MemberGridProps extends GridViewProps {
-  grid: {
-    members: Member[];
-    numbers: number[];
-    cell: (m: string, n: number) => Bromide | undefined;
-  };
-}
-
-interface OwnershipGroup {
-  owned: boolean;
-  label: '未所持' | '所持';
-  cards: Bromide[];
-}
-
-function groupByOwnership(cards: Bromide[], ownership: Record<string, number>): OwnershipGroup[] {
-  const groups: OwnershipGroup[] = [
-    {
-      owned: false,
-      label: '未所持',
-      cards: cards.filter((bromide) => bromideCount(ownership, bromide) === 0)
-    },
-    {
-      owned: true,
-      label: '所持',
-      cards: cards.filter((bromide) => bromideCount(ownership, bromide) > 0)
-    }
-  ];
-  return groups.filter((group) => group.cards.length > 0);
-}
-
-function OwnershipHeading({ group }: { group: OwnershipGroup }) {
-  return (
-    <Text style={{ gridColumn: '1 / -1' }} fontSize="sm" fontWeight="bold">
-      {group.label}（{group.cards.length}枚）
-    </Text>
-  );
-}
-
-function groupedTiles(
-  cards: Bromide[],
-  ownership: Record<string, number>,
-  renderTile: (bromide: Bromide) => React.ReactNode
-) {
-  const groups = groupByOwnership(cards, ownership);
-  return groups.flatMap((group) => [
-    ...(groups.length > 1
-      ? [<OwnershipHeading key={`ownership-${group.label}`} group={group} />]
-      : []),
-    ...group.cards.map(renderTile)
-  ]);
-}
-
-function SectionPanel({
-  title,
-  color,
-  cards,
+function PhotoTile({
+  bromide,
+  member,
+  size,
+  label,
   ownership,
-  children
-}: {
-  title: string;
-  color?: string;
-  cards: Bromide[];
-  ownership: Record<string, number>;
-  children: React.ReactNode;
-}) {
-  const owned = cards.filter((bromide) => bromideCount(ownership, bromide) > 0).length;
-  return (
-    <Stack
-      gap="3"
-      borderRadius={{ base: '0', md: 'xl' }}
-      mx={{ base: '-4', md: '0' }}
-      p={{ base: '4', md: '5' }}
-      bgColor="board.panelSolid"
-    >
-      <HStack gap="2" alignItems="center">
-        {color ? <Box style={{ backgroundColor: color }} borderRadius="full" w="3" h="3" /> : null}
-        <Text fontWeight="bold">{title}</Text>
-        <Text color="fg.muted" fontSize="sm" fontVariantNumeric="tabular-nums">
-          {owned}/{cards.length}
-        </Text>
-      </HStack>
-      {children}
-    </Stack>
-  );
-}
-
-export function MemberGridTable({
-  grid,
-  ownership,
-  toggle,
-  setCount,
-  shouldShow,
+  selectedId,
+  onTap,
   adminEdit,
   imageEdit,
   canPickImage,
   pickImage,
   removeImage,
-  gridCellMin,
-  compact
-}: MemberGridProps) {
-  const visibleCards = grid.numbers
-    .flatMap((no) => grid.members.map((member) => grid.cell(member.id, no)))
-    .filter((bromide): bromide is Bromide => Boolean(bromide) && shouldShow(bromide));
-  const groups = groupByOwnership(visibleCards, ownership);
-  const items: React.ReactNode[] = [];
-
-  items.push(
-    <Box
-      key="corner"
-      style={{ gridRow: '1', gridColumn: '1' }}
-      zIndex="2"
-      position="sticky"
-      left="0"
-      borderColor="board.border"
-      borderRightWidth="1px"
-      borderBottomWidth="1px"
-      bgColor="board.panelSolid"
+  onEditItem,
+  onRemoveItem
+}: PhotoActions & {
+  bromide: Bromide;
+  member: CardSection['member'];
+  size: 'sm' | 'md';
+  label?: string;
+}) {
+  return (
+    <BromideTile
+      bromide={bromide}
+      member={member}
+      count={bromideCount(ownership, bromide)}
+      selected={selectedId === bromide.id}
+      onTap={(target) => onTap(bromide, target)}
+      label={label}
+      size={size}
+      adminEdit={adminEdit}
+      imageEdit={imageEdit}
+      onPickImage={canPickImage ? (file) => pickImage(bromide, file) : undefined}
+      onRemoveImage={() => removeImage(bromide)}
+      onEditMember={onEditItem ? () => onEditItem(bromide) : undefined}
+      onRemoveCard={onRemoveItem ? () => onRemoveItem(bromide) : undefined}
     />
   );
-  grid.members.forEach((member, index) => {
-    items.push(
-      <HStack
-        key={member.id}
-        style={{ gridRow: '1', gridColumn: String(index + 2) }}
-        zIndex="1"
-        position="sticky"
-        top="0"
-        gap="1.5"
-        justifyContent="center"
-        alignItems="center"
-        borderColor="board.border"
-        borderBottomWidth="1px"
-        py="2.5"
-        px="1.5"
-        bgColor="board.panelSolid"
-      >
+}
+
+export function PhotoSheet({ section, ...actions }: PhotoActions & { section: CardSection }) {
+  const { grouping, ownership, missingOnly, adminEdit, gridCellMin } = actions;
+  return section.sizes.map((group) => {
+    const { missing, owned } = splitByOwnership(group.cards, grouping, missingOnly && !adminEdit);
+    const have = ownedCount(group.cards, ownership);
+    const size = section.sizes.length > 1 ? group.size : null;
+    const block = (text: string, cards: Bromide[]) =>
+      cards.length > 0 ? (
+        <Stack gap="2">
+          <Text color="fg.muted" fontSize="xs" fontVariantNumeric="tabular-nums">
+            {size ? (
+              <styled.span mr="2" color="fg.default" fontWeight="bold">
+                {size}
+              </styled.span>
+            ) : null}
+            {text}
+          </Text>
+          <Grid
+            style={{ gridTemplateColumns: `repeat(auto-fill, minmax(${gridCellMin}px, 1fr))` }}
+            gap="2.5"
+          >
+            {cards.map((bromide) => (
+              <PhotoTile
+                key={bromide.id}
+                bromide={bromide}
+                member={section.member}
+                size="md"
+                label={slotLabel(bromide)}
+                {...actions}
+              />
+            ))}
+          </Grid>
+        </Stack>
+      ) : null;
+    return (
+      <Stack key={group.size ?? 'one'} gap="3">
+        {block(`不足${group.cards.length - have}`, missing)}
+        {block(`所持${have}`, owned)}
+      </Stack>
+    );
+  });
+}
+
+function HeadCell({ color, name, column }: { color?: string; name?: string; column: number }) {
+  return (
+    <HStack
+      style={{ gridRow: '1', gridColumn: String(column) }}
+      gap="1.5"
+      justifyContent="center"
+      borderColor="board.border"
+      borderBottomWidth="1px"
+      minH="11"
+      px="1.5"
+    >
+      {color ? (
         <Box
-          style={{ backgroundColor: member.color }}
+          style={{ backgroundColor: color }}
           flexShrink="0"
           borderRadius="full"
           w="2.5"
           h="2.5"
         />
-        <Text fontSize="xs" fontWeight="bold" truncate>
-          {member.name}
-        </Text>
-      </HStack>
-    );
-  });
+      ) : null}
+      <Text minW="0" fontSize="xs" fontWeight="bold" truncate>
+        {name}
+      </Text>
+    </HStack>
+  );
+}
 
-  let row = 2;
-  for (const group of groups) {
-    const numbers = grid.numbers.filter((no) =>
-      grid.members.some((member) => {
-        const bromide = grid.cell(member.id, no);
-        return (
-          bromide && shouldShow(bromide) && bromideCount(ownership, bromide) > 0 === group.owned
-        );
-      })
-    );
-    items.push(
-      <Box
-        key={`ownership-${group.label}`}
-        style={{ gridRow: String(row), gridColumn: '1 / -1' }}
-        borderColor="board.border"
-        borderTopWidth="1px"
-        py="1.5"
-        px="2"
-        bgColor="board.panel"
-      >
-        <OwnershipHeading group={group} />
-      </Box>
-    );
-    row += 1;
-
-    for (const no of numbers) {
-      items.push(
-        <Center
-          key={`number-${group.label}-${no}`}
-          style={{ gridRow: String(row), gridColumn: '1' }}
-          zIndex="1"
-          position="sticky"
-          left="0"
-          borderColor="board.border"
-          borderTopWidth="1px"
-          borderRightWidth="1px"
-          color="fg.muted"
-          fontSize="xs"
-          fontWeight="bold"
-          bgColor="board.panelSolid"
-        >
-          {String(no)}
-        </Center>
-      );
-      grid.members.forEach((member, index) => {
-        const bromide = grid.cell(member.id, no);
-        const show = Boolean(
-          bromide && shouldShow(bromide) && bromideCount(ownership, bromide) > 0 === group.owned
-        );
-        items.push(
-          <Box
-            key={show && bromide ? bromide.id : `placeholder-${group.label}-${member.id}-${no}`}
-            style={{ gridRow: String(row), gridColumn: String(index + 2) }}
-            borderColor="board.border"
-            borderTopWidth="1px"
-            borderLeftWidth="1px"
-            p="1.5"
-          >
-            {bromide && show ? (
-              <BromideTile
-                bromide={bromide}
-                member={member}
-                count={bromideCount(ownership, bromide)}
-                onToggle={() => toggle(bromide.id)}
-                onSetCount={(n) => setCount(bromide.id, n)}
-                size="sm"
-                compact={compact}
-                adminEdit={adminEdit}
-                imageEdit={imageEdit}
-                onPickImage={
-                  canPickImage && pickImage ? (file) => pickImage(bromide, file) : undefined
-                }
-                onRemoveImage={removeImage ? () => removeImage(bromide) : undefined}
-              />
-            ) : (
-              <Box
-                style={
-                  compact
-                    ? undefined
-                    : {
-                        aspectRatio: bromide
-                          ? bromideAspectRatio(bromide)
-                          : `${DEFAULT_BROMIDE_ASPECT} / 1`
-                      }
-                }
-                borderRadius="lg"
-                minH={compact ? '12' : undefined}
-                bgColor="bg.muted"
-                opacity={0.3}
-              />
-            )}
-          </Box>
-        );
-      });
-      row += 1;
-    }
-  }
-
+export function PhotoTable({ grid, ...actions }: PhotoActions & { grid: MemberGrid }) {
+  const { grouping, ownership, missingOnly, gridCellMin } = actions;
+  const cards = grid.numbers.flatMap((no) =>
+    grid.members.flatMap((member) => grid.cell(member.id, no) ?? [])
+  );
+  const { missing, owned } = splitByOwnership(cards, grouping, missingOnly);
+  const have = ownedCount(cards, ownership);
+  const groups = [
+    { text: `不足${cards.length - have}`, ids: new Set(missing.map((card) => card.id)) },
+    { text: `所持${have}`, ids: new Set(owned.map((card) => card.id)) }
+  ].filter((group) => group.ids.size > 0);
+  let row = 1;
   return (
-    <Box
-      borderColor="board.border"
-      borderRadius="2xl"
-      borderWidth="1px"
-      bgColor="board.panelSolid"
-      overflowX="auto"
-    >
+    <Box overflowX="auto">
       <Box
         style={{
-          gridTemplateColumns: `56px repeat(${grid.members.length}, minmax(${(compact ? Math.max(gridCellMin, 196) : gridCellMin) + 24}px, 1fr))`
+          gridTemplateColumns: `44px repeat(${grid.members.length}, minmax(${gridCellMin + 12}px, 1fr))`
         }}
         display="grid"
         minW="fit-content"
       >
-        {items}
+        <HeadCell column={1} />
+        {grid.members.map((member, index) => (
+          <HeadCell key={member.id} name={member.name} column={index + 2} color={member.color} />
+        ))}
+        {groups.map((group) => {
+          row += 1;
+          const headingRow = row;
+          const numbers = grid.numbers.filter((no) =>
+            grid.members.some((member) => group.ids.has(grid.cell(member.id, no)?.id ?? ''))
+          );
+          return [
+            <Text
+              key={group.text}
+              style={{ gridRow: String(headingRow), gridColumn: '1 / -1' }}
+              pt="3"
+              color="fg.muted"
+              fontSize="xs"
+              fontVariantNumeric="tabular-nums"
+            >
+              {group.text}
+            </Text>,
+            ...numbers.flatMap((no) => {
+              row += 1;
+              const line = String(row);
+              return [
+                <Text
+                  key={`${group.text}-${no}`}
+                  style={{ gridRow: line, gridColumn: '1' }}
+                  alignSelf="center"
+                  fontWeight="bold"
+                  textAlign="center"
+                >
+                  {no}
+                </Text>,
+                ...grid.members.map((member, index) => {
+                  const bromide = grid.cell(member.id, no);
+                  const shown = bromide && group.ids.has(bromide.id);
+                  return (
+                    <Box
+                      key={`${group.text}-${member.id}-${no}`}
+                      style={{ gridRow: line, gridColumn: String(index + 2) }}
+                      p="1.5"
+                    >
+                      {shown ? (
+                        <PhotoTile bromide={bromide} member={member} size="sm" {...actions} />
+                      ) : (
+                        <Box
+                          style={{
+                            aspectRatio: bromide
+                              ? bromideAspectRatio(bromide)
+                              : `${DEFAULT_BROMIDE_ASPECT} / 1`
+                          }}
+                        />
+                      )}
+                    </Box>
+                  );
+                })
+              ];
+            })
+          ];
+        })}
       </Box>
     </Box>
   );
 }
 
-function Center(props: React.ComponentProps<typeof styled.div>) {
-  return <styled.div display="flex" justifyContent="center" alignItems="center" {...props} />;
-}
-
-export function EmptyState({ missingOnly }: { missingOnly: boolean }) {
+export function AddCardButton({ onClick }: { onClick: () => void }) {
   return (
-    <Center
-      gap="1"
-      flexDirection="column"
-      borderColor="board.border"
-      borderRadius="2xl"
+    <styled.button
+      type="button"
+      onClick={onClick}
+      cursor="pointer"
+      display="flex"
+      gap="2"
+      justifyContent="center"
+      alignItems="center"
+      borderColor="board.control"
+      borderRadius="lg"
       borderWidth="1px"
-      py="12"
-      px="4"
-      bgColor="board.panel"
+      minH="14"
+      color="fg.default"
+      fontSize="sm"
+      fontWeight="bold"
+      bgColor="board.panelSolid"
+      borderStyle="dashed"
+      _hover={{ borderColor: 'accent.default', color: 'accent.text' }}
     >
-      <Text fontWeight="bold">{missingOnly ? 'コンプ！' : 'カードがありません'}</Text>
-      {missingOnly ? (
-        <Text color="fg.muted" fontSize="sm">
-          すべて揃っています。
-        </Text>
-      ) : null}
-    </Center>
-  );
-}
-
-export function MemberSections({
-  grid,
-  ownership,
-  toggle,
-  setCount,
-  shouldShow,
-  adminEdit,
-  imageEdit,
-  canPickImage,
-  pickImage,
-  removeImage,
-  gridCellMin,
-  compact
-}: MemberGridProps) {
-  return (
-    <Stack gap="4">
-      {grid.members.map((m) => {
-        const cells = grid.numbers
-          .map((no) => grid.cell(m.id, no))
-          .filter((b): b is Bromide => Boolean(b) && shouldShow(b));
-        if (cells.length === 0) return null;
-        return (
-          <SectionPanel
-            key={m.id}
-            title={m.name}
-            cards={cells}
-            ownership={ownership}
-            color={m.color}
-          >
-            <Grid
-              style={{
-                gridTemplateColumns: `repeat(auto-fill, minmax(${compact ? Math.max(gridCellMin, 196) : gridCellMin}px, 1fr))`
-              }}
-              gap="3"
-            >
-              {groupedTiles(cells, ownership, (bromide) => (
-                <Stack key={bromide.id} gap="1.5">
-                  <BromideTile
-                    bromide={bromide}
-                    member={m}
-                    count={bromideCount(ownership, bromide)}
-                    onToggle={() => toggle(bromide.id)}
-                    onSetCount={(n) => setCount(bromide.id, n)}
-                    label={slotLabel(bromide)}
-                    size="md"
-                    showStepper
-                    compact={compact}
-                    adminEdit={adminEdit}
-                    imageEdit={imageEdit}
-                    onPickImage={
-                      canPickImage && pickImage ? (file) => pickImage(bromide, file) : undefined
-                    }
-                    onRemoveImage={removeImage ? () => removeImage(bromide) : undefined}
-                  />
-                </Stack>
-              ))}
-            </Grid>
-          </SectionPanel>
-        );
-      })}
-    </Stack>
-  );
-}
-
-interface FlatGridProps extends GridViewProps {
-  catalog: Catalog;
-  bromides: Bromide[];
-  onEditItem?: (b: Bromide) => void;
-  onRemoveItem?: (b: Bromide) => void;
-  onAddCard?: () => void;
-}
-
-export function FlatGridView({
-  catalog,
-  bromides,
-  ownership,
-  toggle,
-  setCount,
-  shouldShow,
-  adminEdit,
-  imageEdit,
-  canPickImage,
-  pickImage,
-  removeImage,
-  gridCellMin,
-  compact,
-  onEditItem,
-  onRemoveItem,
-  onAddCard
-}: FlatGridProps) {
-  const visible = adminEdit ? bromides : bromides.filter((b) => shouldShow(b));
-  const mm = memberMap(catalog);
-  if (visible.length === 0 && !onAddCard) {
-    return <EmptyState missingOnly={bromides.length > 0} />;
-  }
-  const columnMin = compact ? Math.max(gridCellMin, 196) : gridCellMin;
-  const fullLabel = (bromide: Bromide) => {
-    if (!bromide.memberId) return `集合 ${slotLabel(bromide)}`;
-    const member = mm.get(bromide.memberId);
-    return `${member ? `${member.name} ` : ''}${slotLabel(bromide)}`;
-  };
-  const renderCards = (
-    cards: Bromide[],
-    cardLabel: (bromide: Bromide) => string,
-    includeAddCard = false
-  ) => (
-    <Grid
-      style={{
-        gridTemplateColumns: `repeat(auto-fill, minmax(${columnMin}px, 1fr))`
-      }}
-      gap="3"
-    >
-      {groupedTiles(cards, ownership, (bromide) => (
-        <Stack key={bromide.id} gap="1.5">
-          <BromideTile
-            bromide={bromide}
-            member={bromide.memberId ? (mm.get(bromide.memberId) ?? null) : null}
-            count={bromideCount(ownership, bromide)}
-            onToggle={() => toggle(bromide.id)}
-            onSetCount={(n) => setCount(bromide.id, n)}
-            label={cardLabel(bromide)}
-            size="md"
-            showStepper
-            compact={compact}
-            adminEdit={adminEdit}
-            imageEdit={imageEdit}
-            onPickImage={canPickImage && pickImage ? (file) => pickImage(bromide, file) : undefined}
-            onRemoveImage={removeImage ? () => removeImage(bromide) : undefined}
-            onEditMember={onEditItem ? () => onEditItem(bromide) : undefined}
-            onRemoveCard={onRemoveItem ? () => onRemoveItem(bromide) : undefined}
-          />
-        </Stack>
-      ))}
-      {includeAddCard && onAddCard ? (
-        <styled.button
-          type="button"
-          onClick={onAddCard}
-          aria-label="カードを追加"
-          cursor="pointer"
-          display="flex"
-          gap="1"
-          flexDirection="column"
-          justifyContent="center"
-          alignItems="center"
-          aspectRatio={compact ? undefined : String(DEFAULT_BROMIDE_ASPECT)}
-          borderColor="board.border"
-          borderRadius="lg"
-          borderWidth="2px"
-          minH={compact ? '12' : undefined}
-          color="fg.muted"
-          bgColor="board.missing"
-          borderStyle="dashed"
-          _hover={{ borderColor: 'accent.default', color: 'accent.text' }}
-        >
-          <FaPlus size={18} />
-          <styled.span fontSize="2xs" fontWeight="bold">
-            カード追加
-          </styled.span>
-        </styled.button>
-      ) : null}
-    </Grid>
-  );
-
-  const memberCards = visible.filter((b) => b.memberId !== null);
-  if (memberCards.length === 0) return renderCards(visible, fullLabel, true);
-
-  const memberSections = catalog.members
-    .map((member) => ({ member, cards: memberCards.filter((b) => b.memberId === member.id) }))
-    .filter((section) => section.cards.length > 0);
-  const unmatchedCards = memberCards.filter((b) => b.memberId !== null && !mm.has(b.memberId));
-  const groupCards = visible.filter((b) => b.memberId === null);
-  return (
-    <Stack gap="4">
-      {memberSections.map(({ member, cards }) => (
-        <SectionPanel
-          key={member.id}
-          title={member.name}
-          cards={cards}
-          ownership={ownership}
-          color={member.color}
-        >
-          {renderCards(cards, slotLabel)}
-        </SectionPanel>
-      ))}
-      {unmatchedCards.length > 0 ? renderCards(unmatchedCards, fullLabel) : null}
-      {groupCards.length > 0 ? (
-        <SectionPanel title="集合写真" cards={groupCards} ownership={ownership}>
-          {renderCards(groupCards, slotLabel)}
-        </SectionPanel>
-      ) : null}
-      {onAddCard ? renderCards([], fullLabel, true) : null}
-    </Stack>
+      <FaPlus size={14} />
+      カードを追加
+    </styled.button>
   );
 }

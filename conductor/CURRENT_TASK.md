@@ -8,6 +8,19 @@
 - Open, no owner needed: Supabase keeps no backup of this project; the only copy is the manual one from 2026-12-24. A scheduled backup needs a decision on where it may be stored.
 - Open, known defects: the setlist editor cannot save a dated catalog song added by hand (`referencedSourceIds` omits releaseEvidence sources). `.env.example` still lists the old variables (file access was denied to the agent).
 
+## Collection pages rebuild — 2026-12-25 (branch `collection-sheet`)
+- Requested: rebuild the collection list and the single collection; the December 24 rebuild had only changed their styling. Settled requirements used: a compact mode for fast tapping, grouping by member, visible owned and missing groups, group photos in their own section, an oshi filter that works on a phone (December 7 and 8).
+- Problem measured: one row and three buttons per card. The 140-card collection was 11,824 px high on a 390 px phone (14 screens) with 424 buttons, below a settings block.
+- Decision → reason:
+  - One number cell per card, filled in the member's colour when owned → 3,131 px (3.7 screens), 146 buttons.
+  - Tap adds, a second tap removes, a bar at the bottom changes the count. A tap never changes a card with two or more copies → a stray tap cannot lose a count.
+  - Cards stay in place while tapping; the owned and missing groups are rebuilt on the next view change → no jumping under the finger.
+  - One bar with a segment per member replaces the blue bar and the colour dots, in the list and in the collection → shows whose cards are missing.
+  - Photos are the default only when at least half of the cards have one (2 of 18 collections have photos).
+  - Photo replace and delete buttons appear only in 画像を管理.
+- Saving: a successful save no longer reloads the whole collection, saves of the same card run in order, and a failed save undoes only that card.
+- UIZZE returned no relevant screens for two queries. Direction chosen without a separate choice round because the owner had asked for the work to be finished.
+
 ## Leaving Supabase — 2026-12-24 (stage 1 live; database stays on Supabase for now)
 - Decision: keep Supabase as the database. Stages 2 and 3 in docs/supabase-exit.md are on hold. If they resume, the target is a self-hosted Postgres 17; `db.ham-san.net` was a candidate, not checked.
 - Built: `/api/*` over Postgres with the existing row-level security, Better Auth with X login and unchanged user IDs, images in `bromide_files`, migration 0023, scripts/migrate/{copy-images,copy-database}.mjs. supabase-js removed. Two review rounds: 10 + 7 findings, all fixed.

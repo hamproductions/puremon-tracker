@@ -31,6 +31,7 @@ export function useOwnership() {
   const { toast } = useToaster();
   const queryClient = useQueryClient();
   const migratedUsers = useRef(new Set<string>());
+  const saves = useRef(new Map<string, Promise<unknown>>());
   const userId = isApiConfigured && !hasE2EProfile() ? profile?.id : null;
   const remote = Boolean(userId);
   const key = ownershipQueryKey(userId);
@@ -59,18 +60,22 @@ export function useOwnership() {
   }, [key, queryClient, remoteQuery.data, remoteQuery.isSuccess, userId]);
 
   const setRemoteCount = useMutation({
-    mutationFn: ({ id, count }: { id: string; count: number }) => setOwnershipRemote(id, count),
+    mutationFn: ({ id, count }: { id: string; count: number }) => {
+      const save = (saves.current.get(id) ?? Promise.resolve())
+        .catch(() => undefined)
+        .then(() => setOwnershipRemote(id, count));
+      saves.current.set(id, save);
+      return save;
+    },
     onMutate: ({ id, count }) => {
-      const previous = queryClient.getQueryData<OwnershipMap>(key) ?? {};
-      queryClient.setQueryData<OwnershipMap>(key, withCount(previous, id, count));
+      const previous = queryClient.getQueryData<OwnershipMap>(key)?.[id] ?? 0;
+      queryClient.setQueryData<OwnershipMap>(key, (map) => withCount(map ?? {}, id, count));
       return previous;
     },
-    onError: (e, _next, previous) => {
-      if (previous) queryClient.setQueryData(key, previous);
+    onError: (e, { id }, previous) => {
+      queryClient.setQueryData<OwnershipMap>(key, (map) => withCount(map ?? {}, id, previous ?? 0));
       toast({ title: '所持状況の保存に失敗しました', type: 'error' });
       console.error('ownership sync failed', e);
-    },
-    onSettled: () => {
       void queryClient.invalidateQueries({ queryKey: key });
     }
   });
@@ -103,10 +108,6 @@ export function useOwnership() {
 
   const increment = (id: string, delta = 1) => {
     setCount(id, Math.max(0, (ownership[id] ?? 0) + delta));
-  };
-
-  const toggle = (id: string) => {
-    setCount(id, (ownership[id] ?? 0) > 0 ? 0 : 1);
   };
 
   const clearAll = () => {
@@ -145,7 +146,6 @@ export function useOwnership() {
       ownership,
       setCount,
       increment,
-      toggle,
       clearAll,
       importMerge,
       loading: authLoading || (remote && remoteQuery.isPending),
