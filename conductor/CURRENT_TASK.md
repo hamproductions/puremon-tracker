@@ -26,7 +26,7 @@
   - The live/songs/stats tab strip is gone on phones → it repeated the bottom bar; 統計 is linked from the live and song lists and the menu.
 - UIZZE's free catalogue only served app covers, not individual screens.
 - Two independent reviews: 11 + 10 findings, all fixed and re-measured (0/121 covered titles at 320, 390, 768, 1280 px). 89/89 tests, types, lint and build pass; 12 routes without browser errors.
-- First release 6b2d28e02a8cefd7f461b8e8 (14:19:23Z). Rollback to the old design: 6b2cec09fd0a65d8ac534d0b.
+- First release 6b2d28e02a8cefd7f461b8e8 (14:19:23Z); current release 6b2d2df3802f92ce77bde3e0 (14:40:46Z, c52a54c), ten live pages without browser errors. Rollback to the old design: 6b2cec09fd0a65d8ac534d0b.
 - Not verified: saving with a real account, image upload and setlist publishing in the new design.
 
 ## Reasons to come back: attendance record, live Home, mobile tab bar — 2026-12-22 (deployed, verified)
