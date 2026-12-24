@@ -8,11 +8,13 @@
 - Known cost of stage 1: functions run in us-east-2 and the database in Tokyo. /api/me takes about 0.6 s and /api/catalog 2.3 to 4.8 s.
 - Decision 2026-12-24: keep Supabase as the database for now. Stages 2 and 3 are on hold. If they resume, the target is a self-hosted Postgres 17; `db.ham-san.net` was a candidate, not checked.
 - Account check: three projects remain. PuremonBromide 39 MB database + 6 MB files, OshiDiary 17 MB + 240 MB files, RenbanCheck paused. Plan and billed usage are visible only in the dashboard.
-- Found: the page function read the setlist catalog about 33,000 times between Dec 23 14:00Z and Dec 24 05:00Z; the caller behind it is unknown. Stage 1 made each read about 5 times larger (0.93 MB uncompressed). Fixed locally in server/catalog.mjs by transferring the catalog only when its checksum changes; **not released**.
+- Found: the page function read the setlist catalog about 33,000 times between Dec 23 14:00Z and Dec 24 05:00Z; the caller is unknown. Stage 1 had made each read about 5 times larger. Released the same evening: the catalog is transferred only when its checksum changes, and public pages and data stay in Netlify's cache until a save clears their tag (docs/supabase-exit.md, "Transfer from Supabase").
+- Verified live: 196/196 setlist and song pages open; on the second visit 196/196 came from the cache without a database read; the clear-cache function and an update run cleared their tags. Not verified: clearing after a real publish in the admin.
+- Netlify release 6b2d2b8b968c8ef465270e79 sent links with unknown parameters into a redirect loop for a few minutes (from 14:26:58Z); it was rolled back and corrected in 5ba2749.
 - Local commits are not pushed; this account cannot run git push. `.env.example` still lists the old variables (file access denied here).
 - Known, not from this work: the setlist editor cannot save a dated catalog song added by hand (`referencedSourceIds` omits releaseEvidence sources).
 
-## Public page rebuild — 2026-12-24 (local branch `ui-revamp`; not released)
+## Public page rebuild — 2026-12-24 (released with owner approval)
 - Requested: audit the UI against the original requirements and revamp the site. Requirements read: README at 7821bfa, performance-architecture-draft.md, June audits, AGENTS.md. Three Home directions were drawn (date rail, personal notes, setlist poster); the date rail was built because the owner asked to continue without stopping.
 - Decision → problem → evidence → expected benefit:
   - Next live opens Home and one date column leads every live row → no focal point, dates repeated as text → captures of 11 routes; RA Guide and DICE lead with date and event (https://uizze.com/apps/d79ceb58-fd17-4fbe-9909-68427c10b7e1, https://uizze.com/apps/7b5039d3-9acf-47e3-bf27-6aae14092893) → faster scanning (hypothesis).
@@ -24,6 +26,7 @@
   - The live/songs/stats tab strip is gone on phones → it repeated the bottom bar; 統計 is linked from the live and song lists and the menu.
 - UIZZE's free catalogue only served app covers, not individual screens.
 - Two independent reviews: 11 + 10 findings, all fixed and re-measured (0/121 covered titles at 320, 390, 768, 1280 px). 89/89 tests, types, lint and build pass; 12 routes without browser errors.
+- First release 6b2d28e02a8cefd7f461b8e8 (14:19:23Z). Rollback to the old design: 6b2cec09fd0a65d8ac534d0b.
 - Not verified: saving with a real account, image upload and setlist publishing in the new design.
 
 ## Reasons to come back: attendance record, live Home, mobile tab bar — 2026-12-22 (deployed, verified)

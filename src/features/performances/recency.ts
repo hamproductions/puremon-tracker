@@ -159,7 +159,7 @@ export function getPerformanceRecency(
     .sort(
       (a, b) =>
         b.latest.daysSince - a.latest.daysSince ||
-        a.song.title.localeCompare(b.song.title) ||
+        a.song.title.localeCompare(b.song.title, 'ja') ||
         a.coverStatus.localeCompare(b.coverStatus)
     );
   const costumes = [...costumeRecords.values()]
@@ -180,7 +180,7 @@ export function getPerformanceRecency(
     }))
     .sort(
       (a, b) =>
-        b.latest.daysSince - a.latest.daysSince || a.costume.name.localeCompare(b.costume.name)
+        b.latest.daysSince - a.latest.daysSince || a.costume.name.localeCompare(b.costume.name, 'ja')
     );
 
   return { songs, costumes };

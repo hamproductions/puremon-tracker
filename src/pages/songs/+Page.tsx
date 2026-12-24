@@ -74,7 +74,7 @@ function publicSongs(catalog: PerformanceCatalog, view: SongView, today: string)
     .sort(
       (a, b) =>
         (appearances.get(b.id) ?? 0) - (appearances.get(a.id) ?? 0) ||
-        a.title.localeCompare(b.title)
+        a.title.localeCompare(b.title, 'ja')
     )
     .map((song) => ({
       song,
