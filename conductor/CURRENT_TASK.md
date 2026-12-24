@@ -11,7 +11,7 @@
 - Found: the page function read the setlist catalog about 33,000 times between Dec 23 14:00Z and Dec 24 05:00Z; the caller is unknown. Stage 1 had made each read about 5 times larger. Released the same evening: the catalog is transferred only when its checksum changes, and public pages and data stay in Netlify's cache until a save clears their tag (docs/supabase-exit.md, "Transfer from Supabase").
 - Verified live: 196/196 setlist and song pages open; on the second visit 196/196 came from the cache without a database read; the clear-cache function and an update run cleared their tags. Not verified: clearing after a real publish in the admin.
 - Netlify release 6b2d2b8b968c8ef465270e79 sent links with unknown parameters into a redirect loop for a few minutes (from 14:26:58Z); it was rolled back and corrected in 5ba2749.
-- Local commits are not pushed; this account cannot run git push. `.env.example` still lists the old variables (file access denied here).
+- Pushed to `main` with owner approval. `.env.example` still lists the old variables (file access denied here).
 - Known, not from this work: the setlist editor cannot save a dated catalog song added by hand (`referencedSourceIds` omits releaseEvidence sources).
 
 ## Public page rebuild — 2026-12-24 (released with owner approval)
