@@ -38,6 +38,9 @@ routes to `dist/client/`), `bun run preview`, `bun test`.
 static, GitHub Pages, Cloudflare Pages). For a subpath (e.g. GitHub Pages) set
 `PUBLIC_ENV__BASE_URL=/puremon-tracker/` before building.
 
+The live site also has login, an API and page rendering. Release it only as described in
+[`docs/hosting.md`](docs/hosting.md).
+
 ## Backend (for production: server-defined catalog and login)
 
 The app runs with no backend (bundled seed + localStorage). In production the browser calls `/api/*`,
@@ -47,7 +50,7 @@ every visitor sees them.
 1. Prepare an empty Postgres database: run `db/bootstrap.sql`, then every file in
    `supabase/migrations/` in order.
 2. Create an X app and add `<site>/api/auth/callback/twitter` as its callback URL.
-3. Set the environment variables listed in [`docs/supabase-exit.md`](docs/supabase-exit.md).
+3. Set the environment variables listed in [`docs/hosting.md`](docs/hosting.md).
 4. Sign in once, then make yourself admin:
    `update public.profiles set is_admin = true where handle = 'yourhandle';`
 

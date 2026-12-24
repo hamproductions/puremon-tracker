@@ -1,0 +1,113 @@
+# Hosting and releases
+
+The live site runs on Netlify: prerendered files, page rendering, `/api/*`, image delivery and the hourly
+setlist update. All data and images are in the Supabase Postgres database. Supabase login, storage and API are
+no longer used. The history and the paused move to another database are in [supabase-exit.md](supabase-exit.md).
+
+The functions run in Ohio (`us-east-2`) and the database in Tokyo, so a request that misses the cache pays for
+several round trips: about 0.6 s for `/api/me`.
+
+## Environment variables
+
+These are set for the Netlify site:
+
+- `DATABASE_URL`: pooled connection string with `sslmode`. The Supabase pooler uses a private
+  certificate authority, so it needs `?uselibpqcompat=true&sslmode=require`. Use
+  `?sslmode=verify-full` for a server with a public certificate.
+- `BETTER_AUTH_URL`: `https://purelymonster-bromide.netlify.app`
+- `BETTER_AUTH_SECRET`: 32 or more random bytes. Changing it signs everyone out.
+- `X_CLIENT_ID`, `X_CLIENT_SECRET`: the X app for login.
+- `PUBLIC_ENV__API_BASE`: `/api`. Without it the build runs in local-first mode.
+- `PERFORMANCE_AUTOMATION_EMAIL`: the account the hourly update works as.
+- `PERFORMANCE_UPDATE_SECRET`: protects the update and `clear-cache` functions.
+- `PUBLIC_ENV__ADMIN_HANDLES`: X handles that see the admin menu.
+- `API_READ_ONLY`: `true` pauses every write, including login and the hourly automation.
+
+Functions read these values when they are uploaded, and the release script skips unchanged functions. After
+changing a variable, release with a new `DEPLOY_STAMP`.
+
+## Release
+
+A release publishes to the live site at once and needs the owner's approval. Commit first, because the release
+takes its title from the last commit.
+
+```sh
+PUBLIC_ENV__API_BASE=/api bun run build
+DEPLOY_STAMP=$(date +%s) node scripts/build-netlify.mjs
+python3 scripts/deploy-netlify.py
+```
+
+`PUBLIC_ENV__API_BASE` is read by the build on this machine, not by Netlify. A plain `bun run build` produces a
+site without login. The upload takes 4 to 7 minutes when pages changed, and about a minute when only functions
+changed. The GitHub workflow "Deploy to Netlify" stays disabled: it would publish the pages without functions.
+Pushing to `main` therefore does not release anything.
+
+Check after every release:
+
+- The login button is there.
+- `/performances`, one setlist, one song and `/stats` open without browser errors.
+- A second request for the same page reports `hit` in `Cache-Status`.
+- A shared link opens: `/performances?utm_source=x` must return 200, not a redirect.
+
+To roll back, restore an earlier deploy in Netlify. It takes effect within seconds.
+
+## Page cache
+
+Public pages and public data are rendered once and kept in Netlify's cache until something changes
+(`server/cache.mjs`). Each response carries a tag, and a save in the admin clears the tags it affects:
+
+| Tag        | Responses                                                          | Cleared by                                                   |
+| ---------- | ------------------------------------------------------------------ | ------------------------------------------------------------ |
+| `setlists` | `/performances`, `/songs`, `/stats`, their data and preview images | publish, unpublish, restore, member edits                    |
+| `upcoming` | list of upcoming lives                                             | the above, draft saves, automation jobs, every hourly update |
+| `bromides` | `/api/catalog`                                                     | collection, member and image edits                           |
+
+- **New admin actions:** if one changes public data, add its tags to `clears` or `RPC_CLEARS` in
+  `server/api.mjs`. Otherwise visitors see old data for up to a day.
+- **Direct database changes** do not clear the cache. Release again, or send the tags to
+  `/.netlify/functions/clear-cache` with `PERFORMANCE_UPDATE_SECRET` as the bearer token and
+  `{"tags":["setlists"]}` as the body. The admin and the hourly update call this function too, because
+  the background update function could not clear the cache itself.
+- **New page parameters:** add them to `SEARCH_KEYS` in `src/features/performances/searchState.ts`, or the
+  server ignores them. Netlify caches every query string of a rewritten page separately and ignores
+  `Netlify-Vary` there, so the page function answers unknown parameters with the cached copy of the clean URL.
+- **Do not redirect** to a URL without a query. Netlify adds the original query again, which loops.
+
+## Database transfer
+
+The Supabase free plan includes 5 GB of outgoing transfer a month, and pooler traffic counts. The plan and the
+billed usage of this project are visible only in the Supabase dashboard. Postgres sends results uncompressed, so
+the setlist catalog costs about 0.93 MB per read. For this reason `server/catalog.mjs` keeps the last catalog in
+memory and receives it again only when its checksum changes. Load the catalog only through that function.
+
+On 2026-12-23 and 24, before the cache above, the page function read the catalog about 33,000 times in 15 hours.
+Which visitor or crawler caused it is unknown.
+
+To measure traffic, run the Supabase CLI from an empty folder, because CLI 3.8 rejects the `inbucket` key in
+`supabase/config.toml`:
+
+- Catalog reads: `supabase db query --remote=<project ref> --read-only "<sql>"` on
+  `extensions.pg_stat_statements`, for queries containing `catalog as materialized`. Compare two readings.
+- Calls to the old Supabase API: `supabase logs --remote=<project ref> --since 24h --sql "<sql>"`. The dialect is
+  ClickHouse, the table is `logs` with `source = 'edge_logs'`, and one query covers at most 24 hours.
+
+Netlify's function log API returned empty messages for these functions, so let a function report failures in its
+response.
+
+## Backups
+
+Supabase listed no backups for this project on 2026-12-24, and point-in-time recovery is off. The only copy is a
+manual one from that day, outside the repository because it contains user data. `supabase db dump` downloads a
+Docker image of several GB on first use, so check the free disk space first.
+
+## Provider budget
+
+Paid collection requests run only against the database named in `data/performances/provider-budget.json`.
+It is `null` because TwitterAPI.io closed on 2026-12-19. To use a paid provider again, set it to the
+`user@host:port/database` name that the refused request prints.
+
+## Local development
+
+Point `DATABASE_URL` at an empty local Postgres database, then apply `db/bootstrap.sql` and every file in
+`supabase/migrations/` in order. With `PUBLIC_ENV__API_BASE=/api`, `bun run dev` serves the API too.
+`bun test server` runs the login, permission, cache and image tests on an in-process Postgres.

@@ -4,7 +4,7 @@
 
 Netlify の `update-performances` が毎時0分に起動し、認証付きで `update-performances-background` を実行する。Eventernote 一覧は日本時間で1日1回更新し、新規公演をデータベースの永続ジョブに登録する。セットリストの初回確認は終演時刻（不明なら開演の3時間後、どちらも不明なら当日22:00 JST）以降の毎時実行で行う。
 
-公開ページは `ssr` 関数で取得時に描画する。`/performances/*`、`/songs/*`、`/stats` とページ遷移用JSONを同じ経路へ送るため、新規レコードの追加に静的ページの再ビルドは不要。実在しないルートの404は維持する。
+公開ページは `ssr` 関数で描画し、公開・取消・復元・メンバー編集で消去されるまでNetlifyのキャッシュから配信する（`docs/hosting.md`）。毎時実行の終了時には今後のライブ一覧のキャッシュを消去する。`/performances/*`、`/songs/*`、`/stats` とページ遷移用JSONを同じ経路へ送るため、新規レコードの追加に静的ページの再ビルドは不要。実在しないルートの404は維持する。
 
 ## 未公開キューへの登録
 
@@ -50,7 +50,7 @@ TwitterAPI.io は2026-12-19に恒久終了し、全リクエストが HTTP 410�
 
 返信元のHTML実体参照 `&amp;` は照合前に正規化する。ローカル修正だけでは本番は直らないため、稼働中の関数ダイジェストと保存済み下書きを別々に確認する。`review_needed` は通常の保留ジョブ検索に含まれず、デプロイ後も自動復旧しない。管理画面の「もう一度探す」で72時間の確認期間を再開できる。復旧では取得済みの検証済み投稿・返信元・登録済み抽出スロットを再利用し、現在の改訂IDを確認して通常の下書き保存RPCを使う。未割当の投稿出典は管理カタログの出典一覧にない場合があるため、抽出レコードの正規出典もペイロードへ含める。下書き保存と公開は分け、同時に行われた別アカウントの新しい改訂を上書きしない。
 
-本番の専用アカウント、サービスキー、TwitterAPIキー、トリガー用秘密値はNetlify環境変数で管理する。公開バンドルへ埋め込まない。環境変数名は `DATABASE_URL`、`PERFORMANCE_AUTOMATION_EMAIL`、`PERFORMANCE_UPDATE_SECRET`、`TWITTERAPI_IO_API_KEY`。SSRも `DATABASE_URL` を利用する。`API_READ_ONLY=true` の間は毎時実行も停止する。全変数は `docs/supabase-exit.md` を参照。
+本番の専用アカウント、サービスキー、TwitterAPIキー、トリガー用秘密値はNetlify環境変数で管理する。公開バンドルへ埋め込まない。環境変数名は `DATABASE_URL`、`PERFORMANCE_AUTOMATION_EMAIL`、`PERFORMANCE_UPDATE_SECRET`、`TWITTERAPI_IO_API_KEY`。SSRも `DATABASE_URL` を利用する。`API_READ_ONLY=true` の間は毎時実行も停止する。全変数は `docs/hosting.md` を参照。
 
 ```sh
 DO_NOT_TRACK=1 UV_THREADPOOL_SIZE=1 RAYON_NUM_THREADS=1 bun test scripts/performances/automation-core.test.mjs scripts/performances/version.test.mjs --max-concurrency 1
@@ -59,7 +59,7 @@ psql "$DATABASE_URL" -c "select started_at,finished_at,status,result,last_error 
 psql "$DATABASE_URL" -c "select external_event_id,due_at,status,attempts,retry_at,last_error from public.performance_automation_jobs order by due_at"
 ```
 
-コードを変更する場合だけ、容量確認後に通常のビルドと `node scripts/build-netlify.mjs` を実行する。明示的な公開指示がある場合は `python3 scripts/deploy-netlify.py` が既存サイトへ静的ファイル、関数、スケジュールをまとめて公開する。スケジュール付き関数を失うため、従来の静的ZIPだけの公開方法へ戻さない。Git pushは別の操作であり、自動では行わない。
+コードを変更する場合だけ、容量確認後に `docs/hosting.md` の手順でビルドする。`PUBLIC_ENV__API_BASE=/api` を付けない通常のビルドはログインのないサイトになる。明示的な公開指示がある場合は `python3 scripts/deploy-netlify.py` が既存サイトへ静的ファイル、関数、スケジュールをまとめて公開する。スケジュール付き関数を失うため、従来の静的ZIPだけの公開方法へ戻さない。Git pushは別の操作であり、自動では行わない。
 
 ## 確認済みの範囲
 
