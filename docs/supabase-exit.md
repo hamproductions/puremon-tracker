@@ -117,8 +117,9 @@ old data for up to a day, plus one more visit. Send the affected tags to `/.netl
 hourly update use the same function, because only a function called over HTTP receives Netlify's purge token.
 
 Netlify caches every query string of a rewritten page separately and ignores `Netlify-Vary` there. The page
-function therefore redirects unknown parameters to the clean URL. Add a new page parameter to `SEARCH_KEYS` in
-`src/features/performances/searchState.ts`, or it is removed.
+function therefore answers a URL with unknown parameters with the cached copy of the clean URL. Do not redirect
+instead: Netlify adds the original query to a redirect without one, which loops. Add a new page parameter to `SEARCH_KEYS` in
+`src/features/performances/searchState.ts`, or the server ignores it.
 
 ## Stage 2: move the database (on hold)
 

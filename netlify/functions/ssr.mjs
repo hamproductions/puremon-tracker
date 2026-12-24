@@ -14,10 +14,11 @@ export async function handler(event) {
   const unknown = [...url.searchParams.keys()].filter((key) => !SEARCH_KEYS.has(key));
   if (unknown.length) {
     for (const key of unknown) url.searchParams.delete(key);
+    const page = await fetch(url, { signal: AbortSignal.timeout(9000) });
     return {
-      statusCode: 302,
-      headers: { Location: url.pathname + url.search, 'Cache-Control': 'no-store' },
-      body: ''
+      statusCode: page.status,
+      headers: { 'Content-Type': page.headers.get('content-type'), 'Cache-Control': 'no-store' },
+      body: event.httpMethod === 'HEAD' ? '' : await page.text()
     };
   }
   if (url.pathname === '/performances/catalog.json') {
