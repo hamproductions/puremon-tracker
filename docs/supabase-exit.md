@@ -112,9 +112,13 @@ Public pages and public data are now rendered once and kept in Netlify's cache u
 | `bromides` | `/api/catalog` | collection, member and image edits |
 
 A release clears everything. Changing the database directly does not clear the cache: the site then shows the
-old data for up to a day, plus one more visit. Release again or clear the tag through Netlify's purge API.
-Only the listed URL parameters in `netlify/functions/ssr.mjs` create separate cached pages, so add a new
-page parameter there too.
+old data for up to a day, plus one more visit. Send the affected tags to `/.netlify/functions/clear-cache`, with
+`PERFORMANCE_UPDATE_SECRET` as the bearer token and `{"tags":["setlists"]}` as the body. The admin and the
+hourly update use the same function, because only a function called over HTTP receives Netlify's purge token.
+
+Netlify caches every query string of a rewritten page separately and ignores `Netlify-Vary` there. The page
+function therefore redirects unknown parameters to the clean URL. Add a new page parameter to `SEARCH_KEYS` in
+`src/features/performances/searchState.ts`, or it is removed.
 
 ## Stage 2: move the database (on hold)
 

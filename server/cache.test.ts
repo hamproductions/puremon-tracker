@@ -1,10 +1,9 @@
 import { afterEach, beforeEach, expect, test } from 'bun:test';
 import { createApi } from './api.mjs';
-import { clearCache } from './cache.mjs';
+import { handler as clearCache } from '../netlify/functions/clear-cache.mjs';
 
 const ORIGIN = 'https://site.test';
 const realFetch = globalThis.fetch;
-const context = { clientContext: { custom: { purge_api_token: 'token' } } };
 let saves = true;
 let cleared: string[][] = [];
 
@@ -35,11 +34,13 @@ async function send(method: string, path: string) {
 beforeEach(() => {
   saves = true;
   process.env.SITE_ID = 'site';
+  process.env.PERFORMANCE_UPDATE_SECRET = 'secret';
 });
 
 afterEach(() => {
   globalThis.fetch = realFetch;
   delete process.env.SITE_ID;
+  delete process.env.PERFORMANCE_UPDATE_SECRET;
 });
 
 test('saving public data clears the pages that show it', async () => {
@@ -65,16 +66,27 @@ test('private and refused saves leave the cache alone', async () => {
   });
 });
 
-test('clearing retries once when Netlify is busy and never fails the save', async () => {
+test('only callers with the secret can clear known tags', async () => {
   const bodies: unknown[] = [];
   const statuses = [429, 202, 500];
   globalThis.fetch = (async (_: string, init: RequestInit) => {
     bodies.push(JSON.parse(String(init.body)));
     return new Response(null, { status: statuses.shift() });
   }) as never;
-  await clearCache(['setlists'], context);
+  const clear = async (body: string, token: string | null = 'token', secret = 'secret') =>
+    (
+      await clearCache(
+        { httpMethod: 'POST', headers: { authorization: `Bearer ${secret}` }, body } as never,
+        { clientContext: { custom: { purge_api_token: token } } } as never
+      )
+    ).statusCode;
+  const tags = JSON.stringify({ tags: ['setlists'] });
+  expect(await clear(tags, 'token', 'wrong')).toBe(403);
+  expect(await clear('{"tags":["other"]}')).toBe(400);
+  expect(await clear('nonsense')).toBe(400);
+  expect(await clear(tags, null)).toBe(502);
+  expect(bodies).toEqual([]);
+  expect(await clear(tags)).toBe(200);
   expect(bodies).toEqual(Array(2).fill({ site_id: 'site', cache_tags: ['setlists'] }));
-  await clearCache(['setlists'], context);
-  await clearCache(['setlists'], {});
-  expect(bodies.length).toBe(3);
+  expect(await clear(tags)).toBe(502);
 });

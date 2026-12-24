@@ -2,17 +2,24 @@ import '../../dist/server/entry.mjs';
 import { renderPage } from 'vike/server';
 import { cacheUntilCleared } from '../../server/cache.mjs';
 import { loadPerformanceCatalog } from '../../server/catalog.mjs';
+import { SEARCH_KEYS } from '../../src/features/performances/searchState.ts';
 
-const CACHED = {
-  ...cacheUntilCleared('setlists'),
-  'Netlify-Vary': 'query=q|month|format|role|occasion|view|from|entry'
-};
+const CACHED = cacheUntilCleared('setlists');
 
 export async function handler(event) {
   if (event.httpMethod !== 'GET' && event.httpMethod !== 'HEAD') {
     return { statusCode: 405, headers: { Allow: 'GET, HEAD' }, body: '' };
   }
   const url = new URL(event.rawUrl ?? event.path, 'https://purelymonster-bromide.netlify.app');
+  const unknown = [...url.searchParams.keys()].filter((key) => !SEARCH_KEYS.has(key));
+  if (unknown.length) {
+    for (const key of unknown) url.searchParams.delete(key);
+    return {
+      statusCode: 302,
+      headers: { Location: url.pathname + url.search, 'Cache-Control': 'no-store' },
+      body: ''
+    };
+  }
   if (url.pathname === '/performances/catalog.json') {
     try {
       const catalog = await loadPerformanceCatalog();
