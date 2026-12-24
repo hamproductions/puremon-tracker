@@ -2,10 +2,10 @@
 
 ## State — 2026-12-25
 - Live: Netlify release 6b2d42568870c7edcdac978a (application commit 2d8e08b, 16:08:11Z). Everything is on `main`. Nothing is running or waiting on this machine. Rollback before the collection rebuild: 6b2d2df3802f92ce77bde3e0.
-- How the site runs, how to release, cache and traffic: docs/hosting.md. Full handover with ledger, traps and ordered work: docs/HANDOFF_2026-12-24.md.
-- First next action: after the owner publishes one setlist in the admin, open `/performances` and that setlist logged out and confirm the change is visible. If it is not, clear the tag as described in docs/hosting.md and check `clears` in server/api.mjs.
-- Open, needs the owner: add and delete one card, publish one setlist and upload one image with a real account in the new design; read the plan and the transfer used in the Supabase dashboard.
-- Open, no owner needed: Supabase keeps no backup of this project; the only copy is the manual one from 2026-12-24. A scheduled backup needs a decision on where it may be stored.
+- How the site runs, releases, cache, traffic, local preview: docs/hosting.md. Full handover: docs/HANDOFF_2026-12-25.md; the ledger of December 24 is in docs/HANDOFF_2026-12-24.md.
+- First next action: after the owner publishes one setlist in the admin, open `/performances` and that setlist logged out and confirm the change is visible. If it is not, clear the tag as described in docs/hosting.md and check `RPC_CLEARS` in server/api.mjs.
+- Confirmed after the release: the owner's account saved one card on the live site; a crawler no longer causes repeated page renders.
+- Open, needs the owner: delete one card, publish one setlist and upload one image on the live site; read the plan and the transfer used in the Supabase dashboard; choose where scheduled backups may be stored (Supabase keeps none, the only copy is the manual one from 2026-12-24).
 - Open, known defects: the setlist editor cannot save a dated catalog song added by hand (`referencedSourceIds` omits releaseEvidence sources). `.env.example` still lists the old variables (file access was denied to the agent).
 
 ## Collection pages rebuild — 2026-12-25
@@ -18,7 +18,7 @@
   - Photos are the default only when at least half of the cards have one (2 of 18 collections have photos). Photo replace and delete buttons appear only in 画像を管理.
 - Saving cards, oshi and view settings goes through `src/lib/saveQueue.ts`: the newest value wins, a failure returns to the last confirmed value, a load that overlaps a save is repeated. Counts stored under legacy IDs are deleted only when the card reaches 0.
 - Two independent reviews: 13 + 10 findings, all fixed and reproduced again with slow and failing saves. UIZZE returned no relevant screens for two queries. No separate choice of directions: the owner had asked for the work to be finished.
-- Not verified: a real phone, a screen reader, photo upload and delete with a real account.
+- Not verified: a real phone, a screen reader, deleting a card, photo upload and photo delete with a real account.
 
 ## Leaving Supabase — 2026-12-24 (stage 1 live; database stays on Supabase for now)
 - Decision: keep Supabase as the database. Stages 2 and 3 in docs/supabase-exit.md are on hold. If they resume, the target is a self-hosted Postgres 17; `db.ham-san.net` was a candidate, not checked.
@@ -38,7 +38,6 @@
   - Loading and failure states on collections, trade and Home → pages claimed "not found", "0/0" and "no duplicates" while loading.
   - /trade is linked from the collection list and every collection → no page linked to it.
   - The live/songs/stats tab strip is gone on phones → it repeated the bottom bar; 統計 is linked from the live and song lists and the menu.
-- UIZZE's free catalogue only served app covers, not individual screens.
 - Two independent reviews: 11 + 10 findings, all fixed and re-measured (0/121 covered titles at 320, 390, 768, 1280 px). 89/89 tests, types, lint and build pass; 12 routes without browser errors.
 - First release 6b2d28e02a8cefd7f461b8e8 (14:19:23Z). In the current release ten live pages open without browser errors.
 - Not verified: saving with a real account, image upload and setlist publishing in the new design.

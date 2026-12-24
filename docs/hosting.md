@@ -92,7 +92,12 @@ To measure traffic, run the Supabase CLI from an empty folder, because CLI 3.8 r
   ClickHouse, the table is `logs` with `source = 'edge_logs'`, and one query covers at most 24 hours.
 
 Netlify's function log API returned empty messages for these functions, so let a function report failures in its
-response.
+response. It still shows how often a function ran:
+`https://analytics.services.netlify.com/v2/sites/<site id>/function_logs/ssr?from=<ms>&to=<ms>` returns at most 100
+entries, so ask for windows of two minutes.
+
+On 2026-12-24 a crawler visited during and after a release. With an empty cache the page function ran about 10
+times a minute, with a filled cache about once a minute. In the burst of December 23 it ran about 37 times a minute.
 
 ## Backups
 
@@ -111,3 +116,17 @@ It is `null` because TwitterAPI.io closed on 2026-12-19. To use a paid provider 
 Point `DATABASE_URL` at an empty local Postgres database, then apply `db/bootstrap.sql` and every file in
 `supabase/migrations/` in order. With `PUBLIC_ENV__API_BASE=/api`, `bun run dev` serves the API too.
 `bun test server` runs the login, permission, cache and image tests on an in-process Postgres.
+
+To look at pages with real content and no database, run `node scripts/preview.mjs` and open
+`http://127.0.0.1:4330` (`PORT` changes it). It reads the live catalog, images and setlists, and keeps a fake
+account in memory, so nothing is written to the live site. Set its state with a request to `/api/preview`:
+
+| Parameter                         | Effect                                                                  |
+| --------------------------------- | ----------------------------------------------------------------------- |
+| `user=fan`, `user=admin`, `user=` | logged in, admin, logged out                                            |
+| `delay=600`                       | every personal request takes that many milliseconds                     |
+| `fail=1`                          | the next save fails                                                     |
+| `reset=1`, `reset=empty`          | sample cards or none; clears oshi, view settings and the list of writes |
+
+The answer contains the saved cards and all writes. Test taps with `delay=600`, because a fast local server hides
+the races that the live site has.
