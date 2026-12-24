@@ -4,6 +4,7 @@ import { css } from 'styled-system/css';
 import { Box, HStack, Stack, styled } from 'styled-system/jsx';
 import { ToggleChevron } from '~/components/admin/ToggleChevron';
 import { Button } from '~/components/ui/button';
+import { Panel } from '~/components/ui/panel';
 import { Text } from '~/components/ui/text';
 import type { PerformanceAutomation } from '~/features/performances/usePerformanceAutomation';
 import type { PerformanceAutomationJob, PerformanceAutomationStatus } from '~/types/performance';
@@ -61,10 +62,9 @@ export function AutomationPanel({
       <HStack
         gap="3"
         justifyContent="space-between"
-        borderColor="board.border"
-        borderRadius="2xl"
-        borderWidth="1px"
+        borderRadius={{ base: '0', md: 'xl' }}
         minH="14"
+        mx={{ base: '-4', md: '0' }}
         px="4"
         bgColor="board.panelSolid"
       >
@@ -81,13 +81,7 @@ export function AutomationPanel({
 
   const { tone, text } = describe(status, updating);
   return (
-    <Box
-      borderColor="board.border"
-      borderRadius="2xl"
-      borderWidth="1px"
-      px="4"
-      bgColor="board.panelSolid"
-    >
+    <Panel py="0">
       <HStack gap="3" justifyContent="space-between" minH="14" py="2" flexWrap="wrap">
         <HStack flex="1 1 16rem" gap="2.5" minW="0">
           <Box
@@ -154,7 +148,7 @@ export function AutomationPanel({
           ))}
         </Stack>
       </Box>
-    </Box>
+    </Panel>
   );
 }
 

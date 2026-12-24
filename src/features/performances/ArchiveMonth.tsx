@@ -28,11 +28,13 @@ export function ArchiveMonth({
   month,
   records,
   defaultOpen,
+  remember,
   children
 }: {
   month: string;
   records: ArchiveRecord[];
   defaultOpen: boolean;
+  remember: boolean;
   children: ReactNode;
 }) {
   const id = `archive-${month}`;
@@ -51,14 +53,14 @@ export function ArchiveMonth({
         );
       if (linked) {
         setChoice(true);
-        rememberMonth(month, true);
+        if (remember) rememberMonth(month, true);
       }
       return linked;
     };
-    if (!revealTarget()) setChoice(readMonthChoices()[month]);
+    if (!revealTarget() && remember) setChoice(readMonthChoices()[month]);
     window.addEventListener('hashchange', revealTarget);
     return () => window.removeEventListener('hashchange', revealTarget);
-  }, [id, month, records]);
+  }, [id, month, records, remember]);
 
   return (
     <styled.details
@@ -68,7 +70,7 @@ export function ArchiveMonth({
         if (event.target !== event.currentTarget || event.currentTarget.open === open) return;
         const next = event.currentTarget.open;
         setChoice(next);
-        rememberMonth(month, next);
+        if (remember) rememberMonth(month, next);
       }}
       borderColor="board.border"
       borderTopWidth="1px"

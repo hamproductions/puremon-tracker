@@ -375,7 +375,7 @@ export function CollectionDetail({
               {collection.description}
             </Text>
           ) : null}
-          <HStack gap="3" color="fg.subtle" fontSize="xs" flexWrap="wrap">
+          <HStack gap="3" color="fg.muted" fontSize="xs" flexWrap="wrap">
             {date ? <Text fontSize="xs">{date}</Text> : null}
             {memberCountLabel(collection) ? (
               <Text fontSize="xs">{memberCountLabel(collection)}</Text>

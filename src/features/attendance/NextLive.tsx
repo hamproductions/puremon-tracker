@@ -11,12 +11,14 @@ import { AttendButton } from './AttendButton';
 
 export function NextLive({
   performance,
+  failed,
   today,
   attended,
   disabled,
   onToggle
 }: {
   performance?: UpcomingPerformance;
+  failed: boolean;
   today: string;
   attended: boolean;
   disabled: boolean;
@@ -32,7 +34,7 @@ export function NextLive({
       flexDirection="column"
       borderRadius={{ base: '0', md: 'xl' }}
       h="full"
-      minH={{ base: '52', md: '60' }}
+      minH={failed ? undefined : { base: '52', md: '60' }}
       mx={{ base: '-4', md: '0' }}
       mt={{ base: '-4', md: '0' }}
       p={{ base: '4', md: '6' }}
@@ -111,7 +113,7 @@ export function NextLive({
         </Stack>
       ) : (
         <Text role="status" color="board.heroMuted" fontSize="sm">
-          読み込み中
+          {failed ? '予定を読み込めませんでした。再読み込みしてください。' : '読み込み中'}
         </Text>
       )}
     </Box>

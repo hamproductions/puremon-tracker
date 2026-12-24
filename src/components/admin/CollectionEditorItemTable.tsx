@@ -138,7 +138,7 @@ export function CollectionEditorItemTable({
             </Button>
           </>
         ) : (
-          <Text color="fg.subtle" fontSize="xs">
+          <Text color="fg.muted" fontSize="xs">
             行を選択すると一括操作できます
           </Text>
         )}
@@ -211,7 +211,7 @@ export function CollectionEditorItemTable({
                     onDragStart={() => actions.startDrag(index)}
                     onDragEnd={actions.endDrag}
                     cursor="grab"
-                    color="fg.subtle"
+                    color="fg.muted"
                     textAlign="center"
                   >
                     ⋮⋮
@@ -294,7 +294,7 @@ export function CollectionEditorItemTable({
             {form.items.length === 0 ? (
               <Table.Row>
                 <Table.Cell colSpan={7}>
-                  <Text py="4" color="fg.subtle" fontSize="xs" textAlign="center">
+                  <Text py="4" color="fg.muted" fontSize="xs" textAlign="center">
                     「登録枠を作成」または「10行追加」でカードを追加してください
                   </Text>
                 </Table.Cell>

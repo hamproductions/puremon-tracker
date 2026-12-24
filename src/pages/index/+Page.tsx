@@ -103,7 +103,7 @@ export default function Page() {
       <Stack gap="2" pt="4">
         <HStack justifyContent="space-between" alignItems="center">
           <Heading as="h2" fontSize="xl" fontWeight="bold">
-            新しいコレクション
+            コレクション
           </Heading>
           <Link
             href={toAppUrl('/collections')}
@@ -184,13 +184,13 @@ export default function Page() {
                     />
                   </Box>
                   <Text
-                    minW="16"
+                    minW="20"
                     color="fg.muted"
                     fontSize="xs"
                     fontVariantNumeric="tabular-nums"
                     textAlign="right"
                   >
-                    {ready ? `${owned}/${total}枚` : ''}
+                    {ready ? `${owned}/${total} ${percent}%` : ''}
                   </Text>
                 </HStack>
               );

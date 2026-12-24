@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Stack, HStack } from 'styled-system/jsx';
-import { Card } from '~/components/ui/card';
 import { Heading } from '~/components/ui/heading';
+import { Panel } from '~/components/ui/panel';
 import { Text } from '~/components/ui/text';
 
 export function PerformancePanel({
@@ -20,19 +20,11 @@ export function PerformancePanel({
   children: ReactNode;
 }) {
   return (
-    <Card.Root
-      borderColor="board.border"
-      borderRadius="2xl"
-      borderWidth="1px"
-      p="4"
-      bgColor="board.panelSolid"
-      boxShadow="none"
-      overflow="visible"
-    >
+    <Panel>
       <Stack gap="2.5">
         <HStack gap="3" justifyContent="space-between" alignItems="start">
           <Stack gap="1" minW="0">
-            <Heading as={headingAs} fontSize="md">
+            <Heading as={headingAs} fontSize="lg" fontWeight="bold">
               {title}
             </Heading>
             {description ? (
@@ -45,6 +37,6 @@ export function PerformancePanel({
         </HStack>
         <Stack gap={contentGap === '3' ? '3' : '4'}>{children}</Stack>
       </Stack>
-    </Card.Root>
+    </Panel>
   );
 }

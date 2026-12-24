@@ -145,7 +145,7 @@ export function CollectionEditorFormDialog({
                   <styled.span flex="none" w="20" color="fg.muted" fontSize="xs" fontWeight="bold">
                     登録枠
                   </styled.span>
-                  <Text color="fg.subtle" fontSize="xs">
+                  <Text color="fg.muted" fontSize="xs">
                     番号数
                   </Text>
                   <Box w="20">
@@ -158,7 +158,7 @@ export function CollectionEditorFormDialog({
                       }
                     />
                   </Box>
-                  <Text color="fg.subtle" fontSize="xs">
+                  <Text color="fg.muted" fontSize="xs">
                     サイズ
                   </Text>
                   <Toggle
@@ -172,7 +172,7 @@ export function CollectionEditorFormDialog({
                         : actions.patch({ seed2L: !form.seed2L })
                     }
                   />
-                  <Text color="fg.subtle" fontSize="xs">
+                  <Text color="fg.muted" fontSize="xs">
                     向き
                   </Text>
                   <Toggle

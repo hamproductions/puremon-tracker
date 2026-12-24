@@ -9,6 +9,7 @@ export const Switch = forwardRef<HTMLLabelElement, SwitchProps>((props, ref) => 
   return (
     <StyledSwitch.Root ref={ref} {...rootProps}>
       <StyledSwitch.Control
+        boxShadow="inset 0 0 0 1px token(colors.board.control)"
         _focusVisible={{
           outlineOffset: '2px',
           outline: '2px solid',

@@ -3,6 +3,7 @@ import { Box, Grid, HStack, Stack } from 'styled-system/jsx';
 import { Link } from '~/components/ui/link';
 import { Text } from '~/components/ui/text';
 import { DateRail } from './DateRail';
+import { usePerformanceToday } from './usePerformanceToday';
 
 export function PerformanceRow({
   date,
@@ -25,6 +26,7 @@ export function PerformanceRow({
   action?: ReactNode;
   children?: ReactNode;
 }) {
+  const today = usePerformanceToday();
   return (
     <Box
       borderColor="board.border"
@@ -34,7 +36,7 @@ export function PerformanceRow({
       _last={{ pb: '0' }}
     >
       <Grid gap="3" alignItems="center" gridTemplateColumns="auto minmax(0, 1fr) auto">
-        <DateRail date={date} />
+        <DateRail date={date} showYear={date.slice(0, 4) !== today.slice(0, 4)} />
         <Stack gap="0.5" minW="0">
           {href ? (
             <Link
@@ -72,7 +74,7 @@ export function PerformanceRow({
         </Stack>
         {action}
       </Grid>
-      {children ? <Box pl={{ base: '0', sm: '15' }}>{children}</Box> : null}
+      {children ? <Box pl={{ base: '0', sm: '60px' }}>{children}</Box> : null}
     </Box>
   );
 }

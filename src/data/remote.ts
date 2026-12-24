@@ -92,10 +92,22 @@ function fromMember(m: Member): MemberRow {
 
 const segment = encodeURIComponent;
 
-let catalogVersion = '';
+const CATALOG_VERSION_KEY = 'puremon:catalog-version';
+const CDN_LIFETIME = 2 * 60_000;
 
 export function refreshCatalogVersion() {
-  catalogVersion = `?v=${Date.now()}`;
+  try {
+    localStorage.setItem(CATALOG_VERSION_KEY, String(Date.now()));
+  } catch {}
+}
+
+function catalogVersion() {
+  try {
+    const version = Number(localStorage.getItem(CATALOG_VERSION_KEY));
+    return Date.now() - version < CDN_LIFETIME ? `?v=${version}` : '';
+  } catch {
+    return '';
+  }
 }
 
 export async function fetchRemoteCatalog(): Promise<RemoteCatalog> {
@@ -103,7 +115,7 @@ export async function fetchRemoteCatalog(): Promise<RemoteCatalog> {
     members: MemberRow[];
     collections: CollectionRow[];
     images: { bromide_id: string; image_url: string }[];
-  }>(`/catalog${catalogVersion}`);
+  }>(`/catalog${catalogVersion()}`);
   return {
     members: members.map(toMember),
     collections: collections.map(toCollection),

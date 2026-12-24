@@ -175,8 +175,9 @@ export function PerformanceArchive({
               </Heading>
               {Array.from(months.entries()).map(([month, monthRecords]) => (
                 <ArchiveMonth
-                  key={month}
+                  key={`${month}:${Boolean(queryString)}`}
                   month={month}
+                  remember={!queryString}
                   records={monthRecords}
                   defaultOpen={Boolean(queryString) || recentMonths.has(month)}
                 >
@@ -277,7 +278,7 @@ function ArchivePerformance({
           );
         }}
       >
-        <styled.summary cursor="pointer" py="3" pr="15" listStyle="none">
+        <styled.summary cursor="pointer" py="3" pr="16" listStyle="none">
           <Grid
             gap={{ base: '3', md: '4' }}
             alignItems="center"

@@ -104,8 +104,14 @@ export default function Page() {
   const allDuplicates = useMemo(() => duplicateBromides(catalog, ownership), [catalog, ownership]);
 
   useEffect(() => {
-    setGives(new Set(allDuplicates.map((e) => e.bromide.id)));
-  }, [allDuplicates]);
+    setGives(
+      new Set(
+        allDuplicates
+          .filter(({ bromide }) => !linkedId || bromide.collectionId === linkedId)
+          .map(({ bromide }) => bromide.id)
+      )
+    );
+  }, [allDuplicates, linkedId]);
 
   useEffect(() => {
     if (profile?.handle && !conditions.contact.trim()) {
