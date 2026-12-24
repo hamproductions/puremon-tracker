@@ -1,12 +1,20 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { fetchOshiRemote, setOshiRemote } from '~/data/remote';
 import { oshiStore, useStore } from '~/data/store';
 import { useToaster } from '~/context/ToasterContext';
 import { useAuth } from '~/hooks/useAuth';
 import { hasE2EProfile } from '~/lib/e2eAuth';
 import { isApiConfigured } from '~/lib/api';
+import { SaveQueue } from '~/lib/saveQueue';
+
+const saves = new SaveQueue<boolean>();
 
 const oshiQueryKey = (userId: string | null | undefined) => ['oshi', userId] as const;
+
+function withOshi(list: string[], memberId: string, selected: boolean) {
+  const others = list.filter((id) => id !== memberId);
+  return selected ? [...others, memberId] : others;
+}
 
 export function useOshi() {
   const localOshi = useStore(oshiStore);
@@ -18,43 +26,33 @@ export function useOshi() {
   const key = oshiQueryKey(userId);
   const remoteQuery = useQuery({
     queryKey: key,
-    queryFn: fetchOshiRemote,
+    queryFn: () => saves.read(fetchOshiRemote),
     enabled: remote
   });
   const oshi = remote ? (remoteQuery.data ?? []) : localOshi;
 
-  const applySelection = (memberId: string, selected: boolean) =>
-    queryClient.setQueryData<string[]>(key, (list = []) => [
-      ...list.filter((id) => id !== memberId),
-      ...(selected ? [memberId] : [])
-    ]);
-
-  const remoteMutation = useMutation({
-    scope: { id: 'oshi' },
-    mutationFn: ({ memberId, selected }: { memberId: string; selected: boolean }) =>
-      setOshiRemote(memberId, selected),
-    onMutate: async ({ memberId, selected }) => {
-      await queryClient.cancelQueries({ queryKey: key });
-      applySelection(memberId, selected);
-    },
-    onError: (e, { memberId, selected }) => {
-      applySelection(memberId, !selected);
-      toast({ title: '推しの保存に失敗しました', type: 'error' });
-      console.error('oshi sync failed', e);
-    }
-  });
-
   const isOshi = (memberId: string | null) => (memberId ? oshi.includes(memberId) : false);
 
   const toggleOshi = (memberId: string) => {
-    if (remote) {
-      const selected = !oshi.includes(memberId);
-      remoteMutation.mutate({ memberId, selected });
+    if (!remote) {
+      oshiStore.update((list) => withOshi(list, memberId, !list.includes(memberId)));
       return;
     }
-    oshiStore.update((list) =>
-      list.includes(memberId) ? list.filter((id) => id !== memberId) : [...list, memberId]
-    );
+    const list = queryClient.getQueryData<string[]>(key);
+    if (!list) return;
+    const selected = !list.includes(memberId);
+    const apply = (value: boolean) =>
+      queryClient.setQueryData<string[]>(key, (current = []) => withOshi(current, memberId, value));
+    apply(selected);
+    saves.push(`${userId}:${memberId}`, !selected, {
+      value: selected,
+      save: (value) => setOshiRemote(memberId, value),
+      onFail: (confirmed, error) => {
+        apply(confirmed);
+        toast({ title: '推しの保存に失敗しました', type: 'error' });
+        console.error('oshi sync failed', error);
+      }
+    });
   };
 
   return {

@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { queryOptions, useQuery, useQueryClient } from '@tanstack/react-query';
 import { fetchPreferenceRemote, setPreferenceRemote } from '~/data/remote';
 import { useToaster } from '~/context/ToasterContext';
 import { useAuth } from '~/hooks/useAuth';
 import { hasE2EProfile } from '~/lib/e2eAuth';
 import { isApiConfigured } from '~/lib/api';
+import { SaveQueue } from '~/lib/saveQueue';
 
-const preferenceQueryKey = (userId: string | null | undefined, key: string) =>
-  ['preference', userId, key] as const;
+const saves = new SaveQueue<unknown>();
 
 export function useUserPreference<T>(
   key: string,
@@ -19,38 +19,44 @@ export function useUserPreference<T>(
   const queryClient = useQueryClient();
   const userId = isApiConfigured && !hasE2EProfile() ? profile?.id : null;
   const remote = Boolean(userId);
-  const queryKey = preferenceQueryKey(userId, key);
-  const query = useQuery({
-    queryKey,
-    queryFn: async () => (await fetchPreferenceRemote<T>(key)) ?? initial,
-    enabled: remote
+  const options = queryOptions({
+    queryKey: ['preference', userId, key],
+    queryFn: () => saves.read(async () => (await fetchPreferenceRemote<T>(key)) ?? initial)
   });
+  const query = useQuery({ ...options, enabled: remote });
   const value = remote ? (query.data ?? initial) : localValue;
 
   useEffect(() => {
     if (!remote) setLocalValue(initial);
   }, [initial, remote]);
 
-  const mutation = useMutation({
-    scope: { id: `preference:${key}` },
-    mutationFn: (next: T) => setPreferenceRemote(key, next),
-    onMutate: async (next: T) => {
-      await queryClient.cancelQueries({ queryKey });
-      const previous = queryClient.getQueryData<T>(queryKey) ?? initial;
-      queryClient.setQueryData(queryKey, next);
-      return previous;
-    },
-    onError: (e, next, previous) => {
-      queryClient.setQueryData<T>(queryKey, (value) => (value === next ? previous : value));
-      toast({ title: '表示設定の保存に失敗しました', type: 'error' });
-      console.error('preference sync failed', e);
-    }
-  });
+  const fail = (error: unknown) => {
+    toast({ title: '表示設定の保存に失敗しました', type: 'error' });
+    console.error('preference sync failed', error);
+  };
 
   const update = (next: T | ((prev: T) => T)) => {
-    const updated = typeof next === 'function' ? (next as (prev: T) => T)(value) : next;
-    if (remote) mutation.mutate(updated);
-    else setLocalValue(updated);
+    const resolve = (current: T) =>
+      typeof next === 'function' ? (next as (prev: T) => T)(current) : next;
+    if (!remote) {
+      setLocalValue(resolve);
+      return;
+    }
+    const save = () => {
+      const current = queryClient.getQueryData(options.queryKey) ?? initial;
+      const updated = resolve(current);
+      queryClient.setQueryData(options.queryKey, () => updated);
+      saves.push(`${userId}:${key}`, current, {
+        value: updated,
+        save: (saved) => setPreferenceRemote(key, saved),
+        onFail: (confirmed, error) => {
+          queryClient.setQueryData(options.queryKey, () => confirmed as T);
+          fail(error);
+        }
+      });
+    };
+    if (queryClient.getQueryData(options.queryKey) !== undefined) save();
+    else queryClient.ensureQueryData(options).then(save, fail);
   };
 
   return [value, update];

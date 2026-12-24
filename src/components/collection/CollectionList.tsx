@@ -25,7 +25,7 @@ export function CollectionList({
   ownership: OwnershipMap;
   mounted: boolean;
 }) {
-  const { oshi, toggleOshi } = useOshi();
+  const { oshi, toggleOshi, loading: oshiLoading } = useOshi();
   const [oshiOnly, setOshiOnly] = useOshiOnly();
   const [editorOpen, setEditorOpen] = useState(false);
   const members = useMemo(() => currentMembers(catalog.members), [catalog.members]);
@@ -109,6 +109,7 @@ export function CollectionList({
                     <styled.button
                       key={member.id}
                       type="button"
+                      disabled={oshiLoading}
                       onClick={() => toggleOshi(member.id)}
                       aria-pressed={selected}
                       aria-label={`${member.name}を${selected ? '推しから解除' : '推しに設定'}`}

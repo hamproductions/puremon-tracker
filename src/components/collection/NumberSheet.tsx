@@ -122,7 +122,7 @@ function SizeRow({
   onTap,
   onCount
 }: CardActions & { section: CardSection; group: SizeCards; showSize: boolean }) {
-  const { missing, owned } = splitByOwnership(group.cards, grouping, missingOnly);
+  const { missing, owned } = splitByOwnership(group.cards, grouping, ownership, missingOnly);
   if (missing.length + owned.length === 0) return null;
   const size = showSize ? group.size : null;
   const cells = (cards: Bromide[]) =>

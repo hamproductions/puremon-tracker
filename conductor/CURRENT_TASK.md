@@ -8,18 +8,17 @@
 - Open, no owner needed: Supabase keeps no backup of this project; the only copy is the manual one from 2026-12-24. A scheduled backup needs a decision on where it may be stored.
 - Open, known defects: the setlist editor cannot save a dated catalog song added by hand (`referencedSourceIds` omits releaseEvidence sources). `.env.example` still lists the old variables (file access was denied to the agent).
 
-## Collection pages rebuild — 2026-12-25 (branch `collection-sheet`)
-- Requested: rebuild the collection list and the single collection; the December 24 rebuild had only changed their styling. Settled requirements used: a compact mode for fast tapping, grouping by member, visible owned and missing groups, group photos in their own section, an oshi filter that works on a phone (December 7 and 8).
-- Problem measured: one row and three buttons per card. The 140-card collection was 11,824 px high on a 390 px phone (14 screens) with 424 buttons, below a settings block.
+## Collection pages rebuild — 2026-12-25
+- Requested: rebuild the collection list and the single collection; the December 24 rebuild had only changed their styling. Settled requirements: fast tapping without photos, grouping by member, owned and missing kept apart, group photos in their own section, an oshi filter that works on a phone, and obvious ways to add and delete.
+- Problem measured: one row and three buttons per card. The 140-card collection was 11,824 px high on a 390 px phone (14 screens) with 424 buttons. Now about 3,200 px and one cell per card.
 - Decision → reason:
-  - One number cell per card, filled in the member's colour when owned → 3,131 px (3.7 screens), 146 buttons.
-  - Tap adds, a second tap removes. A bar that is always at the bottom says so, then shows the last card with 減らす and 増やす. A tap never changes a card with two or more copies → adding and removing are visible, and a stray tap cannot lose a count.
-  - Cards stay in place while tapping; the owned and missing groups are rebuilt on the next view change → no jumping under the finger.
-  - One bar with a segment per member replaces the blue bar and the colour dots, in the list and in the collection → shows whose cards are missing.
-  - Photos are the default only when at least half of the cards have one (2 of 18 collections have photos).
-  - Photo replace and delete buttons appear only in 画像を管理.
-- Saving: saves of the same card run in order, a failed save undoes only that card, and an old answer from the server can no longer flip cards, view settings or oshi back.
-- UIZZE returned no relevant screens for two queries. Direction chosen without a separate choice round because the owner had asked for the work to be finished.
+  - Tapping a missing number adds the card. A bar that is always at the bottom names the actions: 追加, 削除, 減らす, 増やす → nothing depends on a hidden second tap. An owned card is only selected by the first tap; the second tap deletes a single copy → no accidental loss.
+  - Cards stay in place while tapping; owned and missing are sorted again on the next view change → no jumping under the finger. Counts are always live.
+  - One bar with a segment per member replaces the blue bar and the colour dots → shows whose cards are missing.
+  - Photos are the default only when at least half of the cards have one (2 of 18 collections have photos). Photo replace and delete buttons appear only in 画像を管理.
+- Saving cards, oshi and view settings goes through `src/lib/saveQueue.ts`: the newest value wins, a failure returns to the last confirmed value, a load that overlaps a save is repeated. Counts stored under legacy IDs are deleted only when the card reaches 0.
+- Two independent reviews: 13 + 10 findings, all fixed and reproduced again with slow and failing saves. UIZZE returned no relevant screens for two queries. No separate choice of directions: the owner had asked for the work to be finished.
+- Not verified: a real phone, a screen reader, photo upload and delete with a real account.
 
 ## Leaving Supabase — 2026-12-24 (stage 1 live; database stays on Supabase for now)
 - Decision: keep Supabase as the database. Stages 2 and 3 in docs/supabase-exit.md are on hold. If they resume, the target is a self-hosted Postgres 17; `db.ham-san.net` was a candidate, not checked.
@@ -70,11 +69,8 @@
 - Skipped gates: UIZZE lookup and antislop mode (network/config access denied on this account).
 
 ## Production data fixes — 2026-12-21 (published, verified)
-- Owner approved this turn: Nov22 absence, guest artist credits, costume citations via normal save_performance_draft + publish_performance_revision. No deploy/commit/push.
-- Published: 8853bd59 rev4 rina absent scope=event (source 5113ccdc quote 「りなちゃんおやすみの6人でのパフォーマンスでしたが」); d55d6fa5 rev16 5 songs → guest ルミナスウィッチーズ be7cf991; 6122db61 rev15 6 songs → new guest artist 前橋ウィッチーズ cfd884f2 (MATSURI day PARTY!! left uncredited per review); a9a73f99 rev10, 7503f2ef rev11 costume evidence moved to own-photo sources 54a37081/8d0d41fa (old evidence cited a photo labeled for another event).
-- Correction: production already had mediaIndex 0 on all 5 costume citations; only 2 were wrong-photo. Production sources immutable (on conflict do nothing), so generator now creates one costume source per additional photo and prefers archived photos.
-- Verified: before/after admin catalog 131/131, 0 unrelated performance changes, events/songs/costumes hashes equal; only intended fields changed. Logged-out production pages show 欠席 勝野里奈, ルミナスウィッチーズ ×5, 前橋ウィッチーズ ×6. Preview tab closed. c86bcd72 has an unrelated newer owner draft; untouched.
-- Evidence: data/performances/private/fix-2026-12-21/{fix.mjs,run.py,live-before.json,live-after.json,applied.json}.
+- Absence of November 22, guest artist credits and costume citations published through the normal draft and publish RPCs. Evidence: data/performances/private/fix-2026-12-21/.
+- Costume citations use one source per additional photo, because production sources are immutable. c86bcd72 has an unrelated newer owner draft; untouched.
 
 ## FxTwitter collection source — 2026-12-21 (deployed, verified)
 - Owner approved commit+deploy. Commit de04c4f (all pending fixes + FxTwitter). public/performances/catalog.json refreshed from production get_performance_catalog (120 perf). Build: data/performances/private/deploy-2026-12-21/build.py. Netlify deploy 6b28bbfd ready, published 2026-12-21T05:55:21Z (interrupted once, resumed with --resume). Deployed update-performances-background digest 56a44406 = local build; bundle contains api.fxtwitter.com, no api.twitterapi.io.

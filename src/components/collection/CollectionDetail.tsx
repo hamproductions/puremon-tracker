@@ -41,7 +41,7 @@ interface CollectionDetailProps {
   catalog: Catalog;
   collection: Collection;
   ownership: Record<string, number>;
-  setCount: (id: string, n: number) => void;
+  setCount: (id: string, count: number, legacyIds?: string[]) => void;
 }
 
 interface CollectionViewPreference {
@@ -134,13 +134,12 @@ export function CollectionDetail({
   const date = formatReleaseDate(collection.releaseDate);
   const isComplete = stats.total > 0 && stats.missing === 0;
 
-  const changeCount = (bromide: Bromide, count: number) => {
-    for (const id of bromide.legacyIds) if (ownership[id] !== undefined) setCount(id, 0);
-    setCount(bromide.id, count);
-  };
+  const changeCount = (bromide: Bromide, count: number) =>
+    setCount(bromide.id, count, bromide.legacyIds);
   const tapCard = (bromide: Bromide) => {
     const count = bromideCount(ownership, bromide);
-    if (count < 2) changeCount(bromide, count === 0 ? 1 : 0);
+    if (count === 0) changeCount(bromide, 1);
+    else if (count === 1 && selectedId === bromide.id) changeCount(bromide, 0);
     setSelectedId(bromide.id);
   };
   const copyMissingList = async () => {
@@ -168,7 +167,7 @@ export function CollectionDetail({
       !missingOnly ||
       adminEdit ||
       section.sizes.some(
-        (group) => splitByOwnership(group.cards, grouping, true).missing.length > 0
+        (group) => splitByOwnership(group.cards, grouping, ownership, true).missing.length > 0
       )
   );
   const selected = sections

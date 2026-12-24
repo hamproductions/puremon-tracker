@@ -46,10 +46,22 @@ export function buildSections(catalog: Catalog, collection: Collection): CardSec
   ].filter((group) => group.sizes.length > 0);
 }
 
-export function splitByOwnership(cards: Bromide[], ownership: OwnershipMap, missingOnly: boolean) {
-  const missing = cards.filter((card) => bromideCount(ownership, card) === 0);
-  const owned = missingOnly ? [] : cards.filter((card) => bromideCount(ownership, card) > 0);
-  return { missing, owned };
+export function splitByOwnership(
+  cards: Bromide[],
+  grouping: OwnershipMap,
+  ownership: OwnershipMap,
+  missingOnly: boolean
+) {
+  const wasMissing = (card: Bromide) => bromideCount(grouping, card) === 0;
+  if (missingOnly)
+    return {
+      missing: cards.filter((card) => wasMissing(card) || bromideCount(ownership, card) === 0),
+      owned: []
+    };
+  return {
+    missing: cards.filter(wasMissing),
+    owned: cards.filter((card) => !wasMissing(card))
+  };
 }
 
 export function ownedCount(cards: Bromide[], ownership: OwnershipMap) {

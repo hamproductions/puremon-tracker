@@ -23,9 +23,9 @@ function BarButton({
     <styled.button
       type="button"
       aria-label={label}
-      disabled={disabled}
-      onClick={onClick}
-      cursor="pointer"
+      aria-disabled={disabled}
+      onClick={disabled ? undefined : onClick}
+      cursor={disabled ? 'not-allowed' : 'pointer'}
       display="flex"
       gap="1"
       flexShrink="0"
@@ -40,9 +40,9 @@ function BarButton({
       color="fg.default"
       fontSize="sm"
       fontWeight="semibold"
+      opacity={disabled ? 0.4 : 1}
       whiteSpace="nowrap"
-      _disabled={{ cursor: 'not-allowed', opacity: 0.4 }}
-      _hover={{ bgColor: 'accent.subtle' }}
+      _hover={disabled ? undefined : { bgColor: 'accent.subtle' }}
     >
       {children}
     </styled.button>
@@ -98,7 +98,7 @@ export function SelectedCardBar({
         {selected ? (
           <SelectedCard {...selected} count={count} onCount={onCount} />
         ) : (
-          <Text fontSize="sm">カードをタップで所持、もう一度タップで解除</Text>
+          <Text fontSize="sm">カードをタップして追加・削除</Text>
         )}
       </HStack>
     </>
@@ -145,9 +145,13 @@ function SelectedCard({
           {[bromide.size, slotLabel(bromide)].filter(Boolean).join(' ')}
         </Text>
       </Stack>
-      <BarButton label="1枚減らす" disabled={count === 0} onClick={() => onCount(count - 1)}>
+      <BarButton
+        label={count > 1 ? '1枚減らす' : '所持カードから削除'}
+        disabled={count === 0}
+        onClick={() => onCount(count - 1)}
+      >
         <FaMinus size={12} />
-        <ButtonWord>減らす</ButtonWord>
+        <ButtonWord>{count > 1 ? '減らす' : '削除'}</ButtonWord>
       </BarButton>
       <Text
         aria-live="polite"
@@ -159,9 +163,12 @@ function SelectedCard({
       >
         {count}枚
       </Text>
-      <BarButton label="1枚増やす" onClick={() => onCount(count + 1)}>
+      <BarButton
+        label={count > 0 ? '1枚増やす' : '所持カードに追加'}
+        onClick={() => onCount(count + 1)}
+      >
         <FaPlus size={12} />
-        <ButtonWord>増やす</ButtonWord>
+        <ButtonWord>{count > 0 ? '増やす' : '追加'}</ButtonWord>
       </BarButton>
     </>
   );

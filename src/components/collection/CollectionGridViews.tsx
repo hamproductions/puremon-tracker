@@ -66,7 +66,12 @@ function PhotoTile({
 export function PhotoSheet({ section, ...actions }: PhotoActions & { section: CardSection }) {
   const { grouping, ownership, missingOnly, adminEdit, gridCellMin } = actions;
   return section.sizes.map((group) => {
-    const { missing, owned } = splitByOwnership(group.cards, grouping, missingOnly && !adminEdit);
+    const { missing, owned } = splitByOwnership(
+      group.cards,
+      grouping,
+      ownership,
+      missingOnly && !adminEdit
+    );
     if (missing.length + owned.length === 0) return null;
     return (
       <Stack key={group.size ?? 'one'} gap="4">
@@ -134,11 +139,16 @@ function HeadCell({ color, name, column }: { color?: string; name?: string; colu
 }
 
 export function PhotoTable({ grid, ...actions }: PhotoActions & { grid: MemberGrid }) {
-  const { grouping, ownership, missingOnly, gridCellMin } = actions;
+  const { grouping, ownership, missingOnly, adminEdit, gridCellMin } = actions;
   const cards = grid.numbers.flatMap((no) =>
     grid.members.flatMap((member) => grid.cell(member.id, no) ?? [])
   );
-  const { missing, owned } = splitByOwnership(cards, grouping, missingOnly);
+  const { missing, owned } = splitByOwnership(
+    cards,
+    grouping,
+    ownership,
+    missingOnly && !adminEdit
+  );
   if (missing.length + owned.length === 0) return null;
   const rows = [missing, owned].flatMap((group, groupIndex) => {
     const ids = new Set(group.map((card) => card.id));
