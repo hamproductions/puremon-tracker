@@ -7,6 +7,7 @@ import { Text } from '~/components/ui/text';
 import type { Bromide, Member } from '~/types';
 import { bromideAspectRatio } from '~/utils/aspect';
 import { readableText } from '~/utils/color';
+import { countWithKeys } from '~/utils/countKeys';
 import { slotLabel } from '~/utils/stats';
 
 interface BromideTileProps {
@@ -14,7 +15,8 @@ interface BromideTileProps {
   member?: Member | null;
   count: number;
   selected?: boolean;
-  onTap?: (target: HTMLElement) => void;
+  onTap?: () => void;
+  onCount?: (count: number) => void;
   label?: string;
   size?: 'sm' | 'md';
   adminEdit?: boolean;
@@ -33,6 +35,7 @@ export function BromideTile({
   count,
   selected = false,
   onTap,
+  onCount,
   label,
   size = 'md',
   adminEdit = false,
@@ -53,7 +56,7 @@ export function BromideTile({
   const sm = size === 'sm';
   const editClickable = adminEdit && Boolean(onEditMember);
   const clickable = editClickable || (!adminEdit && Boolean(onTap));
-  const activate = (target: HTMLElement) => (editClickable ? onEditMember?.() : onTap?.(target));
+  const activate = editClickable ? onEditMember : onTap;
   const hasImg = Boolean(bromide.imageUrl);
 
   return (
@@ -67,13 +70,14 @@ export function BromideTile({
             : `${name}${owned ? `・所持${count}枚` : '・未所持'}`
         }
         aria-current={selected || undefined}
-        onClick={clickable ? (e) => activate(e.currentTarget) : undefined}
+        onClick={clickable ? activate : undefined}
+        aria-keyshortcuts={onCount && !adminEdit ? '+ -' : undefined}
         onKeyDown={(e) => {
           if (!clickable || e.target !== e.currentTarget) return;
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            activate(e.currentTarget);
-          }
+            activate?.();
+          } else if (onCount && !adminEdit) countWithKeys(e, count, onCount);
         }}
         style={{
           aspectRatio: bromideAspectRatio(bromide),

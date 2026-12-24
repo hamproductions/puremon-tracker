@@ -23,13 +23,20 @@ export function CollectionCard({
   mounted,
   onlyMembers
 }: CollectionCardProps) {
-  const parts = memberProgress(catalog, collection.id, mounted ? ownership : {}).filter(
+  const allParts = memberProgress(catalog, collection.id, mounted ? ownership : {});
+  const parts = allParts.filter(
     (part) => !onlyMembers || (part.member && onlyMembers.has(part.member.id))
   );
   const total = parts.reduce((sum, part) => sum + part.total, 0);
   const owned = parts.reduce((sum, part) => sum + part.owned, 0);
   const members = parts.flatMap((part) => (part.member ? [part.member.name] : []));
-  const complete = total > 0 && owned === total;
+  const duplicates = parts.reduce((sum, part) => sum + part.duplicates, 0);
+  const complete = total > 0 && allParts.every((part) => part.owned === part.total);
+  const progress = [
+    complete ? null : `${Math.round((owned / total) * 100)}%`,
+    total > owned ? `不足${total - owned}` : null,
+    duplicates > 0 ? `ダブり${duplicates}` : null
+  ];
   const details = [
     formatReleaseDate(collection.releaseDate),
     members.length > 2 ? `${members.length}人` : members.join('、') || '集合写真',
@@ -80,15 +87,14 @@ export function CollectionCard({
           <Text minW="0" fontSize="xs" truncate>
             {details.filter(Boolean).join('　')}
           </Text>
-          {complete ? (
-            <Badge size="sm" variant="solid" colorPalette="green" flexShrink="0">
-              コンプ
-            </Badge>
-          ) : owned > 0 ? (
-            <Text flexShrink="0" fontSize="xs">
-              不足{total - owned}
-            </Text>
-          ) : null}
+          <HStack gap="2" flexShrink="0">
+            {owned > 0 ? <Text fontSize="xs">{progress.filter(Boolean).join('　')}</Text> : null}
+            {complete ? (
+              <Badge size="sm" variant="solid" colorPalette="green">
+                コンプ
+              </Badge>
+            ) : null}
+          </HStack>
         </HStack>
       </Stack>
     </Link>

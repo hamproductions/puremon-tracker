@@ -6,6 +6,6 @@ html {
 
 @media (max-width: 1023.98px) {
   [data-scope='toast'][data-part='group'] {
-    bottom: calc(4.5rem + env(safe-area-inset-bottom)) !important;
+    bottom: calc(4.5rem + var(--page-bar, 0px) + env(safe-area-inset-bottom)) !important;
   }
 }

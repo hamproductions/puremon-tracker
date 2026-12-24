@@ -27,7 +27,7 @@ import type { Bromide, Catalog, Collection } from '~/types';
 import { currentMembers } from '~/utils/members';
 import { bromideCount, buildGrid, collectionStats, memberProgress } from '~/utils/stats';
 import { toAppUrl } from '~/utils/url';
-import { formatReleaseDate } from './format';
+import { formatReleaseDate, memberCountLabel } from './format';
 import { CollectionToolbar } from './CollectionToolbar';
 import { MemberBar } from './MemberBar';
 import { NumberSheet, type CardActions } from './NumberSheet';
@@ -138,10 +138,9 @@ export function CollectionDetail({
     for (const id of bromide.legacyIds) if (ownership[id] !== undefined) setCount(id, 0);
     setCount(bromide.id, count);
   };
-  const tapCard = (bromide: Bromide, target: HTMLElement) => {
+  const tapCard = (bromide: Bromide) => {
     const count = bromideCount(ownership, bromide);
     if (count < 2) changeCount(bromide, count === 0 ? 1 : 0);
-    if (!selectedId) requestAnimationFrame(() => target.scrollIntoView({ block: 'nearest' }));
     setSelectedId(bromide.id);
   };
   const copyMissingList = async () => {
@@ -201,7 +200,10 @@ export function CollectionDetail({
       : {})
   };
   const canUseTable =
-    collection.kind === 'member_grid' && sections.length > 1 && !isNarrow && !oshiOnly;
+    collection.kind === 'member_grid' &&
+    sections.length > 1 &&
+    !isNarrow &&
+    !(canFilterOshi && oshiOnly);
   const tableGrids =
     photos && canUseTable && !byMember
       ? (collection.sizes?.length ? collection.sizes : [undefined]).map((size) =>
@@ -261,11 +263,9 @@ export function CollectionDetail({
           >
             {collection.title}
           </Heading>
-          {date ? (
-            <Text color="fg.muted" fontSize="sm" fontVariantNumeric="tabular-nums">
-              {date}
-            </Text>
-          ) : null}
+          <Text color="fg.muted" fontSize="sm" fontVariantNumeric="tabular-nums">
+            {[date, memberCountLabel(collection)].filter(Boolean).join('　')}
+          </Text>
           {isComplete ? (
             <Badge size="sm" variant="solid" colorPalette="green" alignSelf="center">
               コンプ
@@ -286,6 +286,25 @@ export function CollectionDetail({
             parts={memberProgress(catalog, collection.id, ownership)}
             label={`${collection.title}の所持枚数`}
           />
+          {(collection.sizes?.length ?? 0) > 1 ? (
+            <HStack
+              rowGap="0"
+              columnGap="3"
+              color="fg.muted"
+              fontSize="xs"
+              fontVariantNumeric="tabular-nums"
+              flexWrap="wrap"
+            >
+              {collection.sizes?.map((size) => {
+                const part = collectionStats(catalog, collection.id, ownership, size);
+                return (
+                  <span key={size}>
+                    {size} {part.owned}/{part.total}枚
+                  </span>
+                );
+              })}
+            </HStack>
+          ) : null}
         </Stack>
         <HStack
           justifyContent="space-between"
@@ -370,26 +389,14 @@ export function CollectionDetail({
               : ''}
           </Text>
         ) : null}
-        {adminEdit || cards.length === 0 ? null : (
-          <Text color="fg.muted" fontSize="sm">
-            カードをタップすると所持、もう一度タップすると解除。ダブりは下に出る＋で増やせます。
-          </Text>
-        )}
       </Panel>
 
       {visibleSections.length === 0 ? (
-        <EmptyCards complete={cards.length > 0} />
+        <EmptyCards total={stats.total} missing={stats.missing} />
       ) : tableGrids.length > 0 ? (
         tableGrids.map((grid) =>
           grid.kind === 'member_grid' ? (
-            <Panel key={grid.size ?? 'one'} display="flex" gap="2" flexDirection="column">
-              {tableGrids.length > 1 ? (
-                <Heading as="h2" fontSize="lg">
-                  {grid.size}
-                </Heading>
-              ) : null}
-              <PhotoTable grid={grid} {...photoActions} />
-            </Panel>
+            <PhotoTable key={grid.size ?? 'one'} grid={grid} {...photoActions} />
           ) : null
         )
       ) : (
@@ -420,15 +427,13 @@ export function CollectionDetail({
         />
       ) : null}
 
-      {selected && !adminEdit ? (
+      {adminEdit || cards.length === 0 ? null : (
         <SelectedCardBar
-          section={selected.section}
-          bromide={selected.bromide}
-          count={bromideCount(ownership, selected.bromide)}
-          onCount={(count) => changeCount(selected.bromide, count)}
-          onClose={() => setSelectedId(null)}
+          selected={selected}
+          count={selected ? bromideCount(ownership, selected.bromide) : 0}
+          onCount={(count) => selected && changeCount(selected.bromide, count)}
         />
-      ) : null}
+      )}
 
       <CollectionAdminDialogs
         selectableMembers={selectableMembers}

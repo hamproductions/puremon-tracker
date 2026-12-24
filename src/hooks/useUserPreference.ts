@@ -32,19 +32,18 @@ export function useUserPreference<T>(
   }, [initial, remote]);
 
   const mutation = useMutation({
+    scope: { id: `preference:${key}` },
     mutationFn: (next: T) => setPreferenceRemote(key, next),
-    onMutate: (next: T) => {
+    onMutate: async (next: T) => {
+      await queryClient.cancelQueries({ queryKey });
       const previous = queryClient.getQueryData<T>(queryKey) ?? initial;
       queryClient.setQueryData(queryKey, next);
       return previous;
     },
-    onError: (e, _next, previous) => {
-      queryClient.setQueryData(queryKey, previous);
+    onError: (e, next, previous) => {
+      queryClient.setQueryData<T>(queryKey, (value) => (value === next ? previous : value));
       toast({ title: '表示設定の保存に失敗しました', type: 'error' });
       console.error('preference sync failed', e);
-    },
-    onSettled: () => {
-      void queryClient.invalidateQueries({ queryKey });
     }
   });
 

@@ -23,24 +23,24 @@ export function useOshi() {
   });
   const oshi = remote ? (remoteQuery.data ?? []) : localOshi;
 
+  const applySelection = (memberId: string, selected: boolean) =>
+    queryClient.setQueryData<string[]>(key, (list = []) => [
+      ...list.filter((id) => id !== memberId),
+      ...(selected ? [memberId] : [])
+    ]);
+
   const remoteMutation = useMutation({
+    scope: { id: 'oshi' },
     mutationFn: ({ memberId, selected }: { memberId: string; selected: boolean }) =>
       setOshiRemote(memberId, selected),
-    onMutate: ({ memberId, selected }) => {
-      const previous = queryClient.getQueryData<string[]>(key) ?? [];
-      queryClient.setQueryData<string[]>(
-        key,
-        selected ? [...previous, memberId] : previous.filter((id) => id !== memberId)
-      );
-      return previous;
+    onMutate: async ({ memberId, selected }) => {
+      await queryClient.cancelQueries({ queryKey: key });
+      applySelection(memberId, selected);
     },
-    onError: (e, _next, previous) => {
-      if (previous) queryClient.setQueryData(key, previous);
+    onError: (e, { memberId, selected }) => {
+      applySelection(memberId, !selected);
       toast({ title: '推しの保存に失敗しました', type: 'error' });
       console.error('oshi sync failed', e);
-    },
-    onSettled: () => {
-      void queryClient.invalidateQueries({ queryKey: key });
     }
   });
 

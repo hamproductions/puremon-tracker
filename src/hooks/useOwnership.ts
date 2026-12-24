@@ -11,6 +11,12 @@ import type { OwnershipMap } from '~/types';
 
 const ownershipQueryKey = (userId: string | null | undefined) => ['ownership', userId] as const;
 
+interface PendingSave {
+  confirmed: number;
+  pending: number;
+  queue: Promise<void>;
+}
+
 function withCount(map: OwnershipMap, id: string, count: number): OwnershipMap {
   const next = { ...map };
   if (count > 0) next[id] = count;
@@ -31,7 +37,7 @@ export function useOwnership() {
   const { toast } = useToaster();
   const queryClient = useQueryClient();
   const migratedUsers = useRef(new Set<string>());
-  const saves = useRef(new Map<string, Promise<unknown>>());
+  const saves = useRef(new Map<string, PendingSave>());
   const userId = isApiConfigured && !hasE2EProfile() ? profile?.id : null;
   const remote = Boolean(userId);
   const key = ownershipQueryKey(userId);
@@ -61,22 +67,40 @@ export function useOwnership() {
 
   const setRemoteCount = useMutation({
     mutationFn: ({ id, count }: { id: string; count: number }) => {
-      const save = (saves.current.get(id) ?? Promise.resolve())
+      const save = saves.current.get(id);
+      if (!save) return setOwnershipRemote(id, count);
+      save.queue = save.queue
         .catch(() => undefined)
-        .then(() => setOwnershipRemote(id, count));
+        .then(() => setOwnershipRemote(id, count))
+        .then(() => {
+          save.confirmed = count;
+        });
+      return save.queue;
+    },
+    onMutate: async ({ id, count }) => {
+      await queryClient.cancelQueries({ queryKey: key });
+      const save = saves.current.get(id) ?? {
+        confirmed: queryClient.getQueryData<OwnershipMap>(key)?.[id] ?? 0,
+        pending: 0,
+        queue: Promise.resolve()
+      };
+      save.pending += 1;
       saves.current.set(id, save);
+      queryClient.setQueryData<OwnershipMap>(key, (map) => withCount(map ?? {}, id, count));
       return save;
     },
-    onMutate: ({ id, count }) => {
-      const previous = queryClient.getQueryData<OwnershipMap>(key)?.[id] ?? 0;
-      queryClient.setQueryData<OwnershipMap>(key, (map) => withCount(map ?? {}, id, count));
-      return previous;
-    },
-    onError: (e, { id }, previous) => {
-      queryClient.setQueryData<OwnershipMap>(key, (map) => withCount(map ?? {}, id, previous ?? 0));
+    onError: (e) => {
       toast({ title: '所持状況の保存に失敗しました', type: 'error' });
       console.error('ownership sync failed', e);
-      void queryClient.invalidateQueries({ queryKey: key });
+    },
+    onSettled: (_data, _error, { id }, save) => {
+      if (!save) return;
+      save.pending -= 1;
+      if (save.pending > 0) return;
+      saves.current.delete(id);
+      queryClient.setQueryData<OwnershipMap>(key, (map) =>
+        withCount(map ?? {}, id, save.confirmed)
+      );
     }
   });
 

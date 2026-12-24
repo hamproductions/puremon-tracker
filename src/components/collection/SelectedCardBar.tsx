@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { FaMinus, FaPlus, FaXmark } from 'react-icons/fa6';
+import { useEffect, type ReactNode } from 'react';
+import { FaMinus, FaPlus } from 'react-icons/fa6';
 import { Box, HStack, Stack, styled } from 'styled-system/jsx';
 import { Text } from '~/components/ui/text';
 import type { Bromide } from '~/types';
@@ -11,13 +11,11 @@ import type { CardSection } from './sections';
 function BarButton({
   label,
   disabled,
-  bordered = true,
   onClick,
   children
 }: {
   label: string;
   disabled?: boolean;
-  bordered?: boolean;
   onClick: () => void;
   children: ReactNode;
 }) {
@@ -29,15 +27,20 @@ function BarButton({
       onClick={onClick}
       cursor="pointer"
       display="flex"
+      gap="1"
       flexShrink="0"
       justifyContent="center"
       alignItems="center"
-      borderColor={bordered ? 'board.control' : 'transparent'}
+      borderColor="board.control"
       borderRadius="md"
       borderWidth="1px"
-      w="11"
+      minW="11"
       h="11"
-      color={bordered ? 'fg.default' : 'fg.muted'}
+      px="2"
+      color="fg.default"
+      fontSize="sm"
+      fontWeight="semibold"
+      whiteSpace="nowrap"
       _disabled={{ cursor: 'not-allowed', opacity: 0.4 }}
       _hover={{ bgColor: 'accent.subtle' }}
     >
@@ -46,19 +49,29 @@ function BarButton({
   );
 }
 
+function ButtonWord({ children }: { children: ReactNode }) {
+  return (
+    <styled.span css={{ display: 'none', '@media (min-width: 360px)': { display: 'inline' } }}>
+      {children}
+    </styled.span>
+  );
+}
+
 export function SelectedCardBar({
-  section,
-  bromide,
+  selected,
   count,
-  onCount,
-  onClose
+  onCount
 }: {
-  section: CardSection;
-  bromide: Bromide;
+  selected?: { section: CardSection; bromide: Bromide };
   count: number;
   onCount: (count: number) => void;
-  onClose: () => void;
 }) {
+  useEffect(() => {
+    document.documentElement.style.setProperty('--page-bar', '3.75rem');
+    return () => {
+      document.documentElement.style.removeProperty('--page-bar');
+    };
+  }, []);
   return (
     <>
       <Box h="16" />
@@ -76,58 +89,80 @@ export function SelectedCardBar({
         borderTopWidth="1px"
         borderRadius={{ base: '0', lg: 'xl' }}
         w={{ base: 'auto', lg: 'md' }}
+        minH="3.75rem"
         py="2"
         px="4"
         bgColor="board.panelSolid"
         boxShadow={{ base: 'none', lg: 'lg' }}
       >
-        {bromide.imageUrl ? (
-          <styled.img
-            src={bromide.imageUrl}
-            alt=""
-            style={{ aspectRatio: bromideAspectRatio(bromide) }}
-            flexShrink="0"
-            objectFit="cover"
-            borderRadius="sm"
-            h="11"
-          />
+        {selected ? (
+          <SelectedCard {...selected} count={count} onCount={onCount} />
         ) : (
-          <Box
-            style={{ backgroundColor: section.member?.color ?? GROUP_COLOR }}
-            flexShrink="0"
-            borderRadius="full"
-            w="3"
-            h="3"
-          />
+          <Text fontSize="sm">カードをタップで所持、もう一度タップで解除</Text>
         )}
-        <Stack flex="1" gap="0" minW="0" lineHeight="1.35">
-          <Text fontSize="sm" fontWeight="bold" truncate>
-            {section.title}
-          </Text>
-          <Text color="fg.muted" fontSize="sm" fontVariantNumeric="tabular-nums" truncate>
-            {[bromide.size, slotLabel(bromide)].filter(Boolean).join(' ')}
-          </Text>
-        </Stack>
-        <BarButton label="1枚減らす" disabled={count === 0} onClick={() => onCount(count - 1)}>
-          <FaMinus size={12} />
-        </BarButton>
-        <Text
-          aria-live="polite"
-          minW="9"
-          fontWeight="bold"
-          fontVariantNumeric="tabular-nums"
-          textAlign="center"
-          whiteSpace="nowrap"
-        >
-          {count}枚
-        </Text>
-        <BarButton label="1枚増やす" onClick={() => onCount(count + 1)}>
-          <FaPlus size={12} />
-        </BarButton>
-        <BarButton label="閉じる" bordered={false} onClick={onClose}>
-          <FaXmark size={14} />
-        </BarButton>
       </HStack>
+    </>
+  );
+}
+
+function SelectedCard({
+  section,
+  bromide,
+  count,
+  onCount
+}: {
+  section: CardSection;
+  bromide: Bromide;
+  count: number;
+  onCount: (count: number) => void;
+}) {
+  return (
+    <>
+      {bromide.imageUrl ? (
+        <styled.img
+          src={bromide.imageUrl}
+          alt=""
+          style={{ aspectRatio: bromideAspectRatio(bromide) }}
+          flexShrink="0"
+          objectFit="cover"
+          borderRadius="sm"
+          h="11"
+        />
+      ) : (
+        <Box
+          style={{ backgroundColor: section.member?.color ?? GROUP_COLOR }}
+          flexShrink="0"
+          borderRadius="full"
+          w="3"
+          h="3"
+        />
+      )}
+      <Stack flex="1" gap="0" minW="0" lineHeight="1.35">
+        <Text fontSize="sm" fontWeight="bold" truncate>
+          {section.title}
+        </Text>
+        <Text color="fg.muted" fontSize="sm" fontVariantNumeric="tabular-nums" truncate>
+          {[bromide.size, slotLabel(bromide)].filter(Boolean).join(' ')}
+        </Text>
+      </Stack>
+      <BarButton label="1枚減らす" disabled={count === 0} onClick={() => onCount(count - 1)}>
+        <FaMinus size={12} />
+        <ButtonWord>減らす</ButtonWord>
+      </BarButton>
+      <Text
+        aria-live="polite"
+        minW="9"
+        fontWeight="bold"
+        fontVariantNumeric="tabular-nums"
+        textAlign="center"
+        whiteSpace="nowrap"
+      >
+        {count}枚
+      </Text>
+      <BarButton label="1枚増やす" onClick={() => onCount(count + 1)}>
+        <FaPlus size={12} />
+        <ButtonWord>増やす</ButtonWord>
+      </BarButton>
     </>
   );
 }

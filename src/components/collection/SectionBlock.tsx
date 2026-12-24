@@ -50,13 +50,21 @@ export function SectionBlock({
   );
 }
 
-export function EmptyCards({ complete }: { complete: boolean }) {
+export function EmptyCards({ total, missing }: { total: number; missing: number }) {
   return (
     <Panel py="10" textAlign="center">
-      <Text fontWeight="bold">{complete ? 'コンプしています' : 'カードがありません'}</Text>
-      {complete ? (
+      <Text fontWeight="bold">
+        {total === 0
+          ? 'カードがありません'
+          : missing === 0
+            ? 'コンプしています'
+            : '推しのカードはすべて揃っています'}
+      </Text>
+      {total > 0 ? (
         <Text color="fg.muted" fontSize="sm">
-          不足しているカードはありません。
+          {missing === 0
+            ? '不足しているカードはありません。'
+            : `ほかのカードが${missing}枚不足しています。`}
         </Text>
       ) : null}
     </Panel>

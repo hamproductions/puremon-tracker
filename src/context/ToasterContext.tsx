@@ -27,6 +27,12 @@ const ToasterContext = createContext<{ toast: (options: ToastOptions) => void }>
 
 const toaster = createToaster({
   placement: 'bottom-end',
+  offsets: {
+    top: '1rem',
+    left: '1rem',
+    right: '1rem',
+    bottom: 'calc(1rem + var(--page-bar, 0px))'
+  },
   max: 5,
   overlap: true
 });

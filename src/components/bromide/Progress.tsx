@@ -4,8 +4,9 @@ import type { OwnStats } from '~/utils/stats';
 export function StatLine({ stats }: { stats: OwnStats }) {
   return (
     <HStack
-      gap="3"
       alignItems="baseline"
+      rowGap="0"
+      columnGap="3"
       color="fg.muted"
       fontSize="sm"
       fontVariantNumeric="tabular-nums"

@@ -1,5 +1,6 @@
 import { HStack, Stack, styled } from 'styled-system/jsx';
 import { FilterChip } from '~/components/ui/filter-chip';
+import { Text } from '~/components/ui/text';
 
 const PHOTO_WIDTHS = [
   { label: '小', value: 84 },
@@ -122,6 +123,9 @@ export function CollectionToolbar({
             h="11"
             accentColor="accent.default"
           />
+          <Text color="fg.muted" fontSize="xs" fontVariantNumeric="tabular-nums">
+            {gridCellMin}px
+          </Text>
           {onByMemberChange ? (
             <Segments
               label="並べ方"

@@ -13,12 +13,12 @@
 - Problem measured: one row and three buttons per card. The 140-card collection was 11,824 px high on a 390 px phone (14 screens) with 424 buttons, below a settings block.
 - Decision → reason:
   - One number cell per card, filled in the member's colour when owned → 3,131 px (3.7 screens), 146 buttons.
-  - Tap adds, a second tap removes, a bar at the bottom changes the count. A tap never changes a card with two or more copies → a stray tap cannot lose a count.
+  - Tap adds, a second tap removes. A bar that is always at the bottom says so, then shows the last card with 減らす and 増やす. A tap never changes a card with two or more copies → adding and removing are visible, and a stray tap cannot lose a count.
   - Cards stay in place while tapping; the owned and missing groups are rebuilt on the next view change → no jumping under the finger.
   - One bar with a segment per member replaces the blue bar and the colour dots, in the list and in the collection → shows whose cards are missing.
   - Photos are the default only when at least half of the cards have one (2 of 18 collections have photos).
   - Photo replace and delete buttons appear only in 画像を管理.
-- Saving: a successful save no longer reloads the whole collection, saves of the same card run in order, and a failed save undoes only that card.
+- Saving: saves of the same card run in order, a failed save undoes only that card, and an old answer from the server can no longer flip cards, view settings or oshi back.
 - UIZZE returned no relevant screens for two queries. Direction chosen without a separate choice round because the owner had asked for the work to be finished.
 
 ## Leaving Supabase — 2026-12-24 (stage 1 live; database stays on Supabase for now)

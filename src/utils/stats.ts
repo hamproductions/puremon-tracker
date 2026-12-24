@@ -132,6 +132,7 @@ export interface MemberProgress {
   member: Member | null;
   total: number;
   owned: number;
+  duplicates: number;
 }
 
 export function memberProgress(
@@ -144,9 +145,11 @@ export function memberProgress(
   for (const bromide of bromidesByCollection(catalog, collectionId)) {
     const member = (bromide.memberId && members.get(bromide.memberId)) || null;
     const key = member?.id ?? 'group';
-    const part = parts.get(key) ?? { key, member, total: 0, owned: 0 };
+    const part = parts.get(key) ?? { key, member, total: 0, owned: 0, duplicates: 0 };
+    const count = bromideCount(ownership, bromide);
     part.total += 1;
-    if (bromideCount(ownership, bromide) > 0) part.owned += 1;
+    if (count > 0) part.owned += 1;
+    if (count > 1) part.duplicates += count - 1;
     parts.set(key, part);
   }
   return [...parts.values()].sort(

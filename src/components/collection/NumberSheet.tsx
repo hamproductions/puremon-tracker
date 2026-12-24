@@ -1,17 +1,19 @@
-import type { KeyboardEvent, ReactNode } from 'react';
-import { Box, Grid, Stack, styled } from 'styled-system/jsx';
+import type { ReactNode } from 'react';
+import { Grid, Stack, styled } from 'styled-system/jsx';
 import type { Bromide, OwnershipMap } from '~/types';
 import { readableText } from '~/utils/color';
 import { bromideCount, slotLabel } from '~/utils/stats';
+import { countWithKeys } from '~/utils/countKeys';
 import { GROUP_COLOR } from './MemberBar';
-import { ownedCount, splitByOwnership, type CardSection, type SizeCards } from './sections';
+import { OwnershipCounts } from './OwnershipCounts';
+import { splitByOwnership, type CardSection, type SizeCards } from './sections';
 
 export interface CardActions {
   ownership: OwnershipMap;
   grouping: OwnershipMap;
   missingOnly: boolean;
   selectedId: string | null;
-  onTap: (bromide: Bromide, target: HTMLElement) => void;
+  onTap: (bromide: Bromide) => void;
   onCount: (bromide: Bromide, count: number) => void;
 }
 
@@ -24,35 +26,10 @@ export function cardName(section: CardSection, bromide: Bromide) {
   return [section.title, bromide.size, slotLabel(bromide)].filter(Boolean).join(' ');
 }
 
-function CellGroup({
-  size,
-  text,
-  children
-}: {
-  size: string | null;
-  text: string;
-  children: ReactNode;
-}) {
+function Cells({ children }: { children: ReactNode }) {
   return (
-    <Grid gap="2" gridTemplateColumns="3rem minmax(0, 1fr)">
-      <Box
-        pt={size ? '1' : '3'}
-        color="fg.muted"
-        fontSize="xs"
-        fontVariantNumeric="tabular-nums"
-        lineHeight="1.4"
-        overflowWrap="anywhere"
-      >
-        {size ? (
-          <styled.span display="block" color="fg.default" fontSize="sm" fontWeight="bold">
-            {size}
-          </styled.span>
-        ) : null}
-        {text}
-      </Box>
-      <Grid gap="1.5" gridTemplateColumns="repeat(auto-fill, minmax(3.125rem, 1fr))">
-        {children}
-      </Grid>
+    <Grid gap="1.5" gridTemplateColumns="repeat(auto-fill, minmax(3.125rem, 1fr))">
+      {children}
     </Grid>
   );
 }
@@ -75,17 +52,14 @@ function NumberCell({
   const text = bromide.label ?? bromide.type ?? String(bromide.no);
   const color = section.member?.color;
   const owned = count > 0;
-  const handleKey = (event: KeyboardEvent) => {
-    if (event.key === '+') onCount(bromide, count + 1);
-    else if (event.key === '-') onCount(bromide, Math.max(0, count - 1));
-  };
   return (
     <styled.button
       type="button"
       aria-label={`${cardName(section, bromide)}・${owned ? `所持${count}枚` : '未所持'}`}
       aria-current={selected || undefined}
-      onClick={(event) => onTap(bromide, event.currentTarget)}
-      onKeyDown={handleKey}
+      onClick={() => onTap(bromide)}
+      onKeyDown={(event) => countWithKeys(event, count, (next) => onCount(bromide, next))}
+      aria-keyshortcuts="+ -"
       style={{
         gridColumn: columnSpan(text),
         ...(owned
@@ -117,7 +91,6 @@ function NumberCell({
       fontVariantNumeric="tabular-nums"
       lineHeight="1.25"
       bgColor="board.panelSolid"
-      scrollMarginBottom="10rem"
       _focusVisible={{
         outline: '2px solid',
         outlineColor: 'accent.default',
@@ -152,7 +125,6 @@ function SizeRow({
   const { missing, owned } = splitByOwnership(group.cards, grouping, missingOnly);
   if (missing.length + owned.length === 0) return null;
   const size = showSize ? group.size : null;
-  const have = ownedCount(group.cards, ownership);
   const cells = (cards: Bromide[]) =>
     cards.map((bromide) => (
       <NumberCell
@@ -166,18 +138,23 @@ function SizeRow({
       />
     ));
   return (
-    <Stack role="group" aria-label={[section.title, size].filter(Boolean).join(' ')} gap="2">
-      {missing.length > 0 ? (
-        <CellGroup size={size} text={`不足${group.cards.length - have}`}>
-          {cells(missing)}
-        </CellGroup>
-      ) : null}
-      {owned.length > 0 ? (
-        <CellGroup size={missing.length > 0 ? null : size} text={`所持${have}`}>
-          {cells(owned)}
-        </CellGroup>
-      ) : null}
-    </Stack>
+    <Grid
+      role="group"
+      aria-label={[section.title, size].filter(Boolean).join(' ')}
+      gap="2"
+      gridTemplateColumns="3.25rem minmax(0, 1fr)"
+    >
+      <OwnershipCounts
+        size={size}
+        cards={group.cards}
+        ownership={ownership}
+        color={section.member?.color ?? GROUP_COLOR}
+      />
+      <Stack gap="3">
+        {missing.length > 0 ? <Cells>{cells(missing)}</Cells> : null}
+        {owned.length > 0 ? <Cells>{cells(owned)}</Cells> : null}
+      </Stack>
+    </Grid>
   );
 }
 
