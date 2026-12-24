@@ -11,6 +11,9 @@ who may do what: the API sets the role and user ID for each transaction.
 | `bromides` storage bucket | `bromide_files` table, served from `/images/bromides/*` |
 | Service role key and password login | `DATABASE_URL` and the account named by `PERFORMANCE_AUTOMATION_EMAIL` |
 
+Stage 1 is live. Stages 2 and 3 are on hold: on 2026-12-24 the owner decided to keep Supabase as the database
+for now. Do not start them, and do not delete the Supabase project, without a new decision.
+
 Images are in Postgres because there are 58 of them (5.3 MB in December 2026) and they then move with
 the database. Revisit this if the table approaches the storage limit of the database plan.
 
@@ -89,7 +92,17 @@ exceptions: images uploaded or rewritten after step 5 need the new site, and peo
 on the new site have no Supabase user. Supabase would give them a new, empty account. List them first:
 `select id, handle from public.auth_users where id not in (select id from auth.users)`.
 
-## Stage 2: move the database
+## Transfer from Supabase
+
+The free plan includes 5 GB of outgoing transfer a month, and pooler traffic counts. Postgres sends results
+uncompressed, so the setlist catalog costs about 0.93 MB per read (0.18 MB through the old API). For this
+reason `server/catalog.mjs` keeps the last catalog in memory and receives it again only when its checksum
+changes. Load the catalog only through that function.
+
+On 2026-12-23 and 24 the page function read the catalog about 33,000 times in 15 hours, all from Netlify's
+servers. Which visitor or crawler caused it is unknown.
+
+## Stage 2: move the database (on hold)
 
 1. Create an empty Postgres 17 database on the self-hosted server. It must accept TLS connections with a
    certificate that `sslmode=verify-full` can check, and allow only the application role from outside.
@@ -122,7 +135,7 @@ on the new site have no Supabase user. Supabase would give them a new, empty acc
 Until step 5, rolling back means restoring the old `DATABASE_URL`. After step 5 new writes exist only in
 the new database, so going back would lose them.
 
-## Stage 3: remove the leftovers
+## Stage 3: remove the leftovers (on hold)
 
 Do this only after the new database has run without problems for a while:
 

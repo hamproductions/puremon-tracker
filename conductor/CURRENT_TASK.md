@@ -1,12 +1,14 @@
 # Current task
 
-## Leaving Supabase — 2026-12-24 (stage 1 released; real X login not yet confirmed)
+## Leaving Supabase — 2026-12-24 (stage 1 released and confirmed; database stays on Supabase for now)
 - Requested: plan, build and start a clean exit from Supabase. Runbook and decisions: docs/supabase-exit.md.
 - Built: `/api/*` function over Postgres with the existing row-level security, Better Auth with X login and unchanged user IDs, images in `bromide_files`, scripts on `DATABASE_URL`, migration 0023, scripts/migrate/{copy-images,copy-database}.mjs. supabase-js removed. Two review rounds: 10 + 7 findings, all fixed. 89/89 tests, types and lint pass.
 - Stage 1 with owner approval: Netlify variables set, live database backed up outside the repository (86 tables, 34,527 rows), migration 0023 applied, Netlify deploy 6b2cec09fd0a65d8ac534d0b published 10:01:43Z, 58 images copied and 64 links rewritten. Rollback deploy: 6b2a418f1ced224fbfd70624, with the exceptions in the runbook.
 - Verified live: 9/9 users keep their IDs, 5/5 X logins imported, 791 ownership rows unchanged, 58/58 images match their stored hash, logged-out and cross-origin writes refused, automation run 04ceb26d completed. The owner's real X login landed on the existing admin account with 241 ownership rows; no X tokens stored.
 - Known cost of stage 1: functions run in us-east-2 and the database in Tokyo. /api/me takes about 0.6 s and /api/catalog 2.3 to 4.8 s.
-- Decision: stage 2 goes to a self-hosted Postgres 17, not to a hosted service. Open: which server. `db.ham-san.net` is an Ubuntu host with nginx; its location, capacity and backups are not checked (no ssh on this account). Running the API next to that database would also remove the slow round trips.
+- Decision 2026-12-24: keep Supabase as the database for now. Stages 2 and 3 are on hold. If they resume, the target is a self-hosted Postgres 17; `db.ham-san.net` was a candidate, not checked.
+- Account check: three projects remain. PuremonBromide 39 MB database + 6 MB files, OshiDiary 17 MB + 240 MB files, RenbanCheck paused. Plan and billed usage are visible only in the dashboard.
+- Found: the page function read the setlist catalog about 33,000 times between Dec 23 14:00Z and Dec 24 05:00Z; the caller behind it is unknown. Stage 1 made each read about 5 times larger (0.93 MB uncompressed). Fixed locally in server/catalog.mjs by transferring the catalog only when its checksum changes; **not released**.
 - Local commits are not pushed; this account cannot run git push. `.env.example` still lists the old variables (file access denied here).
 - Known, not from this work: the setlist editor cannot save a dated catalog song added by hand (`referencedSourceIds` omits releaseEvidence sources).
 

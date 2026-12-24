@@ -1,7 +1,12 @@
 import { isAuthRequest } from './auth.mjs';
+import { loadPerformanceCatalog } from './catalog.mjs';
 import { deleteUnusedImages, imagePath, isSiteImage, readImage, saveImage } from './images.mjs';
 
-const PUBLIC_RPC = new Set(['get_performance_catalog', 'get_upcoming_performances']);
+const PUBLIC_RPC = {
+  get_performance_catalog: loadPerformanceCatalog,
+  get_upcoming_performances: (database) =>
+    database.asVisitor((db) => db.rpc('get_upcoming_performances'))
+};
 const USER_RPC = new Set([
   'get_performance_admin_catalog',
   'get_performance_ingest_inbox',
@@ -341,11 +346,11 @@ export function createApi({
   }
 
   async function runRpc(name, method, request, user) {
-    const cacheable = method === 'GET' && PUBLIC_RPC.has(name);
+    const cacheable = method === 'GET' && Object.hasOwn(PUBLIC_RPC, name);
     if (!cacheable && !(method === 'POST' && USER_RPC.has(name)))
       throw new HttpError(404, 'not found');
     if (cacheable)
-      return json(await database.asVisitor((db) => db.rpc(name)), {
+      return json(await PUBLIC_RPC[name](database), {
         headers: { 'Netlify-CDN-Cache-Control': PUBLIC_CACHE }
       });
     const current = await user();
