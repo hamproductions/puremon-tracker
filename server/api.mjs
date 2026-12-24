@@ -1,11 +1,21 @@
 import { isAuthRequest } from './auth.mjs';
+import { cacheUntilCleared } from './cache.mjs';
 import { loadPerformanceCatalog } from './catalog.mjs';
 import { deleteUnusedImages, imagePath, isSiteImage, readImage, saveImage } from './images.mjs';
 
 const PUBLIC_RPC = {
-  get_performance_catalog: loadPerformanceCatalog,
-  get_upcoming_performances: (database) =>
-    database.asVisitor((db) => db.rpc('get_upcoming_performances'))
+  get_performance_catalog: { cacheTag: 'setlists', load: loadPerformanceCatalog },
+  get_upcoming_performances: {
+    cacheTag: 'upcoming',
+    load: (database) => database.asVisitor((db) => db.rpc('get_upcoming_performances'))
+  }
+};
+const RPC_CLEARS = {
+  save_performance_draft: ['upcoming'],
+  publish_performance_revision: ['setlists', 'upcoming'],
+  unpublish_performance: ['setlists', 'upcoming'],
+  restore_performance_revision: ['setlists', 'upcoming'],
+  update_performance_automation_job: ['upcoming']
 };
 const USER_RPC = new Set([
   'get_performance_admin_catalog',
@@ -42,7 +52,6 @@ const MEMBER_COLUMNS = [
   'left_on'
 ];
 const ATTENDANCE_PREFIX = 'attended:';
-const PUBLIC_CACHE = 'public, durable, max-age=30, stale-while-revalidate=60';
 
 class HttpError extends Error {
   constructor(status, message) {
@@ -78,7 +87,7 @@ function databaseError(error) {
 const routes = {
   'GET /catalog': {
     public: true,
-    cache: PUBLIC_CACHE,
+    cacheTag: 'bromides',
     run: async ({ db }) => ({
       members: await db.json('select * from public.members order by "order"'),
       collections: await db.json('select * from public.collections'),
@@ -86,12 +95,14 @@ const routes = {
     })
   },
   'PUT /collections/:id': {
+    clears: ['bromides'],
     run: async ({ db, params, body }) => {
       const row = { ...pick(body, COLLECTION_COLUMNS), id: params.id };
       await db.insert('collections', [row], { conflict: ['id'] });
     }
   },
   'DELETE /collections/:id': {
+    clears: ['bromides'],
     run: async ({ db, params }) => {
       const urls = await db.json(
         `select image_url from public.bromide_images where starts_with(bromide_id, $1)
@@ -106,12 +117,14 @@ const routes = {
     }
   },
   'PUT /members/:id': {
+    clears: ['bromides', 'setlists'],
     run: async ({ db, params, body }) => {
       const row = { ...pick(body, MEMBER_COLUMNS), id: params.id };
       await db.insert('members', [row], { conflict: ['id'] });
     }
   },
   'PUT /bromide-images': {
+    clears: ['bromides'],
     run: async ({ db, body }) => {
       const entries = Object.entries(body?.images ?? {});
       requireValue(
@@ -329,6 +342,7 @@ export function createApi({
   auth,
   dispatchUpdate,
   beforeLogin = async () => {},
+  clearCache = async () => {},
   readOnly = () => false
 }) {
   async function serveImage(url) {
@@ -350,12 +364,14 @@ export function createApi({
     if (!cacheable && !(method === 'POST' && USER_RPC.has(name)))
       throw new HttpError(404, 'not found');
     if (cacheable)
-      return json(await PUBLIC_RPC[name](database), {
-        headers: { 'Netlify-CDN-Cache-Control': PUBLIC_CACHE }
+      return json(await PUBLIC_RPC[name].load(database), {
+        headers: cacheUntilCleared(PUBLIC_RPC[name].cacheTag)
       });
     const current = await user();
     const args = (await readJson(request)) ?? {};
-    return json(await database.asUser(current.id, (db) => db.rpc(name, args)));
+    const result = await database.asUser(current.id, (db) => db.rpc(name, args));
+    if (RPC_CLEARS[name]) await clearCache(RPC_CLEARS[name]);
+    return json(result);
   }
 
   async function currentProfile(session) {
@@ -424,13 +440,15 @@ export function createApi({
     const { route, params } = match;
     if (route.public)
       return json(await database.asVisitor((db) => route.run({ db, params, url })), {
-        headers: route.cache ? { 'Netlify-CDN-Cache-Control': route.cache } : {}
+        headers: route.cacheTag ? cacheUntilCleared(route.cacheTag) : {}
       });
     const current = await user();
     const body = await readJson(request);
-    return json(
-      await database.asUser(current.id, (db) => route.run({ db, user: current, params, body, url }))
+    const result = await database.asUser(current.id, (db) =>
+      route.run({ db, user: current, params, body, url })
     );
+    if (route.clears) await clearCache(route.clears);
+    return json(result);
   }
 
   return async function api(request) {

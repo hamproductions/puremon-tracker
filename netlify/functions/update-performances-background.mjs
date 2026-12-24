@@ -1,6 +1,7 @@
 import { runAutomaticUpdate } from '../../scripts/performances/automation.mjs';
+import { clearCache } from '../../server/cache.mjs';
 
-export async function handler(event) {
+export async function handler(event, context) {
   if (
     event.httpMethod !== 'POST' ||
     !process.env.PERFORMANCE_UPDATE_SECRET ||
@@ -27,7 +28,7 @@ export async function handler(event) {
   } catch {
     return { statusCode: 400, body: 'Invalid update options' };
   }
-  const result = await runAutomaticUpdate(options);
+  const result = await runAutomaticUpdate(options).finally(() => clearCache(['upcoming'], context));
   console.log(JSON.stringify(result));
   return { statusCode: 200, body: JSON.stringify(result) };
 }

@@ -1,12 +1,11 @@
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { Resvg, initWasm } from '@resvg/resvg-wasm';
+import { cacheUntilCleared } from '../../server/cache.mjs';
 import { loadPerformanceCatalog } from '../../server/catalog.mjs';
 
 const require = createRequire(import.meta.url);
 let resources;
-let catalogCache;
-let catalogFetchedAt = 0;
 const imageCache = new Map();
 const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[char]);
 const units = (text) => [...text].reduce((sum, char) => sum + (/[^\x00-\xff]/.test(char) ? 1 : 0.55), 0);
@@ -60,11 +59,7 @@ export async function handler(event) {
   const id = event.queryStringParameters?.id;
   if (!/^[0-9a-f]{8}-[0-9a-f-]{27}$/.test(id || '')) return { statusCode: 400, body: 'Invalid performance' };
   try {
-    if (!catalogCache || Date.now() - catalogFetchedAt >= 60000) {
-      catalogCache = await loadPerformanceCatalog();
-      catalogFetchedAt = Date.now();
-    }
-    const catalog = catalogCache;
+    const catalog = await loadPerformanceCatalog();
     const performance = catalog.performances.find((item) => item.id === id && item.status === 'published');
     if (!performance) return { statusCode: 404, body: 'Performance not found' };
     const cacheKey = `${id}:${performance.revisionId ?? performance.updatedAt}`;
@@ -74,7 +69,7 @@ export async function handler(event) {
       if (imageCache.size >= 16) imageCache.delete(imageCache.keys().next().value);
       imageCache.set(cacheKey, png);
     }
-    return { statusCode: 200, headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=300', 'Netlify-CDN-Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400', 'X-Content-Type-Options': 'nosniff' }, isBase64Encoded: true, body: event.httpMethod === 'HEAD' ? '' : Buffer.from(png).toString('base64') };
+    return { statusCode: 200, headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=300', ...cacheUntilCleared('setlists'), 'Netlify-Vary': 'query=id|v', 'X-Content-Type-Options': 'nosniff' }, isBase64Encoded: true, body: event.httpMethod === 'HEAD' ? '' : Buffer.from(png).toString('base64') };
   } catch {
     return { statusCode: 503, headers: { 'Cache-Control': 'no-store' }, body: 'Preview temporarily unavailable' };
   }

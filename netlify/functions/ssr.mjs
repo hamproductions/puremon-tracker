@@ -1,8 +1,12 @@
 import '../../dist/server/entry.mjs';
 import { renderPage } from 'vike/server';
+import { cacheUntilCleared } from '../../server/cache.mjs';
 import { loadPerformanceCatalog } from '../../server/catalog.mjs';
 
-const PAGE_CACHE = 'public, durable, max-age=60, stale-while-revalidate=86400';
+const CACHED = {
+  ...cacheUntilCleared('setlists'),
+  'Netlify-Vary': 'query=q|month|format|role|occasion|view|from|entry'
+};
 
 export async function handler(event) {
   if (event.httpMethod !== 'GET' && event.httpMethod !== 'HEAD') {
@@ -14,7 +18,11 @@ export async function handler(event) {
       const catalog = await loadPerformanceCatalog();
       return {
         statusCode: 200,
-        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+        headers: {
+          'Content-Type': 'application/json',
+          'Cache-Control': 'no-store',
+          ...(event.httpMethod === 'GET' ? CACHED : {})
+        },
         body: event.httpMethod === 'HEAD' ? '' : JSON.stringify(catalog)
       };
     } catch (error) {
@@ -34,9 +42,7 @@ export async function handler(event) {
     headers: {
       ...Object.fromEntries(response.headers),
       'Cache-Control': 'no-store',
-      ...(event.httpMethod === 'GET' && response.statusCode === 200
-        ? { 'Netlify-CDN-Cache-Control': PAGE_CACHE }
-        : {})
+      ...(event.httpMethod === 'GET' && response.statusCode === 200 ? CACHED : {})
     },
     body: event.httpMethod === 'HEAD' ? '' : await response.getBody()
   };

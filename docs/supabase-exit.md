@@ -100,7 +100,21 @@ reason `server/catalog.mjs` keeps the last catalog in memory and receives it aga
 changes. Load the catalog only through that function.
 
 On 2026-12-23 and 24 the page function read the catalog about 33,000 times in 15 hours, all from Netlify's
-servers. Which visitor or crawler caused it is unknown.
+servers. Which visitor or crawler caused it is unknown. Pages were cached for only 60 seconds then.
+
+Public pages and public data are now rendered once and kept in Netlify's cache until something changes
+(`server/cache.mjs`). Each response carries a tag, and a save in the admin clears the tags it affects:
+
+| Tag | Responses | Cleared by |
+|---|---|---|
+| `setlists` | `/performances`, `/songs`, `/stats`, their data and preview images | publish, unpublish, restore, member edits |
+| `upcoming` | list of upcoming lives | the above, draft saves, automation jobs, every hourly update |
+| `bromides` | `/api/catalog` | collection, member and image edits |
+
+A release clears everything. Changing the database directly does not clear the cache: the site then shows the
+old data for up to a day, plus one more visit. Release again or clear the tag through Netlify's purge API.
+Only the listed URL parameters in `netlify/functions/ssr.mjs` create separate cached pages, so add a new
+page parameter there too.
 
 ## Stage 2: move the database (on hold)
 
