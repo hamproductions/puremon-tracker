@@ -4,6 +4,7 @@ import { Box, Center, Grid, HStack, Stack, styled } from 'styled-system/jsx';
 import { css } from 'styled-system/css';
 import { Heading } from '~/components/ui/heading';
 import { Link } from '~/components/ui/link';
+import { Panel } from '~/components/ui/panel';
 import { Text } from '~/components/ui/text';
 import type {
   PerformanceCatalog,
@@ -31,12 +32,6 @@ import {
   getPerformanceSources,
   sourceUrlIsHttp
 } from './format';
-
-const PUBLIC_ROUTES = [
-  { path: '/performances', label: 'ライブ・セットリスト', key: 'performances' },
-  { path: '/songs', label: '楽曲', key: 'songs' },
-  { path: '/stats', label: '統計', key: 'stats' }
-] as const;
 
 const TAG_COLOR_CLASSES = {
   full: css({ color: 'fg.default', bgColor: 'board.tile' }),
@@ -71,45 +66,6 @@ const TAG_COLOR_CLASSES = {
   })
 } as const;
 
-export function PerformanceNavigation({ active }: { active: string }) {
-  return (
-    <HStack
-      hideFrom="lg"
-      gap="4"
-      justifyContent="space-between"
-      borderColor="board.border"
-      borderBottomWidth="1px"
-    >
-      <HStack
-        as="nav"
-        aria-label="公演データ"
-        gap={{ base: '4', sm: '6' }}
-        alignSelf="end"
-        overflowX="auto"
-      >
-        {PUBLIC_ROUTES.map((route) => (
-          <Link
-            key={route.key}
-            href={toAppUrl(route.path)}
-            aria-current={active === route.key ? 'page' : undefined}
-            flexShrink="0"
-            borderColor={active === route.key ? 'accent.default' : 'transparent'}
-            borderBottomWidth="3px"
-            py="2"
-            color={active === route.key ? 'fg.default' : 'fg.muted'}
-            textDecoration="none"
-            fontSize="sm"
-            fontWeight={active === route.key ? 'bold' : 'medium'}
-            _hover={{ textDecoration: 'none', color: 'accent.text' }}
-          >
-            {route.label}
-          </Link>
-        ))}
-      </HStack>
-    </HStack>
-  );
-}
-
 export function PerformancePageHeading({
   title,
   description,
@@ -135,8 +91,8 @@ export function PerformancePageHeading({
           <Heading
             as={(level === 'page' ? 'h1' : 'h2') as ElementType}
             textStyle={level === 'page' ? 'display' : undefined}
-            fontSize={level === 'page' ? { base: '2xl', md: '3xl' } : { base: 'lg', md: 'xl' }}
-            fontWeight={level === 'section' ? 'semibold' : undefined}
+            fontSize={level === 'page' ? { base: '2xl', md: '4xl' } : 'xl'}
+            fontWeight={level === 'page' ? '900' : 'bold'}
             lineHeight={level === 'page' ? '1.35' : '1.4'}
             wordBreak="keep-all"
             overflowWrap="anywhere"
@@ -156,16 +112,24 @@ export function PerformancePageHeading({
 }
 
 export function PerformancePanel({ children }: { children: ReactNode }) {
+  return <Panel>{children}</Panel>;
+}
+
+export function StatsLink() {
   return (
-    <Box
-      borderColor="board.border"
-      borderRadius="2xl"
-      borderWidth="1px"
-      p="4"
-      bgColor="board.panelSolid"
+    <Link
+      href={toAppUrl('/stats')}
+      display="inline-flex"
+      hideFrom="lg"
+      flexShrink="0"
+      alignItems="center"
+      minH="11"
+      color="accent.text"
+      fontSize="sm"
+      fontWeight="bold"
     >
-      {children}
-    </Box>
+      統計
+    </Link>
   );
 }
 
@@ -699,13 +663,14 @@ export function SetlistEntryCard({
     >
       <Text
         flexShrink="0"
-        pt="1"
         color="fg.muted"
-        fontSize="xs"
+        fontSize="lg"
+        fontWeight="900"
         fontVariantNumeric="tabular-nums"
+        lineHeight="1.3"
         whiteSpace="nowrap"
       >
-        {entry.kind === 'song' ? String(songNumber ?? entry.position).padStart(2, '0') : ''}
+        {entry.kind === 'song' ? (songNumber ?? entry.position) : ''}
       </Text>
       <Stack gap="1" minW="0">
         <HStack gap="2" alignItems="center" minW="0" flexWrap="wrap">
@@ -713,8 +678,11 @@ export function SetlistEntryCard({
             {song && song.repertoire !== 'external' && entry.coverStatus !== 'cover' ? (
               <Link
                 href={`${toAppUrl(songPath(song))}?${songParams}`}
-                color="accent.text"
-                _hover={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}
+                color="fg.default"
+                textDecoration="underline"
+                textDecorationColor="board.control"
+                textUnderlineOffset="4px"
+                _hover={{ color: 'accent.text', textDecorationColor: 'accent.text' }}
               >
                 {song.title}
               </Link>

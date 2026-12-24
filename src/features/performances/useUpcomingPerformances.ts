@@ -16,13 +16,17 @@ async function fetchUpcomingPerformances(): Promise<UpcomingPerformance[]> {
   return Array.isArray(data) ? (data as UpcomingPerformance[]) : [];
 }
 
-export function useUpcomingPerformances() {
-  const { data = [] } = useQuery({
+export function useUpcomingPerformancesQuery() {
+  return useQuery({
     queryKey: ['upcoming-performances'],
     queryFn: fetchUpcomingPerformances,
     staleTime: 10 * 60_000,
     retry: false
   });
+}
+
+export function useUpcomingPerformances() {
+  const { data = [] } = useUpcomingPerformancesQuery();
   return data;
 }
 

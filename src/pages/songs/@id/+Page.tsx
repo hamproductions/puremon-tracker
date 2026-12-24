@@ -9,7 +9,6 @@ import {
   CostumeCredits,
   MemberCredits,
   AbsenceCredits,
-  PerformanceNavigation,
   PerformancePageHeading,
   PerformancePanel,
   PerformanceState,
@@ -27,6 +26,7 @@ import {
 } from '~/features/performances/format';
 import { useAttendance } from '~/features/attendance/useAttendance';
 import { usePerformanceCatalog } from '~/features/performances/usePerformanceCatalog';
+import { DateRail } from '~/features/performances/DateRail';
 import { usePerformanceToday } from '~/features/performances/usePerformanceToday';
 import { usePerformanceAnchor } from '~/features/performances/usePerformanceAnchor';
 import { usePerformanceSearch } from '~/features/performances/usePerformanceUrlState';
@@ -175,7 +175,6 @@ export default function Page() {
   if (catalogQuery.isPending) {
     return (
       <Stack gap="4">
-        <PerformanceNavigation active="songs" />
         <PerformanceState title="楽曲履歴を読み込んでいます" />
       </Stack>
     );
@@ -184,7 +183,6 @@ export default function Page() {
   if (catalogQuery.isError) {
     return (
       <Stack gap="4">
-        <PerformanceNavigation active="songs" />
         <PerformanceState
           title="楽曲履歴を読み込めませんでした"
           description="もう一度お試しください。"
@@ -207,7 +205,6 @@ export default function Page() {
     return (
       <Stack gap="4">
         <Metadata title="楽曲が見つかりません" helmet />
-        <PerformanceNavigation active="songs" />
         <PerformanceState title="楽曲が見つかりません" description="披露記録がありません。">
           <Link
             href={backHref}
@@ -285,7 +282,6 @@ export default function Page() {
         description={`${song.title}のバージョン、カバーと公演履歴。`}
         helmet
       />
-      <PerformanceNavigation active="songs" />
       <HStack gap="2" justifyContent="space-between" alignItems="center" flexWrap="wrap">
         <Link href={hasStatsContext ? statsHref : backHref} color="fg.muted" fontSize="sm">
           <FaArrowLeft /> {hasStatsContext ? '統計へ戻る' : backLabel}
@@ -451,36 +447,33 @@ export default function Page() {
                     pb={index === appearances.length - 1 ? '0' : '3'}
                   >
                     <Grid
-                      gap={{ base: '2', lg: '3' }}
+                      rowGap="1"
+                      columnGap="3"
                       alignItems="start"
                       gridTemplateColumns={{
-                        base: 'minmax(0, 1fr)',
-                        lg: '180px minmax(0, 1fr) 240px'
+                        base: 'auto minmax(0, 1fr)',
+                        lg: 'auto minmax(0, 1fr) 240px'
                       }}
                     >
-                      <Text
-                        gridColumn={{ lg: '1' }}
-                        gridRow={{ lg: '1' }}
-                        color="fg.default"
-                        fontSize="sm"
-                        fontWeight="bold"
-                        whiteSpace="nowrap"
-                      >
-                        <time dateTime={appearance.date}>{formatDate(appearance.date)}</time>
-                      </Text>
+                      <Box gridColumn="1" gridRow="1 / span 3">
+                        <DateRail
+                          date={appearance.date}
+                          showYear={appearance.date.slice(0, 4) !== today.slice(0, 4)}
+                        />
+                      </Box>
                       <HStack
                         gap="2"
                         alignItems="center"
-                        gridColumn={{ lg: '2' }}
+                        gridColumn="2"
                         gridRow={{ lg: '1' }}
                         minW="0"
                         flexWrap="wrap"
                       >
                         <Link
                           href={`${toAppUrl(performancePath({ id: appearance.performanceId, label: appearance.performanceLabel }, { date: appearance.date, title: appearance.eventTitle }))}${searchSuffix(search)}#entry-${entry.id}`}
-                          color="accent.text"
+                          color="fg.default"
                           fontSize="md"
-                          fontWeight="semibold"
+                          fontWeight="bold"
                           overflowWrap="anywhere"
                           _hover={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}
                         >
@@ -532,7 +525,7 @@ export default function Page() {
                       </HStack>
                       {appearance.venue ? (
                         <Text
-                          gridColumn={{ lg: '3' }}
+                          gridColumn={{ base: '2', lg: '3' }}
                           gridRow={{ lg: '1' }}
                           color="fg.muted"
                           fontSize="sm"
@@ -544,7 +537,7 @@ export default function Page() {
                       {hasMetadata ? (
                         <Stack
                           gap="1.5"
-                          gridColumn={{ base: '1', lg: '2 / -1' }}
+                          gridColumn={{ base: '2', lg: '2 / -1' }}
                           gridRow={{ lg: '2' }}
                           minW="0"
                         >

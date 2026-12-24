@@ -298,17 +298,31 @@ export function CollectionDetail({
         </Link>
 
         <Stack gap="2">
-          <HStack gap="2" justifyContent="space-between" alignItems="center" flexWrap="wrap">
-            <HStack gap="2" alignItems="center" flexWrap="wrap">
+          <HStack gap="3" justifyContent="space-between" alignItems="start" flexWrap="wrap">
+            <HStack
+              flex={{ base: '1 1 100%', md: '1 1 60%' }}
+              gap="2"
+              alignItems="center"
+              minW="0"
+              flexWrap="wrap"
+            >
+              <Heading
+                as="h1"
+                textStyle="display"
+                fontSize={{ base: '2xl', md: '3xl' }}
+                lineHeight="1.35"
+              >
+                {collection.title}
+              </Heading>
               {isComplete ? (
                 <Badge size="sm" variant="solid" colorPalette="green">
-                  コンプ!
+                  コンプ
                 </Badge>
               ) : null}
             </HStack>
             <HStack gap="1.5" flexWrap="wrap">
               <Button
-                size="xs"
+                size="sm"
                 variant="solid"
                 onClick={() => {
                   if (!profile) {
@@ -330,14 +344,14 @@ export function CollectionDetail({
               </Button>
               {isAdmin ? (
                 <>
-                  <Button asChild size="xs" variant="outline">
+                  <Button asChild size="sm" variant="outline">
                     <Link href={toAppUrl(`/admin?collection=${collection.id}`)}>
                       <FaGear />
                       コレクション編集
                     </Link>
                   </Button>
                   <Button
-                    size="xs"
+                    size="sm"
                     variant={editMode ? 'solid' : 'outline'}
                     onClick={() => setEditMode((v) => !v)}
                   >
@@ -356,14 +370,6 @@ export function CollectionDetail({
                 : ''}
             </Text>
           ) : null}
-          <Heading
-            as="h1"
-            textStyle="display"
-            fontSize={{ base: '2xl', md: '3xl' }}
-            lineHeight="1.35"
-          >
-            {collection.title}
-          </Heading>
           {collection.description ? (
             <Text color="fg.muted" fontSize="sm">
               {collection.description}
@@ -374,12 +380,12 @@ export function CollectionDetail({
             {memberCountLabel(collection) ? (
               <Text fontSize="xs">{memberCountLabel(collection)}</Text>
             ) : null}
-            <Text fontSize="xs">全 {stats.total} 枚</Text>
           </HStack>
         </Stack>
       </Stack>
 
       <CollectionProgressControls
+        collectionId={collection.id}
         stats={stats}
         mounted={mounted}
         missingOnly={missingOnly}

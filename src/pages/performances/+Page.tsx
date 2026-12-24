@@ -21,11 +21,11 @@ import {
   getPublishedPerformances
 } from '~/features/performances/format';
 import {
-  PerformanceNavigation,
   PerformancePageHeading,
   PerformancePanel,
   PerformanceSelect as NativeSelect,
-  PerformanceState
+  PerformanceState,
+  StatsLink
 } from '~/features/performances/components';
 import { useAttendanceToggle } from '~/features/attendance/useAttendanceToggle';
 import { usePerformanceCatalog } from '~/features/performances/usePerformanceCatalog';
@@ -153,6 +153,15 @@ export default function Page() {
       .sort((a, b) => a.label.localeCompare(b.label, 'ja'));
   }, [catalog]);
   const queryString = serializeFilters(filters);
+  const activeFilters = (
+    [
+      ['query', filters.query && `「${filters.query}」`],
+      ['month', filters.month.replace('-', '/')],
+      ['format', EVENT_FORMAT_LABELS[filters.format as EventFormat]],
+      ['role', ORGANIZER_ROLE_LABELS[filters.role as OrganizerRole]],
+      ['occasion', filters.occasion && (getOccasionLabel(filters.occasion) || filters.occasion)]
+    ] as [keyof PerformanceFilters, string | undefined][]
+  ).flatMap(([key, label]) => (label ? [{ key, label }] : []));
 
   useEffect(() => {
     if (!filtersReady) return;
@@ -192,16 +201,24 @@ export default function Page() {
         description="ピュアリーモンスターの公演とセットリスト。"
         helmet
       />
-      <PerformanceNavigation active="performances" />
       <HStack gap="3" justifyContent="space-between" alignItems="center">
         <PerformancePageHeading title="ライブ・セットリスト" />
-        <Text role="status" aria-live="polite" color="fg.muted" fontSize="sm">
-          {catalogQuery.isPending
-            ? '読み込み中'
-            : catalogQuery.isError
-              ? '読み込めません'
-              : `${filtered.length}公演`}
-        </Text>
+        <HStack gap="4" flexShrink="0">
+          <Text
+            role="status"
+            aria-live="polite"
+            color="fg.muted"
+            fontSize="sm"
+            fontVariantNumeric="tabular-nums"
+          >
+            {catalogQuery.isPending
+              ? '読み込み中'
+              : catalogQuery.isError
+                ? '読み込めません'
+                : `${filtered.length}公演`}
+          </Text>
+          <StatsLink />
+        </HStack>
       </HStack>
 
       <PerformancePanel>
@@ -265,11 +282,27 @@ export default function Page() {
                   {EVENT_FORMAT_LABELS[format]}
                 </FilterChip>
               ))}
-              {queryString ? (
-                <Button type="button" variant="ghost" size="sm" onClick={clear} minH="10">
-                  <FaXmark /> 条件をクリア
+            </HStack>
+          ) : null}
+
+          {queryString ? (
+            <HStack aria-label="適用中の条件" gap="1.5" flexWrap="wrap">
+              {activeFilters.map(({ key, label }) => (
+                <Button
+                  key={key}
+                  type="button"
+                  variant="subtle"
+                  size="sm"
+                  aria-label={`${label}を解除`}
+                  onClick={() => update(key, '')}
+                  minH="11"
+                >
+                  {label} <FaXmark aria-hidden />
                 </Button>
-              ) : null}
+              ))}
+              <Button type="button" variant="ghost" size="sm" onClick={clear} minH="11">
+                条件をクリア
+              </Button>
             </HStack>
           ) : null}
 

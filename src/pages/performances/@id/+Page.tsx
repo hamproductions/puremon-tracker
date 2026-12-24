@@ -10,7 +10,6 @@ import {
   CostumeCredits,
   EventTags,
   AbsenceCredits,
-  PerformanceNavigation,
   PerformancePanel,
   SourceDetails,
   PerformanceState,
@@ -58,7 +57,6 @@ export default function Page() {
   if (catalogQuery.isPending) {
     return (
       <Stack gap="4">
-        <PerformanceNavigation active="performances" />
         <PerformanceState title="公演を読み込んでいます" />
       </Stack>
     );
@@ -67,7 +65,6 @@ export default function Page() {
   if (catalogQuery.isError) {
     return (
       <Stack gap="4">
-        <PerformanceNavigation active="performances" />
         <PerformanceState title="公演を読み込めませんでした" description="もう一度お試しください。">
           <Button variant="outline" onClick={() => void catalogQuery.refetch()}>
             再読み込み
@@ -90,7 +87,6 @@ export default function Page() {
     return (
       <Stack gap="4">
         <Metadata title="公演が見つかりません" helmet />
-        <PerformanceNavigation active="performances" />
         <PerformanceState
           title="公演が見つかりません"
           description="未公開か、URLが間違っています。"
@@ -178,7 +174,6 @@ export default function Page() {
         description={`${formatDate(event.date)} ${getPerformanceVenue(performance, event)} のセットリスト。`}
         helmet
       />
-      <PerformanceNavigation active="performances" />
       <HStack gap="3" justifyContent="space-between">
         <Link href={backHref} color="fg.muted" fontSize="sm">
           <FaArrowLeft /> ライブ・セットリストへ
@@ -203,8 +198,9 @@ export default function Page() {
             <Heading
               as="h1"
               textStyle="display"
-              fontSize={{ base: '2xl', md: '3xl' }}
-              lineHeight="1.4"
+              fontSize={{ base: '2xl', md: '4xl' }}
+              fontWeight="900"
+              lineHeight="1.35"
               overflowWrap="anywhere"
             >
               {event.title}
@@ -234,7 +230,7 @@ export default function Page() {
                 title={attendTitle(performance, event)}
                 onToggle={(next) => toggle(performance.id, next)}
               />
-              <Button asChild size="sm" variant="outline" borderRadius="full" minH="10">
+              <Button asChild size="sm" variant="outline" minH="11">
                 <a href={shareHref} target="_blank" rel="noopener noreferrer">
                   <FaXTwitter />
                   Xに投稿
@@ -247,7 +243,7 @@ export default function Page() {
         <PerformancePanel>
           <Stack gap="2">
             <HStack justifyContent="space-between" alignItems="baseline">
-              <Heading as="h2" fontSize="lg">
+              <Heading as="h2" fontSize="xl" fontWeight="bold">
                 セットリスト
               </Heading>
               <Text color="fg.muted" fontSize="xs">

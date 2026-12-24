@@ -17,6 +17,9 @@ import {
   getPerformanceVenue,
   sourceUrlIsHttp
 } from '~/features/performances/format';
+import { FaChevronDown } from 'react-icons/fa6';
+import { ArchiveMonth, type ArchiveRecord } from '~/features/performances/ArchiveMonth';
+import { DateRail } from '~/features/performances/DateRail';
 import { AttendButton, attendTitle } from '~/features/attendance/AttendButton';
 import type {
   PerformanceCatalog,
@@ -27,10 +30,7 @@ import type {
 import { performancePath } from '~/features/performances/urls';
 import { toAppUrl } from '~/utils/url';
 
-interface ArchiveRecord {
-  performance: PerformanceRecord;
-  event: PerformanceEvent;
-}
+const OPEN_MONTHS = 2;
 
 export function PerformanceArchive({
   catalog,
@@ -60,6 +60,13 @@ export function PerformanceArchive({
         return event ? [{ performance, event }] : [];
       }),
     [eventById, performances]
+  );
+  const recentMonths = useMemo(
+    () =>
+      new Set(
+        [...new Set(records.map(({ event }) => event.date.slice(0, 7)))].slice(0, OPEN_MONTHS)
+      ),
+    [records]
   );
   const [activeMonth, setActiveMonth] = useState('');
   const years = useMemo(() => {
@@ -128,6 +135,10 @@ export function PerformanceArchive({
                 <Link
                   key={month}
                   href={`#archive-${month}`}
+                  onClick={() => {
+                    const section = document.getElementById(`archive-${month}`);
+                    if (section instanceof HTMLDetailsElement) section.open = true;
+                  }}
                   aria-current={activeMonth === month ? 'location' : undefined}
                   aria-label={`${year}年${Number(month.slice(5))}月 ${monthRecords.length}公演`}
                   display="flex"
@@ -141,7 +152,7 @@ export function PerformanceArchive({
                   color="accent.text"
                   fontSize="sm"
                   fontWeight={activeMonth === month ? 'semibold' : 'normal'}
-                  bgColor={activeMonth === month ? 'accent.subtle' : undefined}
+                  bgColor={activeMonth === month ? 'accent.muted' : undefined}
                   whiteSpace="nowrap"
                   _hover={{ bgColor: 'board.tile', textDecoration: 'none' }}
                 >
@@ -159,44 +170,29 @@ export function PerformanceArchive({
         {years.map(([year, months]) => (
           <PerformancePanel key={year}>
             <Stack gap="2">
-              <Heading as="h2" color="accent.text" fontSize="lg" fontVariantNumeric="tabular-nums">
-                {year}
+              <Heading as="h2" fontSize="2xl" fontWeight="900" fontVariantNumeric="tabular-nums">
+                {year}年
               </Heading>
-              {Array.from(months.entries()).map(([month, monthRecords], index) => (
-                <Box
+              {Array.from(months.entries()).map(([month, monthRecords]) => (
+                <ArchiveMonth
                   key={month}
-                  id={`archive-${month}`}
-                  pt={index === 0 ? '0' : '3'}
-                  scrollMarginTop={{ base: '28', md: '20' }}
+                  month={month}
+                  records={monthRecords}
+                  defaultOpen={Boolean(queryString) || recentMonths.has(month)}
                 >
-                  <HStack
-                    justifyContent="space-between"
-                    alignItems="baseline"
-                    borderColor="board.border"
-                    py="1.5"
-                  >
-                    <Heading as="h3" fontSize="sm">
-                      {Number(month.slice(5))}月
-                    </Heading>
-                    <Text color="fg.muted" fontSize="xs">
-                      {monthRecords.length}公演
-                    </Text>
-                  </HStack>
-                  <Stack gap="0">
-                    {monthRecords.map((record) => (
-                      <ArchivePerformance
-                        key={record.performance.id}
-                        catalog={catalog}
-                        record={record}
-                        queryString={queryString}
-                        attended={attended.has(record.performance.id)}
-                        attendanceLoading={attendanceLoading}
-                        onToggleAttended={onToggleAttended}
-                        onOpenPerformance={onOpenPerformance}
-                      />
-                    ))}
-                  </Stack>
-                </Box>
+                  {monthRecords.map((record) => (
+                    <ArchivePerformance
+                      key={record.performance.id}
+                      catalog={catalog}
+                      record={record}
+                      queryString={queryString}
+                      attended={attended.has(record.performance.id)}
+                      attendanceLoading={attendanceLoading}
+                      onToggleAttended={onToggleAttended}
+                      onOpenPerformance={onOpenPerformance}
+                    />
+                  ))}
+                </ArchiveMonth>
               ))}
             </Stack>
           </PerformancePanel>
@@ -260,7 +256,7 @@ function ArchivePerformance({
       id={anchorId}
       position="relative"
       borderColor="board.border"
-      borderBottomWidth="1px"
+      borderTopWidth="1px"
       scrollMarginTop={{ base: '28', md: '20' }}
     >
       <styled.details
@@ -281,80 +277,64 @@ function ArchivePerformance({
           );
         }}
       >
-        <styled.summary cursor="pointer" py="3" pr="24" listStyle="none">
-          <Stack
-            display={{ base: 'flex', md: 'grid' }}
-            gap={{ base: '2', md: '3' }}
-            alignItems={{ md: 'center' }}
-            gridTemplateColumns={{ md: '164px minmax(0, 1fr) minmax(180px, 0.5fr) 56px' }}
-            minH={{ md: '9' }}
+        <styled.summary cursor="pointer" py="3" pr="15" listStyle="none">
+          <Grid
+            gap={{ base: '3', md: '4' }}
+            alignItems="center"
+            gridTemplateColumns={{
+              base: 'auto minmax(0, 1fr)',
+              md: 'auto minmax(0, 1fr) minmax(0, 0.7fr)'
+            }}
           >
-            <Heading
-              as="h4"
-              gridColumn={{ md: '2' }}
-              gridRow={{ md: '1' }}
-              fontSize="md"
-              lineHeight="1.5"
-              overflowWrap="anywhere"
-            >
-              {event.title}
-            </Heading>
-            <HStack
-              display={{ base: 'flex', md: 'contents' }}
-              gap="2"
-              justifyContent="space-between"
-              alignItems="baseline"
-            >
-              <Text
-                display="flex"
-                gridColumn={{ md: '1' }}
-                gridRow={{ md: '1' }}
-                rowGap="0.5"
-                columnGap="2"
-                color="fg.default"
-                fontSize="sm"
-                fontWeight="semibold"
-                flexWrap="wrap"
+            <DateRail date={event.date} showMonth={false} />
+            <Stack gap="0.5" minW="0">
+              <Heading
+                as="h4"
+                fontSize="md"
+                fontWeight="bold"
+                lineHeight="1.45"
+                overflowWrap="anywhere"
               >
-                <time dateTime={event.date}>{compactDate(event.date)}</time>
-                {eventTime ? (
-                  <styled.span color="fg.muted" fontSize="xs" whiteSpace="nowrap">
-                    {eventTime}
-                  </styled.span>
-                ) : null}
-              </Text>
-              <Text
-                flexShrink="0"
-                gridColumn={{ md: '4' }}
-                gridRow={{ md: '1' }}
+                {event.title}
+              </Heading>
+              <HStack
+                rowGap="0"
+                columnGap="3"
                 color="fg.muted"
                 fontSize="xs"
-                textAlign={{ md: 'right' }}
+                fontVariantNumeric="tabular-nums"
+                flexWrap="wrap"
               >
-                {songCount}曲 <styled.span aria-hidden="true">{open ? '−' : '＋'}</styled.span>
-              </Text>
-            </HStack>
-            <HStack
-              gap="2"
-              alignItems="center"
-              gridColumn={{ md: '3' }}
-              gridRow={{ md: '1' }}
-              flexWrap="wrap"
+                {eventTime ? <span>{eventTime}</span> : null}
+                <styled.span display="inline-flex" gap="1" alignItems="center">
+                  {songCount}曲
+                  <Box
+                    aria-hidden="true"
+                    transform={open ? 'rotate(180deg)' : undefined}
+                    transition="transform 0.15s"
+                    _motionReduce={{ transition: 'none' }}
+                  >
+                    <FaChevronDown size={9} />
+                  </Box>
+                </styled.span>
+                {performance.label ? <span>{performance.label}</span> : null}
+              </HStack>
+            </Stack>
+            <Stack
+              gap="1"
+              gridColumn={{ base: '2', md: '3' }}
+              minW="0"
+              mt={{ base: '-3', md: '0' }}
             >
-              <Text color="fg.muted" fontSize="sm">
+              <Text color="fg.muted" fontSize="sm" overflowWrap="anywhere">
                 {[getPerformanceVenue(performance, event), event.region]
                   .filter(Boolean)
                   .join(' · ')}
               </Text>
-              {performance.label ? (
-                <Text color="fg.muted" fontSize="xs">
-                  {performance.label}
-                </Text>
-              ) : null}
               <EventTags event={event} />
               <AbsenceCredits catalog={catalog} participation={performance.participation} />
-            </HStack>
-          </Stack>
+            </Stack>
+          </Grid>
         </styled.summary>
         {open ? (
           <Box pb="2">
@@ -386,8 +366,9 @@ function ArchivePerformance({
           </Box>
         ) : null}
       </styled.details>
-      <Box position="absolute" top="2.5" right="0">
+      <Box position="absolute" top="3" right="0">
         <AttendButton
+          compact
           attended={attended}
           disabled={attendanceLoading}
           title={attendTitle(performance, event)}
@@ -445,13 +426,4 @@ function getArchiveSources(
     if (sourceUrlIsHttp(source.url)) uniqueSources.set(source.url, source);
   }
   return [...uniqueSources.values()];
-}
-
-function compactDate(value: string) {
-  return new Intl.DateTimeFormat('ja-JP', {
-    month: 'numeric',
-    day: 'numeric',
-    weekday: 'short',
-    timeZone: 'Asia/Tokyo'
-  }).format(new Date(`${value}T12:00:00+09:00`));
 }

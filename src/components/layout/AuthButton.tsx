@@ -1,5 +1,5 @@
 import { FaRightFromBracket, FaXTwitter } from 'react-icons/fa6';
-import { HStack } from 'styled-system/jsx';
+import { HStack, styled } from 'styled-system/jsx';
 import { Button } from '~/components/ui/button';
 import { Menu } from '~/components/ui/menu';
 import { Text } from '~/components/ui/text';
@@ -16,7 +16,9 @@ export function AuthButton() {
   if (!profile) {
     return (
       <Button size="sm" variant="solid" onClick={() => void signInWithTwitter()}>
-        <FaXTwitter />
+        <styled.span css={{ '@media (max-width: 359px)': { display: 'none' } }}>
+          <FaXTwitter aria-hidden />
+        </styled.span>
         ログイン
       </Button>
     );

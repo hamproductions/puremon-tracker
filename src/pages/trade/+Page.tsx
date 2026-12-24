@@ -25,6 +25,8 @@ import {
   type TradeFormat
 } from '~/components/trade/tradeText';
 import { tradesStore, useStore } from '~/data/store';
+import { usePageContext } from 'vike-react/usePageContext';
+import { LoadingRows } from '~/components/ui/loading-rows';
 import { useAuth } from '~/hooks/useAuth';
 import { useCatalog } from '~/hooks/useCatalog';
 import { useLocalStorage } from '~/hooks/useLocalStorage';
@@ -36,6 +38,10 @@ import { duplicateBromides } from '~/utils/stats';
 import { toAppUrl } from '~/utils/url';
 
 const PREFS_KEY = 'puremon:trade-prefs';
+
+function showLinkedChip(chip: HTMLButtonElement | null) {
+  chip?.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
 
 function SectionTitle({ step, title, desc }: { step: string; title: string; desc?: string }) {
   return (
@@ -71,13 +77,15 @@ function SectionTitle({ step, title, desc }: { step: string; title: string; desc
 
 export default function Page() {
   const catalog = useCatalog();
-  const { ownership } = useOwnership();
+  const { ownership, loading: ownershipLoading, error: ownershipError } = useOwnership();
   const { profile } = useAuth();
   const mounted = useMounted();
   const drafts = useStore(tradesStore);
   const { toast } = useToaster();
 
-  const [collectionId, setCollectionId] = useState<string>('all');
+  const { urlParsed } = usePageContext();
+  const linkedId = urlParsed.search['c'];
+  const [collectionId, setCollectionId] = useState<string>(linkedId ?? 'all');
   const [format, setFormat] = useState<TradeFormat>('detail');
   const [gives, setGives] = useState<Set<string>>(new Set());
   const [wants, setWants] = useState<Set<string>>(new Set());
@@ -179,16 +187,43 @@ export default function Page() {
 
   const deleteDraft = (id: string) => tradesStore.update((prev) => prev.filter((d) => d.id !== id));
 
-  const empty = mounted && allDuplicates.length === 0;
-
-  return (
-    <Stack gap="4">
+  const heading = (
+    <>
       <Metadata title="譲渡テキスト作成" helmet />
-
       <PerformancePageHeading
         title="譲渡テキスト作成"
         description="ダブり（譲）と不足（求）からXの募集文を作ります。"
       />
+    </>
+  );
+
+  if (catalog.error || ownershipError)
+    return (
+      <Stack gap="4">
+        {heading}
+        <PerformanceState
+          title="カードを読み込めませんでした"
+          description="通信を確認して、もう一度お試しください。"
+        >
+          <Button variant="outline" onClick={() => window.location.reload()} minH="11">
+            再読み込み
+          </Button>
+        </PerformanceState>
+      </Stack>
+    );
+  if (!mounted || catalog.loading || ownershipLoading)
+    return (
+      <Stack gap="4">
+        {heading}
+        <LoadingRows label="カードを読み込んでいます" />
+      </Stack>
+    );
+
+  const empty = allDuplicates.length === 0;
+
+  return (
+    <Stack gap="4">
+      {heading}
 
       {empty ? (
         <PerformanceState
@@ -217,6 +252,7 @@ export default function Page() {
             {catalog.collections.map((c) => (
               <FilterChip
                 key={c.id}
+                ref={linkedId === c.id ? showLinkedChip : undefined}
                 active={collectionId === c.id}
                 onClick={() => setCollectionId(c.id)}
               >

@@ -1,15 +1,17 @@
 import { useMemo, useState } from 'react';
 import { FaArrowLeft, FaHeart } from 'react-icons/fa6';
 import { usePageContext } from 'vike-react/usePageContext';
-import { Grid, HStack, Stack, Wrap, styled } from 'styled-system/jsx';
+import { HStack, Stack, Wrap, styled } from 'styled-system/jsx';
 import { Button } from '~/components/ui/button';
 import { Heading } from '~/components/ui/heading';
 import { Link } from '~/components/ui/link';
+import { LoadingRows } from '~/components/ui/loading-rows';
 import { Text } from '~/components/ui/text';
 import { CollectionCard } from '~/components/collection/CollectionCard';
+import { CollectionCards } from '~/components/collection/CollectionCards';
 import { CollectionDetail } from '~/components/collection/CollectionDetail';
 import { Metadata } from '~/components/layout/Metadata';
-import { PerformancePageHeading } from '~/features/performances/components';
+import { PerformancePageHeading, PerformanceState } from '~/features/performances/components';
 import { useAuth } from '~/hooks/useAuth';
 import { useCatalog } from '~/hooks/useCatalog';
 import { useMounted } from '~/hooks/useMounted';
@@ -30,6 +32,26 @@ export default function Page() {
   const catalog = useCatalog();
   const { ownership, toggle, setCount } = useOwnership();
   const mounted = useMounted();
+
+  if (catalog.loading || catalog.error)
+    return (
+      <Stack gap="4">
+        <Metadata title="コレクション" helmet />
+        <PerformancePageHeading title="コレクション" />
+        {catalog.error ? (
+          <PerformanceState
+            title="コレクションを読み込めませんでした"
+            description="通信を確認して、もう一度お試しください。"
+          >
+            <Button variant="outline" onClick={() => window.location.reload()} minH="11">
+              再読み込み
+            </Button>
+          </PerformanceState>
+        ) : (
+          <LoadingRows label="コレクションを読み込んでいます" rows={6} />
+        )}
+      </Stack>
+    );
 
   if (id) {
     const collection = catalog.collections.find((c) => c.id === id);
@@ -126,29 +148,42 @@ function CollectionList({
     <>
       <Metadata title="コレクション" helmet />
       <Stack gap="4">
-        <PerformancePageHeading title="コレクション" description="カードをタップして所持を記録。" />
+        <PerformancePageHeading title="コレクション" description="カードをタップして所持を記録。">
+          <Link
+            href={toAppUrl('/trade')}
+            display="inline-flex"
+            flexShrink="0"
+            alignItems="center"
+            minH="11"
+            color="accent.text"
+            fontSize="sm"
+            fontWeight="bold"
+          >
+            譲渡テキスト
+          </Link>
+        </PerformancePageHeading>
 
         <Stack
           zIndex="20"
           position={{ base: 'sticky', md: 'static' }}
           top="14"
           gap="2"
-          borderColor={{ base: 'board.border', md: 'transparent' }}
-          borderRadius="xl"
-          borderWidth={{ base: '1px', md: '0' }}
-          p={{ base: '2', md: '0' }}
-          bgColor={{ base: 'board.panelSolid', md: 'transparent' }}
+          mx={{ base: '-4', md: '0' }}
+          py="2"
+          px={{ base: '4', md: '0' }}
+          bgColor="board.canvas"
         >
           <HStack gap="2">
             <Button
               variant={oshiOnly ? 'solid' : 'outline'}
+              aria-label="推しのカードがあるコレクションだけを表示"
               aria-pressed={oshiOnly}
               onClick={() => updateOshiOnly((value) => !value)}
               flex={{ base: '1', md: 'none' }}
               minH="11"
             >
               <FaHeart />
-              推しのカードがあるコレクション
+              推しのカードだけ
             </Button>
             <Button
               variant="outline"
@@ -215,7 +250,7 @@ function CollectionList({
             </Button>
           </Stack>
         ) : (
-          <Grid gap="3" columns={{ base: 1, sm: 2, lg: 3 }}>
+          <CollectionCards>
             {visibleCollections.map((collection) => (
               <CollectionCard
                 key={collection.id}
@@ -225,7 +260,7 @@ function CollectionList({
                 mounted={mounted}
               />
             ))}
-          </Grid>
+          </CollectionCards>
         )}
       </Stack>
     </>

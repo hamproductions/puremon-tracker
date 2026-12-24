@@ -28,12 +28,12 @@ export const theme: PartialTheme = {
   semanticTokens: {
     colors: {
       accent: {
-        default: { value: '{colors.blue.9}' },
-        emphasized: { value: '{colors.blue.10}' },
-        fg: { value: '{colors.white}' },
-        text: { value: '{colors.blue.11}' },
-        subtle: { value: '{colors.blue.3}' },
-        muted: { value: '{colors.blue.4}' }
+        default: { value: { base: '#0b63b8', _dark: '#7cbcff' } },
+        emphasized: { value: { base: '#094f94', _dark: '#a3d1ff' } },
+        fg: { value: { base: '#ffffff', _dark: '#0e1622' } },
+        text: { value: { base: '#0b63b8', _dark: '#7cbcff' } },
+        subtle: { value: { base: '#e3effb', _dark: '#17324f' } },
+        muted: { value: { base: '#cde2f7', _dark: '#1f4369' } }
       },
       brand: {
         pink: { value: { base: '#ff4f99', _dark: '#ff79b0' } },
@@ -41,7 +41,7 @@ export const theme: PartialTheme = {
       },
       board: {
         canvas: {
-          value: { base: '#f3f9ff', _dark: '#0e1622' }
+          value: { base: '#e9f1f9', _dark: '#0b121c' }
         },
         panel: {
           value: { base: '#ffffffd9', _dark: '#172230dd' }
@@ -67,8 +67,20 @@ export const theme: PartialTheme = {
         dupBorder: {
           value: { base: '#f3c969', _dark: '#caa14a' }
         },
+        control: {
+          value: { base: '#7d8fa3', _dark: '#6c7f96' }
+        },
+        hero: {
+          value: { base: '#0b63b8', _dark: '#123f6d' }
+        },
+        heroFg: {
+          value: { base: '#ffffff', _dark: '#ffffff' }
+        },
+        heroMuted: {
+          value: { base: '#d6e9fc', _dark: '#c3daf1' }
+        },
         border: {
-          value: { base: '#dcebf7', _dark: '#3a4a5e' }
+          value: { base: '#d6e2ee', _dark: '#33435a' }
         }
       }
     }

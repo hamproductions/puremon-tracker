@@ -89,10 +89,9 @@ function SectionPanel({
   return (
     <Stack
       gap="3"
-      borderColor="board.border"
-      borderRadius="2xl"
-      borderWidth="1px"
-      p="3.5"
+      borderRadius={{ base: '0', md: 'xl' }}
+      mx={{ base: '-4', md: '0' }}
+      p={{ base: '4', md: '5' }}
       bgColor="board.panelSolid"
     >
       <HStack gap="2" alignItems="center">

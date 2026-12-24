@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import { Box, HStack, Stack } from 'styled-system/jsx';
+import { Box, Grid, HStack, Stack } from 'styled-system/jsx';
 import { Link } from '~/components/ui/link';
 import { Text } from '~/components/ui/text';
-import { formatDate } from './format';
+import { DateRail } from './DateRail';
 
 export function PerformanceRow({
   date,
@@ -33,45 +33,46 @@ export function PerformanceRow({
       _first={{ borderTopWidth: '0', pt: '0' }}
       _last={{ pb: '0' }}
     >
-      <HStack gap="3" justifyContent="space-between" alignItems="center">
-        <Stack flex="1" gap="0.5" minW="0">
-          <HStack rowGap="0.5" columnGap="2" fontSize="xs" flexWrap="wrap">
-            <Text color="fg.default" fontSize="xs" fontWeight="semibold">
-              <time dateTime={date}>{formatDate(date)}</time>
-            </Text>
-            {detail ? (
-              <Text color="fg.muted" fontSize="xs">
-                {detail}
-              </Text>
-            ) : null}
-            {badge}
-          </HStack>
+      <Grid gap="3" alignItems="center" gridTemplateColumns="auto minmax(0, 1fr) auto">
+        <DateRail date={date} />
+        <Stack gap="0.5" minW="0">
           {href ? (
             <Link
               href={href}
               target={external ? '_blank' : undefined}
               rel={external ? 'noopener noreferrer' : undefined}
               display="block"
-              color="accent.text"
+              color="fg.default"
               fontSize="md"
-              fontWeight="semibold"
-              lineHeight="1.5"
+              fontWeight="bold"
+              lineHeight="1.45"
               overflowWrap="anywhere"
+              _hover={{ color: 'accent.text', textDecoration: 'underline' }}
             >
               {title}
             </Link>
           ) : (
-            <Text fontSize="md" fontWeight="semibold" lineHeight="1.5" overflowWrap="anywhere">
+            <Text fontSize="md" fontWeight="bold" lineHeight="1.45" overflowWrap="anywhere">
               {title}
             </Text>
           )}
           <Text color="fg.muted" fontSize="sm" overflowWrap="anywhere">
             {venue}
           </Text>
+          {detail || badge ? (
+            <HStack rowGap="0.5" columnGap="2" flexWrap="wrap">
+              {detail ? (
+                <Text color="fg.muted" fontSize="xs">
+                  {detail}
+                </Text>
+              ) : null}
+              {badge}
+            </HStack>
+          ) : null}
         </Stack>
         {action}
-      </HStack>
-      {children}
+      </Grid>
+      {children ? <Box pl={{ base: '0', sm: '15' }}>{children}</Box> : null}
     </Box>
   );
 }

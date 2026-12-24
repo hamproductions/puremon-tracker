@@ -4,6 +4,7 @@ import { Box, HStack, Stack, styled } from 'styled-system/jsx';
 import { Metadata, SITE_ORIGIN } from '~/components/layout/Metadata';
 import { Button } from '~/components/ui/button';
 import { Link } from '~/components/ui/link';
+import { Panel } from '~/components/ui/panel';
 import { Text } from '~/components/ui/text';
 import { useToaster } from '~/context/ToasterContext';
 import { AttendButton, attendTitle } from '~/features/attendance/AttendButton';
@@ -55,9 +56,10 @@ function SongRow({ song, detail }: { song: PerformanceSong; detail: string }) {
       <Link
         href={toAppUrl(songPath(song))}
         minW="0"
-        color="accent.text"
-        fontWeight="semibold"
+        color="fg.default"
+        fontWeight="bold"
         overflowWrap="anywhere"
+        _hover={{ color: 'accent.text', textDecoration: 'underline' }}
       >
         {song.title}
       </Link>
@@ -185,6 +187,7 @@ export default function Page() {
       href={toAppUrl(performancePath(performance, event))}
       action={
         <AttendButton
+          compact
           attended={attended.has(performance.id)}
           title={attendTitle(performance, event)}
           onToggle={(next) => {
@@ -302,13 +305,7 @@ export default function Page() {
     <Stack gap="4">
       {heading}
       <Stack gap="3">
-        <Box
-          borderColor="board.border"
-          borderRadius="2xl"
-          borderWidth="1px"
-          bgColor="board.panelSolid"
-          overflow="hidden"
-        >
+        <Panel p="0" overflow="hidden">
           <AttendanceSummary stats={stats} />
           <AttendancePoster ref={posterRef} stats={stats} />
           <HStack gap="2" px="4" pb="4" flexWrap="wrap">
@@ -330,7 +327,7 @@ export default function Page() {
               画像で保存
             </Button>
           </HStack>
-        </Box>
+        </Panel>
         {syncNotice}
       </Stack>
       {plannedPanels}

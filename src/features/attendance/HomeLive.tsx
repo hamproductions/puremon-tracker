@@ -19,11 +19,12 @@ import { usePerformanceCatalog } from '~/features/performances/usePerformanceCat
 import { usePerformanceToday } from '~/features/performances/usePerformanceToday';
 import {
   daysUntil,
-  useUpcomingPerformances
+  useUpcomingPerformancesQuery
 } from '~/features/performances/useUpcomingPerformances';
 import type { PerformanceCatalog } from '~/types/performance';
 import { toAppUrl } from '~/utils/url';
 import { AttendButton, attendTitle } from './AttendButton';
+import { NextLive } from './NextLive';
 import { RepertoireProgress } from './AttendanceSummary';
 import { getAttendanceStats } from './stats';
 import { UpcomingList } from './UpcomingList';
@@ -50,7 +51,7 @@ function Section({
       <Stack gap="3">
         <HStack gap="2" justifyContent="space-between" alignItems="center">
           <HStack gap="2" minW="0" flexWrap="wrap">
-            <Heading as="h2" fontSize="lg">
+            <Heading as="h2" fontSize="xl" fontWeight="bold">
               {title}
             </Heading>
             {badge}
@@ -73,13 +74,15 @@ function Section({
   );
 }
 
-export function HomeLive() {
+export function HomeLive({ children }: { children?: ReactNode }) {
   const { data } = usePageContext() as { data?: { homeCatalog?: PerformanceCatalog } };
   const { data: liveCatalog, isError } = usePerformanceCatalog();
   const catalog = liveCatalog ?? data?.homeCatalog;
   const fresh = useFreshPerformances(liveCatalog);
   const today = usePerformanceToday();
-  const upcoming = useUpcomingPerformances().filter((item) => daysUntil(item.date, today) >= 0);
+  const upcomingQuery = useUpcomingPerformancesQuery();
+  const upcoming = (upcomingQuery.data ?? []).filter((item) => daysUntil(item.date, today) >= 0);
+  const [next, ...following] = upcoming;
   const { attended, toggle, loading, error } = useAttendanceToggle();
 
   if (!catalog || catalog.performances.length === 0) return null;
@@ -93,12 +96,34 @@ export function HomeLive() {
       ? getAttendanceStats(liveCatalog, attended, today)
       : undefined;
 
+  const showNext = upcomingQuery.isPending || Boolean(next);
+
   return (
     <Grid
-      gap="4"
+      gap={{ base: '2', md: '4' }}
       alignItems="start"
-      gridTemplateColumns={{ base: 'minmax(0, 1fr)', lg: 'minmax(0, 1fr) minmax(0, 1fr)' }}
+      gridTemplateColumns={{ base: 'minmax(0, 1fr)', lg: 'minmax(0, 7fr) minmax(0, 5fr)' }}
     >
+      {showNext ? (
+        <NextLive
+          performance={next}
+          today={today}
+          attended={next ? attended.has(next.id) : false}
+          disabled={loading}
+          onToggle={toggle}
+        />
+      ) : null}
+      {following.length > 0 ? (
+        <Section title="そのあとのライブ" href="/attendance#upcoming" linkLabel="すべて見る">
+          <UpcomingList
+            performances={following.slice(0, 2)}
+            attended={attended}
+            today={today}
+            disabled={loading}
+            onToggle={toggle}
+          />
+        </Section>
+      ) : null}
       <Section
         title="最新のセットリスト"
         badge={
@@ -133,6 +158,7 @@ export function HomeLive() {
                 }
                 action={
                   <AttendButton
+                    compact
                     attended={attended.has(performance.id)}
                     disabled={loading}
                     title={attendTitle(performance, event)}
@@ -143,16 +169,31 @@ export function HomeLive() {
                 {index === 0 && songs.length > 0 ? (
                   <styled.ol
                     aria-label="セットリスト"
-                    display="flex"
-                    rowGap="1"
-                    columnGap="4"
-                    pt="2"
-                    fontSize="sm"
-                    flexWrap="wrap"
+                    columnGap="6"
+                    pt="3"
+                    columnCount={{ base: 1, sm: songs.length > 5 ? 2 : 1 }}
                   >
                     {songs.map((entry, songIndex) => (
-                      <styled.li key={entry.id} display="inline-flex" gap="1.5" minW="0">
-                        <styled.span color="fg.muted" fontVariantNumeric="tabular-nums">
+                      <styled.li
+                        key={entry.id}
+                        display="grid"
+                        gap="3"
+                        alignItems="baseline"
+                        gridTemplateColumns={{
+                          base: '3rem minmax(0, 1fr)',
+                          sm: '1.5rem minmax(0, 1fr)'
+                        }}
+                        py="1"
+                        fontWeight="medium"
+                        breakInside="avoid"
+                      >
+                        <styled.span
+                          color="fg.muted"
+                          fontSize="sm"
+                          fontWeight="900"
+                          fontVariantNumeric="tabular-nums"
+                          textAlign={{ base: 'center', sm: 'left' }}
+                        >
                           {songIndex + 1}
                         </styled.span>
                         {getSongTitle(catalog, entry)}
@@ -165,8 +206,7 @@ export function HomeLive() {
           })}
         </Box>
       </Section>
-
-      <Stack gap="4">
+      <Stack gap={{ base: '2', md: '4' }}>
         <Section title="参戦記録" href="/attendance" linkLabel="記録を見る">
           {!stats ? (
             <Text color="fg.muted" fontSize="sm">
@@ -193,21 +233,11 @@ export function HomeLive() {
             </Stack>
           ) : (
             <Text color="fg.muted" fontSize="sm">
-              行ったライブを記録すると、聴いた曲とまだ聴いていない曲がわかります。
+              行ったライブを記録すると、聴いた曲とまだ聴いていない曲がわかります。ログインするとほかの端末でも見られます。
             </Text>
           )}
         </Section>
-        {upcoming.length > 0 ? (
-          <Section title="次のライブ" href="/attendance#upcoming" linkLabel="すべて見る">
-            <UpcomingList
-              performances={upcoming.slice(0, 3)}
-              attended={attended}
-              today={today}
-              disabled={loading}
-              onToggle={toggle}
-            />
-          </Section>
-        ) : null}
+        {children}
       </Stack>
     </Grid>
   );

@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BiChevronDown, BiMenu, BiX } from 'react-icons/bi';
-import { FaLayerGroup } from 'react-icons/fa6';
 import { usePageContext } from 'vike-react/usePageContext';
-import { Box, Center, Container, HStack, Stack, styled } from 'styled-system/jsx';
+import { Box, Container, HStack, Stack, styled } from 'styled-system/jsx';
 import { BottomNav } from '~/components/layout/BottomNav';
 import { AuthButton } from '~/components/layout/AuthButton';
 import { ColorModeToggle } from '~/components/layout/ColorModeToggle';
@@ -34,30 +33,17 @@ const NAV_ITEMS: NavItem[] = [
   { path: '/admin', label: '管理', admin: true }
 ];
 
-function Brand({ size = 'md' }: { size?: 'sm' | 'md' }) {
-  const box = size === 'sm' ? '7' : '8';
+function Brand() {
   return (
-    <HStack gap="2" alignItems="center">
-      <Center
-        flexShrink="0"
-        borderRadius="lg"
-        w={box}
-        h={box}
-        color="white"
-        bgColor="accent.default"
-      >
-        <FaLayerGroup size={size === 'sm' ? 13 : 15} />
-      </Center>
-      <styled.span
-        textStyle="display"
-        hideBelow="sm"
-        color="accent.default"
-        fontSize={size === 'sm' ? 'sm' : 'md'}
-        whiteSpace="nowrap"
-      >
-        ピュアリーモンスター
-      </styled.span>
-    </HStack>
+    <styled.span
+      textStyle="display"
+      color="fg.default"
+      fontSize={{ base: 'min(16px, 4.4vw)', lg: 'lg' }}
+      fontWeight="900"
+      whiteSpace="nowrap"
+    >
+      ピュアリーモンスター
+    </styled.span>
   );
 }
 
@@ -95,7 +81,7 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
               aria-label="管理メニュー"
               justifyContent={big ? 'space-between' : 'center'}
               w={big ? 'full' : undefined}
-              color={active ? 'accent.default' : 'fg.muted'}
+              color={active ? 'accent.text' : 'fg.muted'}
               fontWeight={active ? 'bold' : 'medium'}
               bgColor={active ? 'accent.subtle' : 'transparent'}
             >
@@ -146,14 +132,14 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
         borderRadius="lg"
         py={big ? '2.5' : '1.5'}
         px={big ? '3' : '2.5'}
-        color={active ? 'accent.default' : 'fg.muted'}
+        color={active ? 'accent.text' : 'fg.muted'}
         textDecoration="none"
         fontSize={big ? 'md' : 'sm'}
         fontWeight={active ? 'bold' : 'medium'}
         bgColor={active ? 'accent.subtle' : 'transparent'}
         whiteSpace="nowrap"
         _hover={{
-          color: active ? 'accent.default' : 'fg.default',
+          color: active ? 'accent.text' : 'fg.default',
           bgColor: active ? 'accent.subtle' : 'bg.muted',
           textDecoration: 'none'
         }}
@@ -174,7 +160,7 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
         borderBottomWidth="1px"
         bgColor="board.panelSolid"
       >
-        <Container px="4">
+        <Container maxW="6xl" px="4">
           <HStack gap="3" justifyContent="space-between" alignItems="center" h="14">
             <HStack gap="5" alignItems="center" minW="0">
               <Link
@@ -212,11 +198,13 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
       </Box>
 
       <Container
+        as="main"
         flex="1"
         w="full"
+        maxW="6xl"
         px="4"
-        pt="5"
-        pb={{ base: 'calc(5rem + env(safe-area-inset-bottom))', lg: '5' }}
+        pt={{ base: '4', md: '6' }}
+        pb={{ base: 'calc(5rem + env(safe-area-inset-bottom))', lg: '12' }}
       >
         {children}
       </Container>
@@ -229,7 +217,7 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
           <Drawer.Content>
             <Drawer.Header>
               <HStack justifyContent="space-between" alignItems="center" w="full">
-                <Brand size="sm" />
+                <Brand />
                 <Drawer.CloseTrigger asChild>
                   <IconButton variant="ghost" size="sm" aria-label="メニューを閉じる">
                     <BiX size={22} />

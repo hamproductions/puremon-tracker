@@ -92,12 +92,18 @@ function fromMember(m: Member): MemberRow {
 
 const segment = encodeURIComponent;
 
+let catalogVersion = '';
+
+export function refreshCatalogVersion() {
+  catalogVersion = `?v=${Date.now()}`;
+}
+
 export async function fetchRemoteCatalog(): Promise<RemoteCatalog> {
   const { members, collections, images } = await api<{
     members: MemberRow[];
     collections: CollectionRow[];
     images: { bromide_id: string; image_url: string }[];
-  }>('/catalog');
+  }>(`/catalog${catalogVersion}`);
   return {
     members: members.map(toMember),
     collections: collections.map(toCollection),

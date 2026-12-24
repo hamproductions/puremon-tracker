@@ -73,6 +73,7 @@ function databaseError(error) {
 const routes = {
   'GET /catalog': {
     public: true,
+    cache: PUBLIC_CACHE,
     run: async ({ db }) => ({
       members: await db.json('select * from public.members order by "order"'),
       collections: await db.json('select * from public.collections'),
@@ -416,7 +417,10 @@ export function createApi({
     const match = matchRoute(method, path);
     if (!match) throw new HttpError(404, 'not found');
     const { route, params } = match;
-    if (route.public) return json(await database.asVisitor((db) => route.run({ db, params, url })));
+    if (route.public)
+      return json(await database.asVisitor((db) => route.run({ db, params, url })), {
+        headers: route.cache ? { 'Netlify-CDN-Cache-Control': route.cache } : {}
+      });
     const current = await user();
     const body = await readJson(request);
     return json(

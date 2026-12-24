@@ -7,7 +7,7 @@ import { Link } from '~/components/ui/link';
 import { Metadata } from '~/components/layout/Metadata';
 import { Text } from '~/components/ui/text';
 import {
-  PerformanceNavigation,
+  StatsLink,
   PerformancePageHeading,
   PerformancePanel,
   PerformanceState
@@ -169,8 +169,9 @@ export default function Page() {
         description="ピュアリーモンスターの楽曲と披露履歴。"
         helmet
       />
-      <PerformanceNavigation active="songs" />
-      <PerformancePageHeading title={view === 'covers' ? 'カバー履歴' : '楽曲'} />
+      <PerformancePageHeading title={view === 'covers' ? 'カバー履歴' : '楽曲'}>
+        <StatsLink />
+      </PerformancePageHeading>
       <PerformancePanel>
         <Stack gap="2">
           <PerformanceSearch
@@ -265,7 +266,7 @@ export default function Page() {
                       }}
                     >
                       <Stack gap="1" minW="0">
-                        <styled.span color="accent.text" fontSize="md" fontWeight="semibold">
+                        <styled.span fontSize="md" fontWeight="bold">
                           {song.title}
                         </styled.span>
                         {heard.size > 0 ? (
@@ -304,9 +305,12 @@ export default function Page() {
                         fontVariantNumeric="tabular-nums"
                         textAlign="right"
                       >
-                        <strong>{count}</strong> 回
+                        <styled.strong fontSize="lg" fontWeight="900">
+                          {count}
+                        </styled.strong>
+                        回
                       </Text>
-                      <Box aria-hidden="true" color="accent.text">
+                      <Box aria-hidden="true" color="fg.muted">
                         <FaChevronRight size={12} />
                       </Box>
                     </Grid>

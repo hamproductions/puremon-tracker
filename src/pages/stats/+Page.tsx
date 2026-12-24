@@ -21,7 +21,6 @@ import {
   type SongRecency
 } from '~/features/performances/recency';
 import {
-  PerformanceNavigation,
   PerformancePanel,
   PerformanceSelect as SelectFilter,
   PerformancePageHeading,
@@ -358,7 +357,6 @@ export default function Page() {
   if (catalogQuery.isPending) {
     return (
       <Stack gap="4">
-        <PerformanceNavigation active="stats" />
         <PerformanceState title="統計を読み込んでいます" />
       </Stack>
     );
@@ -367,7 +365,6 @@ export default function Page() {
   if (catalogQuery.isError) {
     return (
       <Stack gap="4">
-        <PerformanceNavigation active="stats" />
         <PerformanceState title="統計を読み込めませんでした" description="もう一度お試しください。">
           <Button variant="outline" onClick={() => void catalogQuery.refetch()}>
             再読み込み
@@ -393,7 +390,6 @@ export default function Page() {
   return (
     <Stack gap="4">
       <Metadata title="統計" description="セットリストから集計した楽曲・公演統計。" helmet />
-      <PerformanceNavigation active="stats" />
       <PerformancePageHeading title="統計" />
       <PerformancePanel>
         <Stack gap="3">
@@ -1091,9 +1087,9 @@ function RecencyRow({
             {songHref ? (
               <Link
                 href={songHref}
-                color="accent.text"
-                fontSize="sm"
-                fontWeight="semibold"
+                color="fg.default"
+                fontSize="md"
+                fontWeight="bold"
                 overflowWrap="anywhere"
                 _hover={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}
               >
@@ -1125,8 +1121,10 @@ function RecencyRow({
           <Text>{performanceCount}公演</Text>
           <Link
             href={lastPerformanceHref}
+            py="1.5"
             color="accent.text"
             fontSize="xs"
+            lineHeight="1.5"
             overflowWrap="anywhere"
             _hover={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}
           >
@@ -1195,9 +1193,13 @@ function RankedSongs({
                 </Text>
                 <Link
                   href={`${toAppUrl(songPath(item.song))}${queryString ? `?${queryString}` : ''}`}
-                  color="accent.text"
+                  display="inline-flex"
+                  alignItems="center"
+                  minH="9"
+                  color="fg.default"
                   fontSize="sm"
-                  _hover={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}
+                  fontWeight="bold"
+                  _hover={{ color: 'accent.text', textDecoration: 'underline' }}
                 >
                   {item.song.title}
                 </Link>

@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Grid, HStack, Stack } from 'styled-system/jsx';
 import { Heading } from '~/components/ui/heading';
 import { Link } from '~/components/ui/link';
+import { Panel } from '~/components/ui/panel';
 import { Text } from '~/components/ui/text';
 import { bromideCount } from '~/utils/stats';
 import { toAppUrl } from '~/utils/url';
@@ -102,10 +103,10 @@ function CollectionRow({
           alignItems="center"
           minW="0"
           minH="11"
-          color="accent.text"
-          fontSize="sm"
+          color="fg.default"
           fontWeight="bold"
-          truncate
+          overflowWrap="anywhere"
+          _hover={{ color: 'accent.text', textDecoration: 'underline' }}
         >
           {summary.collection.title}
         </Link>
@@ -182,16 +183,9 @@ export function OshiMissingCardSummary({
   }, [catalog, ownership, oshiMembers]);
 
   return (
-    <Stack
-      gap="2.5"
-      borderColor="board.border"
-      borderRadius="2xl"
-      borderWidth="1px"
-      p="4"
-      bgColor="board.panelSolid"
-    >
+    <Panel display="flex" gap="2.5" flexDirection="column">
       <HStack gap="2" justifyContent="space-between" alignItems="center" flexWrap="wrap">
-        <Heading as="h2" fontSize="lg">
+        <Heading as="h2" fontSize="xl" fontWeight="bold">
           {oshiMembers.length > 0 ? '推しの不足カード' : '不足カード'}
         </Heading>
         {mounted && !loading && !error ? (
@@ -264,6 +258,6 @@ export function OshiMissingCardSummary({
           コレクションがありません。
         </Text>
       )}
-    </Stack>
+    </Panel>
   );
 }

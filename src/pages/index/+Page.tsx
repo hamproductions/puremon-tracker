@@ -1,15 +1,18 @@
 import { useMemo, useState } from 'react';
 import { FaImage } from 'react-icons/fa6';
-import { Box, Grid, HStack, Stack } from 'styled-system/jsx';
+import { Box, HStack, Stack, styled } from 'styled-system/jsx';
 import { Button } from '~/components/ui/button';
 import { Heading } from '~/components/ui/heading';
 import { Link } from '~/components/ui/link';
+import { LoadingRows } from '~/components/ui/loading-rows';
+import { Panel } from '~/components/ui/panel';
 import { Text } from '~/components/ui/text';
 import { CollectionCard } from '~/components/collection/CollectionCard';
+import { CollectionCards } from '~/components/collection/CollectionCards';
 import { OshiMissingCardSummary } from '~/components/collection/OshiMissingCardSummary';
 import { ExportDialog } from '~/components/mypick/ExportDialog';
 import { HomeLive } from '~/features/attendance/HomeLive';
-import { PerformancePageHeading } from '~/features/performances/components';
+import { PerformanceState } from '~/features/performances/components';
 import { useCatalog } from '~/hooks/useCatalog';
 import { useMounted } from '~/hooks/useMounted';
 import { useOshi } from '~/hooks/useOshi';
@@ -60,32 +63,30 @@ export default function Page() {
     [catalog, homeMembers, ownership]
   );
 
+  const ready = mounted && !catalog.loading && !ownershipLoading;
+  const failed = catalog.error || ownershipError;
+
   return (
-    <Stack gap="4">
-      <PerformancePageHeading
-        title="ピュアリーモンスター"
-        description="セットリスト、参戦記録、ブロマイドの所持・不足・ダブり。ログインすると端末間で同期します。"
-      />
+    <Stack gap={{ base: '2', md: '4' }}>
+      <styled.h1 srOnly>ピュアリーモンスターのライブ、セットリスト、ブロマイド</styled.h1>
 
-      <HomeLive />
+      <HomeLive>
+        <OshiMissingCardSummary
+          catalog={catalog}
+          ownership={ownership}
+          oshiMembers={oshiMembers}
+          mounted={mounted}
+          loading={catalog.loading || oshiLoading || ownershipLoading}
+          error={catalog.error || oshiError || ownershipError}
+        />
+      </HomeLive>
 
-      <OshiMissingCardSummary
-        catalog={catalog}
-        ownership={ownership}
-        oshiMembers={oshiMembers}
-        mounted={mounted}
-        loading={catalog.loading || oshiLoading || ownershipLoading}
-        error={catalog.error || oshiError || ownershipError}
-      />
-
-      {mounted && almostThere.length > 0 ? (
-        <Stack gap="2.5">
-          <HStack gap="2" alignItems="baseline">
-            <Heading as="h2" fontSize="lg">
-              コンプに近い順
-            </Heading>
-          </HStack>
-          <Grid gap="3" alignItems="start" columns={{ base: 1, sm: 2, lg: 3 }}>
+      {ready && almostThere.length > 0 ? (
+        <Stack gap="2" pt="4">
+          <Heading as="h2" fontSize="xl" fontWeight="bold">
+            コンプに近い順
+          </Heading>
+          <CollectionCards>
             {almostThere.map(({ c }) => (
               <CollectionCard
                 key={c.id}
@@ -95,114 +96,119 @@ export default function Page() {
                 mounted={mounted}
               />
             ))}
-          </Grid>
+          </CollectionCards>
         </Stack>
       ) : null}
 
-      <Stack
-        gap="2.5"
-        borderColor="board.border"
-        borderRadius="2xl"
-        borderWidth="1px"
-        p="4"
-        bgColor="board.panelSolid"
-      >
-        <HStack justifyContent="space-between" alignItems="baseline">
-          <Heading as="h2" fontSize="lg">
-            メンバー別
+      <Stack gap="2" pt="4">
+        <HStack justifyContent="space-between" alignItems="center">
+          <Heading as="h2" fontSize="xl" fontWeight="bold">
+            新しいコレクション
           </Heading>
-          <Text color="fg.muted" fontSize="xs" fontVariantNumeric="tabular-nums">
-            全体{' '}
-            {mounted
-              ? `${overall.owned}/${overall.total}・${overall.percent}%`
-              : `全${overall.total}`}
-          </Text>
-        </HStack>
-        <Stack gap="2">
-          {memberStats.map(({ member, owned, total, percent }) => {
-            const oshi = mounted && isOshi(member.id);
-            return (
-              <HStack key={member.id} gap="3">
-                <HStack gap="1.5" flexShrink="0" w="24" minW="24">
-                  <Box
-                    style={{ backgroundColor: member.color }}
-                    flexShrink="0"
-                    borderRadius="full"
-                    w="2.5"
-                    h="2.5"
-                  />
-                  <Text fontSize="xs" fontWeight={oshi ? 'bold' : 'medium'} truncate>
-                    {member.name}
-                  </Text>
-                </HStack>
-                <Box
-                  position="relative"
-                  flex="1"
-                  borderRadius="full"
-                  h="2"
-                  bgColor="bg.muted"
-                  overflow="hidden"
-                >
-                  <Box
-                    style={{ width: `${mounted ? percent : 0}%`, backgroundColor: member.color }}
-                    inset="0"
-                    position="absolute"
-                    borderRadius="full"
-                  />
-                </Box>
-                <Text
-                  minW="16"
-                  color="fg.muted"
-                  fontSize="xs"
-                  fontVariantNumeric="tabular-nums"
-                  textAlign="right"
-                >
-                  {mounted ? `${owned}/${total}・${percent}%` : `${total}`}
-                </Text>
-              </HStack>
-            );
-          })}
-        </Stack>
-      </Stack>
-
-      <Stack gap="2.5">
-        <HStack justifyContent="space-between" alignItems="baseline">
-          <Heading as="h2" fontSize="lg">
-            コレクション
-          </Heading>
-          <Link href={toAppUrl('/collections')} color="accent.text" fontSize="sm" fontWeight="bold">
-            すべて見る →
+          <Link
+            href={toAppUrl('/collections')}
+            display="inline-flex"
+            alignItems="center"
+            minH="11"
+            color="accent.text"
+            fontSize="sm"
+            fontWeight="bold"
+          >
+            すべて見る
           </Link>
         </HStack>
-        <Grid gap="3" alignItems="start" columns={{ base: 1, sm: 2, lg: 3 }}>
-          {recent.map(({ c }) => (
-            <CollectionCard
-              key={c.id}
-              catalog={catalog}
-              collection={c}
-              ownership={ownership}
-              mounted={mounted}
-            />
-          ))}
-        </Grid>
+        {failed ? (
+          <PerformanceState
+            title="コレクションを読み込めませんでした"
+            description="通信を確認して、もう一度お試しください。"
+          />
+        ) : catalog.loading ? (
+          <LoadingRows label="コレクションを読み込んでいます" rows={3} />
+        ) : (
+          <CollectionCards>
+            {recent.map(({ c }) => (
+              <CollectionCard
+                key={c.id}
+                catalog={catalog}
+                collection={c}
+                ownership={ownership}
+                mounted={mounted}
+              />
+            ))}
+          </CollectionCards>
+        )}
       </Stack>
 
-      {mounted && overall.owned > 0 ? (
-        <HStack
-          gap="3"
-          justifyContent="flex-end"
-          alignItems="center"
-          borderColor="board.border"
-          borderTopWidth="1px"
-          pt="4"
-          flexWrap="wrap"
-        >
-          <Button size="sm" variant="subtle" onClick={() => setExportOpen(true)}>
-            <FaImage />
-            進捗を画像で保存
-          </Button>
-        </HStack>
-      ) : null}
+      {failed ? null : (
+        <Panel display="flex" gap="3" flexDirection="column">
+          <HStack justifyContent="space-between" alignItems="baseline">
+            <Heading as="h2" fontSize="xl" fontWeight="bold">
+              メンバー別の所持
+            </Heading>
+            {ready ? (
+              <Text color="fg.muted" fontSize="sm" fontVariantNumeric="tabular-nums">
+                全体 {overall.owned}/{overall.total}枚 {overall.percent}%
+              </Text>
+            ) : null}
+          </HStack>
+          <Stack gap="2">
+            {memberStats.map(({ member, owned, total, percent }) => {
+              const oshi = mounted && isOshi(member.id);
+              return (
+                <HStack key={member.id} gap="3">
+                  <HStack gap="2" flexShrink="0" w="28">
+                    <Box
+                      style={{ backgroundColor: member.color }}
+                      flexShrink="0"
+                      borderRadius="full"
+                      w="2.5"
+                      h="2.5"
+                    />
+                    <Text fontSize="sm" fontWeight={oshi ? 'bold' : 'medium'} truncate>
+                      {member.name}
+                    </Text>
+                  </HStack>
+                  <Box
+                    position="relative"
+                    flex="1"
+                    borderRadius="full"
+                    h="2"
+                    bgColor="bg.muted"
+                    overflow="hidden"
+                  >
+                    <Box
+                      style={{ width: `${ready ? percent : 0}%`, backgroundColor: member.color }}
+                      inset="0"
+                      position="absolute"
+                      borderRadius="full"
+                    />
+                  </Box>
+                  <Text
+                    minW="16"
+                    color="fg.muted"
+                    fontSize="xs"
+                    fontVariantNumeric="tabular-nums"
+                    textAlign="right"
+                  >
+                    {ready ? `${owned}/${total}枚` : ''}
+                  </Text>
+                </HStack>
+              );
+            })}
+          </Stack>
+          {ready && overall.owned > 0 ? (
+            <Button
+              variant="outline"
+              onClick={() => setExportOpen(true)}
+              alignSelf="start"
+              minH="11"
+            >
+              <FaImage aria-hidden />
+              進捗を画像で保存
+            </Button>
+          ) : null}
+        </Panel>
+      )}
 
       {mounted ? (
         <ExportDialog

@@ -1,9 +1,8 @@
-import { FaCalendar, FaChevronRight } from 'react-icons/fa6';
 import { Box, HStack, Stack } from 'styled-system/jsx';
 import { Badge } from '~/components/ui/badge';
 import { Link } from '~/components/ui/link';
 import { Text } from '~/components/ui/text';
-import { ProgressBar, StatPills } from '~/components/bromide/Progress';
+import { ProgressBar, StatLine } from '~/components/bromide/Progress';
 import type { Catalog, Collection } from '~/types';
 import { collectionStats } from '~/utils/stats';
 import { toAppUrl } from '~/utils/url';
@@ -19,70 +18,63 @@ interface CollectionCardProps {
 export function CollectionCard({ catalog, collection, ownership, mounted }: CollectionCardProps) {
   const stats = collectionStats(catalog, collection.id, ownership);
   const colors = collectionColors(catalog, collection).slice(0, 7);
-  const members = memberCountLabel(collection);
-  const date = formatReleaseDate(collection.releaseDate);
+  const details = [formatReleaseDate(collection.releaseDate), memberCountLabel(collection)]
+    .filter(Boolean)
+    .join('　');
 
   return (
     <Link
       href={toAppUrl(`/collections?c=${collection.id}`)}
       display="block"
-      _hover={{ textDecoration: 'none' }}
+      borderColor="board.border"
+      borderTopWidth={{ base: '1px', md: '0' }}
+      borderRadius={{ base: '0', md: 'xl' }}
+      py="4"
+      px={{ base: '4', md: '5' }}
+      color="fg.default"
+      bgColor="board.panelSolid"
+      _first={{ borderTopWidth: '0' }}
+      _hover={{ bgColor: 'accent.subtle', textDecoration: 'none' }}
     >
-      <Stack
-        gap="2.5"
-        borderColor="board.border"
-        borderRadius="2xl"
-        borderWidth="1px"
-        p="4"
-        bgColor="board.panelSolid"
-        transition="border-color 0.15s, transform 0.15s"
-        _hover={{ borderColor: 'accent.default', transform: 'translateY(-2px)' }}
-      >
-        <Stack gap="1">
+      <Stack gap="2.5">
+        <Stack gap="0.5">
           <HStack gap="3" justifyContent="space-between" alignItems="center">
-            <HStack gap="2" minW="0">
-              <Text fontSize="md" fontWeight="bold" lineHeight="1.3">
-                {collection.title}
-              </Text>
-              {mounted && stats.percent === 100 ? (
-                <Badge size="sm" variant="solid" colorPalette="green" flexShrink="0">
-                  コンプ!
-                </Badge>
-              ) : null}
-            </HStack>
-            <HStack gap="0.5" flexShrink="0">
-              {colors.map((c, i) => (
-                <Box key={i} style={{ backgroundColor: c }} borderRadius="full" w="2" h="2" />
-              ))}
-            </HStack>
+            <Text minW="0" fontSize="md" fontWeight="bold" lineHeight="1.4" overflowWrap="anywhere">
+              {collection.title}
+            </Text>
+            {mounted && stats.percent === 100 ? (
+              <Badge size="sm" variant="solid" colorPalette="green" flexShrink="0">
+                コンプ
+              </Badge>
+            ) : (
+              <HStack aria-hidden="true" gap="0.5" flexShrink="0">
+                {colors.map((color, index) => (
+                  <Box
+                    key={index}
+                    style={{ backgroundColor: color }}
+                    borderRadius="full"
+                    w="2"
+                    h="2"
+                  />
+                ))}
+              </HStack>
+            )}
           </HStack>
+          {details ? (
+            <Text color="fg.muted" fontSize="xs" fontVariantNumeric="tabular-nums">
+              {details}
+            </Text>
+          ) : null}
           {collection.description ? (
-            <Text color="fg.muted" fontSize="xs" lineHeight="1.4" truncate>
+            <Text color="fg.muted" fontSize="xs" truncate>
               {collection.description}
             </Text>
           ) : null}
         </Stack>
-
-        <HStack gap="3" color="fg.muted" fontSize="xs" flexWrap="wrap">
-          {date ? (
-            <HStack gap="1">
-              <FaCalendar size={11} />
-              <Text fontSize="xs">{date}</Text>
-            </HStack>
-          ) : null}
-          {members ? <Text fontSize="xs">{members}</Text> : null}
-          <Text fontSize="xs">全 {stats.total} 枚</Text>
-        </HStack>
-
-        <Stack gap="2" pt="1">
-          <ProgressBar percent={mounted ? stats.percent : 0} />
-          <HStack justifyContent="space-between" alignItems="center">
-            <StatPills stats={stats} mounted={mounted} />
-            <Box color="fg.subtle">
-              <FaChevronRight size={12} />
-            </Box>
-          </HStack>
-        </Stack>
+        {mounted && stats.owned > 0 ? (
+          <ProgressBar percent={stats.percent} label={`${collection.title}の所持率`} />
+        ) : null}
+        <StatLine stats={stats} mounted={mounted} />
       </Stack>
     </Link>
   );

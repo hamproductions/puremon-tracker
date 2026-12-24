@@ -64,6 +64,7 @@ const config = defineConfig({
   },
 
   globalCss: {
+    html: { colorPalette: 'accent' },
     '*:focus-visible': {
       outline: '2px solid token(colors.accent.default)',
       outlineOffset: '2px',

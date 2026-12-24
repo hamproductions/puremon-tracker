@@ -42,6 +42,7 @@ export function UpcomingList({
             }
             action={
               <AttendButton
+                compact
                 attended={attended.has(item.id)}
                 upcoming={days >= 0}
                 disabled={disabled}

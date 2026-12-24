@@ -4,6 +4,7 @@ import { buildBromides, seedCatalog } from '~/data/catalog';
 import {
   deleteCollectionRemote,
   fetchRemoteCatalog,
+  refreshCatalogVersion,
   setBromideImagesRemote,
   upsertCollectionRemote,
   upsertMemberRemote
@@ -123,6 +124,7 @@ export function useCatalog(): Catalog & { loading: boolean; error: boolean } {
 }
 
 function invalidateCatalog() {
+  refreshCatalogVersion();
   return catalogQueryClient?.invalidateQueries({ queryKey: CATALOG_QUERY_KEY });
 }
 
