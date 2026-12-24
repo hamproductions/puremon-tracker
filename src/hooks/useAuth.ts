@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { getSupabase, isSupabaseConfigured } from '~/lib/supabase';
-import { resolveProfile } from '~/lib/authProfile';
+import { api, isApiConfigured } from '~/lib/api';
+import { loadProfile, rememberProfile } from '~/lib/authProfile';
 import { clearE2EProfile, readE2EProfile } from '~/lib/e2eAuth';
 import { clearAnonymousOwnershipState } from '~/lib/localProductState';
 import type { Profile } from '~/types';
@@ -16,13 +16,15 @@ interface AuthState {
   signOut: () => Promise<void>;
 }
 
+const authChannel = () => new BroadcastChannel('puremon:auth');
+
 export const AuthContext = createContext<AuthState | null>(null);
 
 export function useProvideAuth(): AuthState {
   const queryClient = useQueryClient();
   const initialE2EProfile = readE2EProfile();
   const [profile, setProfile] = useState<Profile | null>(initialE2EProfile);
-  const [loading, setLoading] = useState(isSupabaseConfigured && !initialE2EProfile);
+  const [loading, setLoading] = useState(isApiConfigured && !initialE2EProfile);
 
   useEffect(() => {
     const e2eProfile = readE2EProfile();
@@ -31,39 +33,45 @@ export function useProvideAuth(): AuthState {
       setLoading(false);
       return;
     }
-    const sb = getSupabase();
-    if (!sb) {
-      setLoading(false);
-      return;
-    }
-    void sb.auth.getSession().then(async ({ data }) => {
-      setProfile(await resolveProfile(sb, data.session?.user));
-      setLoading(false);
-    });
-    const {
-      data: { subscription }
-    } = sb.auth.onAuthStateChange((_event, session) => {
-      void resolveProfile(sb, session?.user).then(setProfile);
-    });
-    return () => subscription.unsubscribe();
+    if (!isApiConfigured) return;
+    let active = true;
+    const refresh = () =>
+      loadProfile()
+        .then((next) => {
+          if (active) setProfile(next);
+        })
+        .catch((error) => console.error('profile load failed', error))
+        .finally(() => {
+          if (active) setLoading(false);
+        });
+    void refresh();
+    const channel = authChannel();
+    channel.onmessage = () => void refresh();
+    return () => {
+      active = false;
+      channel.close();
+    };
   }, []);
 
   const signInWithTwitter = async () => {
-    const sb = getSupabase();
-    if (!sb) return;
-    await sb.auth.signInWithOAuth({
-      provider: 'x',
-      options: { redirectTo: window.location.origin + toAppUrl('/') }
+    if (!isApiConfigured) return;
+    const { url } = await api<{ url: string }>('/auth/sign-in/social', {
+      method: 'POST',
+      body: { provider: 'twitter', callbackURL: toAppUrl('/') }
     });
+    window.location.assign(url);
   };
 
   const signOut = async () => {
     clearE2EProfile();
     clearAnonymousOwnershipState();
-    const sb = getSupabase();
-    await sb?.auth.signOut();
+    if (isApiConfigured) await api('/auth/sign-out', { method: 'POST', body: {} });
+    rememberProfile(null);
     setProfile(null);
     queryClient.clear();
+    const channel = authChannel();
+    channel.postMessage('signed-out');
+    channel.close();
   };
 
   const isAdmin = Boolean(profile?.isAdmin);
@@ -72,7 +80,7 @@ export function useProvideAuth(): AuthState {
     profile,
     loading,
     isAdmin,
-    isConfigured: isSupabaseConfigured,
+    isConfigured: isApiConfigured,
     signInWithTwitter,
     signOut
   };

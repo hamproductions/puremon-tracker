@@ -5,12 +5,14 @@
 [build.environment]
   NODE_VERSION = "22"
   BUN_VERSION = "1.3.4"
+  PUBLIC_ENV__API_BASE = "/api"
 
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
   included_files = ["dist/server/**"]
 
-# Supabase env (PUBLIC_ENV__SUPABASE_URL / _ANON_KEY / _ADMIN_HANDLES) are set as
-# Netlify site environment variables, not committed here. Without them the site
-# still runs in local-first mode off the bundled seed.
+# Site environment variables, never committed: DATABASE_URL, BETTER_AUTH_URL,
+# BETTER_AUTH_SECRET, X_CLIENT_ID, X_CLIENT_SECRET, PERFORMANCE_AUTOMATION_EMAIL,
+# PERFORMANCE_UPDATE_SECRET, PUBLIC_ENV__ADMIN_HANDLES. API_READ_ONLY=true pauses writes.
+# Without PUBLIC_ENV__API_BASE the site runs in local-first mode off the bundled seed.

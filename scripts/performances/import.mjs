@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createClient } from '@supabase/supabase-js';
+import { automationAdmin, openDatabase } from './database.mjs';
 import { privateDir, readJson, root } from './state.mjs';
 import { DEBUT_SONG_TITLES } from '../../src/features/performances/entryTags.ts';
 
@@ -14,10 +14,8 @@ const supportedOptions = new Set([
   'posts',
   'apply',
   'plan',
-  'url',
-  'live-project-ref',
-  'service-key-env',
-  'admin-token-env',
+  'database-url-env',
+  'live-database',
   'export',
   'replace-reviewed-costumes'
 ]);
@@ -949,58 +947,11 @@ async function writeSnapshot(file, value) {
   await rename(temporary, target);
 }
 
-function supabaseUrl(value, liveProjectRef) {
-  let url;
-  try {
-    url = new URL(requiredString(value, '--url'));
-  } catch {
-    throw new Error('--url must be an explicit Supabase URL.');
-  }
-  if (
-    url.username ||
-    url.password ||
-    url.search ||
-    url.hash ||
-    (url.pathname !== '/' && url.pathname !== '')
-  ) {
-    throw new Error('--url must not contain credentials, query, fragment, or a path.');
-  }
-  if (
-    url.protocol === 'http:' &&
-    ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname.toLowerCase())
-  ) {
-    if (liveProjectRef !== undefined)
-      throw new Error('--live-project-ref cannot be used with a loopback URL.');
-    return url.origin;
-  }
-  if (
-    typeof liveProjectRef !== 'string' ||
-    !/^[a-z0-9]{20}$/.test(liveProjectRef) ||
-    url.protocol !== 'https:' ||
-    url.hostname.toLowerCase() !== `${liveProjectRef}.supabase.co` ||
-    url.port
-  ) {
-    throw new Error(
-      'Non-loopback --apply requires --live-project-ref <20-char-ref> matching https://<ref>.supabase.co exactly.'
-    );
-  }
-  return url.origin;
-}
-
-function envSecret(name, label) {
-  if (!/^[A-Z_][A-Z0-9_]*$/.test(name))
-    throw new Error(`${label} must be an environment variable name.`);
-  const value = process.env[name];
-  if (!value) throw new Error(`Missing ${label} environment variable ${name}.`);
-  return value;
-}
-
-async function assertUnchangedExisting(service, table, rows, idField, columns, keyField = 'id') {
+async function assertUnchangedExisting(database, table, rows, idField, columns, keyField = 'id') {
   if (!rows.length) return new Set();
   const ids = rows.map((row) => row[idField]);
-  const { data, error } = await service.from(table).select(columns.join(',')).in(keyField, ids);
-  if (error) throw new Error(`Could not inspect existing ${table}: ${error.message}`);
-  const existing = new Map((data ?? []).map((row) => [row[keyField], row]));
+  const data = await database.select(table, columns, keyField, ids);
+  const existing = new Map(data.map((row) => [row[keyField], row]));
   for (const row of rows) {
     const prior = existing.get(row[idField]);
     if (!prior) continue;
@@ -1015,9 +966,8 @@ async function assertUnchangedExisting(service, table, rows, idField, columns, k
   return new Set(existing.keys());
 }
 
-async function loadCurrent(service, admin) {
-  const { data, error } = await admin.rpc('get_performance_admin_catalog');
-  if (error) throw new Error(`Admin catalog preflight failed: ${error.message}`);
+async function loadCurrent(admin) {
+  const data = await admin.rpc('get_performance_admin_catalog');
   if (!data || data.version !== 1)
     throw new Error('Admin catalog returned an unsupported snapshot.');
   return data;
@@ -1075,22 +1025,13 @@ async function importCatalog(
   catalog,
   accountConfig,
   sourcePosts,
-  url,
-  serviceKey,
-  adminToken,
+  database,
   planOnly = false,
   replaceReviewedCostumes = false
 ) {
-  const service = createClient(url, serviceKey, {
-    auth: { autoRefreshToken: false, persistSession: false }
-  });
-  const admin = createClient(url, serviceKey, {
-    auth: { autoRefreshToken: false, persistSession: false },
-    global: { headers: { Authorization: `Bearer ${adminToken}` } }
-  });
-  const { data: members, error: memberError } = await service.from('members').select('id');
-  if (memberError) throw new Error(`Member preflight failed: ${memberError.message}`);
-  const memberById = new Map((members ?? []).map((member) => [member.id, member]));
+  const admin = await automationAdmin(database);
+  const members = await database.json('select id from public.members');
+  const memberById = new Map(members.map((member) => [member.id, member]));
   const referencedMemberIds = new Set([
     ...catalog.performances.flatMap((performance) => [
       ...performance.participation.map((item) => item.memberId),
@@ -1105,7 +1046,7 @@ async function importCatalog(
   for (const memberId of referencedMemberIds)
     if (!memberById.has(memberId)) throw new Error(`Unknown existing member ID: ${memberId}`);
 
-  let current = await loadCurrent(service, admin);
+  let current = await loadCurrent(admin);
   if (replaceReviewedCostumes) {
     for (const performance of catalog.performances) {
       const existing = current.performances.find((item) => item.id === performance.id);
@@ -1173,14 +1114,14 @@ async function importCatalog(
 
   for (const row of sourceRows) safeHttpsUrl(row.url, 'source URL');
   const existingSources = await assertUnchangedExisting(
-    service,
+    database,
     'performance_sources',
     sourceRows,
     'id',
     ['id', 'kind', 'url', 'title', 'author_member_id', 'posted_at', 'excerpt', 'media_urls']
   );
   const existingPosts = await assertUnchangedExisting(
-    service,
+    database,
     'performance_source_posts',
     sourcePostRows,
     'post_id',
@@ -1199,20 +1140,11 @@ async function importCatalog(
   const newSources = sourceRows.filter((row) => !existingSources.has(row.id));
   const newPosts = sourcePostRows.filter((row) => !existingPosts.has(row.post_id));
   if (!planOnly) {
-    if (accountRows.length) {
-      const { error } = await service
-        .from('performance_member_accounts')
-        .upsert(accountRows, { onConflict: 'id' });
-      if (error) throw new Error(`Verified account seeding failed: ${error.message}`);
-    }
-    if (newSources.length) {
-      const { error } = await service.from('performance_sources').insert(newSources);
-      if (error) throw new Error(`Source seeding failed: ${error.message}`);
-    }
-    if (newPosts.length) {
-      const { error } = await service.from('performance_source_posts').insert(newPosts);
-      if (error) throw new Error(`Verified tweet archival failed: ${error.message}`);
-    }
+    await database.transaction(async (db) => {
+      await db.insert('performance_member_accounts', accountRows, { conflict: ['id'] });
+      await db.insert('performance_sources', newSources);
+      await db.insert('performance_source_posts', newPosts);
+    });
   }
 
   const mediaRows = [];
@@ -1233,12 +1165,11 @@ async function importCatalog(
       });
     }
   }
-  if (!planOnly && mediaRows.length) {
-    const { error } = await service
-      .from('performance_source_media')
-      .upsert(mediaRows, { onConflict: 'post_id,media_index', ignoreDuplicates: true });
-    if (error) throw new Error(`Cached media ledger import failed: ${error.message}`);
-  }
+  if (!planOnly)
+    await database.insert('performance_source_media', mediaRows, {
+      conflict: ['post_id', 'media_index'],
+      ignore: true
+    });
 
   const sorted = [...catalog.performances].sort((left, right) => {
     const leftEvent = catalog.events.find((event) => event.id === left.eventId);
@@ -1260,30 +1191,23 @@ async function importCatalog(
       continue;
     }
 
-    const { data: performanceRow, error: performanceError } = await service
-      .from('performances')
-      .select('current_revision_id,current_revision_number')
-      .eq('id', performance.id)
-      .maybeSingle();
-    if (performanceError)
-      throw new Error(`Performance revision preflight failed: ${performanceError.message}`);
-    const { data: draftRows, error: draftError } = await service
-      .from('performance_revisions')
-      .select('id,revision_number,status')
-      .eq('performance_id', performance.id)
-      .eq('status', 'draft')
-      .order('revision_number', { ascending: false })
-      .limit(1);
-    if (draftError) throw new Error(`Draft preflight failed: ${draftError.message}`);
-    const { data: eventRow, error: eventError } = await service
-      .from('performance_events')
-      .select('current_version')
-      .eq('id', event.id)
-      .maybeSingle();
-    if (eventError) throw new Error(`Event revision preflight failed: ${eventError.message}`);
+    const performanceRow = await database.first(
+      `select current_revision_id, current_revision_number from public.performances
+       where id = $1`,
+      [performance.id]
+    );
+    const draftRow = await database.first(
+      `select id from public.performance_revisions
+       where performance_id = $1 and status = 'draft' order by revision_number desc limit 1`,
+      [performance.id]
+    );
+    const eventRow = await database.first(
+      'select current_version from public.performance_events where id = $1',
+      [event.id]
+    );
     const revisionState = {
       currentRevisionId: performanceRow?.current_revision_id ?? null,
-      latestDraftId: draftRows?.[0]?.id ?? null,
+      latestDraftId: draftRow?.id ?? null,
       revisionNumber: performanceRow?.current_revision_number ?? 0
     };
     const eventVersion = eventRow?.current_version ?? 0;
@@ -1298,29 +1222,25 @@ async function importCatalog(
       continue;
     }
     const payload = draftPayload(catalog, performance, eventVersion, revisionState);
-    const { data: draft, error: saveError } = await admin.rpc('save_performance_draft', {
+    const draft = await admin.rpc('save_performance_draft', {
       p_payload: payload,
       p_expected_revision: revisionState.currentRevisionId
     });
-    if (saveError) throw new Error(`Draft save failed for ${performance.id}: ${saveError.message}`);
     if (!draft?.revisionId)
       throw new Error(`Draft save for ${performance.id} returned no revision ID.`);
-    const { data: publishedRecord, error: publishError } = await admin.rpc(
-      'publish_performance_revision',
-      {
-        p_revision_id: draft.revisionId
-      }
-    );
-    if (publishError)
-      throw new Error(
-        `Reviewed publication failed for ${performance.id}; saved draft remains private: ${publishError.message}`
-      );
+    const publishedRecord = await admin
+      .rpc('publish_performance_revision', { p_revision_id: draft.revisionId })
+      .catch((error) => {
+        throw new Error(
+          `Reviewed publication failed for ${performance.id}; saved draft remains private: ${error.message}`
+        );
+      });
     published.push({
       performanceId: performance.id,
       action: 'published',
       revisionId: publishedRecord?.revisionId ?? draft.revisionId
     });
-    current = await loadCurrent(service, admin);
+    current = await loadCurrent(admin);
     currentPerformanceById.clear();
     for (const item of current.performances) currentPerformanceById.set(item.id, item);
   }
@@ -1437,8 +1357,8 @@ async function main() {
   const catalog = normalizedCatalog(input);
   const outputCatalog = usedCatalog(catalog);
   const sourcePosts = validateTweetSources(catalog, accounts, readPostsCache);
-  if (options['live-project-ref'] !== undefined && !options.apply && !options.plan)
-    throw new Error('--live-project-ref requires --apply or --plan.');
+  if (options['live-database'] !== undefined && !options.apply && !options.plan)
+    throw new Error('--live-database requires --apply or --plan.');
 
   if (options.export) {
     await writeSnapshot(options.export, outputCatalog);
@@ -1455,32 +1375,24 @@ async function main() {
     return;
   }
 
-  const url = supabaseUrl(options.url, options['live-project-ref']);
-  const serviceKeyEnv = String(options['service-key-env'] ?? 'SUPABASE_SERVICE_ROLE_KEY');
-  if (!options['admin-token-env'] || typeof options['admin-token-env'] !== 'string')
-    throw new Error('--apply and --plan require --admin-token-env <ENV_NAME>.');
-  const serviceKey = envSecret(serviceKeyEnv, 'service key');
-  const adminToken = envSecret(options['admin-token-env'], 'admin access token');
-  const result = await importCatalog(
-    catalog,
-    accounts,
-    sourcePosts,
-    url,
-    serviceKey,
-    adminToken,
-    Boolean(options.plan),
-    options['replace-reviewed-costumes']
-      ? new Map(input.performances.map((performance) => [performance.id, performance.revisionId]))
-      : false
-  );
-  const mode = options.plan
-    ? url.startsWith('https://')
-      ? 'live-plan'
-      : 'local-plan'
-    : url.startsWith('https://')
-      ? 'live-apply'
-      : 'local-apply';
-  process.stdout.write(`${JSON.stringify({ mode, url, ...result })}\n`);
+  const { database, live, target, close } = openDatabase(options);
+  try {
+    const result = await importCatalog(
+      catalog,
+      accounts,
+      sourcePosts,
+      database,
+      Boolean(options.plan),
+      options['replace-reviewed-costumes']
+        ? new Map(input.performances.map((performance) => [performance.id, performance.revisionId]))
+        : false
+    );
+    const mode = `${live ? 'live' : 'local'}-${options.plan ? 'plan' : 'apply'}`;
+    process.stdout.write(`${JSON.stringify({ mode, database: target, ...result })}
+`);
+  } finally {
+    await close();
+  }
 }
 
 export { normalizedCatalog, draftPayload, preserveExistingCostumes };

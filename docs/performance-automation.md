@@ -2,7 +2,7 @@
 
 ## 本番構成
 
-Netlify の `update-performances` が毎時0分に起動し、認証付きで `update-performances-background` を実行する。Eventernote 一覧は日本時間で1日1回更新し、新規公演を Supabase の永続ジョブに登録する。セットリストの初回確認は終演時刻（不明なら開演の3時間後、どちらも不明なら当日22:00 JST）以降の毎時実行で行う。
+Netlify の `update-performances` が毎時0分に起動し、認証付きで `update-performances-background` を実行する。Eventernote 一覧は日本時間で1日1回更新し、新規公演をデータベースの永続ジョブに登録する。セットリストの初回確認は終演時刻（不明なら開演の3時間後、どちらも不明なら当日22:00 JST）以降の毎時実行で行う。
 
 公開ページは `ssr` 関数で取得時に描画する。`/performances/*`、`/songs/*`、`/stats` とページ遷移用JSONを同じ経路へ送るため、新規レコードの追加に静的ページの再ビルドは不要。実在しないルートの404は維持する。
 
@@ -30,7 +30,7 @@ Netlify の `update-performances` が毎時0分に起動し、認証付きで `u
 
 TwitterAPI.io は2026-12-19に恒久終了し、全リクエストが HTTP 410（`service_discontinued`）を返す。自動更新の本人投稿取得は無料の FxTwitter API（`scripts/performances/fxtwitter.mjs`）へ移行した。対象期間の最古の未処理公演日以降について、有効な確認済みメンバーアカウントごとに `/2/profile/id:<userId>/statuses?with_replies=1` を辿る（`with_replies` なしは 404/500 を返し、改名・旧ハンドルは handle 指定で 404 になるため数値IDで指定する）。404・429・5xx は最大4回まで間隔を空けて再試行する。一部のアカウントが15ページで対象期間に届かない、または取得に失敗した場合は、取得できた投稿だけを処理し、試行回数を進めずにエラーを記録する。全アカウントが失敗した場合は実行を失敗として終える。返信元は `/2/status/<id>` で取得する。リポストと未確認アカウントの投稿は `verifiedPost` で除外する。課金はないため予算台帳は使わない。過去の TwitterAPI.io 応答キャッシュは返信元の再利用にだけ読む。
 
-ローカルの収集CLIも `data/performances/provider-budget.json` に従って同じ台帳を使う。Supabase管理APIに接続できない場合はローカル予算へ逃げず、送信前に停止する。
+ローカルの収集CLIも `data/performances/provider-budget.json` に従って同じ台帳を使う。`DATABASE_URL` に接続できない場合はローカル予算へ逃げず、送信前に停止する。
 
 重複したEventernote IDは `event-aliases.json` で根拠付きで管理する。493673は492924と同一の公演であり、新規セットリストの探索対象にしない。
 
@@ -42,7 +42,7 @@ TwitterAPI.io は2026-12-19に恒久終了し、全リクエストが HTTP 410�
 
 ## 運用
 
-管理画面の「今すぐ更新」は `request-performance-update` を呼ぶ。関数は利用者のアクセストークンで `get_performance_automation_status` を実行し、管理者だけを通す。状態表示、「もう一度探す」、「対象外にする」は `0021_performance_automation_admin.sql` の管理者専用RPCを使う。0021は関数と画面のデプロイ前に適用する。
+管理画面の「今すぐ更新」は `POST /api/performance-updates` を呼ぶ。APIはログイン中の利用者として `get_performance_automation_status` を実行し、管理者だけを通す。状態表示、「もう一度探す」、「対象外にする」は `0021_performance_automation_admin.sql` の管理者専用RPCを使う。0021は関数と画面のデプロイ前に適用する。
 
 認証済みの手動実行では `update-performances-background` に `{"eventIds":["494686"]}` をPOSTできる。指定した保留ジョブだけ、次回確認時刻を待たずに処理する。通常の毎時実行は変更しない。`{"force":true}` は一覧の再取得と、期限を過ぎた全保留ジョブの確認を行う。対象は数値文字列10件までで、共有予算、本人確認、出典スロット登録、下書き保存の制約は同じ。管理画面の手動編集や公開済みデータは上書きしない。
 
@@ -50,13 +50,13 @@ TwitterAPI.io は2026-12-19に恒久終了し、全リクエストが HTTP 410�
 
 返信元のHTML実体参照 `&amp;` は照合前に正規化する。ローカル修正だけでは本番は直らないため、稼働中の関数ダイジェストと保存済み下書きを別々に確認する。`review_needed` は通常の保留ジョブ検索に含まれず、デプロイ後も自動復旧しない。管理画面の「もう一度探す」で72時間の確認期間を再開できる。復旧では取得済みの検証済み投稿・返信元・登録済み抽出スロットを再利用し、現在の改訂IDを確認して通常の下書き保存RPCを使う。未割当の投稿出典は管理カタログの出典一覧にない場合があるため、抽出レコードの正規出典もペイロードへ含める。下書き保存と公開は分け、同時に行われた別アカウントの新しい改訂を上書きしない。
 
-本番の専用アカウント、サービスキー、TwitterAPIキー、トリガー用秘密値はNetlify環境変数で管理する。公開バンドルへ埋め込まない。環境変数名は `SUPABASE_SERVICE_ROLE_KEY`、`PERFORMANCE_AUTOMATION_EMAIL`、`PERFORMANCE_AUTOMATION_PASSWORD`、`PERFORMANCE_UPDATE_SECRET`、`TWITTERAPI_IO_API_KEY`。SSRは既存の `PUBLIC_ENV__SUPABASE_URL` と `PUBLIC_ENV__SUPABASE_ANON_KEY` を利用する。
+本番の専用アカウント、サービスキー、TwitterAPIキー、トリガー用秘密値はNetlify環境変数で管理する。公開バンドルへ埋め込まない。環境変数名は `DATABASE_URL`、`PERFORMANCE_AUTOMATION_EMAIL`、`PERFORMANCE_UPDATE_SECRET`、`TWITTERAPI_IO_API_KEY`。SSRも `DATABASE_URL` を利用する。`API_READ_ONLY=true` の間は毎時実行も停止する。全変数は `docs/supabase-exit.md` を参照。
 
 ```sh
 DO_NOT_TRACK=1 UV_THREADPOOL_SIZE=1 RAYON_NUM_THREADS=1 bun test scripts/performances/automation-core.test.mjs scripts/performances/version.test.mjs --max-concurrency 1
 DO_NOT_TRACK=1 node scripts/performances/collect.mjs --usage
-DO_NOT_TRACK=1 supabase db query --linked --project-ref defapgrwvxkhuyavytld "select started_at,finished_at,status,result,last_error from public.performance_automation_runs order by started_at desc limit 5" --output json
-DO_NOT_TRACK=1 supabase db query --linked --project-ref defapgrwvxkhuyavytld "select external_event_id,due_at,status,attempts,retry_at,last_error from public.performance_automation_jobs order by due_at" --output json
+psql "$DATABASE_URL" -c "select started_at,finished_at,status,result,last_error from public.performance_automation_runs order by started_at desc limit 5"
+psql "$DATABASE_URL" -c "select external_event_id,due_at,status,attempts,retry_at,last_error from public.performance_automation_jobs order by due_at"
 ```
 
 コードを変更する場合だけ、容量確認後に通常のビルドと `node scripts/build-netlify.mjs` を実行する。明示的な公開指示がある場合は `python3 scripts/deploy-netlify.py` が既存サイトへ静的ファイル、関数、スケジュールをまとめて公開する。スケジュール付き関数を失うため、従来の静的ZIPだけの公開方法へ戻さない。Git pushは別の操作であり、自動では行わない。

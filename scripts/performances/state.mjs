@@ -1,13 +1,11 @@
 import { mkdir, readFile, writeFile, rename, open, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
+import { createDatabase, createPool, describeDatabase } from '../../server/db.mjs';
 
 export const root = path.resolve(import.meta.dirname, '../..');
 export const privateDir = path.join(root, 'data/performances/private');
 const budgetConfigFile = path.join(root, 'data/performances/provider-budget.json');
-const execFileAsync = promisify(execFile);
 export const hash = (value) => createHash('sha256').update(value).digest('hex');
 
 export function mergeArchivedPost(current, incoming) {
@@ -125,73 +123,52 @@ function sqlLiteral(value) {
   return `'${String(value).replaceAll("'", "''")}'`;
 }
 
-function findOutputValue(value, key) {
-  if (!value || typeof value !== 'object') return undefined;
-  if (Object.hasOwn(value, key)) return value[key];
-  for (const child of Object.values(value)) {
-    const found = findOutputValue(child, key);
-    if (found !== undefined) return found;
-  }
-  return undefined;
-}
-
 function validateBudgetConfig(config) {
-  if (config.authority !== 'supabase' || !/^[a-z0-9]{20}$/.test(config.projectRef) || !Number.isInteger(config.baselineRequests) || config.baselineRequests < 0)
+  if (config.authority !== 'database' || !Number.isInteger(config.baselineRequests) || config.baselineRequests < 0)
     throw new Error('Provider budget authority configuration is invalid.');
   return config;
 }
 
-async function remoteQuery(sql, projectRef) {
-  validateBudgetConfig({ authority: 'supabase', projectRef, baselineRequests: 0 });
-  await mkdir(privateDir, { recursive: true, mode: 0o700 });
-  const file = path.join(privateDir, `budget-query-${randomUUID()}.sql`);
-  let handle;
+function requireDatabaseUrl() {
+  if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is required for the provider budget.');
+  return process.env.DATABASE_URL;
+}
+
+async function remoteQuery(sql) {
+  const pool = createPool(requireDatabaseUrl(), { max: 1 });
   try {
-    handle = await open(file, 'wx', 0o600);
-    await handle.writeFile(`${sql}\n`);
-    await handle.close();
-    handle = null;
-    const { stdout } = await execFileAsync('supabase', [
-      'db', 'query', '--linked', '--project-ref', projectRef, '--file', file, '--output-format', 'json'
-    ], {
-      cwd: root,
-      env: { ...process.env, DO_NOT_TRACK: '1' },
-      encoding: 'utf8',
-      timeout: 30000,
-      maxBuffer: 1024 * 1024
-    });
-    return JSON.parse(stdout);
+    return (await createDatabase(pool).query(sql)).rows;
   } catch (error) {
-    throw new Error(`Supabase provider budget query failed: ${error.message}`);
+    throw new Error(`Provider budget query failed: ${error.message}`);
   } finally {
-    if (handle) await handle.close();
-    await unlink(file).catch((error) => { if (error.code !== 'ENOENT') throw error; });
+    await pool.end();
   }
 }
 
-async function remoteField(sql, projectRef, field) {
-  const output = await remoteQuery(sql, projectRef);
-  const value = findOutputValue(output, field);
-  if (value === undefined) throw new Error(`Supabase provider budget result omitted ${field}.`);
+async function remoteField(sql, field) {
+  const value = (await remoteQuery(sql))[0]?.[field];
+  if (value === undefined) throw new Error(`Provider budget result omitted ${field}.`);
   return value;
 }
 
-async function settleRemoteBudget(projectRef, reservationId, actualCredits, status) {
+async function settleRemoteBudget(reservationId, actualCredits, status) {
   const sql = `select public.performance_automation_settle_budget(${sqlLiteral(reservationId)}::uuid, ${actualCredits}, ${sqlLiteral(status)}, null::jsonb) as settled`;
-  await remoteQuery(sql, projectRef);
+  await remoteQuery(sql);
 }
 
 async function performRemotePaidRequest(endpoint, params, key, maximumCredits, rawConfig) {
   const config = validateBudgetConfig(rawConfig);
+  const { name } = describeDatabase(requireDatabaseUrl());
+  if (config.database !== name)
+    throw new Error(`Paid requests are limited to the budget database in provider-budget.json, not ${name}.`);
   if (!Number.isInteger(maximumCredits) || maximumCredits < 15) throw new Error('Invalid provider charge reservation.');
   if (!key) throw new Error('TwitterAPI configuration is missing');
   const queryHash = hash(JSON.stringify({ endpoint, params }));
   const reservationId = await remoteField(
     `select public.performance_automation_reserve_budget('twitterapi', ${sqlLiteral(endpoint)}, ${sqlLiteral(queryHash)}, ${maximumCredits}) as reservation_id`,
-    config.projectRef,
     'reservation_id'
   );
-  if (!/^[0-9a-f-]{36}$/i.test(String(reservationId))) throw new Error('Supabase returned an invalid budget reservation ID.');
+  if (!/^[0-9a-f-]{36}$/i.test(String(reservationId))) throw new Error('The database returned an invalid budget reservation ID.');
   const ledgerFile = path.join(privateDir, 'ledger.json');
   const ledger = await readJson(ledgerFile, { version: 1, limitCredits: 90000, requests: [] });
   const request = {
@@ -220,13 +197,13 @@ async function performRemotePaidRequest(endpoint, params, key, maximumCredits, r
     request.responseHash = hash(JSON.stringify(data));
     await writeJson(path.join(privateDir, request.responseFile), { endpoint, params, receivedAt: new Date().toISOString(), data });
     await writeJson(ledgerFile, ledger);
-    await settleRemoteBudget(config.projectRef, reservationId, chargedCredits, 'succeeded');
+    await settleRemoteBudget(reservationId, chargedCredits, 'succeeded');
     return data;
   } catch (error) {
     request.status = 'unknown_charge';
     request.chargedCredits = maximumCredits;
     await writeJson(ledgerFile, ledger);
-    await settleRemoteBudget(config.projectRef, reservationId, maximumCredits, 'unknown').catch(() => {});
+    await settleRemoteBudget(reservationId, maximumCredits, 'unknown').catch(() => {});
     throw error;
   }
 }
@@ -241,8 +218,8 @@ export async function usageSummary() {
       'estimatedUsd', round(((settled_credits + reserved_credits)::numeric / 100000), 6),
       'confirmedBilling', false,
       'stopLineUsd', 0.9
-    ) as usage from public.performance_automation_budget where id = true`, config.projectRef, 'usage');
-    return typeof value === 'string' ? JSON.parse(value) : value;
+    ) as usage from public.performance_automation_budget where id = true`, 'usage');
+    return { database: describeDatabase(requireDatabaseUrl()).name, ...value };
   }
   const ledger = await readJson(path.join(privateDir, 'ledger.json'), { requests: [] });
   const credits = ledger.requests.reduce((sum, request) => sum + (request.chargedCredits ?? request.reservedCredits), 0);

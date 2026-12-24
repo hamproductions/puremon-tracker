@@ -8,6 +8,7 @@ export async function handler(event) {
   ) {
     return { statusCode: 403, body: 'Forbidden' };
   }
+  if (process.env.API_READ_ONLY === 'true') return { statusCode: 200, body: 'Paused' };
   let options;
   try {
     options = event.body ? JSON.parse(event.body) : {};

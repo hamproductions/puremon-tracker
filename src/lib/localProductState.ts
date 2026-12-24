@@ -11,7 +11,10 @@ const PRODUCT_KEYS = [
 
 export function clearProductLocalState() {
   if (typeof window === 'undefined') return;
-  for (const key of PRODUCT_KEYS) window.localStorage.removeItem(key);
+  const legacySessions = Object.keys(window.localStorage).filter((key) =>
+    /^sb-[a-z0-9]+-auth-token/.test(key)
+  );
+  for (const key of [...PRODUCT_KEYS, ...legacySessions]) window.localStorage.removeItem(key);
 }
 
 export function clearAnonymousOwnershipState() {

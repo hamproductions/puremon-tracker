@@ -18,6 +18,7 @@ DB_PATH = PRIVATE / 'costume-backfill.sqlite'
 EXPORT_PATH = PRIVATE / 'costume-image-labels.json'
 IMAGE_CACHE = PRIVATE / 'costume-image-cache'
 WRITE_LOCK = threading.Lock()
+IMAGE_HOSTS = ['pbs.twimg.com', 'purelymonster-bromide.netlify.app', 'defapgrwvxkhuyavytld.supabase.co']
 
 
 def connect():
@@ -63,7 +64,7 @@ def export_labels(inventory):
 class ImageRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, request, fp, code, message, headers, url):
         parsed = urllib.parse.urlsplit(url)
-        if parsed.scheme != 'https' or parsed.hostname not in ['pbs.twimg.com', 'defapgrwvxkhuyavytld.supabase.co']:
+        if parsed.scheme != 'https' or parsed.hostname not in IMAGE_HOSTS:
             raise ValueError('Unsupported image redirect')
         return super().redirect_request(request, fp, code, message, headers, url)
 
@@ -145,7 +146,7 @@ class Viewer(http.server.BaseHTTPRequestHandler):
                     local = IMAGE_CACHE / image['id']
                     if not local.exists():
                         parsed = urllib.parse.urlsplit(image['url'])
-                        if parsed.scheme != 'https' or parsed.hostname not in ['pbs.twimg.com', 'defapgrwvxkhuyavytld.supabase.co']:
+                        if parsed.scheme != 'https' or parsed.hostname not in IMAGE_HOSTS:
                             raise ValueError('Unsupported image source')
                         opener = urllib.request.build_opener(ImageRedirect())
                         with opener.open(image['url'], timeout=15) as response:

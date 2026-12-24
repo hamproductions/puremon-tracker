@@ -1,4 +1,4 @@
-import { getSupabase } from '~/lib/supabase';
+import { api } from '~/lib/api';
 import { submissionsStore } from '~/data/store';
 import { hasE2EProfile } from '~/lib/e2eAuth';
 import type { Profile, Submission } from '~/types';
@@ -33,25 +33,8 @@ export function createImageSubmission({
   };
 }
 
-export async function saveImageSubmission(submission: Submission): Promise<void> {
-  if (hasE2EProfile()) {
-    submissionsStore.update((prev) => [submission, ...prev]);
-    return;
-  }
-
-  const sb = getSupabase();
-  if (!sb) throw new Error('supabase required');
-  const { error } = await sb.from('submissions').insert({
-    id: submission.id,
-    bromide_id: submission.bromideId,
-    image_url: submission.imageUrl,
-    status: submission.status,
-    note: submission.note ?? null,
-    submitted_by: submission.submittedBy,
-    submitted_handle: submission.submittedHandle ?? null,
-    created_at: submission.createdAt
-  });
-  if (error) throw error;
+export function saveImageSubmission(submission: Submission): Promise<void> {
+  return saveImageSubmissions([submission]);
 }
 
 export async function saveImageSubmissions(submissions: Submission[]): Promise<void> {
@@ -63,22 +46,16 @@ export async function saveImageSubmissions(submissions: Submission[]): Promise<v
     ]);
     return;
   }
-  const sb = getSupabase();
-  if (!sb) throw new Error('supabase required');
-  const { error } = await sb.from('submissions').upsert(
-    submissions.map((submission) => ({
+  await api('/submissions', {
+    method: 'POST',
+    body: submissions.map((submission) => ({
       id: submission.id,
       bromide_id: submission.bromideId,
       image_url: submission.imageUrl,
-      status: submission.status,
       note: submission.note ?? null,
-      submitted_by: submission.submittedBy,
-      submitted_handle: submission.submittedHandle ?? null,
       created_at: submission.createdAt
-    })),
-    { onConflict: 'id', ignoreDuplicates: true }
-  );
-  if (error) throw error;
+    }))
+  });
 }
 
 function newSubmissionId(): string {

@@ -4,7 +4,7 @@ import { oshiStore, useStore } from '~/data/store';
 import { useToaster } from '~/context/ToasterContext';
 import { useAuth } from '~/hooks/useAuth';
 import { hasE2EProfile } from '~/lib/e2eAuth';
-import { isSupabaseConfigured } from '~/lib/supabase';
+import { isApiConfigured } from '~/lib/api';
 
 const oshiQueryKey = (userId: string | null | undefined) => ['oshi', userId] as const;
 
@@ -13,12 +13,12 @@ export function useOshi() {
   const { profile, loading: authLoading } = useAuth();
   const { toast } = useToaster();
   const queryClient = useQueryClient();
-  const userId = isSupabaseConfigured && !hasE2EProfile() ? profile?.id : null;
+  const userId = isApiConfigured && !hasE2EProfile() ? profile?.id : null;
   const remote = Boolean(userId);
   const key = oshiQueryKey(userId);
   const remoteQuery = useQuery({
     queryKey: key,
-    queryFn: async () => (await fetchOshiRemote()) ?? [],
+    queryFn: fetchOshiRemote,
     enabled: remote
   });
   const oshi = remote ? (remoteQuery.data ?? []) : localOshi;

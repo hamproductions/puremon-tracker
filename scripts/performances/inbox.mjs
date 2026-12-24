@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createClient } from '@supabase/supabase-js';
+import { openDatabase } from './database.mjs';
 import { privateDir, readJson, root } from './state.mjs';
 
 const isCli = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
@@ -10,9 +10,8 @@ const supportedOptions = new Set([
   'accounts',
   'posts',
   'apply',
-  'url',
-  'live-project-ref',
-  'service-key-env'
+  'database-url-env',
+  'live-database'
 ]);
 for (const name of Object.keys(options)) {
   if (!supportedOptions.has(name)) throw new Error(`Unsupported option: --${name}`);
@@ -304,59 +303,6 @@ function prepare(accountsConfig, postCache, extractionCache) {
   };
 }
 
-function supabaseUrl(value, liveProjectRef) {
-  let url;
-  try {
-    url = new URL(requiredString(value, '--url'));
-  } catch {
-    throw new Error('--url must be an explicit Supabase URL.');
-  }
-  if (
-    url.username ||
-    url.password ||
-    url.search ||
-    url.hash ||
-    (url.pathname !== '/' && url.pathname !== '')
-  ) {
-    throw new Error('--url must not contain credentials, query, fragment, or a path.');
-  }
-  if (
-    url.protocol === 'http:' &&
-    ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname.toLowerCase())
-  ) {
-    if (liveProjectRef !== undefined)
-      throw new Error('--live-project-ref cannot be used with a loopback URL.');
-    return url.origin;
-  }
-  if (
-    typeof liveProjectRef !== 'string' ||
-    !/^[a-z0-9]{20}$/.test(liveProjectRef) ||
-    url.protocol !== 'https:' ||
-    url.hostname.toLowerCase() !== `${liveProjectRef}.supabase.co` ||
-    url.port
-  ) {
-    throw new Error(
-      'Non-loopback --apply requires --live-project-ref <20-char-ref> matching https://<ref>.supabase.co exactly.'
-    );
-  }
-  return url.origin;
-}
-
-function envSecret(name) {
-  if (!/^[A-Z_][A-Z0-9_]*$/.test(name))
-    throw new Error('--service-key-env must be an environment variable name.');
-  const value = process.env[name];
-  if (!value) throw new Error(`Missing service key environment variable ${name}.`);
-  return value;
-}
-
-async function fetchRows(client, table, columns, field, values) {
-  if (!values.length) return [];
-  const { data, error } = await client.from(table).select(columns).in(field, values);
-  if (error) throw new Error(`Could not inspect ${table}: ${error.message}`);
-  return data ?? [];
-}
-
 function sameTimestamp(left, right) {
   return new Date(left).getTime() === new Date(right).getTime();
 }
@@ -375,17 +321,10 @@ function validateExistingAccount(existing, incoming) {
   }
 }
 
-async function apply({ accounts, posts }, url, serviceKey, verifiedAt) {
-  const service = createClient(url, serviceKey, {
-    auth: { autoRefreshToken: false, persistSession: false }
-  });
+async function apply({ accounts, posts }, database, verifiedAt) {
   const memberIds = [...new Set(accounts.map((account) => account.memberId))];
-  const { data: members, error: memberError } = await service
-    .from('members')
-    .select('id')
-    .in('id', memberIds);
-  if (memberError) throw new Error(`Member preflight failed: ${memberError.message}`);
-  const memberById = new Map((members ?? []).map((member) => [member.id, member]));
+  const members = await database.select('members', ['id'], 'id', memberIds);
+  const memberById = new Map(members.map((member) => [member.id, member]));
   for (const memberId of memberIds)
     if (!memberById.has(memberId)) throw new Error(`Unknown existing member ID: ${memberId}`);
 
@@ -403,17 +342,15 @@ async function apply({ accounts, posts }, url, serviceKey, verifiedAt) {
   }));
   const accountIds = accountRows.map((row) => row.id);
   const platformUserIds = accountRows.map((row) => row.platform_user_id);
-  const existingAccounts = await fetchRows(
-    service,
+  const existingAccounts = await database.select(
     'performance_member_accounts',
-    'id,member_id,platform,platform_user_id,verified_at',
+    ['id', 'member_id', 'platform', 'platform_user_id', 'verified_at'],
     'platform_user_id',
     platformUserIds
   );
-  const existingById = await fetchRows(
-    service,
+  const existingById = await database.select(
     'performance_member_accounts',
-    'id,member_id,platform,platform_user_id,verified_at',
+    ['id', 'member_id', 'platform', 'platform_user_id', 'verified_at'],
     'id',
     accountIds
   );
@@ -441,25 +378,30 @@ async function apply({ accounts, posts }, url, serviceKey, verifiedAt) {
   const urls = [...new Set(posts.map(({ post }) => post.url))];
   const postIds = posts.map(({ postId }) => postId);
   const expectedSourceIds = [...new Set(posts.map(({ sourceId }) => sourceId))];
-  const existingPosts = await fetchRows(
-    service,
+  const existingPosts = await database.select(
     'performance_source_posts',
-    'post_id,source_id,member_account_id,author_user_id,raw_text,posted_at,content_hash',
+    [
+      'post_id',
+      'source_id',
+      'member_account_id',
+      'author_user_id',
+      'raw_text',
+      'posted_at',
+      'content_hash'
+    ],
     'post_id',
     postIds
   );
   const existingPostById = new Map(existingPosts.map((row) => [row.post_id, row]));
-  const existingSourcesByUrl = await fetchRows(
-    service,
+  const existingSourcesByUrl = await database.select(
     'performance_sources',
-    'id,kind,url,title,author_member_id,posted_at,excerpt,media_urls',
+    ['id', 'kind', 'url', 'title', 'author_member_id', 'posted_at', 'excerpt', 'media_urls'],
     'url',
     urls
   );
-  const existingSourcesById = await fetchRows(
-    service,
+  const existingSourcesById = await database.select(
     'performance_sources',
-    'id,kind,url,title,author_member_id,posted_at,excerpt,media_urls',
+    ['id', 'kind', 'url', 'title', 'author_member_id', 'posted_at', 'excerpt', 'media_urls'],
     'id',
     expectedSourceIds
   );
@@ -548,18 +490,9 @@ async function apply({ accounts, posts }, url, serviceKey, verifiedAt) {
     }
   }
 
-  if (missingAccounts.length) {
-    const { error } = await service.from('performance_member_accounts').insert(missingAccounts);
-    if (error) throw new Error(`Verified account import failed: ${error.message}`);
-  }
-  if (sourceRows.length) {
-    const { error } = await service.from('performance_sources').insert(sourceRows);
-    if (error) throw new Error(`Tweet source import failed: ${error.message}`);
-  }
-  if (postRows.length) {
-    const { error } = await service.from('performance_source_posts').insert(postRows);
-    if (error) throw new Error(`Cached post import failed: ${error.message}`);
-  }
+  await database.insert('performance_member_accounts', missingAccounts);
+  await database.insert('performance_sources', sourceRows);
+  await database.insert('performance_source_posts', postRows);
   const extractionRows = posts.map(({ postId, post, extraction }) => {
     const quotes = [
       ...new Set(
@@ -585,10 +518,9 @@ async function apply({ accounts, posts }, url, serviceKey, verifiedAt) {
       created_at: new Date().toISOString()
     };
   });
-  const existingExtractions = await fetchRows(
-    service,
+  const existingExtractions = await database.select(
     'performance_extractions',
-    'id,source_post_id,extractor_version',
+    ['id', 'source_post_id', 'extractor_version'],
     'id',
     extractionRows.map((row) => row.id)
   );
@@ -603,12 +535,7 @@ async function apply({ accounts, posts }, url, serviceKey, verifiedAt) {
       throw new Error(`Existing extraction ID ${row.id} belongs to a different source post.`);
     }
   }
-  if (extractionRows.length) {
-    const { error } = await service
-      .from('performance_extractions')
-      .upsert(extractionRows, { onConflict: 'id' });
-    if (error) throw new Error(`Cached setlist extraction import failed: ${error.message}`);
-  }
+  await database.insert('performance_extractions', extractionRows, { conflict: ['id'] });
   return {
     verifiedAccounts: accounts.length,
     cachedPosts: posts.length,
@@ -647,19 +574,24 @@ if (isCli) {
   const prepared = prepare(accountsConfig, postCache, extractionCache);
   if (options.apply !== undefined && options.apply !== true)
     throw new Error('--apply does not take a value.');
-  if (options['live-project-ref'] !== undefined && !options.apply)
-    throw new Error('--live-project-ref requires --apply.');
+  if (options['live-database'] !== undefined && !options.apply)
+    throw new Error('--live-database requires --apply.');
   if (!options.apply) {
     process.stdout.write(
       `${JSON.stringify({ mode: 'validate-dry-run', verifiedAccounts: prepared.accounts.length, cachedPosts: prepared.posts.length, sourceRows: prepared.posts.length, extractedSlots: prepared.posts.reduce((count, item) => count + item.extraction.slots.length, 0), extractedEntries: prepared.posts.reduce((count, item) => count + item.extraction.slots.reduce((slotCount, slot) => slotCount + slot.entries.length, 0), 0), writes: false, network: false, assignedToEventOrPerformance: 0, publishedPerformances: 0 })}\n`
     );
   } else {
-    const url = supabaseUrl(options.url, options['live-project-ref']);
-    const envName = String(options['service-key-env'] ?? 'SUPABASE_SERVICE_ROLE_KEY');
-    const serviceKey = envSecret(envName);
-    const result = await apply(prepared, url, serviceKey, accountsConfig.verifiedAt);
-    process.stdout.write(
-      `${JSON.stringify({ mode: url.startsWith('https://') ? 'live-apply' : 'local-apply', url, ...result })}\n`
-    );
+    const { database, live, target, close } = openDatabase(options);
+    try {
+      const result = await database.transaction((db) =>
+        apply(prepared, db, accountsConfig.verifiedAt)
+      );
+      process.stdout.write(
+        `${JSON.stringify({ mode: live ? 'live-apply' : 'local-apply', database: target, ...result })}
+`
+      );
+    } finally {
+      await close();
+    }
   }
 }

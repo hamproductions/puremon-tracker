@@ -7,10 +7,7 @@ PRIVATE = ROOT / 'data/performances/private'
 
 
 def load_catalog():
-    env = dict(line.split('=', 1) for line in (ROOT / '.env').read_text().splitlines() if '=' in line and not line.startswith('#'))
-    url = env['PUBLIC_ENV__SUPABASE_URL'].strip('\"\'')
-    key = env['PUBLIC_ENV__SUPABASE_ANON_KEY'].strip('\"\'')
-    request = urllib.request.Request(url + '/rest/v1/rpc/get_performance_catalog', data=b'{}', headers={'apikey': key, 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
+    request = urllib.request.Request('https://purelymonster-bromide.netlify.app/performances/catalog.json')
     return json.load(urllib.request.urlopen(request, timeout=30))
 
 

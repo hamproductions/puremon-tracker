@@ -1,4 +1,4 @@
-import { getSupabase } from '~/lib/supabase';
+import { api, ApiError, isApiConfigured } from '~/lib/api';
 import { hasE2EProfile } from '~/lib/e2eAuth';
 
 export async function prepareImageBlob(file: File, maxSize = 1000): Promise<Blob> {
@@ -33,62 +33,23 @@ export async function uploadBromideImage(
   const blob = await prepareImageBlob(file);
   if (hasE2EProfile()) return { url: await blobToDataUrl(blob), mode: 'cloud' };
 
-  const sb = getSupabase();
-
-  if (!sb) throw new Error('supabase required');
-  const {
-    data: { session }
-  } = await sb.auth.getSession();
-  if (!session) throw new Error('login required');
-
-  const path = `${bromideId}/${Date.now()}.jpg`;
-  const { error } = await sb.storage
-    .from('bromides')
-    .upload(path, blob, { upsert: true, contentType: 'image/jpeg' });
-  if (error) throw error;
-
-  const {
-    data: { publicUrl }
-  } = sb.storage.from('bromides').getPublicUrl(path);
-  if (!publicUrl) throw new Error('public url missing');
-  return { url: publicUrl, mode: 'cloud' };
-}
-
-export function bromideStoragePath(imageUrl: string | null | undefined): string | null {
-  if (!imageUrl) return null;
-  const marker = '/object/public/bromides/';
-  const idx = imageUrl.indexOf(marker);
-  if (idx === -1) return null;
-  let path: string;
   try {
-    path = decodeURIComponent(imageUrl.slice(idx + marker.length).split('?')[0]);
-  } catch {
-    return null;
+    const { url } = await api<{ url: string }>(
+      `/images?bromideId=${encodeURIComponent(bromideId)}`,
+      { method: 'POST', body: blob }
+    );
+    return { url, mode: 'cloud' };
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) throw new Error('login required');
+    throw error;
   }
-  if (!path || path.startsWith('/') || path.split('/').some((seg) => seg === '..')) return null;
-  return path;
 }
 
 export async function deleteBromideImage(imageUrl: string | null | undefined): Promise<void> {
-  if (hasE2EProfile()) return;
-  const path = bromideStoragePath(imageUrl);
-  if (!path) return;
-  const sb = getSupabase();
-  if (!sb) return;
-  const canonical = await sb
-    .from('bromide_images')
-    .select('bromide_id')
-    .eq('image_url', imageUrl)
-    .limit(1);
-  if (canonical.error || !canonical.data || canonical.data.length > 0) return;
-  const pending = await sb
-    .from('submissions')
-    .select('id')
-    .eq('image_url', imageUrl)
-    .eq('status', 'pending')
-    .limit(1);
-  if (pending.error || !pending.data || pending.data.length > 0) return;
-  await sb.storage.from('bromides').remove([path]);
+  if (!imageUrl || !isApiConfigured || hasE2EProfile()) return;
+  await api(`/images?url=${encodeURIComponent(imageUrl)}`, { method: 'DELETE' }).catch((error) =>
+    console.error('bromide image delete failed', error)
+  );
 }
 
 type Bitmap = ImageBitmap | HTMLImageElement;

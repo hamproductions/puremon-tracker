@@ -6,7 +6,7 @@ import { useToaster } from '~/context/ToasterContext';
 import { useAuth } from '~/hooks/useAuth';
 import { hasE2EProfile } from '~/lib/e2eAuth';
 import { clearAnonymousOwnershipState } from '~/lib/localProductState';
-import { isSupabaseConfigured } from '~/lib/supabase';
+import { isApiConfigured } from '~/lib/api';
 import type { OwnershipMap } from '~/types';
 
 const ownershipQueryKey = (userId: string | null | undefined) => ['ownership', userId] as const;
@@ -31,12 +31,12 @@ export function useOwnership() {
   const { toast } = useToaster();
   const queryClient = useQueryClient();
   const migratedUsers = useRef(new Set<string>());
-  const userId = isSupabaseConfigured && !hasE2EProfile() ? profile?.id : null;
+  const userId = isApiConfigured && !hasE2EProfile() ? profile?.id : null;
   const remote = Boolean(userId);
   const key = ownershipQueryKey(userId);
   const remoteQuery = useQuery({
     queryKey: key,
-    queryFn: async () => (await fetchOwnershipRemote()) ?? {},
+    queryFn: fetchOwnershipRemote,
     enabled: remote
   });
   const ownership = remote ? (remoteQuery.data ?? {}) : localOwnership;

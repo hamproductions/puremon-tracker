@@ -1,5 +1,14 @@
 # Current task
 
+## Leaving Supabase — 2026-12-24 (code complete on local branch `supabase-exit`; nothing released)
+- Requested: plan and build a clean exit from Supabase. Routing: ask-matt, implement in this session. Runbook and decisions: docs/supabase-exit.md.
+- Built: `/api/*` function over Postgres with the existing row-level security, Better Auth with X login and unchanged user IDs, images in `bromide_files`, scripts on `DATABASE_URL`, migration 0023, scripts/migrate/{copy-images,copy-database}.mjs. supabase-js removed.
+- Rehearsed on throwaway Postgres 17 servers with 115 real performances and the 58 live images: 54 tables and 7,158 rows moved with equal hashes, both catalogs identical, automation reproduced draft 65a20013, fan and admin flows driven in a browser through the bundled functions.
+- Two independent review rounds: 10 + 7 confirmed findings, all fixed. copy-database refuses to start while images or X logins are still only in Supabase. 89/89 tests, types, lint and build pass.
+- Not verified: hosted Supabase, Neon, Netlify and real X login; live user counts. `.env.example` still lists the old variables (file access denied here).
+- Next, owner only: commit/push approval for hamproductions, environment variables, X callback URL, then the runbook stages. No production change has been made.
+- Known, not from this work: the setlist editor cannot save a dated catalog song added by hand (`referencedSourceIds` omits releaseEvidence sources); /collections?c=… logs a hydration error, also on the live site.
+
 ## Reasons to come back: attendance record, live Home, mobile tab bar — 2026-12-22 (deployed, verified)
 - Requested: make the public site good enough that fans want to use it and keep reusing it. Routing: ask-matt, idea → implement in this session.
 - Decisions: Home previously showed bromides only, while about ten setlists a month are the content that changes → Home now opens with the latest setlists, shows added since the last visit, attendance progress and the next lives; every earlier Home section is kept. The site knew the group's history but nothing personal → 行った/行く marks on lives feed /attendance (songs heard, songs not yet heard, X post, image). Primary routes were behind a drawer → bottom tab bar below lg; the drawer still lists every route.
@@ -24,12 +33,6 @@
 - Independent review round 1: 8 findings, all confirmed and fixed; risky ones reproduced in the running app. 61/61 tests, build 399 pages, 5 functions bundled.
 - Existing production records: 7 published shows carry automation text in the notes field; not rendered publicly, not changed.
 - Skipped gates: UIZZE lookup and antislop mode (network/config access denied on this account).
-
-## Project maintenance — 2026-12-17
-- Scope: only regenerable inactive development artifacts in this checkout; preserve all collected/private data, media, evidence, source and open files. No worktree/branch changes.
-- Before: Data volume available32577424KiB. node_modules/dist/Vite caches absent. Only main dirty checkout, preserved. lsof project scan shows cwd handles only, no candidate files open.
-- Safe deletion: ignored/untracked styled-system2280KiB; panda.config.ts declares outdir and package.json prepare=panda codegen. Rebuild: bun install --frozen-lockfile, then bun run prepare.
-- Preserve: .netlify/functions-prepared35460KiB includes exact deployed-function evidence; data/performances/private217568KiB and dogfood-output39576KiB are protected evidence/data. Deleted styled-system only,absence verified. After available32618348KiB;volume-wide delta+40924KiB includes concurrent activity and is not attributed entirely to this2280KiB deletion. Maintenance complete.
 
 ## Production data fixes — 2026-12-21 (published, verified)
 - Owner approved this turn: Nov22 absence, guest artist credits, costume citations via normal save_performance_draft + publish_performance_revision. No deploy/commit/push.

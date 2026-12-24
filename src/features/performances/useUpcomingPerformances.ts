@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { getSupabase } from '~/lib/supabase';
+import { api, isApiConfigured } from '~/lib/api';
 
 export interface UpcomingPerformance {
   id: string;
@@ -11,10 +11,8 @@ export interface UpcomingPerformance {
 }
 
 async function fetchUpcomingPerformances(): Promise<UpcomingPerformance[]> {
-  const supabase = getSupabase();
-  if (!supabase) return [];
-  const { data, error } = await supabase.rpc('get_upcoming_performances');
-  if (error) throw new Error(error.message);
+  if (!isApiConfigured) return [];
+  const data = await api<unknown>('/rpc/get_upcoming_performances');
   return Array.isArray(data) ? (data as UpcomingPerformance[]) : [];
 }
 

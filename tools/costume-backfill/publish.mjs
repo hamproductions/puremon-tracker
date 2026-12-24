@@ -2,8 +2,9 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
-import { createClient } from '@supabase/supabase-js';
 import { randomUUID } from 'node:crypto';
+import { automationAdmin, openDatabase } from '../../scripts/performances/database.mjs';
+import { describeDatabase } from '../../server/db.mjs';
 import { draftPayload } from '../../scripts/performances/import.mjs';
 
 const mode = process.argv[2];
@@ -25,29 +26,21 @@ const variables = await get(`/accounts/${site.account_id}/env?site_id=${siteId}`
 const values = Object.fromEntries(variables.map(item => [item.key,
   (item.values.find(value => value.context === 'production') ?? item.values.find(value => value.context === 'all'))?.value
 ]));
-const url = values.PUBLIC_ENV__SUPABASE_URL;
-if (url !== 'https://defapgrwvxkhuyavytld.supabase.co') throw new Error('Project mismatch');
-const client = createClient(url, values.PUBLIC_ENV__SUPABASE_ANON_KEY, {
-  auth: { persistSession: false, autoRefreshToken: false }
-});
-const { data: auth, error: authError } = await client.auth.signInWithPassword({
-  email: values.PERFORMANCE_AUTOMATION_EMAIL,
-  password: values.PERFORMANCE_AUTOMATION_PASSWORD
-});
-if (authError) throw new Error(`Admin authentication failed: ${authError.message}`);
+if (!values.DATABASE_URL) throw new Error('The site has no DATABASE_URL');
+process.env.DATABASE_URL = values.DATABASE_URL;
+const { name: target } = describeDatabase(values.DATABASE_URL);
+const { database, close } = openDatabase({ 'live-database': target });
+const client = await automationAdmin(database, values.PERFORMANCE_AUTOMATION_EMAIL);
 if (mode === 'capture') {
-  const { data, error } = await client.rpc('get_performance_admin_catalog');
-  if (error) throw new Error(error.message);
+  const data = await client.rpc('get_performance_admin_catalog');
   await writeFile(input, JSON.stringify(data));
   console.log(JSON.stringify({ mode, performances: data.performances.length }));
 } else if (mode === 'travel-tags') {
-  const { data: initial, error } = await client.rpc('get_performance_admin_catalog');
-  if (error) throw error;
+  const initial = await client.rpc('get_performance_admin_catalog');
   const targets = initial.events.filter((event) => /大阪|梅田|仙台/.test(`${event.title} ${event.venueName} ${event.region}`));
   const receipt = [];
   for (const target of targets) {
-    const { data: catalog, error } = await client.rpc('get_performance_admin_catalog');
-    if (error) throw error;
+    const catalog = await client.rpc('get_performance_admin_catalog');
     const event = catalog.events.find((event) => event.id === target.id);
     if (event.occasions.includes('遠征')) continue;
     const performance = catalog.performances.find((item) => item.eventId === event.id && item.status === 'published');
@@ -57,17 +50,14 @@ if (mode === 'capture') {
     const payload = draftPayload(catalog, performance, event.version, {
       latestDraftId: null, currentRevisionId: performance.revisionId, revisionNumber: performance.revisionNumber
     });
-    const { data: draft, error: saveError } = await client.rpc('save_performance_draft', { p_payload: payload, p_expected_revision: performance.revisionId });
-    if (saveError) throw saveError;
-    const { error: publishError } = await client.rpc('publish_performance_revision', { p_revision_id: draft.revisionId });
-    if (publishError) throw publishError;
+    const draft = await client.rpc('save_performance_draft', { p_payload: payload, p_expected_revision: performance.revisionId });
+    await client.rpc('publish_performance_revision', { p_revision_id: draft.revisionId });
     receipt.push({ eventId: event.id, before, expected: event, basis: 'Owner requested travel classification for Osaka and Sendai events.' });
     await writeFile(input, JSON.stringify(receipt, null, 2));
   }
   console.log(JSON.stringify({ mode, tagged: receipt.length }));
 } else if (mode === 'entry-outfit' || mode === 'liverevolt-program') {
-  const { data: catalog, error } = await client.rpc('get_performance_admin_catalog');
-  if (error) throw error;
+  const catalog = await client.rpc('get_performance_admin_catalog');
   const performance = catalog.performances.find((item) => item.id === 'b86afff5-7ef2-509b-a844-0febd9333a4e');
   const before = structuredClone(performance);
   const event = catalog.events.find((item) => item.id === performance.eventId);
@@ -125,10 +115,8 @@ if (mode === 'capture') {
   const payload = draftPayload(catalog, performance, event.version, {
     latestDraftId: null, currentRevisionId: before.revisionId, revisionNumber: before.revisionNumber
   });
-  const { data: draft, error: saveError } = await client.rpc('save_performance_draft', { p_payload: payload, p_expected_revision: before.revisionId });
-  if (saveError) throw saveError;
-  const { error: publishError } = await client.rpc('publish_performance_revision', { p_revision_id: draft.revisionId });
-  if (publishError) throw publishError;
+  const draft = await client.rpc('save_performance_draft', { p_payload: payload, p_expected_revision: before.revisionId });
+  await client.rpc('publish_performance_revision', { p_revision_id: draft.revisionId });
   await writeFile(input, JSON.stringify({ before, expected: performance, costume }, null, 2));
   console.log(JSON.stringify({ mode, published: 1 }));
 } else if (mode === 'program') {
@@ -140,8 +128,7 @@ if (mode === 'capture') {
   const receipt = [];
   for (const review of reviews.eventProgramReviews.filter((item) => item.format)) {
     if (!review.reviewed || !review.reviewBasis) throw new Error('Program requires owner review');
-    const { data: catalog, error } = await client.rpc('get_performance_admin_catalog');
-    if (error) throw error;
+    const catalog = await client.rpc('get_performance_admin_catalog');
     const performance = catalog.performances.find((item) => item.id === review.performanceId);
     const event = catalog.events.find((item) => item.id === performance?.eventId);
     if (!performance || event.date !== review.date) throw new Error('Program event mismatch');
@@ -173,14 +160,12 @@ if (mode === 'capture') {
     const payload = draftPayload(catalog, performance, event.version, {
       latestDraftId: null, currentRevisionId: before.revisionId, revisionNumber: before.revisionNumber
     });
-    const { data: draft, error: saveError } = await client.rpc('save_performance_draft', {
+    const draft = await client.rpc('save_performance_draft', {
       p_payload: payload, p_expected_revision: before.revisionId
     });
-    if (saveError) throw saveError;
-    const { error: publishError } = await client.rpc('publish_performance_revision', {
+    await client.rpc('publish_performance_revision', {
       p_revision_id: draft.revisionId
     });
-    if (publishError) throw publishError;
     receipt.push({ performanceId: performance.id, before, expected: performance, revisionId: draft.revisionId, reviewBasis: review.reviewBasis });
     await writeFile(input, JSON.stringify([...receipt,
       ...previous.filter((item) => !receipt.some((done) => done.performanceId === item.performanceId))], null, 2));
@@ -188,14 +173,13 @@ if (mode === 'capture') {
   console.log(JSON.stringify({ mode, published: receipt.filter((item) => !item.unchanged).length }));
 } else {
   const result = spawnSync('bun', [
-    'scripts/performances/import.mjs', '--input', input, `--${mode}`, '--url', url,
-    '--live-project-ref', 'defapgrwvxkhuyavytld', '--admin-token-env', 'COSTUME_ADMIN_TOKEN',
+    'scripts/performances/import.mjs', '--input', input, `--${mode}`,
+    '--live-database', target,
     ...(process.argv.includes('--replace-reviewed-costumes') ? ['--replace-reviewed-costumes'] : [])
   ], {
     encoding: 'utf8',
     env: { ...process.env, DO_NOT_TRACK: '1', UV_THREADPOOL_SIZE: '1', RAYON_NUM_THREADS: '1',
-      SUPABASE_SERVICE_ROLE_KEY: values.SUPABASE_SERVICE_ROLE_KEY,
-      COSTUME_ADMIN_TOKEN: auth.session.access_token }
+      PERFORMANCE_AUTOMATION_EMAIL: values.PERFORMANCE_AUTOMATION_EMAIL }
   });
   await writeFile(`data/performances/private/${path.basename(input, '.json')}-${mode}.log`, result.stdout + result.stderr);
   if (result.status !== 0) throw new Error(result.stderr || `Importer exited ${result.status}`);
@@ -204,3 +188,4 @@ if (mode === 'capture') {
     ...counts, [item.action]: (counts[item.action] ?? 0) + 1
   }), {}), counts: output.counts }));
 }
+await close();

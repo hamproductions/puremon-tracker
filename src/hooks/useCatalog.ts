@@ -4,7 +4,6 @@ import { buildBromides, seedCatalog } from '~/data/catalog';
 import {
   deleteCollectionRemote,
   fetchRemoteCatalog,
-  setBromideImageRemote,
   setBromideImagesRemote,
   upsertCollectionRemote,
   upsertMemberRemote
@@ -16,9 +15,9 @@ import {
   deletedCollectionsStore,
   useStore
 } from '~/data/store';
-import { resolveProfile } from '~/lib/authProfile';
+import { fetchProfile } from '~/lib/authProfile';
 import { hasE2EProfile, readE2EProfile } from '~/lib/e2eAuth';
-import { getSupabase, isSupabaseConfigured } from '~/lib/supabase';
+import { isApiConfigured } from '~/lib/api';
 import type { Catalog, Collection, Member } from '~/types';
 
 const CATALOG_QUERY_KEY = ['catalog'];
@@ -64,7 +63,7 @@ export function useCatalog(): Catalog & { loading: boolean; error: boolean } {
   const remoteQuery = useQuery({
     queryKey: CATALOG_QUERY_KEY,
     queryFn: fetchRemoteCatalog,
-    enabled: isSupabaseConfigured && !e2e
+    enabled: isApiConfigured && !e2e
   });
 
   useEffect(() => {
@@ -76,13 +75,13 @@ export function useCatalog(): Catalog & { loading: boolean; error: boolean } {
   const remote = remoteQuery.data ?? null;
 
   useEffect(() => {
-    if (!isSupabaseConfigured || e2e) return;
+    if (!isApiConfigured || e2e) return;
     if (Object.keys(storedLocalImages).length === 0) return;
     bromideImagesStore.set({});
   }, [e2e, storedLocalImages]);
 
   return useMemo(() => {
-    const includeLocalState = e2e || !isSupabaseConfigured;
+    const includeLocalState = e2e || !isApiConfigured;
     const customCollections = includeLocalState ? storedCustomCollections : [];
     const customMembers = includeLocalState ? storedCustomMembers : [];
     const localImages = includeLocalState ? storedLocalImages : {};
@@ -93,7 +92,7 @@ export function useCatalog(): Catalog & { loading: boolean; error: boolean } {
       ? e2e
         ? seedCatalog.collections
         : remote.collections
-      : isSupabaseConfigured && !e2e
+      : isApiConfigured && !e2e
         ? []
         : seedCatalog.collections;
     const baseImages = e2e ? {} : (remote?.images ?? {});
@@ -134,18 +133,14 @@ export const catalogActions = {
       bromideImagesStore.update((current) => ({ ...current, ...images }));
       return;
     }
-    const sb = getSupabase();
-    if (!sb) throw new Error('supabase required');
-    const {
-      data: { session }
-    } = await sb.auth.getSession();
-    if (!(await resolveProfile(sb, session?.user))?.isAdmin) throw new Error('admin required');
+    if (!isApiConfigured) throw new Error('api required');
+    if (!(await fetchProfile())?.isAdmin) throw new Error('admin required');
     await setBromideImagesRemote(images);
     await invalidateCatalog();
   },
   async upsertCollection(collection: Collection): Promise<boolean> {
     try {
-      if (!hasE2EProfile() && isSupabaseConfigured) {
+      if (!hasE2EProfile() && isApiConfigured) {
         await upsertCollectionRemote(collection);
         await invalidateCatalog();
       } else {
@@ -163,7 +158,7 @@ export const catalogActions = {
   },
   async deleteCollection(id: string): Promise<boolean> {
     try {
-      if (!hasE2EProfile() && isSupabaseConfigured) {
+      if (!hasE2EProfile() && isApiConfigured) {
         await deleteCollectionRemote(id);
         await invalidateCatalog();
       } else {
@@ -177,7 +172,7 @@ export const catalogActions = {
     }
   },
   async upsertMember(member: Member) {
-    if (!hasE2EProfile() && isSupabaseConfigured) {
+    if (!hasE2EProfile() && isApiConfigured) {
       try {
         await upsertMemberRemote(member);
         await invalidateCatalog();
@@ -188,7 +183,7 @@ export const catalogActions = {
     }
     customMembersStore.update((list) => [...list.filter((m) => m.id !== member.id), member]);
     if (hasE2EProfile()) return;
-    if (!isSupabaseConfigured) return;
+    if (!isApiConfigured) return;
     try {
       await upsertMemberRemote(member);
       await invalidateCatalog();
@@ -208,14 +203,10 @@ export const catalogActions = {
       });
       return true;
     }
-    if (!isSupabaseConfigured) return false;
-    const sb = getSupabase();
-    const {
-      data: { session }
-    } = (await sb?.auth.getSession()) ?? { data: { session: null } };
-    if (!(await resolveProfile(sb, session?.user))?.isAdmin) return false;
+    if (!isApiConfigured) return false;
     try {
-      await setBromideImageRemote(bromideId, imageUrl);
+      if (!(await fetchProfile())?.isAdmin) return false;
+      await setBromideImagesRemote({ [bromideId]: imageUrl });
       await invalidateCatalog();
       return true;
     } catch (e) {

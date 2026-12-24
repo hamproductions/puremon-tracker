@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { submissionsStore, useStore } from '~/data/store';
 import { hasE2EProfile } from '~/lib/e2eAuth';
-import { getSupabase } from '~/lib/supabase';
+import { api, isApiConfigured } from '~/lib/api';
 import type { Submission, SubmissionStatus } from '~/types';
 
 interface RemoteRow {
@@ -40,15 +40,14 @@ export function useSubmissionQueue() {
   const [error, setError] = useState(false);
 
   const refetch = useCallback(async () => {
-    const sb = getSupabase();
-    if (!sb || hasE2EProfile()) return;
-    const { data, error: failure } = await sb
-      .from('submissions')
-      .select('*')
-      .eq('status', 'pending')
-      .order('created_at', { ascending: false });
-    setError(Boolean(failure));
-    if (data) setRemote((data as RemoteRow[]).map(fromRemote));
+    if (!isApiConfigured || hasE2EProfile()) return;
+    try {
+      const rows = await api<RemoteRow[]>('/submissions');
+      setRemote(rows.map(fromRemote));
+      setError(false);
+    } catch {
+      setError(true);
+    }
   }, []);
 
   useEffect(() => {
@@ -56,16 +55,12 @@ export function useSubmissionQueue() {
   }, [refetch]);
 
   async function setStatus(submission: Submission, status: SubmissionStatus): Promise<boolean> {
-    const sb = getSupabase();
-    if (sb && !hasE2EProfile()) {
-      const { data, error: failure } = await sb
-        .from('submissions')
-        .update({ status })
-        .eq('id', submission.id)
-        .eq('status', 'pending')
-        .select('id');
-      if (failure) throw failure;
-      if (!data || data.length === 0) {
+    if (isApiConfigured && !hasE2EProfile()) {
+      const { updated } = await api<{ updated: boolean }>(
+        `/submissions/${encodeURIComponent(submission.id)}`,
+        { method: 'PATCH', body: { status } }
+      );
+      if (!updated) {
         setRemote((previous) => previous.filter((item) => item.id !== submission.id));
         return false;
       }

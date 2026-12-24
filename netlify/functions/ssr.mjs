@@ -1,5 +1,6 @@
 import '../../dist/server/entry.mjs';
 import { renderPage } from 'vike/server';
+import { loadPerformanceCatalog } from '../../server/catalog.mjs';
 
 const PAGE_CACHE = 'public, durable, max-age=60, stale-while-revalidate=86400';
 
@@ -9,30 +10,22 @@ export async function handler(event) {
   }
   const url = new URL(event.rawUrl ?? event.path, 'https://purelymonster-bromide.netlify.app');
   if (url.pathname === '/performances/catalog.json') {
-    const supabaseUrl = process.env.PUBLIC_ENV__SUPABASE_URL;
-    const anonKey = process.env.PUBLIC_ENV__SUPABASE_ANON_KEY;
-    if (!supabaseUrl || !anonKey) {
+    try {
+      const catalog = await loadPerformanceCatalog();
+      return {
+        statusCode: 200,
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+        body: event.httpMethod === 'HEAD' ? '' : JSON.stringify(catalog)
+      };
+    } catch (error) {
+      console.error('Performance catalog failed', error);
       return { statusCode: 503, body: 'Performance data is temporarily unavailable.' };
     }
-    const response = await fetch(new URL('/rest/v1/rpc/get_performance_catalog', supabaseUrl), {
-      method: 'POST',
-      headers: {
-        apikey: anonKey,
-        Authorization: `Bearer ${anonKey}`,
-        'Content-Type': 'application/json'
-      },
-      body: '{}',
-      signal: AbortSignal.timeout(10_000)
-    });
-    return {
-      statusCode: response.status,
-      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
-      body: event.httpMethod === 'HEAD' ? '' : await response.text()
-    };
   }
   const pageContext = await renderPage({
     urlOriginal: url.href,
-    headersOriginal: event.headers ?? {}
+    headersOriginal: event.headers ?? {},
+    loadPerformanceCatalog
   });
   const response = pageContext.httpResponse;
   if (!response) return { statusCode: 404, body: 'Not Found' };

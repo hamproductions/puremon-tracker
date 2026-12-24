@@ -22,7 +22,7 @@ import { catalogActions } from '~/hooks/useCatalog';
 import { useLocalStorage } from '~/hooks/useLocalStorage';
 import { useUserPreference } from '~/hooks/useUserPreference';
 import { hasE2EProfile } from '~/lib/e2eAuth';
-import { isSupabaseConfigured } from '~/lib/supabase';
+import { isApiConfigured } from '~/lib/api';
 import type { Bromide, BromideSpec, Catalog, Collection } from '~/types';
 import { DEFAULT_BROMIDE_ASPECT } from '~/utils/aspect';
 import { currentMembers } from '~/utils/members';
@@ -73,7 +73,7 @@ export function CollectionDetail({
   const [deviceCompactByCollection, setDeviceCompactByCollection] = useLocalStorage<
     Record<string, boolean>
   >('puremon:collection-compact', {});
-  const accountPreference = isSupabaseConfigured && !hasE2EProfile() && Boolean(profile);
+  const accountPreference = isApiConfigured && !hasE2EProfile() && Boolean(profile);
   const [isNarrow, setIsNarrow] = useState(false);
   const [editMode, setEditMode] = useState(false);
   const [photoOpen, setPhotoOpen] = useState(false);

@@ -5,7 +5,7 @@ import { attendanceStore, useStore } from '~/data/store';
 import { useToaster } from '~/context/ToasterContext';
 import { useAuth } from '~/hooks/useAuth';
 import { hasE2EProfile } from '~/lib/e2eAuth';
-import { isSupabaseConfigured } from '~/lib/supabase';
+import { isApiConfigured } from '~/lib/api';
 
 const attendanceQueryKey = (userId: string | null | undefined) => ['attendance', userId] as const;
 
@@ -25,7 +25,7 @@ export function useAttendance() {
   const { profile, loading: authLoading } = useAuth();
   const { toast } = useToaster();
   const queryClient = useQueryClient();
-  const userId = isSupabaseConfigured && !hasE2EProfile() ? profile?.id : null;
+  const userId = isApiConfigured && !hasE2EProfile() ? profile?.id : null;
   const remote = Boolean(userId);
   const key = attendanceQueryKey(userId);
   const remoteQuery = useQuery({

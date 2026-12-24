@@ -8,6 +8,7 @@ import { isBuiltin } from 'node:module';
 const root = path.resolve(import.meta.dirname, '..');
 const sourceDir = path.join(root, 'netlify/functions');
 const outputDir = path.join(root, '.netlify/functions-prepared');
+const optionalImports = new Set(['pg-native', '@opentelemetry/api']);
 await mkdir(outputDir, { recursive: true });
 const manifest = {};
 for (const entry of (await readdir(sourceDir)).filter((name) => name.endsWith('.mjs')).sort()) {
@@ -27,14 +28,18 @@ for (const entry of (await readdir(sourceDir)).filter((name) => name.endsWith('.
     sourcemap: false,
     metafile: true,
     banner: {
-      js: "import { createRequire as __createRequire } from 'node:module';const require=__createRequire(import.meta.url);"
+      js:
+        `/* ${process.env.DEPLOY_STAMP ?? ''} */` +
+        "import { createRequire as __createRequire } from 'node:module';const require=__createRequire(import.meta.url);"
     },
     define: { 'process.env.NODE_ENV': '"production"' },
     logLevel: 'warning',
     logOverride: { 'ignored-bare-import': 'silent' }
   });
   const externalImports = Object.values(result.metafile.outputs).flatMap((output) =>
-    output.imports.filter((item) => item.external && !isBuiltin(item.path)).map((item) => item.path)
+    output.imports
+      .filter((item) => item.external && !isBuiltin(item.path) && !optionalImports.has(item.path))
+      .map((item) => item.path)
   );
   if (externalImports.length) {
     throw new Error(`Function ${name} has unbundled dependencies: ${externalImports.join(', ')}`);

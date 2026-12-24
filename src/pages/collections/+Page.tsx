@@ -18,7 +18,7 @@ import { useOshi } from '~/hooks/useOshi';
 import { useOwnership } from '~/hooks/useOwnership';
 import { useUserPreference } from '~/hooks/useUserPreference';
 import { hasE2EProfile } from '~/lib/e2eAuth';
-import { isSupabaseConfigured } from '~/lib/supabase';
+import { isApiConfigured } from '~/lib/api';
 import { readableText } from '~/utils/color';
 import { currentMembers } from '~/utils/members';
 import { toAppUrl } from '~/utils/url';
@@ -88,7 +88,7 @@ function CollectionList({
     'puremon:collections-oshi-only',
     false
   );
-  const accountPreference = isSupabaseConfigured && !hasE2EProfile() && Boolean(profile);
+  const accountPreference = isApiConfigured && !hasE2EProfile() && Boolean(profile);
   const oshiOnly = accountPreference ? accountOshiOnly : (deviceOshiOnly ?? false);
   const [editorOpen, setEditorOpen] = useState(false);
   const members = useMemo(() => currentMembers(catalog.members), [catalog.members]);

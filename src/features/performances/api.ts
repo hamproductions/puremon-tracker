@@ -1,4 +1,4 @@
-import { getSupabase, isSupabaseConfigured } from '~/lib/supabase';
+import { api, isApiConfigured } from '~/lib/api';
 import type {
   PerformanceAutomationStatus,
   PerformanceCatalog,
@@ -12,12 +12,14 @@ import { isPerformanceCatalog } from './catalogData';
 import { withCostumePreview } from './costumePreview';
 
 let costumeEditingAvailable = false;
+let catalogVersion = '';
 
-function requireSupabase() {
-  if (!isSupabaseConfigured) throw new Error('Supabase is not configured.');
-  const supabase = getSupabase();
-  if (!supabase) throw new Error('Supabase is unavailable in this browser context.');
-  return supabase;
+const adminRpc = <T>(name: string, args: Record<string, unknown> = {}) =>
+  api<T>(`/rpc/${name}`, { method: 'POST', body: args });
+
+async function changePublicCatalog(name: string, args: Record<string, unknown>) {
+  await adminRpc(name, args);
+  catalogVersion = `?v=${Date.now()}`;
 }
 
 async function fetchSnapshot(): Promise<PerformanceCatalog> {
@@ -31,24 +33,21 @@ async function fetchSnapshot(): Promise<PerformanceCatalog> {
 }
 
 export async function fetchPerformanceCatalog(): Promise<PerformanceCatalog> {
-  if (!isSupabaseConfigured) return fetchSnapshot();
-  const { data, error } = await requireSupabase().rpc('get_performance_catalog');
-  if (error) throw new Error(error.message);
+  if (!isApiConfigured) return fetchSnapshot();
+  const data = await api<unknown>(`/rpc/get_performance_catalog${catalogVersion}`);
   if (!isPerformanceCatalog(data)) throw new Error('Performance catalog has an invalid format.');
   return withCostumePreview(data);
 }
 
 export async function fetchPerformanceAdminCatalog(): Promise<PerformanceCatalog> {
-  const { data, error } = await requireSupabase().rpc('get_performance_admin_catalog');
-  if (error) throw new Error(error.message);
+  const data = await adminRpc<unknown>('get_performance_admin_catalog');
   if (!isPerformanceCatalog(data)) throw new Error('Performance catalog has an invalid format.');
   costumeEditingAvailable = Array.isArray(data.costumes);
   return withCostumePreview(data);
 }
 
 export async function fetchPerformanceInbox(): Promise<PerformanceInboxPost[]> {
-  const { data, error } = await requireSupabase().rpc('get_performance_ingest_inbox');
-  if (error) throw new Error(error.message);
+  const data = await adminRpc<unknown>('get_performance_ingest_inbox');
   if (!Array.isArray(data)) throw new Error('Performance inbox has an invalid format.');
   return data as PerformanceInboxPost[];
 }
@@ -56,11 +55,11 @@ export async function fetchPerformanceInbox(): Promise<PerformanceInboxPost[]> {
 export async function fetchPerformanceRevisions(
   performanceId: string
 ): Promise<PerformanceRevisionSummary[]> {
-  const { data, error } = await requireSupabase().rpc('list_performance_revisions', {
-    p_performance_id: performanceId
-  });
-  if (error) throw new Error(error.message);
-  return (data ?? []) as PerformanceRevisionSummary[];
+  const revisions = await adminRpc<PerformanceRevisionSummary[] | null>(
+    'list_performance_revisions',
+    { p_performance_id: performanceId }
+  );
+  return revisions ?? [];
 }
 
 export async function savePerformanceDraft(
@@ -75,17 +74,15 @@ export async function savePerformanceDraft(
     ) ||
     Boolean(payload.costumes?.length);
   if (hasCostumes && !costumeEditingAvailable) {
-    const capability = await requireSupabase().rpc('get_performance_admin_catalog');
-    if (capability.error) throw new Error(capability.error.message);
-    if (!Array.isArray(capability.data?.costumes))
+    const catalog = await adminRpc<{ costumes?: unknown }>('get_performance_admin_catalog');
+    if (!Array.isArray(catalog.costumes))
       throw new Error('衣装の保存にはデータベースの更新が必要です。入力内容は保持されています。');
     costumeEditingAvailable = true;
   }
-  const { data, error } = await requireSupabase().rpc('save_performance_draft', {
+  const data = await adminRpc<unknown>('save_performance_draft', {
     p_payload: payload,
     p_expected_revision: expectedRevision
   });
-  if (error) throw new Error(error.message);
   if (
     !data ||
     typeof data !== 'object' ||
@@ -130,49 +127,37 @@ export async function savePerformanceDraft(
 }
 
 export async function publishPerformanceRevision(revisionId: string): Promise<void> {
-  const { error } = await requireSupabase().rpc('publish_performance_revision', {
+  await changePublicCatalog('publish_performance_revision', {
     p_revision_id: revisionId
   });
-  if (error) throw new Error(error.message);
 }
 
 export async function unpublishPerformance(performanceId: string): Promise<void> {
-  const { error } = await requireSupabase().rpc('unpublish_performance', {
+  await changePublicCatalog('unpublish_performance', {
     p_performance_id: performanceId
   });
-  if (error) throw new Error(error.message);
 }
 
 export async function restorePerformanceRevision(revisionId: string): Promise<void> {
-  const { error } = await requireSupabase().rpc('restore_performance_revision', {
+  await changePublicCatalog('restore_performance_revision', {
     p_revision_id: revisionId
   });
-  if (error) throw new Error(error.message);
 }
 
 export async function fetchPerformanceAutomationStatus(): Promise<PerformanceAutomationStatus> {
-  const { data, error } = await requireSupabase().rpc('get_performance_automation_status');
-  if (error) throw new Error(error.message);
-  return data as PerformanceAutomationStatus;
+  return adminRpc<PerformanceAutomationStatus>('get_performance_automation_status');
 }
 
 export async function updatePerformanceAutomationJob(
   eventId: string,
   action: 'retry' | 'dismiss'
 ): Promise<void> {
-  const { error } = await requireSupabase().rpc('update_performance_automation_job', {
+  await adminRpc('update_performance_automation_job', {
     p_event_id: eventId,
     p_action: action
   });
-  if (error) throw new Error(error.message);
 }
 
 export async function requestPerformanceUpdate(eventIds?: string[]): Promise<void> {
-  const { data } = await requireSupabase().auth.getSession();
-  const response = await fetch('/.netlify/functions/request-performance-update', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${data.session?.access_token ?? ''}` },
-    body: JSON.stringify(eventIds ? { eventIds } : {})
-  });
-  if (!response.ok) throw new Error(`Update request failed (${response.status}).`);
+  await api('/performance-updates', { method: 'POST', body: eventIds ? { eventIds } : {} });
 }

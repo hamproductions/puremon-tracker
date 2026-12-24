@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { Resvg, initWasm } from '@resvg/resvg-wasm';
+import { loadPerformanceCatalog } from '../../server/catalog.mjs';
 
 const require = createRequire(import.meta.url);
 let resources;
@@ -59,14 +60,8 @@ export async function handler(event) {
   const id = event.queryStringParameters?.id;
   if (!/^[0-9a-f]{8}-[0-9a-f-]{27}$/.test(id || '')) return { statusCode: 400, body: 'Invalid performance' };
   try {
-    const url = process.env.PUBLIC_ENV__SUPABASE_URL;
-    const key = process.env.PUBLIC_ENV__SUPABASE_ANON_KEY;
-    const response = catalogCache && Date.now() - catalogFetchedAt < 60000 ? null : url && key
-      ? await fetch(new URL('/rest/v1/rpc/get_performance_catalog', url), { method: 'POST', headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(10000) })
-      : await fetch('https://purelymonster-bromide.netlify.app/performances/catalog.json', { signal: AbortSignal.timeout(10000) });
-    if (response && !response.ok) throw new Error('Catalog unavailable');
-    if (response) {
-      catalogCache = await response.json();
+    if (!catalogCache || Date.now() - catalogFetchedAt >= 60000) {
+      catalogCache = await loadPerformanceCatalog();
       catalogFetchedAt = Date.now();
     }
     const catalog = catalogCache;

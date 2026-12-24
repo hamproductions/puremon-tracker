@@ -4,6 +4,7 @@ import vike from 'vike/plugin';
 import { cjsInterop } from 'vite-plugin-cjs-interop';
 import tsconfigPaths from 'vite-tsconfig-paths';
 import fs from 'fs';
+import { devApi } from './server/devApi.mjs';
 
 const ReactCompilerConfig = {};
 
@@ -28,7 +29,8 @@ export default defineConfig({
         plugins: [['babel-plugin-react-compiler', ReactCompilerConfig]]
       }
     }) as PluginOption,
-    vike()
+    vike(),
+    devApi()
   ],
   base: process.env.PUBLIC_ENV__BASE_URL,
   resolve: {

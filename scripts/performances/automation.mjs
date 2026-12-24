@@ -1,7 +1,9 @@
-import { createClient } from '@supabase/supabase-js';
 import { createHash, randomUUID } from 'node:crypto';
 import accounts from '../../data/performances/accounts.json' with { type: 'json' };
 import eventAliases from '../../data/performances/event-aliases.json' with { type: 'json' };
+import { createDatabase } from '../../server/db.mjs';
+import { loadPerformanceCatalog } from '../../server/catalog.mjs';
+import { automationAdmin } from './database.mjs';
 import { parseEvents } from './discover.mjs';
 import { prepareInbox, applyInbox } from './inbox.mjs';
 import { draftPayload } from './import.mjs';
@@ -23,10 +25,6 @@ const DISMISSED = 'dismissed';
 const actor =
   'https://www.eventernote.com/actors/%E3%83%94%E3%83%A5%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%A2%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC/27945/events?actor_id=27945&limit=20&page=';
 const hash = (s) => createHash('sha256').update(s).digest('hex');
-const check = ({ data, error }) => {
-  if (error) throw new Error(error.message);
-  return data;
-};
 
 async function request(url) {
   const response = await fetch(url, {
@@ -49,19 +47,14 @@ export async function runAutomaticUpdate({
     eventIds.some((id) => typeof id !== 'string' || !/^\d+$/.test(id))
   )
     throw new Error('Event IDs must be an array of at most ten numeric strings');
-  const url = process.env.PUBLIC_ENV__SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) throw new Error('Automation Supabase configuration is missing');
-  const service = createClient(url, key, {
-    auth: { persistSession: false, autoRefreshToken: false }
-  });
+  const database = createDatabase();
   if (dryRun) {
-    const catalog = check(await service.rpc('get_performance_catalog'));
-    const drafts = check(
-      await service
-        .from('performance_revisions')
-        .select('performance_id,event_snapshot')
-        .eq('status', 'draft')
+    const catalog = await loadPerformanceCatalog(database);
+    const drafts = await database.select(
+      'performance_revisions',
+      ['performance_id', 'event_snapshot'],
+      'status',
+      ['draft']
     );
     const events = [];
     const today = new Date(now.getTime() + 9 * 3600000).toISOString().slice(0, 10);
@@ -110,18 +103,20 @@ export async function runAutomaticUpdate({
     };
   }
   const owner = randomUUID();
-  const acquired = check(
-    await service.rpc('performance_automation_acquire_tick_lock', {
-      p_owner: owner,
-      p_lease_seconds: 900
-    })
-  );
+  const acquired = await database.rpc('performance_automation_acquire_tick_lock', {
+    p_owner: owner,
+    p_lease_seconds: 900
+  });
   if (!acquired) return { status: 'already_running' };
   let run;
   try {
-    run = check(await service.from('performance_automation_runs').insert({}).select('id').single());
+    [run] = (
+      await database.query(
+        'insert into public.performance_automation_runs default values returning id'
+      )
+    ).rows;
   } catch (error) {
-    await service.rpc('performance_automation_release_tick_lock', { p_owner: owner });
+    await database.rpc('performance_automation_release_tick_lock', { p_owner: owner });
     throw error;
   }
   const result = {
@@ -138,37 +133,21 @@ export async function runAutomaticUpdate({
   let adminCatalog;
   const getAdmin = async () => {
     if (!admin) {
-      const auth = createClient(url, key, {
-        auth: { persistSession: false, autoRefreshToken: false }
-      });
-      const login = check(
-        await auth.auth.signInWithPassword({
-          email: process.env.PERFORMANCE_AUTOMATION_EMAIL,
-          password: process.env.PERFORMANCE_AUTOMATION_PASSWORD
-        })
-      );
-      admin = createClient(url, key, {
-        auth: { persistSession: false, autoRefreshToken: false },
-        global: { headers: { Authorization: `Bearer ${login.session.access_token}` } }
-      });
-      adminCatalog = check(await admin.rpc('get_performance_admin_catalog'));
+      admin = await automationAdmin(database);
+      adminCatalog = await admin.rpc('get_performance_admin_catalog');
     }
     return admin;
   };
   const state = async (name) =>
-    check(
-      await service
-        .from('performance_automation_state')
-        .select('value')
-        .eq('key', name)
-        .maybeSingle()
-    )?.value;
-  const saveState = async (name, value) =>
-    check(
-      await service
-        .from('performance_automation_state')
-        .upsert({ key: name, value, updated_at: new Date().toISOString() })
+    (await database.select('performance_automation_state', ['value'], 'key', [name]))[0]?.value;
+  const saveState = (name, value) =>
+    database.insert(
+      'performance_automation_state',
+      [{ key: name, value, updated_at: new Date().toISOString() }],
+      { conflict: ['key'] }
     );
+  const saveJob = (id, values) =>
+    database.update('performance_automation_jobs', { external_event_id: id }, values);
   const fx = createFxTwitter();
   const memberTimelines = async (since) => {
     const tweets = [];
@@ -191,7 +170,7 @@ export async function runAutomaticUpdate({
     return { tweets, failures };
   };
   try {
-    const catalog = check(await service.rpc('get_performance_catalog'));
+    const catalog = await loadPerformanceCatalog(database);
     const today = new Date(now.getTime() + 9 * 3600000).toISOString().slice(0, 10);
     const discovered = [];
     const lastDiscovery = await state('discovery');
@@ -226,12 +205,9 @@ export async function runAutomaticUpdate({
               ? `https://www.eventernote.com/events/${alias.canonicalEventId}`
               : event.detailUrl)
         );
-        const prior = check(
-          await service
-            .from('performance_automation_jobs')
-            .select('*')
-            .eq('external_event_id', event.id)
-            .maybeSingle()
+        const prior = await database.first(
+          'select * from public.performance_automation_jobs where external_event_id = $1',
+          [event.id]
         );
         const due = nextSetlistCheck(event);
         const status = /中止|キャンセル|延期/.test(event.title)
@@ -255,28 +231,34 @@ export async function runAutomaticUpdate({
           Date.parse(prior.due_at) !== Date.parse(due);
         if (!prior || changed || rescheduled || existing || status === 'cancelled') {
           if (!dryRun)
-            check(
-              await service.from('performance_automation_jobs').upsert({
-                external_event_id: event.id,
-                event_snapshot: event,
-                due_at: due ?? `${event.date}T22:00:00Z`,
-                status,
-                attempts: changed ? 0 : (prior?.attempts ?? 0),
-                retry_at: changed ? null : (prior?.retry_at ?? null),
-                last_error: due ? '' : 'Overnight timing requires review',
-                performance_id: existing
-                  ? catalog.performances.find((p) => p.eventId === existing.id)?.id
-                  : null,
-                updated_at: now.toISOString()
-              })
+            await database.insert(
+              'performance_automation_jobs',
+              [
+                {
+                  external_event_id: event.id,
+                  event_snapshot: event,
+                  due_at: due ?? `${event.date}T22:00:00Z`,
+                  status,
+                  attempts: changed ? 0 : (prior?.attempts ?? 0),
+                  retry_at: changed ? null : (prior?.retry_at ?? null),
+                  last_error: due ? '' : 'Overnight timing requires review',
+                  performance_id: existing
+                    ? (catalog.performances.find((p) => p.eventId === existing.id)?.id ?? null)
+                    : null,
+                  updated_at: now.toISOString()
+                }
+              ],
+              {
+                conflict: ['external_event_id']
+              }
             );
         }
       }
       result.discovered = discovered.length;
       if (!dryRun) await saveState('discovery', { date: today, events: discovered.length });
     }
-    const queueJobs = check(
-      await service.from('performance_automation_jobs').select('*').neq('status', 'cancelled')
+    const queueJobs = await database.json(
+      `select * from public.performance_automation_jobs where status <> 'cancelled'`
     );
     const queueCutoff = new Date(now.getTime() + 9 * 3600000 - 7 * 86400000)
       .toISOString()
@@ -294,15 +276,10 @@ export async function runAutomaticUpdate({
         continue;
       if (!job.event_snapshot.title || !job.event_snapshot.venue) {
         result.reviewNeeded.push(job.external_event_id);
-        check(
-          await service
-            .from('performance_automation_jobs')
-            .update({
-              status: 'review_needed',
-              last_error: 'Event title or venue missing; draft creation withheld'
-            })
-            .eq('external_event_id', job.external_event_id)
-        );
+        await saveJob(job.external_event_id, {
+          status: 'review_needed',
+          last_error: 'Event title or venue missing; draft creation withheld'
+        });
         continue;
       }
       await getAdmin();
@@ -335,35 +312,20 @@ export async function runAutomaticUpdate({
             now
           );
           job.event_snapshot = { ...job.event_snapshot, participationDetail: enriched.detail };
-          check(
-            await service
-              .from('performance_automation_jobs')
-              .update({
-                event_snapshot: job.event_snapshot
-              })
-              .eq('external_event_id', job.external_event_id)
-          );
+          await saveJob(job.external_event_id, {
+            event_snapshot: job.event_snapshot
+          });
           if (enriched.detail.warnings.length) {
             result.reviewNeeded.push(job.external_event_id);
-            check(
-              await service
-                .from('performance_automation_jobs')
-                .update({
-                  last_error: `Event participation evidence: ${enriched.detail.warnings.join('; ')}`
-                })
-                .eq('external_event_id', job.external_event_id)
-            );
+            await saveJob(job.external_event_id, {
+              last_error: `Event participation evidence: ${enriched.detail.warnings.join('; ')}`
+            });
           }
         } catch (error) {
           result.reviewNeeded.push(job.external_event_id);
-          check(
-            await service
-              .from('performance_automation_jobs')
-              .update({
-                last_error: `Event participation evidence: ${error.message}`
-              })
-              .eq('external_event_id', job.external_event_id)
-          );
+          await saveJob(job.external_event_id, {
+            last_error: `Event participation evidence: ${error.message}`
+          });
           if (!performance) {
             evidenceBlocked.add(job.external_event_id);
             blockedErrors.push(`${job.external_event_id}: ${error.message}`);
@@ -377,12 +339,10 @@ export async function runAutomaticUpdate({
             JSON.stringify(performance.participation)
         ) {
           const created = !performance;
-          performance = check(
-            await admin.rpc('save_performance_draft', {
-              p_payload: payload,
-              p_expected_revision: null
-            })
-          );
+          performance = await admin.rpc('save_performance_draft', {
+            p_payload: payload,
+            p_expected_revision: null
+          });
           if (created) {
             adminCatalog.events.push(payload.event);
             adminCatalog.performances.push(performance);
@@ -398,21 +358,14 @@ export async function runAutomaticUpdate({
         }
       }
       if (job.performance_id !== performance.id)
-        check(
-          await service
-            .from('performance_automation_jobs')
-            .update({ performance_id: performance.id })
-            .eq('external_event_id', job.external_event_id)
-        );
+        await saveJob(job.external_event_id, { performance_id: performance.id });
     }
-    let jobQuery = service
-      .from('performance_automation_jobs')
-      .select('*')
-      .eq('status', 'pending');
-    jobQuery = eventIds.length
-      ? jobQuery.in('external_event_id', eventIds)
-      : jobQuery.lte('due_at', now.toISOString());
-    const jobs = check(await jobQuery);
+    const jobs = await database.json(
+      `select * from public.performance_automation_jobs where status = 'pending' and ${
+        eventIds.length ? 'external_event_id = any($1::text[])' : 'due_at <= $1::timestamptz'
+      }`,
+      [eventIds.length ? eventIds : now.toISOString()]
+    );
     const dueJobs = jobs.filter(
       (job) =>
         !evidenceBlocked.has(job.external_event_id) &&
@@ -430,16 +383,10 @@ export async function runAutomaticUpdate({
     const since = Math.floor(
       Date.parse(`${dueJobs.map((j) => j.event_snapshot.date).sort()[0]}T00:00:00+09:00`) / 1000
     );
-    const cached = check(
-      await service
-        .from('performance_source_posts')
-        .select('raw_payload')
-        .gte(
-          'posted_at',
-          `${dueJobs.map((job) => job.event_snapshot.date).sort()[0]}T00:00:00+09:00`
-        )
-        .order('posted_at', { ascending: false })
-        .limit(100)
+    const cached = await database.json(
+      `select raw_payload from public.performance_source_posts
+       where posted_at >= $1::timestamptz order by posted_at desc limit 100`,
+      [`${dueJobs.map((job) => job.event_snapshot.date).sort()[0]}T00:00:00+09:00`]
     );
     const cachedPosts = cached
       .map((item) => item.raw_payload)
@@ -464,12 +411,11 @@ export async function runAutomaticUpdate({
     const loadParents = async (posts) => {
       for (const post of posts) {
         if (!post.inReplyToId || parents[post.inReplyToId]) continue;
-        const cached = check(
-          await service
-            .from('performance_source_posts')
-            .select('raw_payload')
-            .eq('post_id', post.inReplyToId)
-            .maybeSingle()
+        const [cached] = await database.select(
+          'performance_source_posts',
+          ['raw_payload'],
+          'post_id',
+          [post.inReplyToId]
         );
         if (cached?.raw_payload) parents[post.inReplyToId] = cached.raw_payload;
       }
@@ -477,15 +423,10 @@ export async function runAutomaticUpdate({
         ...new Set(posts.map((post) => post.inReplyToId).filter((id) => id && !parents[id]))
       ];
       if (!missing.length) return;
-      const responses = check(
-        await service
-          .from('performance_automation_budget_ledger')
-          .select('response')
-          .eq('provider', 'twitterapi')
-          .eq('endpoint', '/twitter/tweets')
-          .eq('status', 'succeeded')
-          .order('created_at', { ascending: false })
-          .limit(100)
+      const responses = await database.json(
+        `select response from public.performance_automation_budget_ledger
+         where provider = 'twitterapi' and endpoint = '/twitter/tweets' and status = 'succeeded'
+         order by created_at desc limit 100`
       );
       for (const cached of responses) {
         for (const tweet of cached.response?.tweets ?? []) {
@@ -535,13 +476,14 @@ export async function runAutomaticUpdate({
       }
       try {
         if (extraction.slots.length)
-          await applyInbox(
-            prepareInbox(accounts, { [post.id]: post }, [extraction]),
-            url,
-            key,
-            accounts.verifiedAt
+          await database.transaction((db) =>
+            applyInbox(
+              prepareInbox(accounts, { [post.id]: post }, [extraction]),
+              db,
+              accounts.verifiedAt
+            )
           );
-        else await archiveImagePost(service, post, extraction);
+        else await archiveImagePost(database, post, extraction);
         if (!event) {
           result.reviewNeeded.push(post.id);
           continue;
@@ -558,19 +500,14 @@ export async function runAutomaticUpdate({
           queued.notes !== QUEUED_NOTE
         ) {
           retriedEvents.add(event.id);
-          check(
-            await service
-              .from('performance_automation_jobs')
-              .update({
-                status: 'review_needed',
-                last_error: 'Existing draft requires owner review; automatic changes withheld'
-              })
-              .eq('external_event_id', event.id)
-          );
+          await saveJob(event.id, {
+            status: 'review_needed',
+            last_error: 'Existing draft requires owner review; automatic changes withheld'
+          });
           result.reviewNeeded.push(post.id);
           continue;
         }
-        await archiveImagePost(service, parent, null);
+        await archiveImagePost(database, parent, null);
         const sourceId = uuid(`tweet-${post.id}`);
         const parentId = uuid(`tweet-${parent.id}`);
         const candidate = automaticDraftCandidate(queued, post, parent, extraction, adminCatalog);
@@ -598,23 +535,16 @@ export async function runAutomaticUpdate({
           revisionNumber: queued.revisionNumber
         });
         if (payload.event.status === 'scheduled') payload.event.status = 'completed';
-        const saved = check(
-          await admin.rpc('save_performance_draft', {
-            p_payload: payload,
-            p_expected_revision: null
-          })
-        );
-        check(
-          await service
-            .from('performance_automation_jobs')
-            .update({
-              status: 'review_needed',
-              performance_id: saved.id,
-              last_error: extraction.unresolved.join('; ') || 'Unpublished draft ready for review',
-              updated_at: now.toISOString()
-            })
-            .eq('external_event_id', event.id)
-        );
+        const saved = await admin.rpc('save_performance_draft', {
+          p_payload: payload,
+          p_expected_revision: null
+        });
+        await saveJob(event.id, {
+          status: 'review_needed',
+          performance_id: saved.id,
+          last_error: extraction.unresolved.join('; ') || 'Unpublished draft ready for review',
+          updated_at: now.toISOString()
+        });
         result.drafted.push(saved.id);
         result.reviewNeeded.push(post.id);
         retriedEvents.add(event.id);
@@ -633,45 +563,34 @@ export async function runAutomaticUpdate({
         if (!retryAt) result.reviewNeeded.push(post.id);
         else result.retryScheduled.push(event.id);
         retriedEvents.add(event.id);
-        check(
-          await service
-            .from('performance_automation_jobs')
-            .update({
-              status: retryAt ? 'pending' : 'review_needed',
-              attempts,
-              retry_at: retryAt,
-              last_error: error.message
-            })
-            .eq('external_event_id', event.id)
-        );
+        await saveJob(event.id, {
+          status: retryAt ? 'pending' : 'review_needed',
+          attempts,
+          retry_at: retryAt,
+          last_error: error.message
+        });
       }
     }
     await saveState('tweet_page', {});
     for (const job of dueJobs) {
       if (retriedEvents.has(job.external_event_id)) continue;
-      const current = check(
-        await service
-          .from('performance_automation_jobs')
-          .select('status')
-          .eq('external_event_id', job.external_event_id)
-          .single()
+      const [current] = await database.select(
+        'performance_automation_jobs',
+        ['status'],
+        'external_event_id',
+        [job.external_event_id]
       );
       if (current.status !== 'pending') continue;
       const attempts = job.attempts + (response?.failures.length ? 0 : 1);
       const retryAt = retryAfterMiss(job.due_at, now);
       if (!retryAt) result.reviewNeeded.push(job.external_event_id);
       else result.retryScheduled.push(job.external_event_id);
-      check(
-        await service
-          .from('performance_automation_jobs')
-          .update({
-            attempts,
-            status: retryAt ? 'pending' : 'review_needed',
-            retry_at: retryAt,
-            last_error: response?.failures.join('; ') || 'No unambiguous member setlist found'
-          })
-          .eq('external_event_id', job.external_event_id)
-      );
+      await saveJob(job.external_event_id, {
+        attempts,
+        status: retryAt ? 'pending' : 'review_needed',
+        retry_at: retryAt,
+        last_error: response?.failures.join('; ') || 'No unambiguous member setlist found'
+      });
     }
     result.error = [...blockedErrors, ...(response?.failures ?? []), ...postErrors].join('; ');
     result.status =
@@ -684,35 +603,39 @@ export async function runAutomaticUpdate({
     result.error = error.message;
     throw error;
   } finally {
-    await service
-      .from('performance_automation_runs')
-      .update({
-        finished_at: new Date().toISOString(),
-        status:
-          result.status === 'failed'
-            ? 'failed'
-            : result.status === 'partial'
-              ? 'partial'
-              : 'completed',
-        result,
-        last_error: result.error ?? ''
-      })
-      .eq('id', run.id);
-    await service.rpc('performance_automation_release_tick_lock', { p_owner: owner });
+    await database
+      .update(
+        'performance_automation_runs',
+        { id: run.id },
+        {
+          finished_at: new Date().toISOString(),
+          status:
+            result.status === 'failed'
+              ? 'failed'
+              : result.status === 'partial'
+                ? 'partial'
+                : 'completed',
+          result,
+          last_error: result.error ?? ''
+        }
+      )
+      .catch((error) => console.error('Automation run log failed', error));
+    await database.rpc('performance_automation_release_tick_lock', { p_owner: owner });
   }
 }
 
-export async function archiveImagePost(service, post, extraction) {
-  const account = check(
-    await service
-      .from('performance_member_accounts')
-      .select('id')
-      .eq('platform_user_id', post.authorId)
-      .single()
+export async function archiveImagePost(database, post, extraction) {
+  const [account] = await database.select(
+    'performance_member_accounts',
+    ['id'],
+    'platform_user_id',
+    [post.authorId]
   );
+  if (!account) throw new Error(`No verified account for ${post.url}`);
   const sourceId = uuid(`tweet-${post.id}`);
-  check(
-    await service.from('performance_sources').upsert(
+  await database.insert(
+    'performance_sources',
+    [
       {
         id: sourceId,
         kind: 'tweet',
@@ -722,9 +645,12 @@ export async function archiveImagePost(service, post, extraction) {
         posted_at: post.postedAt,
         excerpt: post.text,
         media_urls: post.mediaUrls
-      },
-      { onConflict: 'id', ignoreDuplicates: true }
-    )
+      }
+    ],
+    {
+      conflict: ['id'],
+      ignore: true
+    }
   );
   const canonical = {
     id: post.id,
@@ -746,8 +672,9 @@ export async function archiveImagePost(service, post, extraction) {
       : Array.isArray(value)
         ? value.map(stable)
         : value;
-  check(
-    await service.from('performance_source_posts').upsert(
+  await database.insert(
+    'performance_source_posts',
+    [
       {
         post_id: post.id,
         source_id: sourceId,
@@ -761,20 +688,27 @@ export async function archiveImagePost(service, post, extraction) {
         posted_at: post.postedAt,
         fetched_at: post.fetchedAt,
         content_hash: hash(JSON.stringify(stable(canonical)))
-      },
-      { onConflict: 'post_id', ignoreDuplicates: true }
-    )
+      }
+    ],
+    {
+      conflict: ['post_id'],
+      ignore: true
+    }
   );
   if (extraction)
-    check(
-      await service.from('performance_extractions').upsert({
-        id: uuid(`performance-inbox-extraction:${post.id}`),
-        source_post_id: post.id,
-        input_hash: hash(post.text),
-        extractor_version: 'performance-inbox-v1',
-        transcription: '',
-        candidates: { ...extraction, source: { ...extraction.source, id: sourceId } },
-        unresolved_fields: extraction.unresolved
-      })
+    await database.insert(
+      'performance_extractions',
+      [
+        {
+          id: uuid(`performance-inbox-extraction:${post.id}`),
+          source_post_id: post.id,
+          input_hash: hash(post.text),
+          extractor_version: 'performance-inbox-v1',
+          transcription: '',
+          candidates: { ...extraction, source: { ...extraction.source, id: sourceId } },
+          unresolved_fields: extraction.unresolved
+        }
+      ],
+      { conflict: ['id'] }
     );
 }

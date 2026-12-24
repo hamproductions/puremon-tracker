@@ -1,5 +1,5 @@
 {
-  "authority": "supabase",
-  "projectRef": "defapgrwvxkhuyavytld",
+  "authority": "database",
+  "database": null,
   "baselineRequests": 45
 }

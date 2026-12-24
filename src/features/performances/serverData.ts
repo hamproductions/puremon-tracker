@@ -86,33 +86,15 @@ function pageMetadata(
   };
 }
 
-async function loadLivePageData() {
-  const url = import.meta.env.PUBLIC_ENV__SUPABASE_URL;
-  const anonKey = import.meta.env.PUBLIC_ENV__SUPABASE_ANON_KEY;
-  let catalog: unknown;
-  if (!url || !anonKey) {
-    catalog = await readPerformanceSnapshotForPrerender(false);
-  } else {
-    const response = await fetch(new URL('/rest/v1/rpc/get_performance_catalog', url), {
-      method: 'POST',
-      headers: {
-        apikey: anonKey,
-        Authorization: `Bearer ${anonKey}`,
-        'Content-Type': 'application/json'
-      },
-      body: '{}',
-      signal: AbortSignal.timeout(10_000)
-    });
-    if (!response.ok) throw new Error(`Performance catalog request failed (${response.status}).`);
-    catalog = await response.json();
-  }
-  return publicPageData(catalog);
+async function loadLivePageData(pageContext: PageContextServer) {
+  const load = pageContext.loadPerformanceCatalog;
+  return publicPageData(await (load ? load() : readPerformanceSnapshotForPrerender(false)));
 }
 
 async function loadPageData(pageContext: PageContextServer) {
   return pageContext.isPrerendering
     ? await (prerenderData ??= loadPrerenderData())
-    : await loadLivePageData();
+    : await loadLivePageData(pageContext);
 }
 
 export async function homePageData(pageContext: PageContextServer) {
