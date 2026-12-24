@@ -88,7 +88,7 @@ export function CollectionEditorFormDialog({
                   placeholder="会場限定ランダムブロマイド（全○種）"
                   rows={2}
                   outline="none"
-                  borderColor="border.default"
+                  borderColor="board.control"
                   borderRadius="l2"
                   borderWidth="1px"
                   py="2"

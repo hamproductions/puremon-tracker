@@ -81,7 +81,7 @@ export function CollectionAdminDialogs({
                     onChange={(e) =>
                       onAddNoChange(Math.max(1, Math.round(Number(e.target.value) || 1)))
                     }
-                    borderColor="border.default"
+                    borderColor="board.control"
                     borderRadius="l2"
                     borderWidth="1px"
                     w="20"

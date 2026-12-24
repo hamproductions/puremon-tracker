@@ -65,7 +65,7 @@ export function TextField({
         step={step}
         min={min}
         autoComplete="off"
-        scrollMarginTop="40"
+        scrollMarginTop="24"
       />
     </Field>
   );
@@ -95,7 +95,7 @@ export function TextAreaField({
         onChange={(event) => onChange(event.currentTarget.value)}
         placeholder={placeholder}
         rows={rows}
-        borderColor="border.default"
+        borderColor="board.control"
         borderRadius="l2"
         borderWidth="1px"
         w="full"
@@ -136,7 +136,7 @@ export function CompactSelect<T extends string>({
         value={value}
         onChange={(event) => onChange(event.currentTarget.value as T)}
         appearance="none"
-        borderColor="border.default"
+        borderColor="board.control"
         borderRadius="l2"
         borderWidth="1px"
         w="full"

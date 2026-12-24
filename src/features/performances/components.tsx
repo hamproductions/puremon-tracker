@@ -156,7 +156,7 @@ export function PerformanceSelect({
           value={value}
           onChange={(event) => onChange(event.currentTarget.value)}
           appearance="none"
-          borderColor="border.default"
+          borderColor="board.control"
           borderRadius="l2"
           borderWidth="1px"
           w="full"
@@ -658,7 +658,7 @@ export function SetlistEntryCard({
       borderColor="board.border"
       borderTopWidth="1px"
       py={entry.kind === 'song' ? '2' : '1.5'}
-      scrollMarginTop="20"
+      scrollMarginTop={{ base: '12', md: '4' }}
       _first={{ borderTopWidth: '0' }}
     >
       <Text

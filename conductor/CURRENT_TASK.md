@@ -4,11 +4,25 @@
 - Requested: plan, build and start a clean exit from Supabase. Runbook and decisions: docs/supabase-exit.md.
 - Built: `/api/*` function over Postgres with the existing row-level security, Better Auth with X login and unchanged user IDs, images in `bromide_files`, scripts on `DATABASE_URL`, migration 0023, scripts/migrate/{copy-images,copy-database}.mjs. supabase-js removed. Two review rounds: 10 + 7 findings, all fixed. 89/89 tests, types and lint pass.
 - Stage 1 with owner approval: Netlify variables set, live database backed up outside the repository (86 tables, 34,527 rows), migration 0023 applied, Netlify deploy 6b2cec09fd0a65d8ac534d0b published 10:01:43Z, 58 images copied and 64 links rewritten. Rollback deploy: 6b2a418f1ced224fbfd70624, with the exceptions in the runbook.
-- Verified live: 9/9 users keep their IDs, 5/5 X logins imported, 791 ownership rows unchanged, 58/58 images match their stored hash, logged-out and cross-origin writes refused, automation run 04ceb26d completed (no due events), Home and collection photos in a browser. X accepts the client ID and secret.
-- Not verified: a real X login (X blocks headless browsers), so also logged-in saves and admin publishing on the live site.
-- Known cost of stage 1: functions run in us-east-2 and the database in Tokyo. /api/me takes about 0.6 s and /api/catalog 2.3 to 4.8 s. Stage 2 puts the database next to the functions.
-- Next: one real X login by the owner, then a Neon Postgres 17 database in us-east-2 for stage 2. Local commits are not pushed; this account cannot run git push. `.env.example` still lists the old variables (file access denied here).
-- Known, not from this work: the setlist editor cannot save a dated catalog song added by hand (`referencedSourceIds` omits releaseEvidence sources); /collections?c=… logs hydration error #418.
+- Verified live: 9/9 users keep their IDs, 5/5 X logins imported, 791 ownership rows unchanged, 58/58 images match their stored hash, logged-out and cross-origin writes refused, automation run 04ceb26d completed. The owner's real X login landed on the existing admin account with 241 ownership rows; no X tokens stored.
+- Known cost of stage 1: functions run in us-east-2 and the database in Tokyo. /api/me takes about 0.6 s and /api/catalog 2.3 to 4.8 s.
+- Decision: stage 2 goes to a self-hosted Postgres 17, not to a hosted service. Open: which server. `db.ham-san.net` is an Ubuntu host with nginx; its location, capacity and backups are not checked (no ssh on this account). Running the API next to that database would also remove the slow round trips.
+- Local commits are not pushed; this account cannot run git push. `.env.example` still lists the old variables (file access denied here).
+- Known, not from this work: the setlist editor cannot save a dated catalog song added by hand (`referencedSourceIds` omits releaseEvidence sources).
+
+## Public page rebuild — 2026-12-24 (local branch `ui-revamp`; not released)
+- Requested: audit the UI against the original requirements and revamp the site. Requirements read: README at 7821bfa, performance-architecture-draft.md, June audits, AGENTS.md. Three Home directions were drawn (date rail, personal notes, setlist poster); the date rail was built because the owner asked to continue without stopping.
+- Decision → problem → evidence → expected benefit:
+  - Next live opens Home and one date column leads every live row → no focal point, dates repeated as text → captures of 11 routes; RA Guide and DICE lead with date and event (https://uizze.com/apps/d79ceb58-fd17-4fbe-9909-68427c10b7e1, https://uizze.com/apps/7b5039d3-9acf-47e3-bf27-6aae14092893) → faster scanning (hypothesis).
+  - Months after the latest two are folded → 22,934 px phone list → about 3,300 px; month links, shared links and returning visits open them.
+  - Panels fill the phone width without borders → identical boxed cards on every page → wider text column.
+  - Main blue #0b63b8 (dark #7cbcff) → white on #0090ff measured 3.26:1 → 6.02:1.
+  - Loading and failure states on collections, trade and Home → pages claimed "not found", "0/0" and "no duplicates" while loading.
+  - /trade is linked from the collection list and every collection → no page linked to it.
+  - The live/songs/stats tab strip is gone on phones → it repeated the bottom bar; 統計 is linked from the live and song lists and the menu.
+- UIZZE's free catalogue only served app covers, not individual screens.
+- Two independent reviews: 11 + 10 findings, all fixed and re-measured (0/121 covered titles at 320, 390, 768, 1280 px). 89/89 tests, types, lint and build pass; 12 routes without browser errors.
+- Not verified: saving with a real account, image upload and setlist publishing in the new design.
 
 ## Reasons to come back: attendance record, live Home, mobile tab bar — 2026-12-22 (deployed, verified)
 - Requested: make the public site good enough that fans want to use it and keep reusing it. Routing: ask-matt, idea → implement in this session.
@@ -42,14 +56,6 @@
 - Verified: before/after admin catalog 131/131, 0 unrelated performance changes, events/songs/costumes hashes equal; only intended fields changed. Logged-out production pages show 欠席 勝野里奈, ルミナスウィッチーズ ×5, 前橋ウィッチーズ ×6. Preview tab closed. c86bcd72 has an unrelated newer owner draft; untouched.
 - Evidence: data/performances/private/fix-2026-12-21/{fix.mjs,run.py,live-before.json,live-after.json,applied.json}.
 
-## Weekly audit follow-up — 2026-12-21 (local work complete)
-- Scope: finish open audit items without push/deploy/production writes. Evidence: data/performances/private/weekly-2026-12-14/followup-2026-12-21/.
-- Discovery: local `discover.mjs --refresh --max-pages 10` read 7 live Eventernote pages, cutoff crossed (oldest 2025-09-21), window complete: 135 events since 2025-10-17. 784 is the actor's all-time total, not the window denominator. 134/134 audited IDs present; 1 new future event 504670 (2027-01-17). Production checkpoint state not modified.
-- Dataset audit: 1,218 findings came from the excerpt-stripped Dec 7 snapshot in public/performances/catalog.json plus 93-post local cache. Matched inputs (regenerated catalog, then snapshot restored byte-identical sha cd3d9407) gave 27; after repairs 6.
-- Repairs: setlist-reviews.json record for Dec 5 image post 2129215652145807797 (image inspected ①–⑩ + 2 MC, complete). costume-backfill.json regenerated from admin-catalog-2026-12-14.json: 3 citations gain mediaIndex 0, 2 move to new single-photo sources; no existing source changed.
-- Remaining 6 findings: catalog.mjs never applies eventProgramReviews (b86afff5, d55d6fa5, 6122db61); production holds those entries. Positions are not derivable from review data alone; not implemented.
-- Checks: bun install --frozen-lockfile (node_modules absent), bun test 55/55 concurrency 2, node --check, git diff --check pass.
-
 ## FxTwitter collection source — 2026-12-21 (deployed, verified)
 - Owner approved commit+deploy. Commit de04c4f (all pending fixes + FxTwitter). public/performances/catalog.json refreshed from production get_performance_catalog (120 perf). Build: data/performances/private/deploy-2026-12-21/build.py. Netlify deploy 6b28bbfd ready, published 2026-12-21T05:55:21Z (interrupted once, resumed with --resume). Deployed update-performances-background digest 56a44406 = local build; bundle contains api.fxtwitter.com, no api.twitterapi.io.
 - scripts/performances/fxtwitter.mjs: /2/profile/id:<userId>/statuses?with_replies=1, /2/status/<id>, retry 404/429/5xx x4, 15-page cap; incomplete timeline throws before attempts advance. Unused untracked twitterapi-budget.mjs removed during final cleanup after verifying no imports or open handles.
@@ -65,15 +71,6 @@
 - 459641 only ■1部 in source; 459351 unmarked setlist not assignable to karaoke 1部. Withdrawn Nov1 93b9d454 unpublished, public search returns merged b86afff5 only; admin UI not re-driven this week.
 - Browser (prod, logged out): list 120, Nov22 absence, Dec5 inline solos, Secret Story history 33, source links, missing copy 39/40, want/have and want-only text. Local test ownership removed; tab closed.
 - Deployed 2026-12-21 (de04c4f / Netlify 6b28bbfd).
-
-## December 12 Christmas live correction — published 2026-12-13
-- Authorization completed: normal guarded draft/save/publish for Eventernote500513/performance dcc2e7e6-fbe6-51e0-a0cb-fb44680a5392. Revision3 c411b651-bfa9-4010-873d-19d7fac94fa1;13entries(11songs+2MC). Secret Story immediately follows Snow halation (entry9/song07). No deploy/commit/push/paidcalls/unrelatedwrites.
-- Mistake corrected: original tweet omitted owner-confirmed song; explicit parent outfit evidence was left unassigned. Secret Story has manual owner provenance with no fabricated tweet quote. Performance outfit canonicalらぶティカル☆パレード ID2dfee572-6401-503f-8ad3-8f0c783b54c0, common scope explicitly owner-confirmed. Redcape retained in source quote/note, no invented costumeidentity.
-- Preserved:12existingentries unchanged exceptposition;119otherpublicperformancehashes identical;all archivedposts/extractions/jobs/budget/ledgerhashes identical. Job500513 remainsreview_needed/stalenote;no unpaidboundarychange.
-- Evidence: data/performances/private/dec12-teiki4-2026-12-12/correction1/{receipt.json,03-09png}. Parent read fullreceipt and independently inspected live logged-out detail13/13, outfitheader, Snow→Secretsequence, SecretStoryhistory33 withDec12latest+outfit. No consoleerrors. Parent screenshots07-09 inspected;ownedpreviewclosed.
-- GYST1–EOF executed:source/retainedoutcome/correction reconciled,wrongsource-onlyassumptionfixed,normalproductioncorrectionverified. Existingmanualprovenance/outfitrules adequate;executionrepaired,no duplicaterule. ask-matt Continue. UsageCodex30%OK(asof12-13 23:40JST),Claudelimitunknown/5h231087billed;sideSonnet5.5medium,zeroColab. Correctionround1complete,no replacementagents.
-- Next: correction complete; preserve unrelated tasksections. Source posts2131744364011602418/parent2131744360316449232 immutable;sourceweblookupfailed,workerfreeembedmatchedcache. Ownerconfirmationauthoritative foradditional song andcostumescope.
-
 
 ## Completed application work
 - December8 application copy/grouping fixes delivered through4be66b0 and Netlify6b17bbbd. Historical evidence private/weekly-2026-12-07/ and private/copy-audit-2026-12-08.md. Current audit supersedes historical health claims. Preserve full-name credits, owner provenance, source-slot registration and local-only collection fixtures per AGENTS.md.

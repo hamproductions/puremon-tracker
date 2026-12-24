@@ -88,7 +88,7 @@ export function ConditionsPanel({ value, onChange }: ConditionsPanelProps) {
             placeholder="例：お気軽にお声がけください"
             rows={2}
             outline="none"
-            borderColor="border.default"
+            borderColor="board.control"
             borderRadius="l2"
             borderWidth="1px"
             py="2"

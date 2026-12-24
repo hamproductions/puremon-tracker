@@ -509,7 +509,7 @@ export default function Page() {
             queryString={queryString}
           />
 
-          <Stack id="songs-ranked" gap="3" scrollMarginTop="20">
+          <Stack id="songs-ranked" gap="3" scrollMarginTop="4">
             <PerformancePageHeading
               title="よく披露される楽曲"
               description="披露率：全曲記録済みの公演のうち、この曲を披露した割合。"
@@ -634,7 +634,7 @@ export default function Page() {
           </Stack>
 
           <PerformancePanel>
-            <Grid id="songs-sections" gap="4" scrollMarginTop="20" columns={{ base: 1, lg: 2 }}>
+            <Grid id="songs-sections" gap="4" scrollMarginTop="4" columns={{ base: 1, lg: 2 }}>
               <RankedSongs
                 title="本編の最初の曲"
                 catalog={publicCatalog}
@@ -756,7 +756,7 @@ export default function Page() {
           </Grid>
 
           <PerformancePanel>
-            <Stack id="event-patterns" gap="3" scrollMarginTop="20">
+            <Stack id="event-patterns" gap="3" scrollMarginTop="4">
               <PerformancePageHeading
                 title="公演形式・主催区分"
                 description="イベント数と出演枠数は別集計。"
@@ -800,7 +800,7 @@ export default function Page() {
           </PerformancePanel>
 
           <PerformancePanel>
-            <Stack id="month-venue-patterns" gap="3" scrollMarginTop="20">
+            <Stack id="month-venue-patterns" gap="3" scrollMarginTop="4">
               <PerformancePageHeading title="月別・会場別" level="section" />
               <Grid gap="5" pt="2" columns={{ base: 1, md: 2 }}>
                 <Stack gap="2">
@@ -929,7 +929,7 @@ function RecencyPanels({
             選択条件内の最終記録
           </Text>
         ) : null}
-        <Stack id="songs-recent" gap="3" scrollMarginTop="20">
+        <Stack id="songs-recent" gap="3" scrollMarginTop="4">
           <PerformancePageHeading
             title="最終披露が古い曲"
             description="公開済みセットリストでの最終披露日順。"
@@ -986,7 +986,7 @@ function RecencyPanels({
           borderColor="board.border"
           borderTopWidth="1px"
           pt="4"
-          scrollMarginTop="20"
+          scrollMarginTop="4"
         >
           <PerformancePageHeading
             title="最終着用が古い衣装"

@@ -37,7 +37,7 @@ export function AuthButton() {
               style={{ borderRadius: '999px' }}
             />
           ) : null}
-          <Text as="span" maxW="24" truncate>
+          <Text as="span" maxW="24" truncate css={{ '@media (max-width: 359px)': { maxW: '16' } }}>
             {profile.handle ? `@${profile.handle}` : profile.displayName}
           </Text>
         </Button>

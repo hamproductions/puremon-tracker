@@ -124,7 +124,7 @@ export function PreviewCard({
           pt="3"
         >
           <Text
-            color={over ? 'red.10' : count > TWEET_LIMIT * 0.9 ? 'amber.10' : 'fg.muted'}
+            color={over ? 'red.11' : count > TWEET_LIMIT * 0.9 ? 'amber.11' : 'fg.muted'}
             fontSize="xs"
             fontWeight="bold"
             fontVariantNumeric="tabular-nums"
@@ -156,11 +156,11 @@ export function PreviewCard({
       </HStack>
 
       {over ? (
-        <Text color="red.10" fontSize="xs">
+        <Text color="red.11" fontSize="xs">
           280字を超えています。カードを減らすか、コンパクトにしてください。
         </Text>
       ) : hasContent && !parsed.valid ? (
-        <Text color="red.10" fontSize="xs">
+        <Text color="red.11" fontSize="xs">
           使えない文字が含まれています。
         </Text>
       ) : null}

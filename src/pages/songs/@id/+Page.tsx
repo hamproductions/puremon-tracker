@@ -407,7 +407,7 @@ export default function Page() {
         </Stack>
       </PerformancePanel>
       <PerformancePanel>
-        <Stack id="song-appearances" gap="2.5" scrollMarginTop="20">
+        <Stack id="song-appearances" gap="2.5" scrollMarginTop="4">
           <PerformancePageHeading title="公演履歴" level="section" />
           {appearances.length === 0 ? (
             <Text role="status" color="fg.muted" fontSize="sm">

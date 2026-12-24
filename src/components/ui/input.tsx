@@ -7,7 +7,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => (
   <StyledInput
     ref={ref}
     outline="none"
-    borderColor="border.default"
+    borderColor="board.control"
     borderRadius="l2"
     borderWidth="1px"
     minW="0"
@@ -25,8 +25,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => (
     }}
     _placeholder={{ color: 'fg.muted' }}
     _focusVisible={{
-      borderColor: 'border.emphasized',
-      boxShadow: '0 0 0 2px color-mix(in srgb, var(--colors-accent-default) 14%, transparent)'
+      borderColor: 'accent.default',
+      boxShadow: '0 0 0 1px var(--colors-accent-default)'
     }}
     {...props}
   />

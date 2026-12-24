@@ -33,7 +33,7 @@ export function NextLive({
       display="flex"
       flexDirection="column"
       borderRadius={{ base: '0', md: 'xl' }}
-      h="full"
+      h={{ md: 'full' }}
       minH={failed ? undefined : { base: '52', md: '60' }}
       mx={{ base: '-4', md: '0' }}
       mt={{ base: '-4', md: '0' }}

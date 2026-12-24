@@ -109,6 +109,15 @@ function matchesFilters(catalog: PerformanceCatalog, filters: PerformanceFilters
   });
 }
 
+function focusFilters(form: HTMLFormElement | null) {
+  requestAnimationFrame(() =>
+    (
+      form?.querySelector<HTMLElement>('[role=group] button') ??
+      form?.querySelector<HTMLElement>('input')
+    )?.focus()
+  );
+}
+
 export default function Page() {
   const catalogQuery = usePerformanceCatalog();
   const { attended, toggle, loading: attendanceLoading } = useAttendanceToggle();
@@ -286,7 +295,7 @@ export default function Page() {
           ) : null}
 
           {queryString ? (
-            <HStack aria-label="適用中の条件" gap="1.5" flexWrap="wrap">
+            <HStack role="group" aria-label="適用中の条件" gap="1.5" flexWrap="wrap">
               {activeFilters.map(({ key, label }) => (
                 <Button
                   key={key}
@@ -294,13 +303,25 @@ export default function Page() {
                   variant="subtle"
                   size="sm"
                   aria-label={`${label}を解除`}
-                  onClick={() => update(key, '')}
+                  onClick={(event) => {
+                    update(key, '');
+                    focusFilters(event.currentTarget.form);
+                  }}
                   minH="11"
                 >
                   {label} <FaXmark aria-hidden />
                 </Button>
               ))}
-              <Button type="button" variant="ghost" size="sm" onClick={clear} minH="11">
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={(event) => {
+                  clear();
+                  focusFilters(event.currentTarget.form);
+                }}
+                minH="11"
+              >
                 条件をクリア
               </Button>
             </HStack>

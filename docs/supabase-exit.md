@@ -20,7 +20,7 @@ Set these for the Netlify site before the first deploy:
 
 - `DATABASE_URL`: pooled connection string with `sslmode`. The Supabase pooler uses a private
   certificate authority, so it needs `?uselibpqcompat=true&sslmode=require`. Use
-  `?sslmode=verify-full` for Neon.
+  `?sslmode=verify-full` for the self-hosted server.
 - `BETTER_AUTH_URL`: `https://purelymonster-bromide.netlify.app`
 - `BETTER_AUTH_SECRET`: 32 or more random bytes. Changing it signs everyone out.
 - `X_CLIENT_ID`, `X_CLIENT_SECRET`: the X app that Supabase Auth uses today.
@@ -42,7 +42,7 @@ The site must show the login button afterwards. If it does not, the build ran wi
 
 ## Stage 1: new code on the current database
 
-Released on 2026-12-24. Before stage 2, confirm one real X login on the live site.
+Released on 2026-12-24 and confirmed with a real X login.
 
 1. Back up. A database dump does not contain storage files, so step 6 is their copy.
    Keep the files outside the repository: they contain user data. `supabase db dump` downloads a Docker
@@ -91,8 +91,10 @@ on the new site have no Supabase user. Supabase would give them a new, empty acc
 
 ## Stage 2: move the database
 
-1. Create an empty Postgres 17 database near the Netlify functions region. On Neon, leave the Data API
-   and Neon Auth off: they add their own roles and expose the tables publicly.
+1. Create an empty Postgres 17 database on the self-hosted server. It must accept TLS connections with a
+   certificate that `sslmode=verify-full` can check, and allow only the application role from outside.
+   Set up a daily `pg_dump` to another machine and restore one copy before continuing. The distance to
+   the API decides the speed: every request makes several round trips to the database.
 2. Turn off the Data API in the Supabase dashboard, so tabs that still run the old site cannot write.
    Then finish what they left behind: run `copy-images.mjs --apply` again, and
    `select public.import_supabase_users();`. The database copy refuses to start if either is incomplete.

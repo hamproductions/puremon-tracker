@@ -64,7 +64,11 @@ const config = defineConfig({
   },
 
   globalCss: {
-    html: { colorPalette: 'accent' },
+    html: {
+      colorPalette: 'accent',
+      scrollPaddingTop: '16',
+      scrollPaddingBottom: { base: 'calc(4.5rem + env(safe-area-inset-bottom))', lg: '4' }
+    },
     '*:focus-visible': {
       outline: '2px solid token(colors.accent.default)',
       outlineOffset: '2px',

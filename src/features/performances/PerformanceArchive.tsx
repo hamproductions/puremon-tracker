@@ -258,7 +258,7 @@ function ArchivePerformance({
       position="relative"
       borderColor="board.border"
       borderTopWidth="1px"
-      scrollMarginTop={{ base: '28', md: '20' }}
+      scrollMarginTop={{ base: '12', md: '4' }}
     >
       <styled.details
         open={open}

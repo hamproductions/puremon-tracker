@@ -237,7 +237,7 @@ export function CollectionEditorItemTable({
                         })
                       }
                       outline="none"
-                      borderColor="border.default"
+                      borderColor="board.control"
                       borderRadius="md"
                       borderWidth="1px"
                       w="14"

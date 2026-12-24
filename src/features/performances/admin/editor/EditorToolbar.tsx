@@ -37,14 +37,16 @@ export function EditorToolbar({
       role="toolbar"
       aria-label="保存と公開"
       gap="2"
-      flexShrink="0"
+      flexShrink={{ md: '0' }}
       justifyContent={{ base: 'space-between', md: 'flex-end' }}
       w={{ base: 'full', md: 'auto' }}
+      minW="0"
+      flexWrap={{ base: 'wrap', md: 'nowrap' }}
     >
       <Text role="status" color="fg.muted" fontSize="xs" whiteSpace="nowrap">
         {statusText}
       </Text>
-      <HStack gap="2">
+      <HStack gap="2" minW="0" flexWrap={{ base: 'wrap', md: 'nowrap' }}>
         <Button type="button" variant="outline" disabled={!canSave || working} onClick={onSave}>
           下書き保存
         </Button>

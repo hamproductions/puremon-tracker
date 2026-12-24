@@ -219,7 +219,7 @@ export default function Page() {
 
   const upcomingPanel = (title: string, performances: UpcomingPerformance[], id?: string) =>
     performances.length > 0 ? (
-      <Box id={id} scrollMarginTop="20">
+      <Box id={id} scrollMarginTop="4">
         <PerformancePanel>
           <Stack gap="3">
             <PerformancePageHeading title={title} level="section" />

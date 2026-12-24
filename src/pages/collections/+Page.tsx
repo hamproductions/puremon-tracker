@@ -30,15 +30,22 @@ export default function Page() {
   const ctx = usePageContext();
   const id = ctx.urlParsed.search['c'];
   const catalog = useCatalog();
-  const { ownership, toggle, setCount } = useOwnership();
+  const {
+    ownership,
+    toggle,
+    setCount,
+    loading: ownershipLoading,
+    error: ownershipError
+  } = useOwnership();
+  const failed = catalog.error || ownershipError;
   const mounted = useMounted();
 
-  if (catalog.loading || catalog.error)
+  if (failed || catalog.loading || ownershipLoading)
     return (
       <Stack gap="4">
         <Metadata title="コレクション" helmet />
         <PerformancePageHeading title="コレクション" />
-        {catalog.error ? (
+        {failed ? (
           <PerformanceState
             title="コレクションを読み込めませんでした"
             description="通信を確認して、もう一度お試しください。"
@@ -176,7 +183,6 @@ function CollectionList({
           <HStack gap="2">
             <Button
               variant={oshiOnly ? 'solid' : 'outline'}
-              aria-label="推しのカードがあるコレクションだけを表示"
               aria-pressed={oshiOnly}
               onClick={() => updateOshiOnly((value) => !value)}
               flex={{ base: '1', md: 'none' }}
