@@ -2,7 +2,7 @@
 
 ## State — 2026-12-24, end of day
 - Live: Netlify release 6b2d2df3802f92ce77bde3e0 (application commit c52a54c). Everything is on `main`. Nothing is running or waiting on this machine.
-- How the site runs, how to release, cache and traffic: docs/hosting.md.
+- How the site runs, how to release, cache and traffic: docs/hosting.md. Full handover with ledger, traps and ordered work: docs/HANDOFF_2026-12-24.md.
 - First next action: after the owner publishes one setlist in the admin, open `/performances` and that setlist logged out and confirm the change is visible. If it is not, clear the tag as described in docs/hosting.md and check `clears` in server/api.mjs.
 - Open, needs the owner: publish one setlist and upload one image with a real account in the new design; read the plan and the transfer used in the Supabase dashboard.
 - Open, no owner needed: Supabase keeps no backup of this project; the only copy is the manual one from 2026-12-24. A scheduled backup needs a decision on where it may be stored.
