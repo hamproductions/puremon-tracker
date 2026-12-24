@@ -1,13 +1,14 @@
 # Current task
 
-## Leaving Supabase — 2026-12-24 (code complete on local branch `supabase-exit`; nothing released)
-- Requested: plan and build a clean exit from Supabase. Routing: ask-matt, implement in this session. Runbook and decisions: docs/supabase-exit.md.
-- Built: `/api/*` function over Postgres with the existing row-level security, Better Auth with X login and unchanged user IDs, images in `bromide_files`, scripts on `DATABASE_URL`, migration 0023, scripts/migrate/{copy-images,copy-database}.mjs. supabase-js removed.
-- Rehearsed on throwaway Postgres 17 servers with 115 real performances and the 58 live images: 54 tables and 7,158 rows moved with equal hashes, both catalogs identical, automation reproduced draft 65a20013, fan and admin flows driven in a browser through the bundled functions.
-- Two independent review rounds: 10 + 7 confirmed findings, all fixed. copy-database refuses to start while images or X logins are still only in Supabase. 89/89 tests, types, lint and build pass.
-- Not verified: hosted Supabase, Neon, Netlify and real X login; live user counts. `.env.example` still lists the old variables (file access denied here).
-- Next, owner only: commit/push approval for hamproductions, environment variables, X callback URL, then the runbook stages. No production change has been made.
-- Known, not from this work: the setlist editor cannot save a dated catalog song added by hand (`referencedSourceIds` omits releaseEvidence sources); /collections?c=… logs a hydration error, also on the live site.
+## Leaving Supabase — 2026-12-24 (stage 1 released; real X login not yet confirmed)
+- Requested: plan, build and start a clean exit from Supabase. Runbook and decisions: docs/supabase-exit.md.
+- Built: `/api/*` function over Postgres with the existing row-level security, Better Auth with X login and unchanged user IDs, images in `bromide_files`, scripts on `DATABASE_URL`, migration 0023, scripts/migrate/{copy-images,copy-database}.mjs. supabase-js removed. Two review rounds: 10 + 7 findings, all fixed. 89/89 tests, types and lint pass.
+- Stage 1 with owner approval: Netlify variables set, live database backed up outside the repository (86 tables, 34,527 rows), migration 0023 applied, Netlify deploy 6b2cec09fd0a65d8ac534d0b published 10:01:43Z, 58 images copied and 64 links rewritten. Rollback deploy: 6b2a418f1ced224fbfd70624, with the exceptions in the runbook.
+- Verified live: 9/9 users keep their IDs, 5/5 X logins imported, 791 ownership rows unchanged, 58/58 images match their stored hash, logged-out and cross-origin writes refused, automation run 04ceb26d completed (no due events), Home and collection photos in a browser. X accepts the client ID and secret.
+- Not verified: a real X login (X blocks headless browsers), so also logged-in saves and admin publishing on the live site.
+- Known cost of stage 1: functions run in us-east-2 and the database in Tokyo. /api/me takes about 0.6 s and /api/catalog 2.3 to 4.8 s. Stage 2 puts the database next to the functions.
+- Next: one real X login by the owner, then a Neon Postgres 17 database in us-east-2 for stage 2. Local commits are not pushed; this account cannot run git push. `.env.example` still lists the old variables (file access denied here).
+- Known, not from this work: the setlist editor cannot save a dated catalog song added by hand (`referencedSourceIds` omits releaseEvidence sources); /collections?c=… logs hydration error #418.
 
 ## Reasons to come back: attendance record, live Home, mobile tab bar — 2026-12-22 (deployed, verified)
 - Requested: make the public site good enough that fans want to use it and keep reusing it. Routing: ask-matt, idea → implement in this session.

@@ -42,8 +42,12 @@ The site must show the login button afterwards. If it does not, the build ran wi
 
 ## Stage 1: new code on the current database
 
+Released on 2026-12-24. Before stage 2, confirm one real X login on the live site.
+
 1. Back up. A database dump does not contain storage files, so step 6 is their copy.
-   Keep the files outside the repository: they contain user data.
+   Keep the files outside the repository: they contain user data. `supabase db dump` downloads a Docker
+   image of several GB on first use, so check the free disk space. Run it from an empty folder: CLI 3.8
+   rejects the `inbucket` key in `supabase/config.toml`.
 
    ```sh
    supabase db dump --remote="$SOURCE_DATABASE_URL" -f roles.sql --role-only
@@ -60,6 +64,9 @@ The site must show the login button afterwards. If it does not, the build ran wi
    `duplicateXAccounts` and `claimedByOtherUsers`. `claimedByOtherUsers` must be 0. A duplicate X
    account keeps the login of its most recently used user. Check that the automation account is found:
    `select id from public.auth_users where email = '<PERFORMANCE_AUTOMATION_EMAIL>'` returns one row.
+   Never use `supabase db push` here. The database has no migration history, so it would replay all
+   migrations from 0001. `supabase db query` accepts one statement per call, so replace the outer
+   `begin;` and `commit;` with a `do` block that passes the rest of the file to `execute`.
 4. Refresh `public/performances/catalog.json` from
    `https://purelymonster-bromide.netlify.app/performances/catalog.json`.
 5. Release with the three commands above.
