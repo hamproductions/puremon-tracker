@@ -3,5 +3,7 @@ Disallow:
 
 User-agent: *
 Disallow: /performances?
+Disallow: /performances/*?
 Disallow: /songs?
+Disallow: /songs/*?
 Disallow: /stats?

@@ -70,11 +70,15 @@ Public pages and public data are rendered once and kept in Netlify's cache until
   `{"tags":["setlists"]}` as the body. The admin and the hourly update call this function too, because
   the background update function could not clear the cache itself.
 - **New page parameters:** add them to `SEARCH_KEYS` in `src/features/performances/searchState.ts`, or the
-  server ignores them. Netlify caches every query string of a rewritten page separately and ignores
-  `Netlify-Vary` there, so the page function answers unknown parameters with the cached copy of the clean URL.
+  server ignores them. On song and setlist pages it ignores all of them; the browser applies them after
+  loading. Netlify caches every query string of a rewritten page separately and ignores
+  `Netlify-Vary` there, so the page function answers ignored parameters with the cached copy of the clean URL.
 - **Do not redirect** to a URL without a query. Netlify adds the original query again, which loops.
 
 ## Database transfer
+
+The usage chart in the Supabase dashboard adds up every project of the account unless one is selected, so check the
+query counters below before blaming a project.
 
 The Supabase free plan includes 5 GB of outgoing transfer a month, and pooler traffic counts. The plan and the
 billed usage of this project are visible only in the Supabase dashboard. Postgres sends results uncompressed, so
@@ -87,7 +91,9 @@ when that copy is missing or outdated. Load the catalog only through that functi
 every combination is rendered as a page of its own. Collections stay open to them: their addresses use `?c=`.
 
 On 2026-12-23 and 24, before the cache above, the page function read the catalog about 33,000 times in 15 hours.
-Which visitor or crawler caused it is unknown.
+The caller of that burst is unknown. On 2026-12-25 it was Google's crawler `GoogleOther`: 894 of 1,033 page
+function runs in one hour, 94% of them addresses with `?from=…&entry=…`. A song page passed both parameters on to
+its setlists, so every setlist existed once per song entry. Links to setlists now carry filters only.
 
 To measure traffic, run the Supabase CLI from an empty folder, because CLI 3.8 rejects the `inbucket` key in
 `supabase/config.toml`:
@@ -103,8 +109,9 @@ response. It still shows how often a function ran:
 `https://analytics.services.netlify.com/v2/sites/<site id>/function_logs/ssr?from=<ms>&to=<ms>` returns at most 100
 entries, so ask for windows of two minutes.
 
-On 2026-12-24 a crawler visited during and after a release. With an empty cache the page function ran about 10
-times a minute, with a filled cache about once a minute. In the burst of December 23 it ran about 37 times a minute.
+To see who visits, ask `POST https://api.netlify.com/api/v1/sites/<site id>/observability/query/{counts,topk,lists,timeseries}`
+with `Accept: application/json`. It names user agents, addresses and countries, but only for the last hour. The free
+Netlify plan includes 125,000 function runs a month; 42,603 were used by 2026-12-25.
 
 ## Backups
 

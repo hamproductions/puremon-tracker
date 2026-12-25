@@ -41,6 +41,8 @@ import type {
 import { performancePath, performanceRouteId } from '~/features/performances/urls';
 import { toAppUrl } from '~/utils/url';
 
+const FILTER_KEYS = ['q', 'month', 'format', 'role', 'occasion'];
+
 function searchSuffix(
   search: Record<string, string | string[] | undefined>,
   keys = Object.keys(search)
@@ -152,7 +154,7 @@ export default function Page() {
       ? `#entry-${originEntry}`
       : '';
   const backHref = hasArchiveContext
-    ? `${toAppUrl('/performances')}${searchSuffix(search, ['q', 'month', 'format', 'role', 'occasion'])}${returnAnchor}`
+    ? `${toAppUrl('/performances')}${searchSuffix(search, FILTER_KEYS)}${returnAnchor}`
     : `${toAppUrl('/songs')}${searchSuffix(search)}`;
   const backLabel = hasArchiveContext ? 'ライブ・セットリストへ' : '楽曲一覧へ';
   const param = (key: string) => [search[key]].flat()[0] ?? '';
@@ -470,7 +472,7 @@ export default function Page() {
                         flexWrap="wrap"
                       >
                         <Link
-                          href={`${toAppUrl(performancePath({ id: appearance.performanceId, label: appearance.performanceLabel }, { date: appearance.date, title: appearance.eventTitle }))}${searchSuffix(search)}#entry-${entry.id}`}
+                          href={`${toAppUrl(performancePath({ id: appearance.performanceId, label: appearance.performanceLabel }, { date: appearance.date, title: appearance.eventTitle }))}${searchSuffix(search, FILTER_KEYS)}#entry-${entry.id}`}
                           color="fg.default"
                           fontSize="md"
                           fontWeight="bold"

@@ -2,7 +2,7 @@ import '../../dist/server/entry.mjs';
 import { renderPage } from 'vike/server';
 import { cacheUntilCleared } from '../../server/cache.mjs';
 import { loadPerformanceCatalog, loadPerformanceCatalogText } from '../../server/catalog.mjs';
-import { SEARCH_KEYS } from '../../src/features/performances/searchState.ts';
+import { ignoredSearchKeys } from '../../src/features/performances/searchState.ts';
 
 const CACHED = cacheUntilCleared('setlists');
 
@@ -11,9 +11,9 @@ export async function handler(event) {
     return { statusCode: 405, headers: { Allow: 'GET, HEAD' }, body: '' };
   }
   const url = new URL(event.rawUrl ?? event.path, 'https://purelymonster-bromide.netlify.app');
-  const unknown = [...url.searchParams.keys()].filter((key) => !SEARCH_KEYS.has(key));
-  if (unknown.length) {
-    for (const key of unknown) url.searchParams.delete(key);
+  const ignored = ignoredSearchKeys(url);
+  if (ignored.length) {
+    for (const key of ignored) url.searchParams.delete(key);
     const page = await fetch(url, { signal: AbortSignal.timeout(9000) });
     return {
       statusCode: page.status,
