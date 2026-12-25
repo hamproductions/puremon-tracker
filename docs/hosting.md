@@ -38,9 +38,10 @@ python3 scripts/deploy-netlify.py
 ```
 
 `PUBLIC_ENV__API_BASE` is read by the build on this machine, not by Netlify. A plain `bun run build` produces a
-site without login. The upload takes 4 to 7 minutes when pages changed, and about a minute when only functions
-changed. The GitHub workflow "Deploy to Netlify" stays disabled: it would publish the pages without functions.
-Pushing to `main` therefore does not release anything.
+site without login. The build also reads `PUBLIC_ENV__ADMIN_HANDLES` from the ignored `.env`; a build in another
+worktree without that file loses the admin menu. The upload takes 4 to 7 minutes when pages changed, and about a
+minute when only functions changed. The GitHub workflow "Deploy to Netlify" stays disabled: it would publish the
+pages without functions. Pushing to `main` therefore does not release anything.
 
 Check after every release:
 

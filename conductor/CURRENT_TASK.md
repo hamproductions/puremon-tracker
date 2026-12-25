@@ -1,11 +1,12 @@
 # Current task
 
 ## State — 2026-12-25
-- Live: Netlify release 6b2d42568870c7edcdac978a (application commit 2d8e08b, 16:08:11Z). Everything is on `main`. Nothing is running or waiting on this machine. Rollback before the collection rebuild: 6b2d2df3802f92ce77bde3e0.
+- Live: Netlify release 6b2dcbb62e8fde00be5cb7e9 (application commit 4d8fd43, 2026-12-25 01:54:20Z). Everything is on `main`. Rollback: 6b2d42568870c7edcdac978a (before the traffic fix), 6b2d2df3802f92ce77bde3e0 (before the collection rebuild).
+- Traffic fix, requested by the owner after the Supabase dashboard showed 7.4 GB of API transfer on Dec 23: the old API route is unused since Dec 24 10:00Z. New function instances now take the catalog from the page cache, Postgres confirms its checksum, and full reads have their own counter (docs/hosting.md). `public/robots.txt` keeps crawlers off the filter addresses. The hourly job still reads the admin catalog (1.0 MB) at most once an hour.
 - How the site runs, releases, cache, traffic, local preview: docs/hosting.md. Full handover: docs/HANDOFF_2026-12-25.md; the ledger of December 24 is in docs/HANDOFF_2026-12-24.md.
 - First next action: after the owner publishes one setlist in the admin, open `/performances` and that setlist logged out and confirm the change is visible. If it is not, clear the tag as described in docs/hosting.md and check `RPC_CLEARS` in server/api.mjs.
-- Confirmed after the release: the owner's account saved one card on the live site; a crawler no longer causes repeated page renders.
-- Open, needs the owner: delete one card, publish one setlist and upload one image on the live site; read the plan and the transfer used in the Supabase dashboard; choose where scheduled backups may be stored (Supabase keeps none, the only copy is the manual one from 2026-12-24).
+- Confirmed after the release: the owner's account saved one card on the live site. Something still opens new page addresses about 9 times a minute (01:20Z to 01:46Z, before the traffic fix); each one now costs only a checksum.
+- Open, needs the owner: delete one card, publish one setlist and upload one image on the live site; choose where scheduled backups may be stored (Supabase keeps none, the only copy is the manual one from 2026-12-24).
 - Open, known defects: the setlist editor cannot save a dated catalog song added by hand (`referencedSourceIds` omits releaseEvidence sources). `.env.example` still lists the old variables (file access was denied to the agent).
 
 ## Collection pages rebuild — 2026-12-25
