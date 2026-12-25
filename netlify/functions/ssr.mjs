@@ -1,7 +1,7 @@
 import '../../dist/server/entry.mjs';
 import { renderPage } from 'vike/server';
 import { cacheUntilCleared } from '../../server/cache.mjs';
-import { loadPerformanceCatalog } from '../../server/catalog.mjs';
+import { loadPerformanceCatalog, loadPerformanceCatalogText } from '../../server/catalog.mjs';
 import { SEARCH_KEYS } from '../../src/features/performances/searchState.ts';
 
 const CACHED = cacheUntilCleared('setlists');
@@ -23,7 +23,7 @@ export async function handler(event) {
   }
   if (url.pathname === '/performances/catalog.json') {
     try {
-      const catalog = await loadPerformanceCatalog();
+      const catalog = await loadPerformanceCatalogText();
       return {
         statusCode: 200,
         headers: {
@@ -31,7 +31,7 @@ export async function handler(event) {
           'Cache-Control': 'no-store',
           ...(event.httpMethod === 'GET' ? CACHED : {})
         },
-        body: event.httpMethod === 'HEAD' ? '' : JSON.stringify(catalog)
+        body: event.httpMethod === 'HEAD' ? '' : catalog
       };
     } catch (error) {
       console.error('Performance catalog failed', error);

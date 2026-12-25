@@ -78,7 +78,12 @@ Public pages and public data are rendered once and kept in Netlify's cache until
 The Supabase free plan includes 5 GB of outgoing transfer a month, and pooler traffic counts. The plan and the
 billed usage of this project are visible only in the Supabase dashboard. Postgres sends results uncompressed, so
 the setlist catalog costs about 0.93 MB per read. For this reason `server/catalog.mjs` keeps the last catalog in
-memory and receives it again only when its checksum changes. Load the catalog only through that function.
+memory and receives it again only when its checksum changes. A new function instance first takes the copy in
+Netlify's cache (`/performances/catalog.json`) and Postgres confirms its checksum, so it costs a full read only
+when that copy is missing or outdated. Load the catalog only through that function.
+
+`public/robots.txt` keeps crawlers away from the filter addresses of the setlist, song and stats pages, because
+every combination is rendered as a page of its own. Collections stay open to them: their addresses use `?c=`.
 
 On 2026-12-23 and 24, before the cache above, the page function read the catalog about 33,000 times in 15 hours.
 Which visitor or crawler caused it is unknown.
@@ -87,7 +92,8 @@ To measure traffic, run the Supabase CLI from an empty folder, because CLI 3.8 r
 `supabase/config.toml`:
 
 - Catalog reads: `supabase db query --remote=<project ref> --read-only "<sql>"` on
-  `extensions.pg_stat_statements`, for queries containing `catalog as materialized`. Compare two readings.
+  `extensions.pg_stat_statements`. `select md5(public.get_performance_catalog()%` counts the cheap checks,
+  `select public.get_performance_catalog()::text%` the full reads of about 0.93 MB each. Compare two readings.
 - Calls to the old Supabase API: `supabase logs --remote=<project ref> --since 24h --sql "<sql>"`. The dialect is
   ClickHouse, the table is `logs` with `source = 'edge_logs'`, and one query covers at most 24 hours.
 
