@@ -6,58 +6,24 @@ import { Button } from '~/components/ui/button';
 import { IconButton } from '~/components/ui/icon-button';
 import { Text } from '~/components/ui/text';
 import { useToaster } from '~/context/ToasterContext';
-import type { Bromide, Catalog, TradeListing } from '~/types';
+import type { Bromide, Catalog, OwnershipMap, TradeListing } from '~/types';
 import { copyTextToClipboard, xShareUrl } from '~/utils/share';
 import { bromideLabel } from '~/utils/stats';
-import { DEFAULT_CONDITIONS, buildTradeText, type GiveItem, type TradeFormat } from './tradeText';
+import { DEFAULT_CONDITIONS, buildTradeText, currentTrade, type TradeFormat } from './tradeText';
 
 interface DraftsPanelProps {
   catalog: Catalog;
   drafts: TradeListing[];
-  ownership: Record<string, number>;
+  ownership: OwnershipMap;
   format: TradeFormat;
   onDelete: (id: string) => void;
 }
 
-function summarize(catalog: Catalog, ids: string[]): string {
-  const byId = new Map(catalog.bromides.map((b) => [b.id, b]));
-  const labels = ids
-    .map((id) => byId.get(id))
-    .filter((b): b is Bromide => Boolean(b))
-    .map((b) => bromideLabel(catalog, b));
+function summarize(catalog: Catalog, bromides: Bromide[]): string {
+  const labels = bromides.map((b) => bromideLabel(catalog, b));
   if (labels.length === 0) return '-';
   if (labels.length <= 3) return labels.join('、');
   return `${labels.slice(0, 3).join('、')} 他${labels.length - 3}件`;
-}
-
-function regenerate(
-  catalog: Catalog,
-  draft: TradeListing,
-  ownership: Record<string, number>,
-  format: TradeFormat
-): string {
-  const byId = new Map(catalog.bromides.map((b) => [b.id, b]));
-  const gives: GiveItem[] = draft.gives
-    .map((id) => byId.get(id))
-    .filter((b): b is Bromide => Boolean(b))
-    .map((b) => ({ bromide: b, qty: Math.max(1, (ownership[b.id] ?? 2) - 1) }));
-  const wants = draft.wants.map((id) => byId.get(id)).filter((b): b is Bromide => Boolean(b));
-  return buildTradeText(
-    {
-      catalog,
-      gives,
-      wants,
-      conditions: {
-        ...DEFAULT_CONDITIONS,
-        method: draft.method ?? DEFAULT_CONDITIONS.method,
-        mailNote: draft.mailNote ?? '',
-        deadline: draft.deadline ?? '',
-        contact: draft.contact ?? '',
-        message: draft.note ?? ''
-      }
-    },
-    format
-  );
 }
 
 export function DraftsPanel({ catalog, drafts, ownership, format, onDelete }: DraftsPanelProps) {
@@ -93,8 +59,25 @@ export function DraftsPanel({ catalog, drafts, ownership, format, onDelete }: Dr
   return (
     <Stack gap="3">
       {drafts.map((draft) => {
-        const text = regenerate(catalog, draft, ownership, format);
-        const canPost = twitterText.parseTweet(text).valid;
+        const { gives, wants } = currentTrade(catalog, draft, ownership);
+        const text = buildTradeText(
+          {
+            catalog,
+            gives,
+            wants,
+            conditions: {
+              ...DEFAULT_CONDITIONS,
+              method: draft.method ?? DEFAULT_CONDITIONS.method,
+              mailNote: draft.mailNote ?? '',
+              deadline: draft.deadline ?? '',
+              contact: draft.contact ?? '',
+              message: draft.note ?? ''
+            }
+          },
+          format
+        );
+        const finished = gives.length + wants.length === 0;
+        const canPost = !finished && twitterText.parseTweet(text).valid;
         return (
           <Stack
             key={draft.id}
@@ -128,24 +111,27 @@ export function DraftsPanel({ catalog, drafts, ownership, format, onDelete }: Dr
             <Stack gap="1.5">
               <HStack gap="2" alignItems="baseline" minW="0">
                 <Badge size="sm" variant="solid" flexShrink="0">
-                  譲 {draft.gives.length}
+                  譲 {gives.length}
                 </Badge>
                 <Text color="fg.muted" fontSize="xs" truncate>
-                  {summarize(catalog, draft.gives)}
+                  {summarize(
+                    catalog,
+                    gives.map(({ bromide }) => bromide)
+                  )}
                 </Text>
               </HStack>
               <HStack gap="2" alignItems="baseline" minW="0">
                 <Badge size="sm" variant="subtle" colorPalette="gray" flexShrink="0">
-                  求 {draft.wants.length}
+                  求 {wants.length}
                 </Badge>
                 <Text color="fg.muted" fontSize="xs" truncate>
-                  {summarize(catalog, draft.wants)}
+                  {summarize(catalog, wants)}
                 </Text>
               </HStack>
             </Stack>
 
             <HStack gap="2" flexWrap="wrap">
-              <Button size="sm" variant="subtle" onClick={() => copy(text)}>
+              <Button size="sm" variant="subtle" disabled={finished} onClick={() => copy(text)}>
                 <FaRegCopy />
                 現在の所持状況でコピー
               </Button>
@@ -166,7 +152,9 @@ export function DraftsPanel({ catalog, drafts, ownership, format, onDelete }: Dr
             </HStack>
             {!canPost ? (
               <Text color="red.10" fontSize="xs">
-                文字数オーバーか、使えない文字があるため投稿できません。
+                {finished
+                  ? '現在の所持状況では、出せるダブりも不足もありません。'
+                  : '文字数オーバーか、使えない文字があるため投稿できません。'}
               </Text>
             ) : null}
           </Stack>

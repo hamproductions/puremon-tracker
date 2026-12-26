@@ -31,7 +31,7 @@ export function CollectionEditorConfirmDialogs({
         open={pendingDelete !== null}
         options={{
           title: 'コレクションを削除しますか？',
-          description: `「${pendingDelete?.title}」を削除します。この操作は取り消せません。`,
+          description: `「${pendingDelete?.title}」を削除します。登録画像と、全ユーザーの所持枚数も消えます。この操作は取り消せません。`,
           confirmLabel: '削除する',
           destructive: true
         }}
@@ -52,8 +52,8 @@ export function CollectionEditorConfirmDialogs({
       <ConfirmDialog
         open={pendingSave !== null}
         options={{
-          title: '登録済み画像が枠から外れます',
-          description: `この設定変更で${pendingSave?.orphaned}枚の画像が枠から外れます。所持データも外れる場合があります。続行しますか？`,
+          title: 'カードが枠から外れます',
+          description: `この設定変更で${pendingSave?.orphaned}枚のカード（画像あり${pendingSave?.orphanedImages}枚）が枠から外れます。全ユーザーの所持枚数も外れる場合があります。続行しますか？`,
           confirmLabel: '続行する',
           destructive: true
         }}

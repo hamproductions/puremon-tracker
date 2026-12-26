@@ -1,5 +1,5 @@
-import type { Bromide, Catalog } from '~/types';
-import { memberMap, slotLabel } from '~/utils/stats';
+import type { Bromide, Catalog, OwnershipMap, TradeListing } from '~/types';
+import { bromideCount, memberMap, slotLabel } from '~/utils/stats';
 
 export type TradeMethod = 'mail' | 'handover' | 'either';
 export type TradeFormat = 'detail' | 'compact';
@@ -204,6 +204,22 @@ export function buildCompactText(input: TradeInput): string {
   segments.push(contact ? `${contact}までDM` : 'DMください');
 
   return `${segments.join(' ')} ${HASHTAGS_COMPACT}`;
+}
+
+export function currentTrade(
+  catalog: Catalog,
+  draft: Pick<TradeListing, 'gives' | 'wants'>,
+  ownership: OwnershipMap
+): Pick<TradeInput, 'gives' | 'wants'> {
+  const byId = new Map(catalog.bromides.map((b) => [b.id, b]));
+  const cards = (ids: string[]) =>
+    ids.map((id) => byId.get(id)).filter((b): b is Bromide => Boolean(b));
+  return {
+    gives: cards(draft.gives)
+      .map((bromide) => ({ bromide, qty: bromideCount(ownership, bromide) - 1 }))
+      .filter(({ qty }) => qty > 0),
+    wants: cards(draft.wants).filter((bromide) => bromideCount(ownership, bromide) === 0)
+  };
 }
 
 export function buildTradeText(input: TradeInput, format: TradeFormat): string {

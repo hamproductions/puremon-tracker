@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import type { PerformanceSong } from '~/types/performance';
+import { type EditorDraft, draftPayload } from './draft';
 import { composeEventTime } from './eventTime';
 import { joinNotes, splitNotes } from './reviewNotes';
 import { parseSetlistText } from './setlistText';
@@ -44,5 +45,26 @@ describe('performance editor input', () => {
       checks: ['A', 'B'],
       publicNotes: '公開メモ'
     });
+  });
+  test('sends the release source of every song on the setlist', () => {
+    const song = (id: string) => ({
+      ...songs[0],
+      id,
+      releaseEvidence: [{ sourceId: `release-${id}`, fieldPath: 'releasedOn', quote: 'q' }]
+    });
+    const draft = {
+      event: { evidence: [] },
+      performance: {
+        status: 'draft',
+        sourceIds: ['tweet'],
+        participation: [],
+        entries: [{ songId: 'a', artistIds: [], evidence: [] }]
+      },
+      songs: [song('a'), song('b')],
+      artists: [],
+      sources: ['tweet', 'release-a', 'release-b'].map((id) => ({ id })),
+      costumes: []
+    } as unknown as EditorDraft;
+    expect(draftPayload(draft, 1).sources.map(({ id }) => id)).toEqual(['tweet', 'release-a']);
   });
 });

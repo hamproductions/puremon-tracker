@@ -32,6 +32,7 @@ export interface FormState {
 export interface PendingSave {
   collection: Collection;
   orphaned: number;
+  orphanedImages: number;
 }
 
 export interface CollectionEditorActions {

@@ -15,7 +15,7 @@ import { currentMembers } from '~/utils/members';
 import {
   buildSlotsFromItems,
   loadItems,
-  orphanedImageCount,
+  orphanedBromides,
   slugify,
   unique
 } from './collectionEditorSlots';
@@ -29,7 +29,7 @@ import {
   type SortState
 } from './collectionEditorModel';
 
-export { buildSlotsFromItems, buildStableSlots, orphanedImageCount } from './collectionEditorSlots';
+export { buildSlotsFromItems, buildStableSlots, orphanedBromides } from './collectionEditorSlots';
 
 export function CollectionEditor({
   catalog,
@@ -259,13 +259,17 @@ export function CollectionEditor({
       createdAt: editing?.createdAt ?? new Date().toISOString()
     };
     const orphaned = editing
-      ? orphanedImageCount(
+      ? orphanedBromides(
           catalog.bromides.filter((bromide) => bromide.collectionId === editing.id),
           slots
         )
-      : 0;
-    if (orphaned > 0) {
-      setPendingSave({ collection, orphaned });
+      : [];
+    if (orphaned.length > 0) {
+      setPendingSave({
+        collection,
+        orphaned: orphaned.length,
+        orphanedImages: orphaned.filter((bromide) => bromide.imageUrl).length
+      });
       return;
     }
     void commitSave(collection);

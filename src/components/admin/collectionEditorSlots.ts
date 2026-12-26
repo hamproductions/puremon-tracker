@@ -112,13 +112,11 @@ export function loadItems(bromides: Bromide[]): BromideSpec[] {
   return items;
 }
 
-export function orphanedImageCount(previousBromides: Bromide[], nextSlots: BromideSpec[]): number {
+export function orphanedBromides(previousBromides: Bromide[], nextSlots: BromideSpec[]) {
   const kept = new Set<string>();
   for (const slot of nextSlots) {
     if (slot.slotId) kept.add(slot.slotId);
     for (const id of slot.legacyIds ?? []) kept.add(id);
   }
-  return previousBromides.filter(
-    (b) => b.imageUrl && !kept.has(b.id) && !b.legacyIds.some((id) => kept.has(id))
-  ).length;
+  return previousBromides.filter((b) => !kept.has(b.id) && !b.legacyIds.some((id) => kept.has(id)));
 }

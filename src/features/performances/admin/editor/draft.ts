@@ -124,8 +124,12 @@ export function draftPayload(
   expectedEventVersion: number
 ): PerformanceDraftPayload {
   const { performance } = draft;
-  const sourceIds = new Set(referencedSourceIds(draft));
   const songIds = new Set(performance.entries.map((entry) => entry.songId));
+  const songs = draft.songs.filter((song) => songIds.has(song.id));
+  const sourceIds = new Set([
+    ...referencedSourceIds(draft),
+    ...songs.flatMap((song) => (song.releaseEvidence ?? []).map((evidence) => evidence.sourceId))
+  ]);
   const artistIds = new Set(performance.entries.flatMap((entry) => entry.artistIds));
   return {
     event: draft.event,
@@ -135,7 +139,7 @@ export function draftPayload(
       status: 'draft',
       updatedAt: new Date().toISOString()
     },
-    songs: draft.songs.filter((song) => songIds.has(song.id)),
+    songs,
     artists: draft.artists.filter((artist) => artistIds.has(artist.id)),
     sources: draft.sources.filter((source) => sourceIds.has(source.id)),
     costumes: draft.costumes,
