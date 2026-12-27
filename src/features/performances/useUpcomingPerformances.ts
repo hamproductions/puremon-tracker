@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { api, isApiConfigured } from '~/lib/api';
-import { xSearchUrl } from '~/utils/share';
+import { xSearchUrl } from '~/utils/xSearch';
 
 export interface UpcomingPerformance {
   id: string;

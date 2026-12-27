@@ -1,5 +1,5 @@
 import type { Member } from '~/types';
-import { xSearchUrl } from '~/utils/share';
+import { xSearchUrl } from '~/utils/xSearch';
 
 const DAY = 86_400_000;
 const JAPAN = 9 * 3_600_000;
