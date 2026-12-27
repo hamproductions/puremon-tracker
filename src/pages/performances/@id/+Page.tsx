@@ -34,6 +34,7 @@ import { performancePath, performanceRouteId } from '~/features/performances/url
 import { xShareUrl } from '~/utils/share';
 import { SITE_ORIGIN } from '~/components/layout/Metadata';
 import { toAppUrl } from '~/utils/url';
+import { isAutoPublished } from '../../../../scripts/performances/auto-publish.mjs';
 
 function searchSuffix(search: Record<string, string | string[] | undefined>) {
   const params = new URLSearchParams();
@@ -250,6 +251,11 @@ export default function Page() {
                 {performance.entries.filter((entry) => entry.kind === 'song').length}曲
               </Text>
             </HStack>
+            {isAutoPublished(performance) ? (
+              <Text color="fg.muted" fontSize="sm">
+                メンバーの投稿から自動で読み取りました。
+              </Text>
+            ) : null}
             {performance.entries.some((entry) => entry.kind !== 'unknown' || entry.rawTitle) ? (
               <Box>
                 {performance.entries

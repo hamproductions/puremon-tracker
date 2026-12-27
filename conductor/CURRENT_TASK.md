@@ -1,13 +1,18 @@
 # Current task
 
-## Fan walk: trade text and lives without a setlist — 2026-12-27 (live; `main` is not pushed)
+## Setlists online without a review — 2026-12-28 (release approved by the owner, with `PERFORMANCE_AUTO_PUBLISH=true`)
+- Measured: today's reader run on the posts of all 121 published lives. Without an open point and identical: 35. Different: 1 with the final rule (April 1, two version notes added by the owner); 2 before the rule for posts with several blocks (November 1). Left for the owner: 85. Since October: 9 of 20 would go online, 0 different. In 3 of the 36, absent members known from other sources would be missing.
+- Built: rule, switch, mark, one-tap panel and the traffic it causes are in docs/hosting.md. No setlist in the archive had a second member post, so in practice the owner's tap removes the mark.
+- Also fixed: automatic oshi picks go when another member is chosen, hidden picks are counted with a button to drop them, and the X link covers the day after the live.
+- Trade partner (same release): X search on /trade is built, a two-phone test for the QR code is in tools/trade-link-test, pasting posts is only a proposal; docs/trade-partner-options.md. Same branch: login returns to the page it started from.
+
+## Fan walk: trade text and lives without a setlist — 2026-12-27 (live)
 - Problem 1: from a 150-card collection, a want list for one member took 16 taps, came to 551 of 280 characters and did not name the collection. Now `/trade?c=` preselects the missing oshi cards, 求 has a member filter, and the text names the collection with one line per member (266 characters). Counts stored under legacy IDs are included in 譲.
 - Problem 2: a live without a published setlist disappeared the day after. Home and /attendance now list it for 7 days with 行った and a link to the #ピュアモンセトリ posts of that day. Cheki events are left out.
 - Traffic: eight measured page flows send the same requests and bytes as `main`. `/trade` reads oshi only from the browser cache (`cachedOnly`), so opening it directly while logged in shows no oshi preselection. `/performances` does not list waiting lives, because it would need one more request.
-- Setlist delay, open for the owner: the posts of December 26 (13:35 JST) and 27 (20:26 JST) match their lives and parse without open points, but the site shows neither. The hourly job only makes drafts; publishing needs 公開 by the owner. Whether both drafts exist was not checked, because that needs the admin. Automatic publishing of drafts without open points is not built.
+- Setlist delay, open for the owner (automatic publishing does not touch existing drafts): the posts of December 26 (13:35 JST) and 27 (20:26 JST) match their lives and parse without open points, but the site shows neither. The hourly job only makes drafts; publishing needs 公開 by the owner. Whether both drafts exist was not checked, because that needs the admin.
 - Coverage: 120 of 121 published lives have costumes (December 19 is missing), 3 have costumes per song.
 - Verified live, logged out, at phone size: December 26 with 行った on Home, 266 characters, same requests and bytes as before the release, no browser errors on eight pages. Evidence: dogfood-output/2026-12-27-fan-walk/ (ignored).
-- Waiting for the owner, each on its own branch: automatic setlists (`overnight/puremon-auto-publish`), then ways to find a trade partner (`overnight/puremon-trade-partner`).
 
 ## State — 2026-12-27
 - Live: Netlify release 6b311b963805519f8cda2e26 (22f1a0d) since 2026-12-27 23:10 JST. Rollback: 6b2ff245d682316f17b88bac (f8c3b95), 6b2ddb94858e15688e437e10 (ad7b804), 6b2dcbb62e8fde00be5cb7e9 (before the crawler fix), 6b2d42568870c7edcdac978a (before the traffic fix).

@@ -18,6 +18,8 @@ export function nextCheckAt(job: PerformanceAutomationJob) {
 }
 
 export function jobLabel(job: PerformanceAutomationJob, hasSetlist: boolean) {
+  if (job.lastError.startsWith('Another setlist post differs'))
+    return '別のセトリ投稿と内容が違います';
   if (hasSetlist) return 'セットリストを取得済み';
   if (job.status === 'cancelled')
     return job.lastError === 'dismissed' ? '対象外' : '中止・延期のため対象外';

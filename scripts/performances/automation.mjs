@@ -10,8 +10,16 @@ import { draftPayload } from './import.mjs';
 import { enrichEventParticipation } from './event-participation.mjs';
 import { createFxTwitter } from './fxtwitter.mjs';
 import {
+  AUTO_PUBLISHED_NOTE,
+  OTHER_POST_DIFFERS,
+  autoPublishBlockers,
+  isAutoPublished,
+  sameSetlist
+} from './auto-publish.mjs';
+import {
   automaticDraftCandidate,
   automaticEventDraft,
+  IMAGE_ATTACHED,
   matchDraftEvent,
   nextSetlistCheck,
   parseAutomaticSetlist,
@@ -39,7 +47,10 @@ export async function runAutomaticUpdate({
   now = new Date(),
   dryRun = false,
   eventIds = [],
-  force = false
+  force = false,
+  autoPublish = process.env.PERFORMANCE_AUTO_PUBLISH === 'true',
+  onPublish = () => {},
+  database = createDatabase()
 } = {}) {
   if (
     !Array.isArray(eventIds) ||
@@ -47,7 +58,6 @@ export async function runAutomaticUpdate({
     eventIds.some((id) => typeof id !== 'string' || !/^\d+$/.test(id))
   )
     throw new Error('Event IDs must be an array of at most ten numeric strings');
-  const database = createDatabase();
   if (dryRun) {
     const catalog = await loadPerformanceCatalog(database);
     const drafts = await database.select(
@@ -124,6 +134,7 @@ export async function runAutomaticUpdate({
     queued: [],
     drafted: [],
     published: [],
+    confirmed: [],
     reviewNeeded: [],
     retryScheduled: [],
     providerRequests: 0,
@@ -223,6 +234,13 @@ export async function runAutomaticUpdate({
             (k) => prior.event_snapshot[k] !== event[k]
           );
         if (prior?.status === 'cancelled' && prior.last_error === DISMISSED) continue;
+        if (
+          prior?.last_error?.startsWith(OTHER_POST_DIFFERS) &&
+          catalog.performances.some(
+            (item) => item.eventId === existing?.id && isAutoPublished(item)
+          )
+        )
+          continue;
         const rescheduled =
           prior?.status === 'pending' &&
           prior.attempts === 0 &&
@@ -264,6 +282,7 @@ export async function runAutomaticUpdate({
       .toISOString()
       .slice(0, 10);
     const evidenceBlocked = new Set();
+    const unreadPages = new Set();
     const blockedErrors = [];
     for (const job of queueJobs) {
       if (
@@ -322,6 +341,7 @@ export async function runAutomaticUpdate({
             });
           }
         } catch (error) {
+          unreadPages.add(job.external_event_id);
           result.reviewNeeded.push(job.external_event_id);
           await saveJob(job.external_event_id, {
             last_error: `Event participation evidence: ${error.message}`
@@ -461,7 +481,16 @@ export async function runAutomaticUpdate({
         ].map((post) => [post.id, post])
       ).values()
     ];
+    for (const tweet of response?.tweets ?? []) {
+      const parent = verifiedPost(tweet, accounts);
+      if (parent) parents[parent.id] ??= parent;
+    }
     await loadParents(posts);
+    const eventIdOf = (post) => matchDraftEvent(post, parents[post.inReplyToId], allEvents)?.id;
+    const publishRevision = async (revisionId) => {
+      await admin.rpc('publish_performance_revision', { p_revision_id: revisionId });
+      onPublish();
+    };
     const retriedEvents = new Set();
     const postErrors = [];
     for (const post of posts) {
@@ -493,6 +522,44 @@ export async function runAutomaticUpdate({
           (item) => item.eventernoteUrl === event.detailUrl
         );
         const queued = adminCatalog.performances.find((item) => item.eventId === draftEvent?.id);
+        const sourceId = uuid(`tweet-${post.id}`);
+        const postSource = { ...extraction.source, id: sourceId };
+        if (autoPublish && isAutoPublished(queued)) {
+          const entries = extraction.slots.flatMap((slot) => slot.entries);
+          retriedEvents.add(event.id);
+          if (
+            extraction.unresolved.some((item) => item !== IMAGE_ATTACHED) ||
+            !sameSetlist(queued.entries, entries)
+          ) {
+            await saveJob(event.id, {
+              status: 'review_needed',
+              last_error: `${OTHER_POST_DIFFERS}: ${post.url}`
+            });
+            result.reviewNeeded.push(post.id);
+            continue;
+          }
+          const confirmed = await admin.rpc('save_performance_draft', {
+            p_payload: draftPayload(
+              { ...adminCatalog, sources: [...adminCatalog.sources, postSource] },
+              {
+                ...queued,
+                notes: '',
+                sourceIds: [...queued.sourceIds, sourceId],
+                sourceSlots: [...(queued.sourceSlots ?? []), { sourceId, slotIndex: 0 }]
+              },
+              draftEvent.version,
+              {
+                currentRevisionId: queued.revisionId,
+                revisionNumber: queued.revisionNumber
+              }
+            ),
+            p_expected_revision: queued.revisionId
+          });
+          await publishRevision(confirmed.revisionId);
+          await saveJob(event.id, { status: 'completed', last_error: '' });
+          result.confirmed.push(queued.id);
+          continue;
+        }
         if (
           !queued ||
           queued.status !== 'draft' ||
@@ -508,14 +575,26 @@ export async function runAutomaticUpdate({
           continue;
         }
         await archiveImagePost(database, parent, null);
-        const sourceId = uuid(`tweet-${post.id}`);
         const parentId = uuid(`tweet-${parent.id}`);
         const candidate = automaticDraftCandidate(queued, post, parent, extraction, adminCatalog);
+        const publishNow =
+          autoPublish &&
+          !autoPublishBlockers({
+            post,
+            extraction,
+            candidate,
+            warnings:
+              event.participationDetail?.checkedOn === today && !unreadPages.has(event.id)
+                ? event.participationDetail.warnings
+                : ['Event page was not read'],
+            posts: posts.filter((other) => eventIdOf(other) === event.id).length
+          }).length;
+        if (publishNow) candidate.notes = AUTO_PUBLISHED_NOTE;
         const sources = [
           ...new Map(
             [
               ...adminCatalog.sources,
-              { ...extraction.source, id: sourceId },
+              postSource,
               {
                 id: parentId,
                 kind: 'tweet',
@@ -546,11 +625,15 @@ export async function runAutomaticUpdate({
           updated_at: now.toISOString()
         });
         result.drafted.push(saved.id);
-        result.reviewNeeded.push(post.id);
         retriedEvents.add(event.id);
         adminCatalog.performances = adminCatalog.performances.map((item) =>
           item.id === saved.id ? saved : item
         );
+        if (publishNow) {
+          await publishRevision(saved.revisionId);
+          await saveJob(event.id, { status: 'completed', last_error: '' });
+          result.published.push(saved.id);
+        } else result.reviewNeeded.push(post.id);
       } catch (error) {
         postErrors.push(`${post.url}: ${error.message}`);
         if (!event) continue;

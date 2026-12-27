@@ -395,6 +395,30 @@ describe('account data', () => {
 });
 
 describe('images and submissions', () => {
+  test('login returns to the page it started from, also after a cancelled login', async () => {
+    const page = '/songs/%E5%90%9B%E3%81%8C%E3%81%84%E3%81%9F%E6%B8%9A--1?from=2026-01&c=x%3A1';
+    const start = (callbackURL: string) =>
+      call('POST', '/api/auth/sign-in/social', {
+        body: { provider: 'twitter', callbackURL, errorCallbackURL: callbackURL }
+      });
+    const finish = async (query: string) => {
+      const started = await start(page);
+      const state = new URL(started.data.url).searchParams.get('state');
+      const response = await api(
+        new Request(`${ORIGIN}/api/auth/callback/twitter?${query}&state=${state}`, {
+          headers: { cookie: cookieHeader(started) }
+        })
+      );
+      return new URL(response.headers.get('location')!, ORIGIN);
+    };
+    expect((await finish('code=fan')).href).toBe(ORIGIN + page);
+    const cancelled = await finish('error=access_denied');
+    expect(cancelled.origin + cancelled.pathname).toBe(ORIGIN + page.split('?')[0]);
+    expect(cancelled.searchParams.get('c')).toBe('x:1');
+    expect((await start('https://evil.test/')).status).toBe(403);
+    expect((await start('//evil.test/')).status).toBe(403);
+  });
+
   test('a submitted image is reviewed, published, replaced and cleaned up', async () => {
     const upload = await call('POST', '/api/images?bromideId=floral%3Amomo%3AL%3A1', {
       as: 'fan',

@@ -16,6 +16,7 @@ import {
 import { ConditionsPanel } from '~/components/trade/ConditionsPanel';
 import { DraftsPanel } from '~/components/trade/DraftsPanel';
 import { PreviewCard } from '~/components/trade/PreviewCard';
+import { TraderSearch } from '~/components/trade/TraderSearch';
 import { SelectionPanel } from '~/components/trade/SelectionPanel';
 import {
   DEFAULT_CONDITIONS,
@@ -35,6 +36,7 @@ import { useOshi } from '~/hooks/useOshi';
 import { useOwnership } from '~/hooks/useOwnership';
 import { useToaster } from '~/context/ToasterContext';
 import type { TradeListing } from '~/types';
+import { currentMembers } from '~/utils/members';
 import { toAppUrl } from '~/utils/url';
 
 const PREFS_KEY = 'puremon:trade-prefs';
@@ -150,10 +152,10 @@ export default function Page() {
 
   const heading = (
     <>
-      <Metadata title="譲渡テキスト作成" helmet />
+      <Metadata title="交換・譲渡" helmet />
       <PerformancePageHeading
-        title="譲渡テキスト作成"
-        description="ダブり（譲）と不足（求）からXの募集文を作ります。"
+        title="交換・譲渡"
+        description="Xで相手を探して、募集文を作れます。"
       />
     </>
   );
@@ -222,6 +224,12 @@ export default function Page() {
             ))}
           </HStack>
         </Box>
+
+        <TraderSearch
+          members={currentMembers(catalog.members)}
+          oshi={oshi}
+          collection={catalog.collections.find((c) => c.id === collectionId)}
+        />
 
         <Grid gap="4" alignItems="start" columns={{ base: 1, lg: 2 }}>
           <PerformancePanel>

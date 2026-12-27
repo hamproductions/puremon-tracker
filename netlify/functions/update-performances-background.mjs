@@ -28,7 +28,11 @@ export async function handler(event) {
   } catch {
     return { statusCode: 400, body: 'Invalid update options' };
   }
-  const result = await runAutomaticUpdate(options).finally(() => clearCache(['upcoming']));
+  const changed = new Set(['upcoming']);
+  const result = await runAutomaticUpdate({
+    ...options,
+    onPublish: () => changed.add('setlists')
+  }).finally(() => clearCache([...changed]));
   console.log(JSON.stringify(result));
   return { statusCode: 200, body: JSON.stringify(result) };
 }

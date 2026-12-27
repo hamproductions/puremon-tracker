@@ -83,6 +83,7 @@ export function createAuth({
       }
     },
     advanced: {
+      disableOriginCheck: false,
       database: { generateId: 'uuid' },
       ipAddress: { ipAddressHeaders: ['x-nf-client-connection-ip'] }
     }

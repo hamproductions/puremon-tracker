@@ -79,6 +79,8 @@ function SideSection({
   const allIds = useMemo(() => groups.flatMap((g) => g.items.map((i) => i.bromide.id)), [groups]);
   const selectedCount = allIds.filter((id) => selected.has(id)).length;
   const allOn = allIds.length > 0 && selectedCount === allIds.length;
+  const visible = new Set(allIds);
+  const hidden = [...selected].filter((id) => !visible.has(id));
 
   return (
     <Stack gap="3">
@@ -102,6 +104,14 @@ function SideSection({
         {hint}
       </Text>
       {controls}
+      {hidden.length > 0 ? (
+        <HStack gap="2" justifyContent="space-between">
+          <Text fontSize="sm">ほかに{hidden.length}枚を選択中</Text>
+          <Button type="button" size="sm" variant="ghost" onClick={() => onSetMany(hidden, false)}>
+            外す
+          </Button>
+        </HStack>
+      ) : null}
 
       {groups.length === 0 ? (
         <Box

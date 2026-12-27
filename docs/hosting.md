@@ -19,6 +19,8 @@ These are set for the Netlify site:
 - `X_CLIENT_ID`, `X_CLIENT_SECRET`: the X app for login.
 - `PUBLIC_ENV__API_BASE`: `/api`. Without it the build runs in local-first mode.
 - `PERFORMANCE_AUTOMATION_EMAIL`: the account the hourly update works as.
+- `PERFORMANCE_AUTO_PUBLISH`: `true` lets the hourly update publish setlists that it reads without an open
+  point. Not set means off: every setlist stays a draft until the owner publishes it.
 - `PERFORMANCE_UPDATE_SECRET`: protects the update and `clear-cache` functions.
 - `PUBLIC_ENV__ADMIN_HANDLES`: X handles that see the admin menu.
 - `API_READ_ONLY`: `true` pauses every write, including login and the hourly automation.
@@ -59,7 +61,7 @@ Public pages and public data are rendered once and kept in Netlify's cache until
 
 | Tag        | Responses                                                          | Cleared by                                                   |
 | ---------- | ------------------------------------------------------------------ | ------------------------------------------------------------ |
-| `setlists` | `/performances`, `/songs`, `/stats`, their data and preview images | publish, unpublish, restore, member edits                    |
+| `setlists` | `/performances`, `/songs`, `/stats`, their data and preview images | publish, unpublish, restore, member edits, automatic publish |
 | `upcoming` | list of upcoming lives                                             | the above, draft saves, automation jobs, every hourly update |
 | `bromides` | `/api/catalog`                                                     | collection, member and image edits                           |
 
@@ -118,6 +120,16 @@ Netlify plan includes 125,000 function runs a month; 42,603 were used by 2026-12
 Supabase listed no backups for this project on 2026-12-24, and point-in-time recovery is off. The only copy is a
 manual one from that day, outside the repository because it contains user data. `supabase db dump` downloads a
 Docker image of several GB on first use, so check the free disk space first.
+
+## Setlists without a review
+
+With `PERFORMANCE_AUTO_PUBLISH=true` the hourly update publishes a draft itself when `autoPublishBlockers` in
+`scripts/performances/auto-publish.mjs` finds nothing: every line is a known original or MC, no picture, one block,
+the live is matched, the event page was read without warnings, attendance is clear, and there is one setlist post.
+The note `自動公開したセットリストです。` marks the record. Pages show 自動読み取り until the owner taps このままでOK or
+publishes an edit, or an update sees another member post with the same songs. Updates load posts only while
+another live is due, so such a post can go unseen. 公開をやめる in the admin takes the setlist back, and the update
+does not publish that live again. No migration is needed.
 
 ## Provider budget
 

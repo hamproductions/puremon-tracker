@@ -8,6 +8,7 @@ import {
   EventTags,
   AbsenceCredits,
   PerformancePanel,
+  PerformanceTag,
   SetlistEntryCard,
   SourceDetails
 } from '~/features/performances/components';
@@ -19,6 +20,7 @@ import {
 } from '~/features/performances/format';
 import { FaChevronDown } from 'react-icons/fa6';
 import { ArchiveMonth, type ArchiveRecord } from '~/features/performances/ArchiveMonth';
+import { isAutoPublished } from '../../../scripts/performances/auto-publish.mjs';
 import { DateRail } from '~/features/performances/DateRail';
 import { AttendButton, attendTitle } from '~/features/attendance/AttendButton';
 import type {
@@ -319,6 +321,9 @@ function ArchivePerformance({
                   </Box>
                 </styled.span>
                 {performance.label ? <span>{performance.label}</span> : null}
+                {isAutoPublished(performance) ? (
+                  <PerformanceTag>自動読み取り</PerformanceTag>
+                ) : null}
               </HStack>
             </Stack>
             <Stack

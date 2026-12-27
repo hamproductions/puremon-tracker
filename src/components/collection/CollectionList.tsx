@@ -63,7 +63,7 @@ export function CollectionList({
             fontSize="sm"
             fontWeight="bold"
           >
-            譲渡テキスト
+            交換・譲渡
           </Link>
         </PerformancePageHeading>
 

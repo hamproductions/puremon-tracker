@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { api, isApiConfigured } from '~/lib/api';
+import { xSearchUrl } from '~/utils/xSearch';
 
 export interface UpcomingPerformance {
   id: string;
@@ -47,10 +48,6 @@ export function awaitingSetlist(performances: UpcomingPerformance[], today: stri
 }
 
 export function setlistPostsUrl(date: string) {
-  const nextDay = new Date(Date.parse(date) + 86_400_000).toISOString().slice(0, 10);
-  const params = new URLSearchParams({
-    q: `#ピュアモンセトリ since:${date} until:${nextDay}`,
-    f: 'live'
-  });
-  return `https://x.com/search?${params.toString()}`;
+  const lastDay = new Date(Date.parse(date) + 2 * 86_400_000).toISOString().slice(0, 10);
+  return xSearchUrl(`#ピュアモンセトリ since:${date} until:${lastDay}`);
 }

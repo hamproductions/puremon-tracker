@@ -27,6 +27,7 @@ import { toAppUrl } from '~/utils/url';
 import { AttendButton, attendTitle } from './AttendButton';
 import { NextLive } from './NextLive';
 import { RepertoireProgress } from './AttendanceSummary';
+import { isAutoPublished } from '../../../scripts/performances/auto-publish.mjs';
 import { getAttendanceStats } from './stats';
 import { UpcomingList, UpcomingRows } from './UpcomingList';
 import { useAttendanceToggle } from './useAttendanceToggle';
@@ -162,9 +163,14 @@ export function HomeLive({ children }: { children?: ReactNode }) {
                 venue={getPerformanceVenue(performance, event)}
                 href={toAppUrl(performancePath(performance, event))}
                 badge={
-                  fresh.has(performance.id) ? (
-                    <PerformanceTag kind="eventRelease">新着</PerformanceTag>
-                  ) : null
+                  <>
+                    {fresh.has(performance.id) ? (
+                      <PerformanceTag kind="eventRelease">新着</PerformanceTag>
+                    ) : null}
+                    {isAutoPublished(performance) ? (
+                      <PerformanceTag>自動読み取り</PerformanceTag>
+                    ) : null}
+                  </>
                 }
                 action={
                   <AttendButton

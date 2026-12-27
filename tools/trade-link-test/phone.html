@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Trade link test</title>
+  <style>
+    body {
+      font:
+        17px/1.5 -apple-system,
+        sans-serif;
+      margin: 0;
+      padding: 16px;
+      background: #fff;
+      color: #1c1f26;
+    }
+    h1 {
+      font-size: 22px;
+      margin: 0 0 12px;
+    }
+    button {
+      font: inherit;
+      font-weight: 700;
+      min-height: 48px;
+      padding: 0 18px;
+      border: 1px solid #5d6673;
+      border-radius: 10px;
+      background: #fff;
+      color: inherit;
+    }
+    button[aria-pressed='true'] {
+      background: #0b63b8;
+      color: #fff;
+    }
+    img {
+      display: block;
+      width: min(100%, 360px);
+      margin: 16px auto;
+      image-rendering: pixelated;
+    }
+    li {
+      list-style: none;
+      padding: 10px 12px;
+      margin: 6px 0;
+      border-radius: 8px;
+    }
+    ul {
+      padding: 0;
+    }
+    .ok {
+      background: #dff3e4;
+    }
+    .bad {
+      background: #fbdcdc;
+    }
+    small {
+      color: #5d6673;
+      overflow-wrap: anywhere;
+    }
+  </style>
+  <h1>Trade link test</h1>
+  <div id="result"></div>
+  <p>This is <button data-phone="1">Phone 1</button> <button data-phone="2">Phone 2</button></p>
+  <div id="own"></div>
+  <small id="browser"></small>
+  <script>
+    const { lists, links } = 'DATA';
+    const KEY = 'trade-link-test';
+    const show = () => {
+      const own = localStorage.getItem(KEY);
+      const other = Object.keys(links).find(
+        (phone) => new URL(links[phone]).hash === location.hash
+      );
+      const line = (ok, text) => `<li class="${ok ? 'ok' : 'bad'}">${text}</li>`;
+      const fits = (from, to) =>
+        lists[from].give.filter((card) => lists[to].want.includes(card)).join(', ');
+      document.querySelector('#result').innerHTML = location.hash
+        ? `<ul>${line(other, other ? `The list of phone ${other} arrived` : 'The list in the link is damaged or cut off')}
+           ${line(own, own ? `This browser has its own list (phone ${own})` : 'This browser has no list of its own')}
+           ${own && other && own !== other ? line(true, `You get: ${fits(other, own)}<br>You give: ${fits(own, other)}`) : line(false, 'Nothing to compare')}</ul>`
+        : '';
+      document.querySelector('#own').innerHTML = own
+        ? `<img src="/code/${own}.png" alt="Code with the list of phone ${own}"><button id="copy">Copy link</button> <span id="copied"></span>`
+        : '';
+      document
+        .querySelectorAll('[data-phone]')
+        .forEach((button) => button.setAttribute('aria-pressed', button.dataset.phone === own));
+      document.querySelector('#copy')?.addEventListener('click', () => {
+        const field = Object.assign(document.createElement('textarea'), { value: links[own] });
+        document.body.append(field);
+        field.select();
+        document.querySelector('#copied').textContent = document.execCommand('copy')
+          ? 'Copied'
+          : 'Not copied';
+        field.remove();
+      });
+    };
+    document.querySelectorAll('[data-phone]').forEach((button) =>
+      button.addEventListener('click', () => {
+        localStorage.setItem(KEY, button.dataset.phone);
+        show();
+      })
+    );
+    addEventListener('hashchange', show);
+    document.querySelector('#browser').textContent =
+      `${matchMedia('(display-mode: standalone)').matches ? 'Home screen app' : 'Browser'} · ${navigator.userAgent}`;
+    show();
+  </script>
+</html>
