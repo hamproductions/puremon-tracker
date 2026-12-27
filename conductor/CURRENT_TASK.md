@@ -1,6 +1,6 @@
 # Current task
 
-## Setlists online without a review — 2026-12-28 (release approved by the owner, with `PERFORMANCE_AUTO_PUBLISH=true`)
+## Setlists online without a review — 2026-12-28 (live, `PERFORMANCE_AUTO_PUBLISH=true`)
 - Measured: today's reader run on the posts of all 121 published lives. Without an open point and identical: 35. Different: 1 with the final rule (April 1, two version notes added by the owner); 2 before the rule for posts with several blocks (November 1). Left for the owner: 85. Since October: 9 of 20 would go online, 0 different. In 3 of the 36, absent members known from other sources would be missing.
 - Built: rule, switch, mark, one-tap panel and the traffic it causes are in docs/hosting.md. No setlist in the archive had a second member post, so in practice the owner's tap removes the mark.
 - Also fixed: automatic oshi picks go when another member is chosen, hidden picks are counted with a button to drop them, and the X link covers the day after the live.
@@ -12,13 +12,13 @@
 - Traffic: eight measured page flows send the same requests and bytes as `main`. `/trade` reads oshi only from the browser cache (`cachedOnly`), so opening it directly while logged in shows no oshi preselection. `/performances` does not list waiting lives, because it would need one more request.
 - Setlist delay, open for the owner (automatic publishing does not touch existing drafts): the posts of December 26 (13:35 JST) and 27 (20:26 JST) match their lives and parse without open points, but the site shows neither. The hourly job only makes drafts; publishing needs 公開 by the owner. Whether both drafts exist was not checked, because that needs the admin.
 - Coverage: 120 of 121 published lives have costumes (December 19 is missing), 3 have costumes per song.
-- Verified live, logged out, at phone size: December 26 with 行った on Home, 266 characters, same requests and bytes as before the release, no browser errors on eight pages. Evidence: dogfood-output/2026-12-27-fan-walk/ (ignored).
+- Evidence: dogfood-output/2026-12-27-fan-walk/ (ignored).
 
 ## State — 2026-12-27
-- Live: Netlify release 6b311b963805519f8cda2e26 (22f1a0d) since 2026-12-27 23:10 JST. Rollback: 6b2ff245d682316f17b88bac (f8c3b95), 6b2ddb94858e15688e437e10 (ad7b804), 6b2dcbb62e8fde00be5cb7e9 (before the crawler fix), 6b2d42568870c7edcdac978a (before the traffic fix).
+- Live: Netlify release 6b31396a8c4c4918aa220daa (663cdd8) since 2026-12-28 01:19 JST. Rollback: 6b311b963805519f8cda2e26 (22f1a0d), and delete the variable `PERFORMANCE_AUTO_PUBLISH`; before that 6b2ff245d682316f17b88bac (f8c3b95), 6b2ddb94858e15688e437e10 (ad7b804), 6b2dcbb62e8fde00be5cb7e9 (before the crawler fix), 6b2d42568870c7edcdac978a (before the traffic fix).
 - Traffic fixes, requested by the owner after the Supabase dashboard showed 7.4 GB of API transfer on Dec 23. The old API route is unused since Dec 24 10:00Z. 4d8fd43: new function instances take the catalog from the page cache, Postgres confirms its checksum, full reads have their own counter; 257 checks and 0 full reads in 15 minutes after the release. ad7b804: Google's crawler `GoogleOther` caused 87% of the page function runs, almost all on setlist addresses with `?from=…&entry=…` that song pages created. Song pages no longer create them, the server treats every address of a song or setlist as one page, and `public/robots.txt` covers them. Details and how to measure: docs/hosting.md.
 - How the site runs, releases, cache, traffic, local preview: docs/hosting.md. Full handover: docs/HANDOFF_2026-12-25.md; the ledger of December 24 is in docs/HANDOFF_2026-12-24.md.
-- First next action: after the owner publishes one setlist in the admin, open `/performances` and that setlist logged out and confirm the change is visible. If it is not, clear the tag as described in docs/hosting.md and check `RPC_CLEARS` in server/api.mjs.
+- First next action: after the live of December 29, check that a clear setlist went online with the mark 自動読み取り. Then: after the owner publishes one setlist in the admin, open `/performances` and that setlist logged out and confirm the change is visible. If it is not, clear the tag as described in docs/hosting.md and check `RPC_CLEARS` in server/api.mjs.
 - Confirmed after the release: the owner's account saved one card on the live site.
 - Open, needs the owner: delete one card, publish one setlist and upload one image on the live site; choose where scheduled backups may be stored (Supabase keeps none, the only copy is the manual one from 2026-12-24).
 - Open: `.env.example` still lists the old variables (file access was denied to the agent).
