@@ -1,13 +1,21 @@
 # Current task
 
-## State — 2026-12-25
-- Live: Netlify release 6b2ddb94858e15688e437e10 (application commit ad7b804, 2026-12-25 03:01:34Z). Everything is on `main`. Rollback: 6b2dcbb62e8fde00be5cb7e9 (before the crawler fix), 6b2d42568870c7edcdac978a (before the traffic fix).
+## Fan walk: trade text and lives without a setlist — 2026-12-27 (branch `overnight/puremon-fan-walk`; not pushed, not released)
+- Problem 1: from a 150-card collection, a want list for one member took 16 taps, came to 551 of 280 characters and did not name the collection. Now `/trade?c=` preselects the missing oshi cards, 求 has a member filter, and the text names the collection with one line per member (266 characters). Counts stored under legacy IDs are included in 譲.
+- Problem 2: a live without a published setlist disappeared the day after. Home and /attendance now list it for 7 days with 行った and a link to the #ピュアモンセトリ posts of that day. Cheki events are left out.
+- Traffic: eight measured page flows send the same requests and bytes as `main`. `/trade` reads oshi only from the browser cache (`cachedOnly`), so opening it directly while logged in shows no oshi preselection. `/performances` does not list waiting lives, because it would need one more request.
+- Setlist delay, open for the owner: the posts of December 26 (13:35 JST) and 27 (20:26 JST) match their lives and parse without open points, but the site shows neither. The hourly job only makes drafts; publishing needs 公開 by the owner. Whether both drafts exist was not checked, because that needs the admin. Automatic publishing of drafts without open points is not built.
+- Coverage: 120 of 121 published lives have costumes (December 19 is missing), 3 have costumes per song.
+- Evidence: dogfood-output/2026-12-27-fan-walk/ (ignored). Next action: release after the owner's approval, docs/hosting.md.
+
+## State — 2026-12-27
+- Live: application commit f8c3b95 since 2026-12-27 02:02 JST. Rollback: 6b2ddb94858e15688e437e10 (ad7b804), 6b2dcbb62e8fde00be5cb7e9 (before the crawler fix), 6b2d42568870c7edcdac978a (before the traffic fix).
 - Traffic fixes, requested by the owner after the Supabase dashboard showed 7.4 GB of API transfer on Dec 23. The old API route is unused since Dec 24 10:00Z. 4d8fd43: new function instances take the catalog from the page cache, Postgres confirms its checksum, full reads have their own counter; 257 checks and 0 full reads in 15 minutes after the release. ad7b804: Google's crawler `GoogleOther` caused 87% of the page function runs, almost all on setlist addresses with `?from=…&entry=…` that song pages created. Song pages no longer create them, the server treats every address of a song or setlist as one page, and `public/robots.txt` covers them. Details and how to measure: docs/hosting.md.
 - How the site runs, releases, cache, traffic, local preview: docs/hosting.md. Full handover: docs/HANDOFF_2026-12-25.md; the ledger of December 24 is in docs/HANDOFF_2026-12-24.md.
 - First next action: after the owner publishes one setlist in the admin, open `/performances` and that setlist logged out and confirm the change is visible. If it is not, clear the tag as described in docs/hosting.md and check `RPC_CLEARS` in server/api.mjs.
 - Confirmed after the release: the owner's account saved one card on the live site.
 - Open, needs the owner: delete one card, publish one setlist and upload one image on the live site; choose where scheduled backups may be stored (Supabase keeps none, the only copy is the manual one from 2026-12-24).
-- Open, known defects: the setlist editor cannot save a dated catalog song added by hand (`referencedSourceIds` omits releaseEvidence sources). `.env.example` still lists the old variables (file access was denied to the agent).
+- Open: `.env.example` still lists the old variables (file access was denied to the agent).
 
 ## Collection pages rebuild — 2026-12-25
 - Requested: rebuild the collection list and the single collection; the December 24 rebuild had only changed their styling. Settled requirements: fast tapping without photos, grouping by member, owned and missing kept apart, group photos in their own section, an oshi filter that works on a phone, and obvious ways to add and delete.
@@ -73,20 +81,8 @@
 - Costume citations use one source per additional photo, because production sources are immutable. c86bcd72 has an unrelated newer owner draft; untouched.
 
 ## FxTwitter collection source — 2026-12-21 (deployed, verified)
-- Owner approved commit+deploy. Commit de04c4f (all pending fixes + FxTwitter). public/performances/catalog.json refreshed from production get_performance_catalog (120 perf). Build: data/performances/private/deploy-2026-12-21/build.py. Netlify deploy 6b28bbfd ready, published 2026-12-21T05:55:21Z (interrupted once, resumed with --resume). Deployed update-performances-background digest 56a44406 = local build; bundle contains api.fxtwitter.com, no api.twitterapi.io.
-- scripts/performances/fxtwitter.mjs: /2/profile/id:<userId>/statuses?with_replies=1, /2/status/<id>, retry 404/429/5xx x4, 15-page cap; incomplete timeline throws before attempts advance. Unused untracked twitterapi-budget.mjs removed during final cleanup after verifying no imports or open handles.
-- Production run 2026-12-21T05:55:54Z (eventIds 500341): partial, 10 FxTwitter requests, drafted 65a20013. Draft rev a4800d0b matched source 2134204483043574229 exactly (5 songs, まだ誰も知らない明日へ half, participation empty, no invented absences). Published via publish_performance_revision (same RPC as 公開する; admin UI login is owner X OAuth only).
-- Browser (prod, logged out): list shows Dec19 5曲, inline 01-05 with 1ハーフ, detail page source links parent+setlist posts, 教えてダーウィン history 79 latest Dec19. Tab closed.
-- Scheduled proof: 06:01:18–06:01:26 UTC hourly run completed, no due requests; runs.txt retains exact result. 93 historical unknown ledger rows untouched. Undeployed list empty.
-- Cleanup/GYST: canonical record and unused module read1–EOF; stale approval/obsolete-module state corrected. ask-matt and phase-boundaries read1–EOF, Continue scoped closeout. No application behavior changed. Production HTTP200 currently includes event500341/performance65a20013; no project file handles beyond harness cwd observed. All owned browser tabs already closed; no command sessions remain. Six local dataset-builder findings remain recorded in weekly follow-up, outside this migration cleanup.
-
-## Weekly audit — 2026-12-21 (complete; deployed)
-- Evidence: data/performances/private/weekly-2026-12-21/{audit.md,live.json,summary.json,reconciliation.json,draft-eligibility.json}. Routing: ask-matt Continue.
-- TwitterAPI.io permanently discontinued 2026-12-19 (HTTP 410). Ledger +93 unknown rows x300 = 27,900 local reserved credits, not confirmed billing. Replaced in production by free FxTwitter (deployment section above).
-- Sources/extractions/accounts byte-identical to 12-14 (209/104/6); prior participation ledger still applies. Discovery 135/135 window complete. Drafts 11: 10 empty (past Dec19 MARQUEE no source; Dec21 cheki today; rest future), c86bcd72 owner costume-only re-edit (not new songs). Eligible 0, published 0.
-- 459641 only ■1部 in source; 459351 unmarked setlist not assignable to karaoke 1部. Withdrawn Nov1 93b9d454 unpublished, public search returns merged b86afff5 only; admin UI not re-driven this week.
-- Browser (prod, logged out): list 120, Nov22 absence, Dec5 inline solos, Secret Story history 33, source links, missing copy 39/40, want/have and want-only text. Local test ownership removed; tab closed.
-- Deployed 2026-12-21 (de04c4f / Netlify 6b28bbfd).
+- scripts/performances/fxtwitter.mjs replaced TwitterAPI.io, which closed on 2026-12-19: /2/profile/id:<userId>/statuses?with_replies=1 and /2/status/<id>, retry on 404/429/5xx, 15-page cap; an incomplete timeline throws before attempts advance. 93 ledger rows with unknown cost stay untouched.
+- Weekly audit evidence: data/performances/private/weekly-2026-12-21/. 459641 has only part 1 in its source; 459351 cannot be assigned to karaoke part 1; the withdrawn November 1 draft 93b9d454 stays unpublished.
 
 ## Completed application work
 - December8 application copy/grouping fixes delivered through4be66b0 and Netlify6b17bbbd. Historical evidence private/weekly-2026-12-07/ and private/copy-audit-2026-12-08.md. Current audit supersedes historical health claims. Preserve full-name credits, owner provenance, source-slot registration and local-only collection fixtures per AGENTS.md.

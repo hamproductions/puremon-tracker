@@ -20,10 +20,10 @@ import { SelectionPanel } from '~/components/trade/SelectionPanel';
 import {
   DEFAULT_CONDITIONS,
   buildTradeText,
-  type GiveItem,
   type TradeConditions,
   type TradeFormat
 } from '~/components/trade/tradeText';
+import { useTradeSelection } from '~/components/trade/useTradeSelection';
 import { tradesStore, useStore } from '~/data/store';
 import { usePageContext } from 'vike-react/usePageContext';
 import { LoadingRows } from '~/components/ui/loading-rows';
@@ -31,10 +31,10 @@ import { useAuth } from '~/hooks/useAuth';
 import { useCatalog } from '~/hooks/useCatalog';
 import { useLocalStorage } from '~/hooks/useLocalStorage';
 import { useMounted } from '~/hooks/useMounted';
-import { countOf, useOwnership } from '~/hooks/useOwnership';
+import { useOshi } from '~/hooks/useOshi';
+import { useOwnership } from '~/hooks/useOwnership';
 import { useToaster } from '~/context/ToasterContext';
-import type { Bromide, TradeListing } from '~/types';
-import { duplicateBromides } from '~/utils/stats';
+import type { TradeListing } from '~/types';
 import { toAppUrl } from '~/utils/url';
 
 const PREFS_KEY = 'puremon:trade-prefs';
@@ -87,8 +87,6 @@ export default function Page() {
   const linkedId = urlParsed.search['c'];
   const [collectionId, setCollectionId] = useState<string>(linkedId ?? 'all');
   const [format, setFormat] = useState<TradeFormat>('detail');
-  const [gives, setGives] = useState<Set<string>>(new Set());
-  const [wants, setWants] = useState<Set<string>>(new Set());
   const [prefs, setPrefs] = useLocalStorage<TradeConditions>(PREFS_KEY, DEFAULT_CONDITIONS);
 
   const conditions = prefs ?? DEFAULT_CONDITIONS;
@@ -101,17 +99,16 @@ export default function Page() {
     [catalog.collections, collectionId]
   );
 
-  const allDuplicates = useMemo(() => duplicateBromides(catalog, ownership), [catalog, ownership]);
-
-  useEffect(() => {
-    setGives(
-      new Set(
-        allDuplicates
-          .filter(({ bromide }) => !linkedId || bromide.collectionId === linkedId)
-          .map(({ bromide }) => bromide.id)
-      )
-    );
-  }, [allDuplicates, linkedId]);
+  const { oshi } = useOshi({ cachedOnly: true });
+  const loading = !mounted || catalog.loading || ownershipLoading;
+  const selection = useTradeSelection({
+    catalog,
+    ownership,
+    oshi,
+    collectionId: linkedId,
+    ready: !loading
+  });
+  const { duplicates, gives, wants, giveItems, wantBromides } = selection;
 
   useEffect(() => {
     if (profile?.handle && !conditions.contact.trim()) {
@@ -120,54 +117,12 @@ export default function Page() {
     // oxlint-disable-next-line exhaustive-deps
   }, [profile?.handle]);
 
-  const bromideById = useMemo(
-    () => new Map(catalog.bromides.map((b) => [b.id, b])),
-    [catalog.bromides]
-  );
-
-  const giveItems: GiveItem[] = useMemo(
-    () =>
-      [...gives]
-        .map((id) => bromideById.get(id))
-        .filter((b): b is Bromide => Boolean(b))
-        .sort(compareBromide)
-        .map((b) => ({ bromide: b, qty: Math.max(1, countOf(ownership, b.id) - 1) })),
-    [gives, bromideById, ownership]
-  );
-
-  const wantBromides: Bromide[] = useMemo(
-    () =>
-      [...wants]
-        .map((id) => bromideById.get(id))
-        .filter((b): b is Bromide => Boolean(b))
-        .sort(compareBromide),
-    [wants, bromideById]
-  );
-
   const text = useMemo(
     () => buildTradeText({ catalog, gives: giveItems, wants: wantBromides, conditions }, format),
     [catalog, giveItems, wantBromides, conditions, format]
   );
 
   const hasContent = giveItems.length > 0 || wantBromides.length > 0;
-
-  const toggle = (setter: typeof setGives) => (id: string) =>
-    setter((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-
-  const setMany = (setter: typeof setGives) => (ids: string[], on: boolean) =>
-    setter((prev) => {
-      const next = new Set(prev);
-      for (const id of ids) {
-        if (on) next.add(id);
-        else next.delete(id);
-      }
-      return next;
-    });
 
   const saveDraft = () => {
     if (!hasContent) {
@@ -217,7 +172,7 @@ export default function Page() {
         </PerformanceState>
       </Stack>
     );
-  if (!mounted || catalog.loading || ownershipLoading)
+  if (loading)
     return (
       <Stack gap="4">
         {heading}
@@ -225,7 +180,7 @@ export default function Page() {
       </Stack>
     );
 
-  const empty = allDuplicates.length === 0;
+  const empty = duplicates.length === 0;
 
   return (
     <Stack gap="4">
@@ -279,10 +234,13 @@ export default function Page() {
                   collections={visibleCollections}
                   gives={gives}
                   wants={wants}
-                  onToggleGive={toggle(setGives)}
-                  onToggleWant={toggle(setWants)}
-                  onSetGives={setMany(setGives)}
-                  onSetWants={setMany(setWants)}
+                  oshi={oshi}
+                  wantMember={selection.wantMember}
+                  onWantMemberChange={selection.setWantMember}
+                  onToggleGive={selection.toggleGive}
+                  onToggleWant={selection.toggleWant}
+                  onSetGives={selection.setManyGives}
+                  onSetWants={selection.setManyWants}
                 />
               ) : (
                 <Text color="fg.muted" fontSize="sm">
@@ -341,9 +299,4 @@ export default function Page() {
       </>
     </Stack>
   );
-}
-
-function compareBromide(a: Bromide, b: Bromide): number {
-  if (a.collectionId !== b.collectionId) return a.collectionId.localeCompare(b.collectionId);
-  return a.no - b.no;
 }

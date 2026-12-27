@@ -5,6 +5,7 @@ import { Text } from '~/components/ui/text';
 import { formatDate, sourceUrlIsHttp } from '~/features/performances/format';
 import {
   daysUntil,
+  setlistPostsUrl,
   type UpcomingPerformance
 } from '~/features/performances/useUpcomingPerformances';
 import { AttendButton } from './AttendButton';
@@ -100,6 +101,24 @@ export function NextLive({
               <Text color="board.heroMuted" fontSize="sm" overflowWrap="anywhere">
                 {performance.venueName}
               </Text>
+              {days === 0 ? (
+                <Link
+                  href={setlistPostsUrl(performance.date)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  display="inline-flex"
+                  alignItems="center"
+                  alignSelf="start"
+                  minH="11"
+                  color="board.heroFg"
+                  textDecoration="underline"
+                  fontSize="sm"
+                  fontWeight="bold"
+                  _focusVisible={{ outlineColor: 'board.heroFg' }}
+                >
+                  今日のセトリをXで探す
+                </Link>
+              ) : null}
             </Stack>
             <AttendButton
               attended={attended}

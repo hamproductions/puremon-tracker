@@ -1,5 +1,5 @@
 import type { Bromide, Catalog, OwnershipMap, TradeListing } from '~/types';
-import { bromideCount, memberMap, slotLabel } from '~/utils/stats';
+import { bromideCount, collectionMap, memberMap, slotLabel } from '~/utils/stats';
 
 export type TradeMethod = 'mail' | 'handover' | 'either';
 export type TradeFormat = 'detail' | 'compact';
@@ -79,14 +79,13 @@ function sizePart(b: Bromide): string {
   return b.size ? `${b.size} ` : '';
 }
 
-function giveDetail(catalog: Catalog, item: GiveItem, withSet: boolean): string {
-  const set = withSet ? `${setTitle(catalog, item.bromide)} ` : '';
-  return `${set}${shortName(catalog, item.bromide)} ${sizePart(item.bromide)}${slotLabel(item.bromide)} ×${item.qty}`;
+function cardLabel(catalog: Catalog, b: Bromide): string {
+  return `${shortName(catalog, b)} ${sizePart(b)}${slotLabel(b)}`;
 }
 
-function wantDetail(catalog: Catalog, b: Bromide, withSet: boolean): string {
-  const set = withSet ? `${setTitle(catalog, b)} ` : '';
-  return `${set}${shortName(catalog, b)} ${sizePart(b)}${slotLabel(b)}`;
+interface TextEntry {
+  bromide: Bromide;
+  suffix: string;
 }
 
 interface MemberGroup {
@@ -97,63 +96,90 @@ interface MemberGroup {
   parts: string[];
 }
 
-function groupByMember(
-  catalog: Catalog,
-  entries: { bromide: Bromide; suffix: string }[]
-): MemberGroup[] {
+function groupByMember(catalog: Catalog, entries: TextEntry[]): MemberGroup[] {
   const order = new Map<string, number>();
   catalog.members.forEach((m, i) => order.set(m.id, i));
-  const sizeOrder = [...new Set(entries.map((e) => e.bromide.size ?? ''))];
+  const sizes = collectionMap(catalog).get(entries[0]?.bromide.collectionId)?.sizes ?? [];
   const groups = new Map<string, MemberGroup>();
   for (const { bromide, suffix } of entries) {
     const key = `${bromide.memberId ?? '__group__'}:${bromide.size ?? ''}`;
     if (!groups.has(key)) {
       groups.set(key, {
         key,
-        name: `${shortName(catalog, bromide)}${bromide.size ? `(${bromide.size})` : ''}`,
+        name: shortName(catalog, bromide),
         memberId: bromide.memberId,
         size: bromide.size,
         parts: []
       });
     }
-    groups.get(key)!.parts.push(`${bromide.no}${suffix}`);
+    groups.get(key)!.parts.push(`${bromide.label ?? bromide.type ?? bromide.no}${suffix}`);
   }
   return [...groups.values()].sort((a, b) => {
     const oa = a.memberId ? (order.get(a.memberId) ?? Infinity) : Infinity;
     const ob = b.memberId ? (order.get(b.memberId) ?? Infinity) : Infinity;
     if (oa !== ob) return oa - ob;
-    return sizeOrder.indexOf(a.size ?? '') - sizeOrder.indexOf(b.size ?? '');
+    return sizes.indexOf(a.size ?? '') - sizes.indexOf(b.size ?? '');
   });
 }
 
-function compactSide(catalog: Catalog, entries: { bromide: Bromide; suffix: string }[]): string {
-  const byCollection = new Map<string, { bromide: Bromide; suffix: string }[]>();
-  for (const e of entries) {
-    const cid = e.bromide.collectionId;
-    if (!byCollection.has(cid)) byCollection.set(cid, []);
-    byCollection.get(cid)!.push(e);
+function nameWithSize({ name, size }: MemberGroup): string {
+  return size ? `${name}(${size})` : name;
+}
+
+function groupBySet(entries: TextEntry[]): TextEntry[][] {
+  const sets = new Map<string, TextEntry[]>();
+  for (const entry of entries) {
+    const id = entry.bromide.collectionId;
+    sets.set(id, [...(sets.get(id) ?? []), entry]);
   }
-  const multi = byCollection.size > 1;
-  return [...byCollection.values()]
-    .map((es) => {
-      const members = groupByMember(catalog, es)
-        .map((g) => `${g.name}${g.parts.join(',')}`)
+  return [...sets.values()];
+}
+
+function giveEntries(gives: GiveItem[]): TextEntry[] {
+  return gives.map(({ bromide, qty }) => ({ bromide, suffix: qty > 1 ? `×${qty}` : '' }));
+}
+
+function wantEntries(wants: Bromide[]): TextEntry[] {
+  return wants.map((bromide) => ({ bromide, suffix: '' }));
+}
+
+function compactSide(catalog: Catalog, entries: TextEntry[], withSet: boolean): string {
+  return groupBySet(entries)
+    .map((set) => {
+      const members = groupByMember(catalog, set)
+        .map((g) => `${nameWithSize(g)}${g.parts.join(',')}`)
         .join(' ');
-      return multi ? `《${setTitle(catalog, es[0].bromide)}》${members}` : members;
+      return withSet ? `《${setTitle(catalog, set[0].bromide)}》${members}` : members;
     })
     .join(' ');
 }
 
+function detailSide(catalog: Catalog, entries: TextEntry[], withSet: boolean): string[] {
+  return groupBySet(entries).flatMap((set) => {
+    const members = new Map<string, string[]>();
+    for (const { name, size, parts } of groupByMember(catalog, set)) {
+      const cards = [size, parts.join(',')].filter(Boolean).join(' ');
+      members.set(name, [...(members.get(name) ?? []), cards]);
+    }
+    return [
+      ...(withSet ? [`《${setTitle(catalog, set[0].bromide)}》`] : []),
+      ...[...members].map(([name, sizes]) => `${name} ${sizes.join(' / ')}`)
+    ];
+  });
+}
+
 export function buildDetailText(input: TradeInput): string {
   const { catalog, gives, wants, conditions } = input;
-  const withSet = spansMultipleSets([...gives.map((g) => g.bromide), ...wants]);
+  const cards = [...gives.map((g) => g.bromide), ...wants];
+  const withSet = spansMultipleSets(cards);
   const lines: string[] = ['【ピュアリーモンスター ブロマイド 譲渡】'];
+  if (cards.length > 0 && !withSet) lines.push(setTitle(catalog, cards[0]));
 
   if (gives.length > 0) {
-    lines.push(`譲：${gives.map((g) => giveDetail(catalog, g, withSet)).join(' / ')}`);
+    lines.push('譲：', ...detailSide(catalog, giveEntries(gives), withSet));
   }
   if (wants.length > 0) {
-    lines.push(`求：${wants.map((w) => wantDetail(catalog, w, withSet)).join(' / ')}`);
+    lines.push('求：', ...detailSide(catalog, wantEntries(wants), withSet));
   }
 
   lines.push(`方法：${methodLabel(conditions.method, conditions.mailNote)}`);
@@ -174,21 +200,16 @@ export function buildDetailText(input: TradeInput): string {
 
 export function buildCompactText(input: TradeInput): string {
   const { catalog, gives, wants, conditions } = input;
+  const cards = [...gives.map((g) => g.bromide), ...wants];
+  const withSet = spansMultipleSets(cards);
   const segments: string[] = ['【ピュアモン ブロマイド】'];
+  if (cards.length > 0 && !withSet) segments.push(setTitle(catalog, cards[0]));
 
   if (gives.length > 0) {
-    const give = compactSide(
-      catalog,
-      gives.map((g) => ({ bromide: g.bromide, suffix: g.qty > 1 ? `×${g.qty}` : '' }))
-    );
-    segments.push(`譲)${give}`);
+    segments.push(`譲)${compactSide(catalog, giveEntries(gives), withSet)}`);
   }
   if (wants.length > 0) {
-    const want = compactSide(
-      catalog,
-      wants.map((w) => ({ bromide: w, suffix: '' }))
-    );
-    segments.push(`求)${want}`);
+    segments.push(`求)${compactSide(catalog, wantEntries(wants), withSet)}`);
   }
 
   segments.push(methodLabelCompact(conditions.method, conditions.mailNote));
@@ -238,7 +259,7 @@ export function buildMissingListText(
     ? groupByMember(
         catalog,
         wants.map((bromide) => ({ bromide, suffix: '' }))
-      ).map((g) => `${g.name} ${g.parts.join(',')}`)
-    : wants.map((b) => wantDetail(catalog, b, false));
+      ).map((g) => `${nameWithSize(g)} ${g.parts.join(',')}`)
+    : wants.map((b) => cardLabel(catalog, b));
   return [title, wants.length ? '求：' : '不足なし', ...lines].join('\n');
 }

@@ -18,6 +18,7 @@ import { useFreshPerformances } from '~/features/performances/useFreshPerformanc
 import { usePerformanceCatalog } from '~/features/performances/usePerformanceCatalog';
 import { usePerformanceToday } from '~/features/performances/usePerformanceToday';
 import {
+  awaitingSetlist,
   daysUntil,
   useUpcomingPerformancesQuery
 } from '~/features/performances/useUpcomingPerformances';
@@ -27,7 +28,7 @@ import { AttendButton, attendTitle } from './AttendButton';
 import { NextLive } from './NextLive';
 import { RepertoireProgress } from './AttendanceSummary';
 import { getAttendanceStats } from './stats';
-import { UpcomingList } from './UpcomingList';
+import { UpcomingList, UpcomingRows } from './UpcomingList';
 import { useAttendanceToggle } from './useAttendanceToggle';
 
 const LATEST_COUNT = 3;
@@ -83,6 +84,7 @@ export function HomeLive({ children }: { children?: ReactNode }) {
   const upcomingQuery = useUpcomingPerformancesQuery();
   const upcoming = (upcomingQuery.data ?? []).filter((item) => daysUntil(item.date, today) >= 0);
   const [next, ...following] = upcoming;
+  const awaiting = awaitingSetlist(upcomingQuery.data ?? [], today).slice(0, LATEST_COUNT);
   const { attended, toggle, loading, error } = useAttendanceToggle();
 
   if (!catalog || catalog.performances.length === 0) return null;
@@ -136,6 +138,13 @@ export function HomeLive({ children }: { children?: ReactNode }) {
         linkLabel="すべて見る"
       >
         <Box>
+          <UpcomingRows
+            performances={awaiting}
+            attended={attended}
+            today={today}
+            disabled={loading}
+            onToggle={toggle}
+          />
           {latest.map((performance, index) => {
             const event = getEvent(catalog, performance.eventId);
             if (!event) return null;

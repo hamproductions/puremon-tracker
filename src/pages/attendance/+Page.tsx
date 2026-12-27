@@ -11,7 +11,7 @@ import { AttendButton, attendTitle } from '~/features/attendance/AttendButton';
 import { AttendancePoster } from '~/features/attendance/AttendancePoster';
 import { AttendanceSummary } from '~/features/attendance/AttendanceSummary';
 import { attendanceShareText, getAttendanceStats } from '~/features/attendance/stats';
-import { UpcomingList } from '~/features/attendance/UpcomingList';
+import { UpcomingList, UpcomingRows } from '~/features/attendance/UpcomingList';
 import { useAttendanceToggle } from '~/features/attendance/useAttendanceToggle';
 import {
   PerformancePageHeading,
@@ -29,6 +29,7 @@ import { performancePath, songPath } from '~/features/performances/urls';
 import { usePerformanceCatalog } from '~/features/performances/usePerformanceCatalog';
 import { usePerformanceToday } from '~/features/performances/usePerformanceToday';
 import {
+  awaitingSetlist,
   daysUntil,
   useUpcomingPerformances,
   type UpcomingPerformance
@@ -148,8 +149,9 @@ export default function Page() {
 
   const stats = getAttendanceStats(catalog, attended, today);
   const future = upcoming.filter((item) => daysUntil(item.date, today) >= 0);
+  const recent = awaitingSetlist(upcoming, today);
   const waiting = upcoming.filter(
-    (item) => attended.has(item.id) && daysUntil(item.date, today) < 0
+    (item) => daysUntil(item.date, today) < 0 && (attended.has(item.id) || recent.includes(item))
   );
   const planned = future.filter((item) => attended.has(item.id));
   const open = future.filter((item) => !attended.has(item.id));
@@ -234,12 +236,7 @@ export default function Page() {
         </PerformancePanel>
       </Box>
     ) : null;
-  const plannedPanels = (
-    <>
-      {upcomingPanel('行く予定', planned)}
-      {upcomingPanel('セットリスト未掲載', waiting)}
-    </>
-  );
+  const plannedPanel = upcomingPanel('行く予定', planned);
   const openPanel = upcomingPanel('これからのライブ', open, 'upcoming');
 
   if (picking || stats.history.length === 0) {
@@ -268,6 +265,13 @@ export default function Page() {
               ) : null}
             </HStack>
             <Box>
+              <UpcomingRows
+                performances={[...waiting].reverse()}
+                attended={attended}
+                today={today}
+                disabled={loading}
+                onToggle={toggle}
+              />
               {published.slice(0, pickCount).map((performance) => {
                 const event = getEvent(catalog, performance.eventId);
                 return event ? row(performance, event) : null;
@@ -294,7 +298,7 @@ export default function Page() {
             </HStack>
           </Stack>
         </PerformancePanel>
-        {plannedPanels}
+        {plannedPanel}
         {openPanel}
         {syncNotice}
       </Stack>
@@ -330,7 +334,8 @@ export default function Page() {
         </Panel>
         {syncNotice}
       </Stack>
-      {plannedPanels}
+      {plannedPanel}
+      {upcomingPanel('セットリスト未掲載', waiting)}
       <Stack gap="4" flexDirection={{ base: 'column', lg: 'row' }} alignItems="start">
         {stats.unheard.length > 0 ? (
           <Box flex="1" w="full" minW="0">

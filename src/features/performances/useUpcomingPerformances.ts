@@ -33,3 +33,24 @@ export function useUpcomingPerformances() {
 export function daysUntil(date: string, today: string) {
   return Math.round((Date.parse(date) - Date.parse(today)) / 86_400_000);
 }
+
+const AWAITING_DAYS = 7;
+const WITHOUT_SETLIST = /^(?!.*(?:ライブ|live)).*(?:チェキ会|撮影会|サイン会|特典会)/i;
+
+export function awaitingSetlist(performances: UpcomingPerformance[], today: string) {
+  return performances
+    .filter(({ date, title }) => {
+      const days = daysUntil(date, today);
+      return days < 0 && days >= -AWAITING_DAYS && !WITHOUT_SETLIST.test(title);
+    })
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
+
+export function setlistPostsUrl(date: string) {
+  const nextDay = new Date(Date.parse(date) + 86_400_000).toISOString().slice(0, 10);
+  const params = new URLSearchParams({
+    q: `#ピュアモンセトリ since:${date} until:${nextDay}`,
+    f: 'live'
+  });
+  return `https://x.com/search?${params.toString()}`;
+}

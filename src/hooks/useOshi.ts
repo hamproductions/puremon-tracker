@@ -16,7 +16,7 @@ function withOshi(list: string[], memberId: string, selected: boolean) {
   return selected ? [...others, memberId] : others;
 }
 
-export function useOshi() {
+export function useOshi({ cachedOnly = false } = {}) {
   const localOshi = useStore(oshiStore);
   const { profile, loading: authLoading } = useAuth();
   const { toast } = useToaster();
@@ -27,7 +27,7 @@ export function useOshi() {
   const remoteQuery = useQuery({
     queryKey: key,
     queryFn: () => saves.read(fetchOshiRemote),
-    enabled: remote
+    enabled: remote && !cachedOnly
   });
   const oshi = remote ? (remoteQuery.data ?? []) : localOshi;
 
@@ -59,7 +59,7 @@ export function useOshi() {
     oshi,
     isOshi,
     toggleOshi,
-    loading: authLoading || (remote && remoteQuery.isPending),
+    loading: authLoading || (remote && !cachedOnly && remoteQuery.isPending),
     error: remote && remoteQuery.isError
   };
 }
