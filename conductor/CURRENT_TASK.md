@@ -1,15 +1,16 @@
 # Current task
 
-## Fan walk: trade text and lives without a setlist — 2026-12-27 (branch `overnight/puremon-fan-walk`; not pushed, not released)
+## Fan walk: trade text and lives without a setlist — 2026-12-27 (live; `main` is not pushed)
 - Problem 1: from a 150-card collection, a want list for one member took 16 taps, came to 551 of 280 characters and did not name the collection. Now `/trade?c=` preselects the missing oshi cards, 求 has a member filter, and the text names the collection with one line per member (266 characters). Counts stored under legacy IDs are included in 譲.
 - Problem 2: a live without a published setlist disappeared the day after. Home and /attendance now list it for 7 days with 行った and a link to the #ピュアモンセトリ posts of that day. Cheki events are left out.
 - Traffic: eight measured page flows send the same requests and bytes as `main`. `/trade` reads oshi only from the browser cache (`cachedOnly`), so opening it directly while logged in shows no oshi preselection. `/performances` does not list waiting lives, because it would need one more request.
 - Setlist delay, open for the owner: the posts of December 26 (13:35 JST) and 27 (20:26 JST) match their lives and parse without open points, but the site shows neither. The hourly job only makes drafts; publishing needs 公開 by the owner. Whether both drafts exist was not checked, because that needs the admin. Automatic publishing of drafts without open points is not built.
 - Coverage: 120 of 121 published lives have costumes (December 19 is missing), 3 have costumes per song.
-- Evidence: dogfood-output/2026-12-27-fan-walk/ (ignored). Next action: release after the owner's approval, docs/hosting.md.
+- Verified live, logged out, at phone size: December 26 with 行った on Home, 266 characters, same requests and bytes as before the release, no browser errors on eight pages. Evidence: dogfood-output/2026-12-27-fan-walk/ (ignored).
+- Waiting for the owner, each on its own branch: automatic setlists (`overnight/puremon-auto-publish`), then ways to find a trade partner (`overnight/puremon-trade-partner`).
 
 ## State — 2026-12-27
-- Live: application commit f8c3b95 since 2026-12-27 02:02 JST. Rollback: 6b2ddb94858e15688e437e10 (ad7b804), 6b2dcbb62e8fde00be5cb7e9 (before the crawler fix), 6b2d42568870c7edcdac978a (before the traffic fix).
+- Live: Netlify release 6b311b963805519f8cda2e26 (22f1a0d) since 2026-12-27 23:10 JST. Rollback: 6b2ff245d682316f17b88bac (f8c3b95), 6b2ddb94858e15688e437e10 (ad7b804), 6b2dcbb62e8fde00be5cb7e9 (before the crawler fix), 6b2d42568870c7edcdac978a (before the traffic fix).
 - Traffic fixes, requested by the owner after the Supabase dashboard showed 7.4 GB of API transfer on Dec 23. The old API route is unused since Dec 24 10:00Z. 4d8fd43: new function instances take the catalog from the page cache, Postgres confirms its checksum, full reads have their own counter; 257 checks and 0 full reads in 15 minutes after the release. ad7b804: Google's crawler `GoogleOther` caused 87% of the page function runs, almost all on setlist addresses with `?from=…&entry=…` that song pages created. Song pages no longer create them, the server treats every address of a song or setlist as one page, and `public/robots.txt` covers them. Details and how to measure: docs/hosting.md.
 - How the site runs, releases, cache, traffic, local preview: docs/hosting.md. Full handover: docs/HANDOFF_2026-12-25.md; the ledger of December 24 is in docs/HANDOFF_2026-12-24.md.
 - First next action: after the owner publishes one setlist in the admin, open `/performances` and that setlist logged out and confirm the change is visible. If it is not, clear the tag as described in docs/hosting.md and check `RPC_CLEARS` in server/api.mjs.
