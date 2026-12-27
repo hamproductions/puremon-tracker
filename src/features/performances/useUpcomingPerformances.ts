@@ -47,9 +47,9 @@ export function awaitingSetlist(performances: UpcomingPerformance[], today: stri
 }
 
 export function setlistPostsUrl(date: string) {
-  const nextDay = new Date(Date.parse(date) + 86_400_000).toISOString().slice(0, 10);
+  const lastDay = new Date(Date.parse(date) + 2 * 86_400_000).toISOString().slice(0, 10);
   const params = new URLSearchParams({
-    q: `#ピュアモンセトリ since:${date} until:${nextDay}`,
+    q: `#ピュアモンセトリ since:${date} until:${lastDay}`,
     f: 'live'
   });
   return `https://x.com/search?${params.toString()}`;

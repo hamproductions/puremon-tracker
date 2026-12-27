@@ -26,8 +26,8 @@ test('only lives of the last seven days wait for their setlist, newest first', (
   ]);
 });
 
-test('the search for setlist posts covers the day of the live', () => {
+test('the search for setlist posts covers the day of the live and the next day', () => {
   const url = new URL(setlistPostsUrl('2026-12-31'));
   expect(url.origin + url.pathname).toBe('https://x.com/search');
-  expect(url.searchParams.get('q')).toBe('#ピュアモンセトリ since:2026-12-31 until:2027-01-01');
+  expect(url.searchParams.get('q')).toBe('#ピュアモンセトリ since:2026-12-31 until:2027-01-02');
 });

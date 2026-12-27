@@ -40,7 +40,11 @@ function createPool(pglite) {
 }
 
 export async function createTestPool({ beforeIdentity } = {}) {
-  const pglite = new PGlite();
+  const { window } = globalThis;
+  delete globalThis.window;
+  const pglite = await PGlite.create().finally(() => {
+    if (window) globalThis.window = window;
+  });
   await pglite.exec(read('db/bootstrap.sql'));
   for (const name of readdirSync(join(root, 'supabase/migrations')).sort()) {
     if (name === '0023_app_identity.sql' && beforeIdentity) await pglite.exec(beforeIdentity);

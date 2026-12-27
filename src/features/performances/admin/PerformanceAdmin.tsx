@@ -26,6 +26,7 @@ import type {
   PerformanceRecord
 } from '~/types/performance';
 import { AutomationPanel } from './AutomationPanel';
+import { AutoPublishedPanel } from './AutoPublishedPanel';
 import {
   attachInboxSlot,
   createEvent,
@@ -296,6 +297,7 @@ function PerformanceWorkspace({ catalog }: { catalog: PerformanceCatalog }) {
   return (
     <Stack gap="4">
       {confirmDialog}
+      <AutoPublishedPanel catalog={catalog} actions={actions} />
       <AutomationPanel
         automation={automation}
         setlistPerformanceIds={setlistPerformanceIds}

@@ -21,7 +21,9 @@ export function nextSetlistCheck(event) {
     const overnight = start && jst(event.date, end) <= jst(event.date, start);
     return new Date(jst(event.date, end) + (overnight ? 24 * HOUR : 0)).toISOString();
   }
-  return new Date(start ? jst(event.date, start) + 3 * HOUR : jst(event.date, '22:00')).toISOString();
+  return new Date(
+    start ? jst(event.date, start) + 3 * HOUR : jst(event.date, '22:00')
+  ).toISOString();
 }
 
 export function retryAfterMiss(dueAt, now) {
@@ -62,6 +64,8 @@ export function verifiedPost(tweet, accounts) {
     fetchedAt: new Date().toISOString()
   };
 }
+
+export const IMAGE_ATTACHED = 'Attached image requires manual review.';
 
 export function parseAutomaticSetlist(post, catalog) {
   const songs = new Map();
@@ -113,7 +117,7 @@ export function parseAutomaticSetlist(post, catalog) {
     });
   }
   if (!entries.length) unresolved.push('No text setlist; image transcription required.');
-  if (post.mediaUrls.length) unresolved.push('Attached image requires manual review.');
+  if (post.mediaUrls.length) unresolved.push(IMAGE_ATTACHED);
   return {
     postId: post.id,
     source: {
