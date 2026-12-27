@@ -1,6 +1,6 @@
 # Current task
 
-- Trade partner: proposal in docs/trade-partner-options.md, not built; waits for the owner's choice.
+- Trade partner (branch `overnight/puremon-find-trader`, not released): X search on /trade is built, a two-phone test for the QR code is in tools/trade-link-test, pasting posts is only a proposal; docs/trade-partner-options.md. Same branch: login returns to the page it started from.
 
 ## Setlists online without a review — 2026-12-27 (branch `overnight/puremon-auto-publish`, after the fan walk; off by default; not pushed)
 - Measured: today's reader run on the posts of all 121 published lives. Without an open point and identical: 35. Different: 1 with the final rule (April 1, two version notes added by the owner); 2 before the rule for posts with several blocks (November 1). Left for the owner: 85. Since October: 9 of 20 would go online, 0 different. In 3 of the 36, absent members known from other sources would be missing.

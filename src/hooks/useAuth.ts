@@ -3,9 +3,9 @@ import { useQueryClient } from '@tanstack/react-query';
 import { api, isApiConfigured } from '~/lib/api';
 import { loadProfile, rememberProfile } from '~/lib/authProfile';
 import { clearE2EProfile, readE2EProfile } from '~/lib/e2eAuth';
+import { rememberLoginReturn, takeLoginReturnHash } from '~/lib/loginReturn';
 import { clearAnonymousOwnershipState } from '~/lib/localProductState';
 import type { Profile } from '~/types';
-import { toAppUrl } from '~/utils/url';
 
 interface AuthState {
   profile: Profile | null;
@@ -25,6 +25,11 @@ export function useProvideAuth(): AuthState {
   const initialE2EProfile = readE2EProfile();
   const [profile, setProfile] = useState<Profile | null>(initialE2EProfile);
   const [loading, setLoading] = useState(isApiConfigured && !initialE2EProfile);
+
+  useEffect(() => {
+    const hash = takeLoginReturnHash(window.location);
+    if (hash) window.location.replace(hash);
+  }, []);
 
   useEffect(() => {
     const e2eProfile = readE2EProfile();
@@ -55,9 +60,10 @@ export function useProvideAuth(): AuthState {
 
   const signInWithTwitter = async () => {
     if (!isApiConfigured) return;
+    const returnTo = rememberLoginReturn(window.location);
     const { url } = await api<{ url: string }>('/auth/sign-in/social', {
       method: 'POST',
-      body: { provider: 'twitter', callbackURL: toAppUrl('/') }
+      body: { provider: 'twitter', callbackURL: returnTo, errorCallbackURL: returnTo }
     });
     window.location.assign(url);
   };

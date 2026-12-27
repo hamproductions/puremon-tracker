@@ -1,14 +1,14 @@
 # Finding somebody to trade with: three ways
 
-A proposal, not built. All three keep the lists on the fans' phones: no board, no messages through the site, no new
+A is built on the branch `overnight/puremon-find-trader`, B has a test page, C is only a proposal. All three keep the lists on the fans' phones: no board, no messages through the site, no new
 data on the server. A list means the spare cards (譲) and the missing cards (求) of one fan.
 
-| | A. Search on X | B. Show or send a list | C. Paste a post |
-| --- | --- | --- | --- |
-| What it does | finds posts of other fans | compares two lists, exact in both directions | compares a post with the fan's own list |
-| Other fan needs | a post with the usual tags | a list on the site | a post as text |
-| Steps in the queue | open 交換相手を探す, tap Xで探す | one fan shows a QR code, the other points the camera | copy the post, paste it |
-| Extra requests to the site | 0 | sharing 0, each comparison one page visit | 0 on the open page |
+|                            | A. Search on X                   | B. Show or send a list                               | C. Paste a post                         |
+| -------------------------- | -------------------------------- | ---------------------------------------------------- | --------------------------------------- |
+| What it does               | finds posts of other fans        | compares two lists, exact in both directions         | compares a post with the fan's own list |
+| Other fan needs            | a post with the usual tags       | a list on the site                                   | a post as text                          |
+| Steps in the queue         | open 交換相手を探す, tap Xで探す | one fan shows a QR code, the other points the camera | copy the post, paste it                 |
+| Extra requests to the site | 0                                | sharing 0, each comparison one page visit            | 0 on the open page                      |
 
 One page visit today: 1 function run logged out, 2 to 3 logged in, and the card catalog from the page cache. The first
 visit loads about 330 KB, later ones about 50 KB. 500 comparisons a month are at most 1,500 function runs, 1.2% of the
@@ -81,3 +81,11 @@ What has to be solved for B:
 
 A public board inside the site is left out on purpose: it would store lists of other fans and need reports and somebody
 who looks after it.
+
+## Test for B on two phones
+
+`node tools/trade-link-test/serve.mjs --phones` starts a small page in the Wi-Fi of this Mac with made-up lists; it has
+nothing to do with the live site. Open the address it prints, follow the five steps, stop it with Ctrl+C. The second
+phone's code has the size of a list with all 18 collections. The Mac prints for every request whether the list part
+reached it. Without `--phones` only this Mac can open it.
+If the phones cannot open the page, put `ADDRESS=<the Wi-Fi address of this Mac>` in front. macOS may ask whether Node may accept connections.

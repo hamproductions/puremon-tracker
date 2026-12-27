@@ -7,6 +7,9 @@ export const xShareUrl = (text: string, url?: string) => {
   return `https://x.com/intent/post?${params.toString()}`;
 };
 
+export const xSearchUrl = (query: string) =>
+  `https://x.com/search?${new URLSearchParams({ q: query, f: 'live' }).toString()}`;
+
 export const copyTextToClipboard = async (text: string) => {
   await navigator.clipboard.writeText(text);
 };
