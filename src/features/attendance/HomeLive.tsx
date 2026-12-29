@@ -99,7 +99,7 @@ export function HomeLive({ children }: { children?: ReactNode }) {
       ? getAttendanceStats(liveCatalog, attended, today)
       : undefined;
 
-  const showNext = upcomingQuery.isPending || upcomingQuery.isError || Boolean(next);
+  const showNext = upcomingQuery.isPending || upcomingQuery.isLoadingError || Boolean(next);
 
   return (
     <Grid
@@ -110,7 +110,7 @@ export function HomeLive({ children }: { children?: ReactNode }) {
       {showNext ? (
         <NextLive
           performance={next}
-          failed={upcomingQuery.isError}
+          failed={upcomingQuery.isLoadingError}
           today={today}
           attended={next ? attended.has(next.id) : false}
           disabled={loading}

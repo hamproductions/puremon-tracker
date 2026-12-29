@@ -49,12 +49,13 @@ export function usePhotoBatchUpload(
     }
     if (completed.length) {
       try {
+        let waiting: string[] = [];
         if (state.adminEdit)
           await catalogActions.setBromideImages(
             Object.fromEntries(completed.map(({ photo, url }) => [photo.targetId, url]))
           );
         else
-          await saveImageSubmissions(
+          waiting = await saveImageSubmissions(
             completed.map(({ photo, url }) =>
               createImageSubmission({
                 bromideId: photo.targetId,
@@ -64,7 +65,18 @@ export function usePhotoBatchUpload(
               })
             )
           );
+        if (waiting.length)
+          state.setError(`${waiting.length}枚は、前に送った写真が確認待ちのため送っていません。`);
         for (const { photo, url } of completed) {
+          if (waiting.includes(photo.targetId)) {
+            state.updatePhoto(photo.id, {
+              status: 'error',
+              error: 'このカードには確認待ちの写真があります。',
+              uploadedUrl: undefined
+            });
+            await deleteBromideImage(url).catch(() => undefined);
+            continue;
+          }
           state.updatePhoto(photo.id, { status: 'saved', uploadedUrl: url });
           const previous = state.targetsById.get(photo.targetId)?.imageUrl;
           if (state.adminEdit && previous && previous !== url)

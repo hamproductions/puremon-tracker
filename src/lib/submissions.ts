@@ -33,20 +33,17 @@ export function createImageSubmission({
   };
 }
 
-export function saveImageSubmission(submission: Submission): Promise<void> {
-  return saveImageSubmissions([submission]);
-}
-
-export async function saveImageSubmissions(submissions: Submission[]): Promise<void> {
-  if (!submissions.length) return;
+/** Returns the cards that were left out because an earlier photo of the same person still waits for review. */
+export async function saveImageSubmissions(submissions: Submission[]): Promise<string[]> {
+  if (!submissions.length) return [];
   if (hasE2EProfile()) {
     submissionsStore.update((current) => [
       ...submissions,
       ...current.filter((item) => !submissions.some((next) => next.id === item.id))
     ]);
-    return;
+    return [];
   }
-  await api('/submissions', {
+  const result = await api<{ waiting: string[] } | null>('/submissions', {
     method: 'POST',
     body: submissions.map((submission) => ({
       id: submission.id,
@@ -56,6 +53,7 @@ export async function saveImageSubmissions(submissions: Submission[]): Promise<v
       created_at: submission.createdAt
     }))
   });
+  return result?.waiting ?? [];
 }
 
 function newSubmissionId(): string {

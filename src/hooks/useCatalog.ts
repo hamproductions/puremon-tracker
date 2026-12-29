@@ -109,7 +109,7 @@ export function useCatalog(): Catalog & { loading: boolean; error: boolean } {
         { includeLocalImages: includeLocalState }
       ),
       loading: !includeLocalState && remoteQuery.isPending,
-      error: !includeLocalState && remoteQuery.isError
+      error: !includeLocalState && remoteQuery.isLoadingError
     };
   }, [
     remote,
@@ -119,7 +119,7 @@ export function useCatalog(): Catalog & { loading: boolean; error: boolean } {
     storedLocalImages,
     storedDeletedCollections,
     remoteQuery.isPending,
-    remoteQuery.isError
+    remoteQuery.isLoadingError
   ]);
 }
 

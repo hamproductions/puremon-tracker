@@ -51,8 +51,13 @@ export function CollectionEditor({
   const [bulkMemberOpen, setBulkMemberOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const dragIndex = useRef<number | null>(null);
+  const filledFor = useRef<Collection | null>(null);
+  const openedLink = useRef<string | null>(null);
 
   useEffect(() => {
+    // The cards may be fetched again while somebody types, and that must not touch the form.
+    if (dialogOpen && filledFor.current === editing) return;
+    filledFor.current = editing;
     if (editing) {
       setForm({
         title: editing.title,
@@ -75,12 +80,13 @@ export function CollectionEditor({
     }
     setSelected(new Set());
     setSort(null);
-  }, [editing, selectableMembers]);
+  }, [editing, dialogOpen, selectableMembers]);
 
   useEffect(() => {
-    if (!initialCollectionId) return;
+    if (!initialCollectionId || openedLink.current === initialCollectionId) return;
     const target = catalog.collections.find((collection) => collection.id === initialCollectionId);
     if (!target) return;
+    openedLink.current = initialCollectionId;
     setEditing(target);
     setDialogOpen(true);
   }, [initialCollectionId, catalog.collections]);

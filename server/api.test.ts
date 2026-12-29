@@ -516,6 +516,37 @@ describe('images and submissions', () => {
     expect((await call('GET', url)).status).toBe(200);
   });
 
+  test('a photo that waits for review does not hold back the others', async () => {
+    const upload = async (id: string) =>
+      (
+        await call('POST', `/api/images?bromideId=${encodeURIComponent(id)}`, {
+          as: 'fan',
+          body: JPEG
+        })
+      ).data.url;
+    const row = async (id: string, bromide_id: string) => ({
+      id,
+      bromide_id,
+      image_url: await upload(bromide_id),
+      note: null,
+      created_at: '2026-12-24T00:00:00Z'
+    });
+    const send = (rows: unknown[]) => call('POST', '/api/submissions', { as: 'fan', body: rows });
+    const waiting = await row('w1', 'floral:rina:L:1');
+    expect((await send([waiting])).data).toEqual({ waiting: [] });
+    expect((await send([waiting])).data).toEqual({ waiting: [] });
+
+    const batch = [await row('w2', 'floral:rina:L:1'), await row('w3', 'floral:rina:L:2')];
+    const sent = await send(batch);
+    expect(sent.status).toBe(200);
+    expect(sent.data).toEqual({ waiting: ['floral:rina:L:1'] });
+    const pending = (await call('GET', '/api/submissions', { as: 'admin' })).data;
+    const ids = pending.map((item: { id: string }) => item.id);
+    expect(ids).toContain('w1');
+    expect(ids).toContain('w3');
+    expect(ids).not.toContain('w2');
+  });
+
   test('image rows cannot be written outside the API', async () => {
     const attempt = database.asUser(FAN, (db) =>
       db.query(

@@ -8,6 +8,7 @@ const messages: Record<string, string> = {
   'crop failed': '切り抜きに失敗しました。範囲を調整してください。',
   'image is too large': '画像のサイズが大きすぎます。別の画像を選んでください。',
   'unsupported image type': 'この形式の画像は登録できません。別の画像を選んでください。',
+  'photo waiting for review': 'このカードには確認待ちの写真があります。',
   'upload limit reached': '本日の登録上限に達しました。明日もう一度お試しください。'
 };
 

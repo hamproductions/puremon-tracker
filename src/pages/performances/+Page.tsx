@@ -222,7 +222,7 @@ export default function Page() {
           >
             {catalogQuery.isPending
               ? '読み込み中'
-              : catalogQuery.isError
+              : catalogQuery.isLoadingError
                 ? '読み込めません'
                 : `${filtered.length}公演`}
           </Text>
@@ -369,7 +369,7 @@ export default function Page() {
 
       {catalogQuery.isPending ? (
         <PerformanceState title="セットリストを読み込んでいます" />
-      ) : catalogQuery.isError ? (
+      ) : catalogQuery.isLoadingError ? (
         <PerformanceState
           title="セットリストを読み込めませんでした"
           description="もう一度お試しください。"

@@ -1,4 +1,5 @@
 import { buildSlotsFromItems, loadItems } from '~/components/admin/collectionEditorSlots';
+import { photoErrorMessage } from '~/components/photo/photoError';
 import { useToaster } from '~/context/ToasterContext';
 import { buildBromides } from '~/data/catalog';
 import { useAuth } from '~/hooks/useAuth';
@@ -19,9 +20,12 @@ export function useCollectionEditing(collection: Collection) {
         title: isAdmin ? '画像を登録しました' : '画像を投稿しました（承認待ち）',
         type: 'success'
       });
-    } catch {
+    } catch (cause) {
       toast({
-        title: isAdmin ? '画像の登録に失敗しました' : '画像の投稿に失敗しました',
+        title: photoErrorMessage(
+          cause,
+          isAdmin ? '画像の登録に失敗しました' : '画像の投稿に失敗しました'
+        ),
         type: 'error'
       });
     }

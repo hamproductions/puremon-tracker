@@ -59,7 +59,7 @@ const errorMessage = (error: unknown) => (error instanceof Error ? error.message
 export function PerformanceAdmin() {
   const catalogQuery = usePerformanceAdminCatalog(true);
   if (catalogQuery.isPending) return <PerformanceState title="公演を読み込んでいます" />;
-  if (catalogQuery.isError)
+  if (catalogQuery.isLoadingError)
     return (
       <PerformanceState
         title="公演を読み込めませんでした"

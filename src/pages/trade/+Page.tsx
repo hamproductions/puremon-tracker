@@ -145,8 +145,14 @@ export default function Page() {
       contact: conditions.contact.trim() || undefined,
       createdAt: new Date().toISOString()
     };
-    tradesStore.update((prev) => [draft, ...prev]);
-    toast({ title: 'この端末に保存しました', type: 'success' });
+    const kept = tradesStore.update((prev) => [draft, ...prev]);
+    if (kept) toast({ title: 'この端末に保存しました', type: 'success' });
+    else
+      toast({
+        title: 'この端末に保存できませんでした',
+        description: 'ブラウザの保存領域がいっぱいです。募集文をコピーして残してください。',
+        type: 'error'
+      });
   };
 
   const deleteDraft = (id: string) => tradesStore.update((prev) => prev.filter((d) => d.id !== id));

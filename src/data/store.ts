@@ -7,8 +7,9 @@ type Listener = () => void;
 export interface PersistedStore<T> {
   key: string;
   get: () => T;
-  set: (next: T) => void;
-  update: (fn: (prev: T) => T) => void;
+  /** False when the browser had no room, so that the value lives only until the page closes. */
+  set: (next: T) => boolean;
+  update: (fn: (prev: T) => T) => boolean;
   subscribe: (listener: Listener) => () => void;
   getServerSnapshot: () => T;
 }
@@ -52,6 +53,7 @@ function createPersistedStore<T>(key: string, initial: T): PersistedStore<T> {
       }
     }
     listeners.forEach((l) => l());
+    return persisted;
   };
 
   return {
@@ -63,7 +65,7 @@ function createPersistedStore<T>(key: string, initial: T): PersistedStore<T> {
     set,
     update(fn) {
       refresh();
-      set(fn(value));
+      return set(fn(value));
     },
     subscribe(listener) {
       if (listeners.size === 0) refresh();
@@ -92,6 +94,7 @@ function createMemoryStore<T>(key: string, initial: T): PersistedStore<T> {
   const set = (next: T) => {
     value = next;
     listeners.forEach((l) => l());
+    return true;
   };
 
   return {
@@ -101,7 +104,7 @@ function createMemoryStore<T>(key: string, initial: T): PersistedStore<T> {
     },
     set,
     update(fn) {
-      set(fn(value));
+      return set(fn(value));
     },
     subscribe(listener) {
       listeners.add(listener);

@@ -12,6 +12,10 @@ const jst = (date, time) => {
   return Date.parse(`${date}T00:00:00+09:00`) + hours * HOUR + minutes * 60000;
 };
 
+/** The real moment of times like 24:30 or 9:30, written in Japanese time. */
+const momentOf = (date, time) =>
+  `${new Date(jst(date, time) + 9 * HOUR).toISOString().slice(0, 19)}+09:00`;
+
 const japaneseDate = (time) => new Date(time + 9 * HOUR).toISOString().slice(0, 10);
 
 const startOf = ({ date, startTime }) =>
@@ -298,8 +302,8 @@ export function automaticEventDraft(event, now = new Date()) {
         event.date < new Date(now.getTime() + 9 * 3600000).toISOString().slice(0, 10)
           ? 'completed'
           : 'scheduled',
-      ...(event.doorsTime ? { doorsAt: `${event.date}T${event.doorsTime}:00+09:00` } : {}),
-      ...(event.startTime ? { startsAt: `${event.date}T${event.startTime}:00+09:00` } : {}),
+      ...(event.doorsTime ? { doorsAt: momentOf(event.date, event.doorsTime) } : {}),
+      ...(event.startTime ? { startsAt: momentOf(event.date, event.startTime) } : {}),
       eventernoteUrl: event.detailUrl,
       version: 0,
       evidence: [
@@ -337,6 +341,59 @@ export function automaticEventDraft(event, now = new Date()) {
     songs: [],
     artists: [],
     expectedEventVersion: 0
+  };
+}
+
+/** What of a listing can move a live, and is followed by its waiting draft. */
+export const LISTED = ['title', 'date', 'venue', 'startTime', 'endTime'];
+
+/**
+ * The untouched draft of a live after its listing changed, null when it says so already. `event.moved` names what
+ * changed there. Everything else stays as it is in the draft, because the owner may have corrected it.
+ */
+export function movedDraft(draft, event, now = new Date()) {
+  const has = (...keys) => keys.some((key) => event.moved?.includes(key));
+  const fresh = automaticEventDraft(event, now);
+  const { doorsAt, startsAt, ...kept } = draft.event;
+  const title = has('title') ? fresh.event.title : kept.title;
+  const venueName = has('venue') ? fresh.event.venueName : kept.venueName;
+  const times = has('date', 'startTime', 'endTime')
+    ? { date: fresh.event.date, doorsAt: fresh.event.doorsAt, startsAt: fresh.event.startsAt }
+    : { date: kept.date, doorsAt, startsAt };
+  const moment = (value) => (value ? Date.parse(value) : null);
+  if (
+    title === kept.title &&
+    venueName === kept.venueName &&
+    times.date === kept.date &&
+    moment(times.doorsAt) === moment(doorsAt) &&
+    moment(times.startsAt) === moment(startsAt)
+  )
+    return null;
+  const [listing] = fresh.sources;
+  // A stored source never changes, so the corrected listing is a source of its own.
+  const id = uuid(`${listing.id}:${listing.excerpt}:${fresh.event.startsAt ?? ''}`);
+  const others = (items, key) => (items ?? []).filter((item) => item[key] !== listing.id);
+  return {
+    ...draft,
+    event: {
+      ...kept,
+      title,
+      date: times.date,
+      venueName,
+      ...(times.doorsAt ? { doorsAt: times.doorsAt } : {}),
+      ...(times.startsAt ? { startsAt: times.startsAt } : {}),
+      evidence: [
+        ...others(kept.evidence, 'sourceId').filter(
+          ({ fieldPath }) => fieldPath && fieldPath !== 'venueName'
+        ),
+        ...fresh.event.evidence.map((item) => ({ ...item, sourceId: id }))
+      ]
+    },
+    performance: {
+      ...draft.performance,
+      sourceIds: [...draft.performance.sourceIds.filter((item) => item !== listing.id), id]
+    },
+    sources: [...others(draft.sources, 'id'), { ...listing, id }]
   };
 }
 

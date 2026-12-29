@@ -1,6 +1,8 @@
+import { useEffect, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { api, isApiConfigured } from '~/lib/api';
 import { xSearchUrl } from '~/utils/xSearch';
+import { usePerformanceToday } from './usePerformanceToday';
 
 export interface UpcomingPerformance {
   id: string;
@@ -18,12 +20,21 @@ async function fetchUpcomingPerformances(): Promise<UpcomingPerformance[]> {
 }
 
 export function useUpcomingPerformancesQuery() {
-  return useQuery({
+  const query = useQuery({
     queryKey: ['upcoming-performances'],
     queryFn: fetchUpcomingPerformances,
     staleTime: 10 * 60_000,
     retry: false
   });
+  const { refetch } = query;
+  const today = usePerformanceToday();
+  const fetchedOn = useRef(today);
+  useEffect(() => {
+    if (fetchedOn.current === today) return;
+    fetchedOn.current = today;
+    void refetch();
+  }, [today, refetch]);
+  return query;
 }
 
 export function useUpcomingPerformances() {

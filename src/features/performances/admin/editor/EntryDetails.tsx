@@ -189,12 +189,13 @@ function SongDetails({
                 key={memberId}
                 label={`歌唱範囲 · ${member.name}`}
                 value={entry.memberScopes?.[memberId] ?? ''}
-                onChange={(scope) =>
+                onChange={(scope) => {
+                  const { [memberId]: _, ...others } = entry.memberScopes ?? {};
                   onChange({
                     ...entry,
-                    memberScopes: { ...entry.memberScopes, [memberId]: scope }
-                  })
-                }
+                    memberScopes: scope.trim() ? { ...others, [memberId]: scope } : others
+                  });
+                }}
                 placeholder="例: 2番から最後まで"
               />
             );
