@@ -7,7 +7,7 @@ import { automationAdmin } from './database.mjs';
 import { parseEvents } from './discover.mjs';
 import { prepareInbox, applyInbox } from './inbox.mjs';
 import { draftPayload } from './import.mjs';
-import { enrichEventParticipation } from './event-participation.mjs';
+import { attendanceWarnings, enrichEventParticipation } from './event-participation.mjs';
 import { createFxTwitter } from './fxtwitter.mjs';
 import {
   AUTO_PUBLISHED_NOTE,
@@ -334,10 +334,11 @@ export async function runAutomaticUpdate({
           await saveJob(job.external_event_id, {
             event_snapshot: job.event_snapshot
           });
-          if (enriched.detail.warnings.length) {
+          const warnings = attendanceWarnings(enriched.detail);
+          if (warnings.length) {
             result.reviewNeeded.push(job.external_event_id);
             await saveJob(job.external_event_id, {
-              last_error: `Event participation evidence: ${enriched.detail.warnings.join('; ')}`
+              last_error: `Event participation evidence: ${warnings.join('; ')}`
             });
           }
         } catch (error) {
@@ -585,7 +586,7 @@ export async function runAutomaticUpdate({
             candidate,
             warnings:
               event.participationDetail?.checkedOn === today && !unreadPages.has(event.id)
-                ? event.participationDetail.warnings
+                ? attendanceWarnings(event.participationDetail)
                 : ['Event page was not read'],
             posts: posts.filter((other) => eventIdOf(other) === event.id).length
           }).length;

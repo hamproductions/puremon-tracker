@@ -370,6 +370,79 @@ describe('event-bound announced participation', () => {
     );
     expect(missingNotice.payload.performance.participation).toEqual([]);
   });
+  test.each([
+    ['※白城もえのはお休みとなります 【衣装ブランド】REZEN', ['moeno'], 0],
+    ['※白城もえのはスケジュール都合のため欠席いたします Next☆Rico', ['moeno'], 0],
+    ['※白城もえのは体調不良のため、休演いたします。', ['moeno'], 0],
+    ['※塙有咲はスケジュール都合のため【2部】を欠席いたします', [], 1],
+    ['※塙有咲はお休みとなりますが、2部から参加します。', [], 1],
+    ['※塙有咲は第2部をスケジュール都合のため欠席いたします。', [], 1],
+    ['※白城もえのは特典会を体調不良のため欠席いたします。', [], 1],
+    ['※白城もえのはお休みとなります 2部から参加します', [], 1],
+    ['※白城もえのはお休みとなります。※特典会のみ参加します', [], 1],
+    ['【2部】※白城もえのはお休みとなります。', [], 1],
+    ['※2部のみ、白城もえのはお休みとなります。', [], 1],
+    ['※第2部 白城もえのは欠席いたします', [], 1],
+    ['※特典会は白城もえのはお休みとなります。', [], 1],
+    ['※夜公演は白城もえのが欠席いたします。', [], 1],
+    ['※白城もえのはお休みとなります。ご了承ください。2部からは参加いたします。', [], 1],
+    [
+      '※白城もえのは体調不良のため、お休みとなります。楽しみにしてくださった皆様には申し訳ございませんが、2部からは出演いたします。',
+      [],
+      1
+    ],
+    ['※白城もえのはお休みとなります。夜公演には出演します。', [], 1],
+    ['※白城もえのは1部のため欠席します', [], 1],
+    ['【欠席】白城もえの', [], 1],
+    ['※白城もえのは体調不良のため、出演を見合わせます。', [], 1],
+    ['※白城もえのは出演できなくなりました。', [], 1],
+    ['※白城もえのは出演致しません。', [], 1],
+    ['※白城もえのは不在となります。', [], 1],
+    ['※白城もえのは出演いたしません。', [], 1],
+    ['【出演】安藤鈴菜、塙有咲、白城もえの ※体調不良の方は参加をお休みください', [], 0]
+  ])('reads the announced absence in %s', async (notice, absent, unclear) => {
+    const event = {
+      id: '500514',
+      date: '2026-12-21',
+      title: 'ピュアリーモンスター・伝統の和モードチェキ会',
+      venue: 'Like an Edison東京本店',
+      detailUrl: 'https://www.eventernote.com/events/500514'
+    };
+    const detail = `<div class="gb_events_detail_title"><h2>${event.title}</h2></div><table><tr><td>開催日時</td><td>${event.date}</td></tr><tr><td><img src="/images/events/500514.jpg"></td><td>${notice}</td></tr></table>`;
+    const catalog = {
+      members: [
+        { id: 'reina', name: '安藤鈴菜' },
+        { id: 'arisa', name: '塙有咲' },
+        { id: 'moeno', name: '白城もえの' }
+      ]
+    };
+    const { payload, detail: result } = await enrichEventParticipation(
+      event,
+      automaticEventDraft(event),
+      catalog,
+      async () => detail,
+      new Date('2026-12-21T01:00:00Z')
+    );
+    expect(payload.performance.participation.map((item) => item.memberId)).toEqual(absent);
+    expect(
+      payload.performance.participation.every((item) => notice.includes(item.evidence[0].quote))
+    ).toBe(true);
+    expect(result.unclearAbsences).toHaveLength(unclear);
+    expect(result.warnings).toEqual([]);
+    const reviewed = structuredClone(payload);
+    for (const memberId of ['reina', 'arisa', 'moeno'])
+      reviewed.performance.participation.push({ memberId, actualStatus: 'partial' });
+    const again = await enrichEventParticipation(
+      { ...event, participationDetail: result },
+      reviewed,
+      catalog,
+      async () => {
+        throw Error('unexpected refetch');
+      },
+      new Date('2026-12-21T02:00:00Z')
+    );
+    expect(again.detail.unclearAbsences).toEqual([]);
+  });
 });
 
 describe('setlist check schedule', () => {
