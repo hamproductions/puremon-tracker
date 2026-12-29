@@ -62,30 +62,34 @@ export function buildStableSlots(
   });
 }
 
+/**
+ * Gives every card the id it had, so that counts and pictures stay with it when its member or number changes.
+ * An older id stays with the card that had it and never goes to the one that takes its place.
+ */
 export function buildSlotsFromItems(
   collectionId: string,
   items: BromideSpec[],
   previous: Collection | null
 ): BromideSpec[] {
-  const previousByLegacy = new Map<string, { id: string; legacyIds: string[] }>();
-  if (previous) {
-    for (const b of buildBromides(previous)) {
-      previousByLegacy.set(b.id, { id: b.id, legacyIds: b.legacyIds });
-      for (const legacyId of b.legacyIds) previousByLegacy.set(legacyId, b);
-    }
-  }
+  const before = previous ? buildBromides(previous) : [];
+  const cardOf = new Map(before.map((b) => [b.id, b]));
+  for (const b of before)
+    for (const legacyId of b.legacyIds) if (!cardOf.has(legacyId)) cardOf.set(legacyId, b);
+  const used = new Set(items.map((it) => it.slotId && cardOf.get(it.slotId)?.id));
 
   return items.map((it) => {
-    const legacyId = bromideId(collectionId, it.memberId, it.no, it.size ?? null, it.type);
-    const previousSlot =
-      (it.slotId ? previousByLegacy.get(it.slotId) : undefined) ?? previousByLegacy.get(legacyId);
-    const slotId = previousSlot?.id ?? newSlotId(collectionId);
+    const positionId = bromideId(collectionId, it.memberId, it.no, it.size ?? null, it.type);
+    const named = it.slotId ? cardOf.get(it.slotId) : undefined;
+    const placed = cardOf.get(positionId);
+    const card = named ?? (placed && !used.has(placed.id) ? placed : undefined);
+    const slotId = card?.id ?? newSlotId(collectionId);
+    used.add(slotId);
     return {
       ...it,
       size: it.size ?? null,
       slotId,
-      legacyIds: unique([legacyId, ...(previousSlot?.legacyIds ?? [])]).filter(
-        (id) => id !== slotId
+      legacyIds: unique(card?.legacyIds ?? []).filter(
+        (id) => id !== slotId && (cardOf.get(id)?.id ?? slotId) === slotId
       )
     };
   });

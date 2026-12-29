@@ -32,6 +32,13 @@ export const DEFAULT_CONDITIONS: TradeConditions = {
   contact: ''
 };
 
+/** Fills in who offers the trade and leaves everything that was written alone. */
+export const withContact = (
+  saved: TradeConditions | null | undefined,
+  contact: string
+): TradeConditions =>
+  saved?.contact?.trim() ? saved : { ...DEFAULT_CONDITIONS, ...saved, contact };
+
 export const TWEET_LIMIT = 280;
 
 const HASHTAGS_DETAIL = '#ピュアリーモンスター #ピュアモン #譲渡';

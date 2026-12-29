@@ -21,6 +21,7 @@ import { SelectionPanel } from '~/components/trade/SelectionPanel';
 import {
   DEFAULT_CONDITIONS,
   buildTradeText,
+  withContact,
   type TradeConditions,
   type TradeFormat
 } from '~/components/trade/tradeText';
@@ -113,11 +114,11 @@ export default function Page() {
   const { duplicates, gives, wants, giveItems, wantBromides } = selection;
 
   useEffect(() => {
-    if (profile?.handle && !conditions.contact.trim()) {
-      setPrefs({ ...conditions, contact: `@${profile.handle}` });
-    }
-    // oxlint-disable-next-line exhaustive-deps
-  }, [profile?.handle]);
+    if (!profile?.handle) return;
+    const contact = `@${profile.handle}`;
+    // The saved terms may arrive in the same moment, so only what is there by then counts.
+    setPrefs((saved) => withContact(saved, contact));
+  }, [profile?.handle, setPrefs]);
 
   const text = useMemo(
     () => buildTradeText({ catalog, gives: giveItems, wants: wantBromides, conditions }, format),

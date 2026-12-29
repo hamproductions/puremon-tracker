@@ -1,5 +1,6 @@
-import { buildSlotsFromItems } from '~/components/admin/CollectionEditor';
+import { buildSlotsFromItems, loadItems } from '~/components/admin/collectionEditorSlots';
 import { useToaster } from '~/context/ToasterContext';
+import { buildBromides } from '~/data/catalog';
 import { useAuth } from '~/hooks/useAuth';
 import { catalogActions } from '~/hooks/useCatalog';
 import { assignBromideImage } from '~/lib/assignImage';
@@ -26,21 +27,18 @@ export function useCollectionEditing(collection: Collection) {
     }
   };
 
-  const sameCard = (it: BromideSpec, target: Bromide) =>
-    it.memberId === target.memberId &&
-    it.no === target.no &&
-    (it.size ?? null) === (target.size ?? null);
+  const items = loadItems(buildBromides(collection));
 
-  const updateItems = (items: BromideSpec[]) => {
+  const updateItems = (next: BromideSpec[]) => {
     return catalogActions.upsertCollection({
       ...collection,
-      items,
-      slots: buildSlotsFromItems(collection.id, items, collection)
+      items: next,
+      slots: buildSlotsFromItems(collection.id, next, collection)
     });
   };
   const retagItem = async (target: Bromide, memberId: string | null) => {
     if (memberId === target.memberId) return;
-    const clash = (collection.items ?? []).some(
+    const clash = items.some(
       (it) =>
         it.memberId === memberId &&
         it.no === target.no &&
@@ -51,7 +49,7 @@ export function useCollectionEditing(collection: Collection) {
       return;
     }
     const saved = await updateItems(
-      (collection.items ?? []).map((it) => (sameCard(it, target) ? { ...it, memberId } : it))
+      items.map((it) => (it.slotId === target.id ? { ...it, memberId } : it))
     );
     toast({
       title: saved ? 'メンバーを変更しました' : '保存できませんでした',
@@ -59,19 +57,19 @@ export function useCollectionEditing(collection: Collection) {
     });
   };
   const removeItem = async (target: Bromide) => {
-    const saved = await updateItems((collection.items ?? []).filter((it) => !sameCard(it, target)));
+    const saved = await updateItems(items.filter((it) => it.slotId !== target.id));
     toast({
       title: saved ? 'カードを削除しました' : '削除できませんでした',
       type: saved ? 'success' : 'error'
     });
   };
   const addItem = async (memberId: string | null, no: number) => {
-    if ((collection.items ?? []).some((it) => it.memberId === memberId && it.no === no)) {
+    if (items.some((it) => it.memberId === memberId && it.no === no)) {
       toast({ title: 'すでに追加済みです', type: 'error' });
       return;
     }
     const saved = await updateItems([
-      ...(collection.items ?? []),
+      ...items,
       { memberId, no, size: null, aspect: DEFAULT_BROMIDE_ASPECT }
     ]);
     toast({
