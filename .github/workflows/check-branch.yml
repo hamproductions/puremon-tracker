@@ -1,0 +1,36 @@
+name: Check a branch
+
+on:
+  push:
+    branches: [check/release-both]
+
+permissions:
+  contents: read
+
+env:
+  DO_NOT_TRACK: '1'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: tests
+            run: bun test
+          - name: types and lint
+            run: bun lint; L=$?; bunx tsc && exit $L
+          - name: build
+            run: PUBLIC_ENV__API_BASE=/api bun run build > /tmp/build.txt 2>&1 || { grep -vE "node_modules|^\s+'/home" /tmp/build.txt | cut -c1-300 | head -60; exit 1; }
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.4
+      - run: bun install --frozen-lockfile
+      - run: ${{ matrix.run }}
