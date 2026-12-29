@@ -170,9 +170,10 @@ export function buildBromides(collection: Collection): Bromide[] {
 
   if (collection.slots?.length) {
     return collection.slots.map((it) => {
-      const legacyId = bromideId(collection.id, it.memberId, it.no, it.size ?? null, it.type);
-      const id = it.slotId ?? legacyId;
-      const legacyIds = [...new Set([legacyId, ...(it.legacyIds ?? [])])].filter((x) => x !== id);
+      const positionId = bromideId(collection.id, it.memberId, it.no, it.size ?? null, it.type);
+      const id = it.slotId ?? positionId;
+      // A moved card stands where another one was. Counts saved under that place are not its own.
+      const legacyIds = [...new Set(it.legacyIds ?? [positionId])].filter((x) => x !== id);
       return {
         id,
         legacyIds,
