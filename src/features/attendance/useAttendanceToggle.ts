@@ -1,3 +1,4 @@
+import { useCallback, useLayoutEffect, useRef } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useToaster } from '~/context/ToasterContext';
 import { PERFORMANCE_CATALOG_QUERY_KEY } from '~/features/performances/usePerformanceCatalog';
@@ -13,9 +14,7 @@ export function useAttendanceToggle() {
   const { toast } = useToaster();
   const today = usePerformanceToday();
 
-  const toggle = (id: string, next: boolean) => {
-    setAttended(id, next);
-    if (!next || loading || error) return;
+  const celebrate = (id: string) => {
     const catalog = queryClient.getQueryData<PerformanceCatalog>([
       ...PERFORMANCE_CATALOG_QUERY_KEY,
       'all'
@@ -33,6 +32,18 @@ export function useAttendanceToggle() {
         : `聴いたオリジナル曲 ${after.heard.length}/${after.repertoireTotal}曲`
     });
   };
+
+  const mark = (id: string, next: boolean) => {
+    setAttended(id, next);
+    // Counting the songs takes longer than the button may wait.
+    if (next && !loading && !error) setTimeout(() => celebrate(id));
+  };
+  const latest = useRef(mark);
+  useLayoutEffect(() => {
+    latest.current = mark;
+  });
+  // Stays the same function, so that a mark draws its own row again and not the whole list.
+  const toggle = useCallback((id: string, next: boolean) => latest.current(id, next), []);
 
   return { ...attendance, toggle };
 }

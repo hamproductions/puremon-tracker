@@ -10,7 +10,12 @@ import { useToaster } from '~/context/ToasterContext';
 import { AttendButton, attendTitle } from '~/features/attendance/AttendButton';
 import { AttendancePoster } from '~/features/attendance/AttendancePoster';
 import { AttendanceSummary } from '~/features/attendance/AttendanceSummary';
-import { attendanceShareText, getAttendanceStats } from '~/features/attendance/stats';
+import {
+  attendanceShareText,
+  countOtherAttendance,
+  getAttendanceStats
+} from '~/features/attendance/stats';
+import { OtherAttendance } from '~/features/attendance/OtherAttendance';
 import { UpcomingList, UpcomingRows } from '~/features/attendance/UpcomingList';
 import { useAttendanceToggle } from '~/features/attendance/useAttendanceToggle';
 import {
@@ -30,7 +35,7 @@ import { usePerformanceCatalog } from '~/features/performances/usePerformanceCat
 import { usePerformanceToday } from '~/features/performances/usePerformanceToday';
 import {
   awaitingSetlist,
-  daysUntil,
+  isComing,
   useUpcomingPerformances,
   type UpcomingPerformance
 } from '~/features/performances/useUpcomingPerformances';
@@ -115,12 +120,12 @@ export default function Page() {
     <>
       <Metadata
         title="参戦記録"
-        description="行ったライブを記録して、聴いた曲とまだ聴いていない曲を確認。"
+        description="行ったライブやイベントを記録して、聴いた曲とまだ聴いていない曲を確認。"
         helmet
       />
       <PerformancePageHeading
         title="参戦記録"
-        description="行ったライブから、聴いた曲とまだ聴いていない曲を集計します。"
+        description="行ったライブから、聴いた曲とまだ聴いていない曲を集計します。ほかのイベントは別に数えます。"
       />
     </>
   );
@@ -148,13 +153,26 @@ export default function Page() {
   }
 
   const stats = getAttendanceStats(catalog, attended, today);
-  const future = upcoming.filter((item) => daysUntil(item.date, today) >= 0);
+  const published = getPublishedPerformances(catalog);
+  const future = upcoming.filter((item) => isComing(item, today));
   const recent = awaitingSetlist(upcoming, today);
   const waiting = upcoming.filter(
-    (item) => daysUntil(item.date, today) < 0 && (attended.has(item.id) || recent.includes(item))
+    (item) =>
+      !isComing(item, today) && item.waiting && (attended.has(item.id) || recent.includes(item))
   );
   const planned = future.filter((item) => attended.has(item.id));
-  const open = future.filter((item) => !attended.has(item.id));
+  const open = future.filter((item) => !attended.has(item.id) && !item.status);
+  const others =
+    countOtherAttendance(attended, published, upcoming, today) > 0 ? (
+      <OtherAttendance
+        attended={attended}
+        published={published}
+        dates={upcoming}
+        today={today}
+        disabled={loading}
+        onToggle={toggle}
+      />
+    ) : null;
   const years = [...new Set(stats.history.map(({ event }) => event.date.slice(0, 4)))];
 
   const saveImage = async () => {
@@ -237,10 +255,9 @@ export default function Page() {
       </Box>
     ) : null;
   const plannedPanel = upcomingPanel('行く予定', planned);
-  const openPanel = upcomingPanel('これからのライブ', open, 'upcoming');
+  const openPanel = upcomingPanel('これからの予定', open, 'upcoming');
 
   if (picking || stats.history.length === 0) {
-    const published = getPublishedPerformances(catalog);
     return (
       <Stack gap="4">
         {heading}
@@ -298,6 +315,7 @@ export default function Page() {
             </HStack>
           </Stack>
         </PerformancePanel>
+        {others}
         {plannedPanel}
         {openPanel}
         {syncNotice}
@@ -421,6 +439,7 @@ export default function Page() {
           })}
         </Stack>
       </PerformancePanel>
+      {others}
     </Stack>
   );
 }

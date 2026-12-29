@@ -27,7 +27,7 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { path: '/', label: 'ホーム', exact: true },
   { path: '/collections', label: 'コレクション' },
-  { path: '/performances', label: 'ライブ・セットリスト' },
+  { path: '/performances', label: 'ライブ・イベント' },
   { path: '/songs', label: '楽曲' },
   { path: '/stats', label: '統計' },
   { path: '/attendance', label: '参戦記録' },

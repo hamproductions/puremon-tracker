@@ -156,7 +156,7 @@ export default function Page() {
   const backHref = hasArchiveContext
     ? `${toAppUrl('/performances')}${searchSuffix(search, FILTER_KEYS)}${returnAnchor}`
     : `${toAppUrl('/songs')}${searchSuffix(search)}`;
-  const backLabel = hasArchiveContext ? 'ライブ・セットリストへ' : '楽曲一覧へ';
+  const backLabel = hasArchiveContext ? 'ライブ・イベントへ' : '楽曲一覧へ';
   const param = (key: string) => [search[key]].flat()[0] ?? '';
   const statFilters: StatFilters = {
     month: param('month'),
@@ -295,7 +295,7 @@ export default function Page() {
         ) : null}
         {!hasArchiveContext ? (
           <Link href={toAppUrl('/performances')} color="accent.text" fontSize="sm">
-            ライブ・セットリストを見る
+            ライブ・イベントを見る
           </Link>
         ) : null}
       </HStack>

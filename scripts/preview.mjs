@@ -86,7 +86,7 @@ async function respond(request) {
 
 applyControl(new URLSearchParams('reset=1'));
 createHttpServer(async (request, response) => {
-  if (request.url.startsWith('/images/') || request.url.startsWith('/api/rpc/')) {
+  if (/^\/(?:images|api\/(?:rpc|events))\//.test(request.url)) {
     const live = await fetch(LIVE + request.url);
     response.writeHead(live.status, { 'Content-Type': live.headers.get('content-type') ?? '' });
     response.end(Buffer.from(await live.arrayBuffer()));

@@ -69,6 +69,7 @@ export function attendTitle(performance: PerformanceRecord, event: PerformanceEv
 export function AttendButton({
   attended,
   upcoming = false,
+  watched = false,
   disabled = false,
   compact = false,
   onHero = false,
@@ -77,13 +78,15 @@ export function AttendButton({
 }: {
   attended: boolean;
   upcoming?: boolean;
+  /** Radio and television: nobody goes there. */
+  watched?: boolean;
   disabled?: boolean;
   compact?: boolean;
   onHero?: boolean;
   title: string;
   onToggle: (attended: boolean) => void;
 }) {
-  const label = upcoming ? '行く' : '行った';
+  const label = watched ? 'チェック' : upcoming ? '行く' : '行った';
   const tone = onHero ? (attended ? 'heroOn' : 'heroOff') : attended ? 'on' : 'off';
   const Icon = attended ? FaCheck : FaPlus;
   return (

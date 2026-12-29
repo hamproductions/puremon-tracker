@@ -24,6 +24,8 @@ import {
   getPerformanceSources,
   getPublishedPerformances
 } from '~/features/performances/format';
+import { GroupEventPage } from '~/features/events/GroupEventPage';
+import type { GroupEventDetail } from '~/features/events/events';
 import { AttendButton, attendTitle } from '~/features/attendance/AttendButton';
 import { useAttendanceToggle } from '~/features/attendance/useAttendanceToggle';
 import { usePerformanceCatalog } from '~/features/performances/usePerformanceCatalog';
@@ -47,6 +49,11 @@ function searchSuffix(search: Record<string, string | string[] | undefined>) {
 }
 
 export default function Page() {
+  const { data } = usePageContext() as { data?: { groupEvent?: GroupEventDetail } };
+  return data?.groupEvent ? <GroupEventPage event={data.groupEvent} /> : <SetlistPage />;
+}
+
+function SetlistPage() {
   const pageContext = usePageContext();
   const performanceId = performanceRouteId(pageContext.routeParams.id);
   const catalogQuery = usePerformanceCatalog();
@@ -72,7 +79,7 @@ export default function Page() {
           </Button>
         </PerformanceState>
         <Link href={backHref} color="fg.muted" fontSize="sm">
-          ライブ・セットリストへ戻る
+          ライブ・イベントへ戻る
         </Link>
       </Stack>
     );
@@ -105,7 +112,7 @@ export default function Page() {
             _hover={{ textDecoration: 'none', bgColor: 'board.tile' }}
           >
             <FaArrowLeft />
-            ライブ・セットリストへ
+            ライブ・イベントへ
           </Link>
         </PerformanceState>
       </Stack>
@@ -177,7 +184,7 @@ export default function Page() {
       />
       <HStack gap="3" justifyContent="space-between">
         <Link href={backHref} color="fg.muted" fontSize="sm">
-          <FaArrowLeft /> ライブ・セットリストへ
+          <FaArrowLeft /> ライブ・イベントへ
         </Link>
         <Link href={toAppUrl('/songs')} color="accent.text" fontSize="sm">
           楽曲を見る

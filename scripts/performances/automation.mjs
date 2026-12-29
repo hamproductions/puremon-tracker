@@ -9,6 +9,10 @@ import { prepareInbox, applyInbox } from './inbox.mjs';
 import { draftPayload } from './import.mjs';
 import { attendanceWarnings, enrichEventParticipation } from './event-participation.mjs';
 import { createFxTwitter } from './fxtwitter.mjs';
+import { eventKind } from './events/kind.mjs';
+import { isNeverLive } from './events/kinds.mjs';
+import { refreshGroupEvents } from './events/refresh.mjs';
+import { NOT_A_LIVE, dropSetlistJobs } from './events/store.mjs';
 import {
   AUTO_PUBLISHED_NOTE,
   OTHER_POST_DIFFERS,
@@ -55,6 +59,7 @@ export async function runAutomaticUpdate({
   force = false,
   autoPublish = process.env.PERFORMANCE_AUTO_PUBLISH === 'true',
   onPublish = () => {},
+  onEvents = () => {},
   database = createDatabase()
 } = {}) {
   if (
@@ -189,8 +194,9 @@ export async function runAutomaticUpdate({
     const catalog = await loadPerformanceCatalog(database);
     const today = new Date(now.getTime() + 9 * 3600000).toISOString().slice(0, 10);
     const discovered = [];
+    const eventErrors = [];
     const lastDiscovery = await state('discovery');
-    if (lastDiscovery?.date !== today || dryRun || force) {
+    if (lastDiscovery?.date !== today || lastDiscovery.eventErrors || dryRun || force) {
       for (let page = 1; page <= 3; page++) {
         const html = await request(`${actor}${page}`);
         if (!html.includes('gb_event_list') || !html.includes('ピュアリーモンスターのイベント'))
@@ -205,6 +211,22 @@ export async function runAutomaticUpdate({
           break;
         if (page === 3)
           throw new Error('Discovery page cap reached before current events; review coverage');
+      }
+      let groupEvents = new Map();
+      try {
+        const { byEventernoteId, errors, ...changes } = await refreshGroupEvents({
+          database,
+          discovered,
+          catalog,
+          read: request,
+          now
+        });
+        groupEvents = byEventernoteId;
+        eventErrors.push(...errors);
+        result.events = changes;
+        if (changes.added || changes.changed || changes.removed) onEvents();
+      } catch (error) {
+        eventErrors.push(`Events: ${error.message}`);
       }
       for (const event of discovered) {
         const cutoff = new Date(now.getTime() + 9 * 3600000 - 7 * 86400000)
@@ -221,10 +243,16 @@ export async function runAutomaticUpdate({
               ? `https://www.eventernote.com/events/${alias.canonicalEventId}`
               : event.detailUrl)
         );
-        const prior = await database.first(
+        const kind = groupEvents.get(event.id)?.kind ?? eventKind({ title: event.title }).kind;
+        if (!existing && isNeverLive(kind)) {
+          await dropSetlistJobs(database, [event.id]);
+          continue;
+        }
+        const job = await database.first(
           'select * from public.performance_automation_jobs where external_event_id = $1',
           [event.id]
         );
+        const prior = job?.last_error === NOT_A_LIVE ? null : job;
         const due = nextSetlistCheck(event);
         const status = /中止|キャンセル|延期/.test(event.title)
           ? 'cancelled'
@@ -277,7 +305,12 @@ export async function runAutomaticUpdate({
         }
       }
       result.discovered = discovered.length;
-      if (!dryRun) await saveState('discovery', { date: today, events: discovered.length });
+      if (!dryRun)
+        await saveState('discovery', {
+          date: today,
+          events: discovered.length,
+          ...(eventErrors.length ? { eventErrors: eventErrors.length } : {})
+        });
     }
     const queueJobs = await database.json(
       `select * from public.performance_automation_jobs where status <> 'cancelled'`
@@ -324,7 +357,15 @@ export async function runAutomaticUpdate({
               latestDraftId: performance.revisionId,
               revisionNumber: performance.revisionNumber
             })
-          : automaticEventDraft(job.event_snapshot, now);
+          : automaticEventDraft(
+              job.event_snapshot,
+              now,
+              (
+                await database.select('group_events', ['id'], 'eventernote_id', [
+                  job.external_event_id
+                ])
+              )[0]?.id
+            );
         const moved = performance ? movedDraft(waiting, job.event_snapshot, now) : null;
         const base = moved ?? waiting;
         let enriched;
@@ -408,8 +449,8 @@ export async function runAutomaticUpdate({
         (eventIds.length || force || !job.retry_at || Date.parse(job.retry_at) <= now.getTime())
     );
     if (!dueJobs.length) {
-      if (evidenceBlocked.size) {
-        result.error = blockedErrors.join('; ');
+      if (evidenceBlocked.size || eventErrors.length) {
+        result.error = [...eventErrors, ...blockedErrors].join('; ');
         result.status = 'partial';
         return result;
       }
@@ -583,8 +624,7 @@ export async function runAutomaticUpdate({
           result.confirmed.push(queued.id);
           continue;
         }
-        const interrupted =
-          queued?.status === 'draft' && event.publishing === revisionName(queued);
+        const interrupted = queued?.status === 'draft' && event.publishing === revisionName(queued);
         if (
           !queued ||
           queued.status !== 'draft' ||
@@ -719,7 +759,12 @@ export async function runAutomaticUpdate({
         last_error: response?.failures.join('; ') || 'No unambiguous member setlist found'
       });
     }
-    result.error = [...blockedErrors, ...(response?.failures ?? []), ...postErrors].join('; ');
+    result.error = [
+      ...eventErrors,
+      ...blockedErrors,
+      ...(response?.failures ?? []),
+      ...postErrors
+    ].join('; ');
     result.status =
       result.error || result.reviewNeeded.length || result.retryScheduled.length
         ? 'partial'

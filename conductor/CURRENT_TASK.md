@@ -1,5 +1,20 @@
 # Current task
 
+## All events, not only lives — 2026-12-30 (built, waits for the release)
+- Requested: cheki events, talks, radio, stage work and older lives belong on the site too, past and coming, seen where somebody looks for the next date. How it works and how to fill or remove it: docs/hosting.md, "Events without a setlist".
+- Data: 1,628 different events from Eventernote (800) and the official archive (1,479 entries); 122 have a setlist here. 754 lives without one, 672 broadcasts, 80 others. Only on Eventernote 10, only official 830. Pairs, kinds and doubles decided by hand: data/performances/event-reviews.json.
+- Decision → reason:
+  - One table beside the setlist catalog, which does not change → songs, stats and live counts stay exactly as they are.
+  - An event keeps its first ID and gives it to the draft of its live → marks survive when the setlist arrives.
+  - Marks on dates without a setlist are counted apart → 参戦 counts lives with a setlist as before.
+  - Broadcasts are folded per month → they are 45% of the new dates and nobody goes there.
+  - Past events that were called off are hidden; coming ones say 中止 or 延期.
+  - Unclear kinds stay イベント and keep their setlist search; only clear non-lives lose it → no setlist is missed.
+  - Older years load when opened → the list does not grow with nine years of dates.
+- Measured on the finished build (390 px, processor 4 times slower, full data): slowest tap 80 ms; typing in the search 80 ms, before 312. Same API requests on Home and the list. /performances 169 to 179 KB (gzip) and 24 to 27 files; Home +0.4 KB. Page heights: Home 2,286 to 2,951 px with 22 to 31 controls, list 3,639 to 6,048 px with 289 to 335 controls.
+- Order of the release: migration 0024, release, import, clear the cache tags. The first run after midnight also fills in coming events by itself.
+- Known limit: the search for new events runs once a day with the search for new lives, not hourly.
+
 ## Weekly audit — 2026-12-28 (evidence: data/performances/private/weekly-2026-12-28/audit.md)
 - Automation is healthy: 174 hourly runs in 7 days, none missing; no failures since FxTwitter. Discovery matches 136/136 live events. Temporary FxTwitter errors recover on retry.
 - Published on December 29 at 09:42 with the owner's approval, through the automation account: December 26 (701b8950, 西門志織 announced absent) and 27 (1abadf8d). List, detail, song history and phone layout checked.
@@ -64,26 +79,15 @@
 - Not verified: saving with a real account, image upload and setlist publishing in the new design.
 
 ## Reasons to come back: attendance record, live Home, mobile tab bar — 2026-12-22 (deployed, verified)
-- Requested: make the public site good enough that fans want to use it and keep reusing it. Routing: ask-matt, idea → implement in this session.
-- Decisions: Home previously showed bromides only, while about ten setlists a month are the content that changes → Home now opens with the latest setlists, shows added since the last visit, attendance progress and the next lives; every earlier Home section is kept. The site knew the group's history but nothing personal → 行った/行く marks on lives feed /attendance (songs heard, songs not yet heard, X post, image). Primary routes were behind a drawer → bottom tab bar below lg; the drawer still lists every route.
-- Storage: logged out in localStorage `puremon:attendance`; logged in one `user_preferences` row per live, key `attended:<performanceId>`. Local marks move to the account at login. No new table.
-- Migration 0022 adds anon-readable `get_upcoming_performances`: title, date, venue, start time and Eventernote URL of queued, never-published lives. Without it the 次のライブ section is hidden and everything else works. The performance ID is stable from draft to publication, so 行く becomes 行った when the setlist is published.
-- Repertoire total = original songs that appear in published setlists; covers are excluded. Counts are lives, not repeats within a live.
-- Marks made without a connection stay in localStorage and upload on reconnect; writes are serialized so a fast on/off ends in the last state. Cancelled or postponed drafts are hidden from upcoming lives; dates come from the Eventernote snapshot, which is fresher than an untouched draft.
-- Verification: throwaway Postgres+PostgREST with all 22 migrations, login sync, row-level security, offline, query-missing fallback, both themes, 320 to 1440 px. 64/64 tests, 400 pages built. Two independent review rounds: 11 + 2 findings, fixed except draft-edited titles/dates in the upcoming list, kept on Eventernote data by decision.
-- Released with owner approval: migrations 0021 and 0022 applied to production, Netlify deploys 6b2a3fd91f089ff3ff13d41e (09:20:35Z) and 6b2a418f1ced224fbfd70624 (09:24:00Z, page caching); rollback 6b28bbfd627c8bb1abaf752e, main pushed. GitHub workflow Deploy to Netlify is disabled because it would publish static files without functions; release with scripts/deploy-netlify.py.
-- The 60 s page cache of this release was replaced on 2026-12-24 (docs/hosting.md). The browser still refetches data older than 30 s.
-- Production check, logged out: Home, upcoming lives, marking, /attendance and the list work with no page errors; the update function rejects unauthenticated calls (403). Account sync was verified on the test database only.
+- Home opens with the latest setlists, the next lives and the attendance record; 行った/行く marks feed /attendance. A bottom tab bar replaces the drawer on phones.
+- Storage: logged out in localStorage `puremon:attendance`; logged in one `user_preferences` row per date, key `attended:<id>`. Local marks move to the account at login. Marks made offline upload on reconnect.
+- The ID of a live is stable from draft to publication. Repertoire total = originals in published setlists; counts are lives, not repeats.
+- GitHub workflow Deploy to Netlify is disabled because it would publish static files without functions; release with scripts/deploy-netlify.py.
 
 ## Back office + public UI consistency, automation repair — 2026-12-22 (deployed; first scheduled run not yet observed)
-- Requested: tidy back office UI inconsistencies, repair the updating flow/schedule/automation; then extend the same pass to the public pages. Preserve every existing control and datum.
-- Automation findings (production, read-only): 16/16 setlists were posted the same night, first check ran 07:00 next day, misses waited 24h/72h then dead-ended; 96 failed runs Dec 19-21 were invisible in the admin.
-- Automation change: first check at event end; misses retry hourly for 14h, then 6-hourly to 72h, then review_needed. One failing account or post no longer aborts a run. Migration 0021 adds admin-only status and retry/dismiss RPCs; netlify/functions/request-performance-update.mjs lets an admin trigger a run.
-- Editor: split into admin/editor/*; tabs; one-click save+publish; automation review notes are stripped from public notes on publish; unpublished shows can be saved again (expected revision is null); citations sharing one source are edited independently.
-- Verification: throwaway Postgres+PostgREST with all 21 migrations, real function handlers, live Eventernote/FxTwitter reads. No production writes.
-- Public pages: one page heading, full container width, shared FilterChip/Disclosure/LabeledField, plain accent links, green and amber palettes registered so existing badges render. No route, filter or datum removed.
-- Independent review round 1: 8 findings, all confirmed and fixed; risky ones reproduced in the running app. 61/61 tests, build 399 pages, 5 functions bundled.
-- Existing production records: 7 published shows carry automation text in the notes field; not rendered publicly, not changed.
+- Automation: first check at event end; misses retry hourly for 14h, then 6-hourly to 72h, then review_needed. One failing account or post does not abort a run. Migration 0021 adds admin status and retry/dismiss.
+- Editor split into admin/editor/*, one-click save and publish; automation notes are stripped on publish. Public pages share FilterChip, Disclosure and LabeledField.
+- 7 published shows carry automation text in the notes field; not rendered publicly, not changed.
 
 ## Production data fixes — 2026-12-21 (published, verified)
 - Absence of November 22, guest artist credits and costume citations published through the normal draft and publish RPCs. Evidence: data/performances/private/fix-2026-12-21/.

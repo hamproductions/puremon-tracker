@@ -19,7 +19,8 @@ import { usePerformanceCatalog } from '~/features/performances/usePerformanceCat
 import { usePerformanceToday } from '~/features/performances/usePerformanceToday';
 import {
   awaitingSetlist,
-  daysUntil,
+  isComing,
+  recentOtherEvents,
   useUpcomingPerformancesQuery
 } from '~/features/performances/useUpcomingPerformances';
 import type { PerformanceCatalog } from '~/types/performance';
@@ -28,7 +29,7 @@ import { AttendButton, attendTitle } from './AttendButton';
 import { NextLive } from './NextLive';
 import { RepertoireProgress } from './AttendanceSummary';
 import { isAutoPublished } from '../../../scripts/performances/auto-publish.mjs';
-import { getAttendanceStats } from './stats';
+import { countOtherAttendance, getAttendanceStats } from './stats';
 import { UpcomingList, UpcomingRows } from './UpcomingList';
 import { useAttendanceToggle } from './useAttendanceToggle';
 
@@ -83,9 +84,11 @@ export function HomeLive({ children }: { children?: ReactNode }) {
   const fresh = useFreshPerformances(liveCatalog);
   const today = usePerformanceToday();
   const upcomingQuery = useUpcomingPerformancesQuery();
-  const upcoming = (upcomingQuery.data ?? []).filter((item) => daysUntil(item.date, today) >= 0);
+  const dates = upcomingQuery.data ?? [];
+  const upcoming = dates.filter((item) => isComing(item, today) && !item.status);
   const [next, ...following] = upcoming;
-  const awaiting = awaitingSetlist(upcomingQuery.data ?? [], today).slice(0, LATEST_COUNT);
+  const awaiting = awaitingSetlist(dates, today).slice(0, LATEST_COUNT);
+  const recentOthers = recentOtherEvents(dates, today).slice(0, LATEST_COUNT);
   const { attended, toggle, loading, error } = useAttendanceToggle();
 
   if (!catalog || catalog.performances.length === 0) return null;
@@ -98,6 +101,9 @@ export function HomeLive({ children }: { children?: ReactNode }) {
     liveCatalog && !loading && !error
       ? getAttendanceStats(liveCatalog, attended, today)
       : undefined;
+
+  const attendedOthers =
+    stats && upcomingQuery.isSuccess ? countOtherAttendance(attended, published, dates, today) : 0;
 
   const showNext = upcomingQuery.isPending || upcomingQuery.isLoadingError || Boolean(next);
 
@@ -118,7 +124,7 @@ export function HomeLive({ children }: { children?: ReactNode }) {
         />
       ) : null}
       {following.length > 0 ? (
-        <Section title="そのあとのライブ" href="/attendance#upcoming" linkLabel="すべて見る">
+        <Section title="そのあとの予定" href="/attendance#upcoming" linkLabel="すべて見る">
           <UpcomingList
             performances={following.slice(0, 2)}
             attended={attended}
@@ -223,6 +229,17 @@ export function HomeLive({ children }: { children?: ReactNode }) {
         </Box>
       </Section>
       <Stack gap={{ base: '2', md: '4' }}>
+        {recentOthers.length > 0 ? (
+          <Section title="最近のイベント" href="/performances#other" linkLabel="すべて見る">
+            <UpcomingList
+              performances={recentOthers}
+              attended={attended}
+              today={today}
+              disabled={loading}
+              onToggle={toggle}
+            />
+          </Section>
+        ) : null}
         <Section title="参戦記録" href="/attendance" linkLabel="記録を見る">
           {!stats ? (
             <Text color="fg.muted" fontSize="sm">
@@ -252,6 +269,12 @@ export function HomeLive({ children }: { children?: ReactNode }) {
               行ったライブを記録すると、聴いた曲とまだ聴いていない曲がわかります。ログインするとほかの端末でも見られます。
             </Text>
           )}
+          {attendedOthers > 0 ? (
+            <Text fontSize="sm" fontVariantNumeric="tabular-nums">
+              {stats?.history.length ? 'ほかに、' : ''}セトリのないライブやイベント{' '}
+              <strong>{attendedOthers}</strong>件
+            </Text>
+          ) : null}
         </Section>
         {children}
       </Stack>

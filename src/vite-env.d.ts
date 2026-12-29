@@ -16,5 +16,7 @@ interface ImportMeta {
 declare namespace Vike {
   interface PageContextServer {
     loadPerformanceCatalog?: () => Promise<unknown>;
+    loadRecentGroupEvents?: () => Promise<unknown>;
+    loadGroupEvent?: (id: string) => Promise<unknown>;
   }
 }

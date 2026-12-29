@@ -94,6 +94,16 @@ const routes = {
       images: await db.json('select bromide_id, image_url from public.bromide_images')
     })
   },
+  'GET /events/:year': {
+    public: true,
+    cacheTag: 'events,setlists',
+    run: ({ db, params }) => {
+      requireValue(/^(?:all|20\d{2})$/.test(params.year), 'invalid year');
+      return db.rpc('get_group_events', {
+        p_year: params.year === 'all' ? null : Number(params.year)
+      });
+    }
+  },
   'PUT /collections/:id': {
     clears: ['bromides'],
     run: async ({ db, params, body }) => {

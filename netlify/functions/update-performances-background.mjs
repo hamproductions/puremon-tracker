@@ -31,7 +31,8 @@ export async function handler(event) {
   const changed = new Set(['upcoming']);
   const result = await runAutomaticUpdate({
     ...options,
-    onPublish: () => changed.add('setlists')
+    onPublish: () => changed.add('setlists'),
+    onEvents: () => changed.add('events')
   }).finally(() => clearCache([...changed]));
   console.log(JSON.stringify(result));
   return { statusCode: 200, body: JSON.stringify(result) };

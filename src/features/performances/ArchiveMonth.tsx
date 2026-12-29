@@ -27,15 +27,17 @@ function rememberMonth(month: string, open: boolean) {
 export function ArchiveMonth({
   month,
   records,
+  count,
   defaultOpen,
   remember,
   children
 }: {
   month: string;
   records: ArchiveRecord[];
+  count: string;
   defaultOpen: boolean;
   remember: boolean;
-  children: ReactNode;
+  children: (open: boolean) => ReactNode;
 }) {
   const id = `archive-${month}`;
   const [choice, setChoice] = useState<boolean>();
@@ -88,7 +90,7 @@ export function ArchiveMonth({
           {Number(month.slice(5))}月
         </Heading>
         <Text color="fg.muted" fontSize="sm" fontVariantNumeric="tabular-nums">
-          {records.length}公演
+          {count}
         </Text>
         <Box
           aria-hidden="true"
@@ -101,7 +103,7 @@ export function ArchiveMonth({
           <FaChevronDown size={12} />
         </Box>
       </styled.summary>
-      {children}
+      {children(open)}
     </styled.details>
   );
 }

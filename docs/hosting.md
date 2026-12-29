@@ -62,7 +62,8 @@ Public pages and public data are rendered once and kept in Netlify's cache until
 | Tag        | Responses                                                          | Cleared by                                                   |
 | ---------- | ------------------------------------------------------------------ | ------------------------------------------------------------ |
 | `setlists` | `/performances`, `/songs`, `/stats`, their data and preview images | publish, unpublish, restore, member edits, automatic publish |
-| `upcoming` | list of upcoming lives                                             | the above, draft saves, automation jobs, every hourly update |
+| `events`   | `/performances`, event pages, `/api/events/<year>`                 | the daily search, when an event is new or has changed        |
+| `upcoming` | coming and recent dates                                            | the above, draft saves, automation jobs, every hourly update |
 | `bromides` | `/api/catalog`                                                     | collection, member and image edits                           |
 
 - **New admin actions:** if one changes public data, add its tags to `clears` or `RPC_CLEARS` in
@@ -120,6 +121,35 @@ Netlify plan includes 125,000 function runs a month; 42,603 were used by 2026-12
 Supabase listed no backups for this project on 2026-12-24, and point-in-time recovery is off. The only copy is a
 manual one from that day, outside the repository because it contains user data. `supabase db dump` downloads a
 Docker image of several GB on first use, so check the free disk space first.
+
+## Events without a setlist
+
+`public.group_events` (migration 0024) holds every date of the group that Eventernote or the official schedule shows:
+lives, cheki events, talks, radio and so on. The pages show only those that have no published setlist, so a live is
+never listed twice. When a live gets its setlist, it keeps its ID, its address and the visitors' marks.
+
+- **Updates:** the step that looks for new lives once a day also reads the official schedule. New events come in, moved
+  and cancelled ones change, and coming ones that neither source lists any more get the status `removed`. If a page
+  cannot be read, the run is `partial` and the next hourly run tries again.
+- **Kinds:** `scripts/performances/events/kind.mjs` takes the kind from the title, the category of the official schedule
+  or the announcement. Without a clear word it stays `event` (イベント). Exceptions checked by hand are in
+  `data/performances/event-reviews.json`.
+- **No setlist search:** kinds with `live: false` in `kinds.mjs` get no automation job. Release events and unclear ones
+  keep theirs, because the group may sing there.
+- **Transfer:** the list brings the present year and the few older events that are neither lives nor broadcasts. An older
+  year comes from `/api/events/<year>` when somebody opens it, and a search asks once for `/api/events/all`.
+
+To fill the table again from the sources, collect and import. The import only reports until `--apply` is given, and a
+second run changes nothing:
+
+```sh
+node scripts/performances/events/collect.mjs --cache <folder>
+node scripts/performances/events/import.mjs --live-database <target> --plan <file>
+node scripts/performances/events/import.mjs --live-database <target> --apply
+```
+
+The folder needs `live-catalog.json`, a copy of `/api/rpc/get_performance_catalog`. To take the feature back, restore a
+release from before it, then run `supabase/rollback/0024_group_events.sql`.
 
 ## Setlists without a review
 

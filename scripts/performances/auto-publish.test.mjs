@@ -78,6 +78,8 @@ function answer(input) {
     const results = url.pathname.includes(REINA) ? tweets : [];
     return Response.json({ results, cursor: {} });
   }
+  if (url.hostname === 'stand-up-project.jp')
+    return new Response('<section class="archive_schedule"><dl></dl></section>');
   if (url.hostname !== 'www.eventernote.com') throw new Error(`Unexpected request to ${url}`);
   const live = lives.find(({ id }) => url.pathname === `/events/${id}`);
   return new Response(live ? detail(live) : listing());

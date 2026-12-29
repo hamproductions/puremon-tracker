@@ -1,0 +1,25 @@
+{
+  "basis": "Names that Eventernote lists at events of the group alone, in the order in which they joined",
+  "members": [
+    { "name": "石飛恵里花" },
+    { "name": "仮屋美希" },
+    { "name": "桐生朱音" },
+    { "name": "今野優月" },
+    { "name": "富沢恵莉" },
+    { "name": "中島優衣", "eventernote": "コイヌ・ユイ(中島優衣)" },
+    { "name": "藤本麻依" },
+    { "name": "船戸ゆり絵" },
+    { "name": "柳木みり" },
+    { "name": "吉咲みゆ" },
+    { "name": "安藤鈴菜" },
+    { "name": "杉田夏海" },
+    { "name": "立川怜奈" },
+    { "name": "塙有咲" },
+    { "name": "勝野里奈" },
+    { "name": "華山七彩" },
+    { "name": "白城もえの" },
+    { "name": "菅原もも" },
+    { "name": "西門志織" },
+    { "name": "百瀬安由未" }
+  ]
+}

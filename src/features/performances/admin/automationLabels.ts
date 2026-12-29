@@ -21,8 +21,10 @@ export function jobLabel(job: PerformanceAutomationJob, hasSetlist: boolean) {
   if (job.lastError.startsWith('Another setlist post differs'))
     return '別のセトリ投稿と内容が違います';
   if (hasSetlist) return 'セットリストを取得済み';
-  if (job.status === 'cancelled')
+  if (job.status === 'cancelled') {
+    if (job.lastError === 'not a live') return 'ライブではないため対象外';
     return job.lastError === 'dismissed' ? '対象外' : '中止・延期のため対象外';
+  }
   if (job.status === 'review_needed') {
     if (job.lastError.startsWith('Event title or venue')) return 'イベント名か会場が不明';
     if (job.lastError.startsWith('Overnight timing'))

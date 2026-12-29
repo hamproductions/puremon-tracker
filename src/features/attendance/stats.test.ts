@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import type { PerformanceCatalog } from '~/types/performance';
-import { attendanceShareText, getAttendanceStats } from './stats';
+import type { UpcomingPerformance } from '~/features/performances/useUpcomingPerformances';
+import { attendanceShareText, countOtherAttendance, getAttendanceStats } from './stats';
 
 const song = (id: string, repertoire = 'original') => ({ id, title: id, aliases: [], repertoire });
 const entry = (songId: string | null, position: number, coverStatus = 'original') => ({
@@ -46,6 +47,19 @@ describe('attendance statistics', () => {
     expect(stats.repertoireTotal).toBe(3);
     expect(stats.songsPlayed).toBe(5);
     expect(attendanceShareText(stats)).toContain('聴いたオリジナル曲 2/3曲');
+  });
+  test('marks on dates without a setlist are counted apart and leave the lives alone', () => {
+    const marks = new Set(['1', '2', 'talk', 'old-live', 'coming', 'waiting']);
+    const dates = [
+      { id: 'talk', date: '2026-12-20', waiting: false },
+      { id: 'waiting', date: '2026-12-21', waiting: true },
+      { id: 'coming', date: '2026-12-31', waiting: true }
+    ] as UpcomingPerformance[];
+    const published = catalog.performances.filter(({ status }) => status === 'published');
+    expect(countOtherAttendance(marks, published, dates, '2026-12-22')).toBe(2);
+    expect(getAttendanceStats(catalog, marks, '2026-12-22')).toEqual(
+      getAttendanceStats(catalog, new Set(['1', '2']), '2026-12-22')
+    );
   });
   test('no attendance leaves every original unheard', () => {
     const stats = getAttendanceStats(catalog, new Set(), '2026-12-22');

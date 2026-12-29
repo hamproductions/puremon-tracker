@@ -1,14 +1,18 @@
 import { FaArrowUpRightFromSquare } from 'react-icons/fa6';
-import { Box, Grid, Stack, styled } from 'styled-system/jsx';
+import { Box, Grid, HStack, Stack, styled } from 'styled-system/jsx';
 import { Link } from '~/components/ui/link';
 import { Text } from '~/components/ui/text';
-import { formatDate, sourceUrlIsHttp } from '~/features/performances/format';
+import { EventTag } from '~/features/events/EventTag';
+import { isMedia } from '~/features/events/events';
+import { formatDate, getPerformanceVenue } from '~/features/performances/format';
 import {
   daysUntil,
   setlistPostsUrl,
+  untilLabel,
   type UpcomingPerformance
 } from '~/features/performances/useUpcomingPerformances';
 import { AttendButton } from './AttendButton';
+import { upcomingLink } from './UpcomingList';
 
 export function NextLive({
   performance,
@@ -26,7 +30,7 @@ export function NextLive({
   onToggle: (id: string, attended: boolean) => void;
 }) {
   const days = performance ? daysUntil(performance.date, today) : 0;
-  const url = performance?.eventernoteUrl;
+  const link = performance ? upcomingLink(performance) : undefined;
   return (
     <Box
       as="section"
@@ -42,9 +46,12 @@ export function NextLive({
       color="board.heroFg"
       bgColor="board.hero"
     >
-      <styled.h2 id="next-live" mb="2" fontSize="sm" fontWeight="bold">
-        次のライブ
-      </styled.h2>
+      <HStack gap="2" mb="2">
+        <styled.h2 id="next-live" fontSize="sm" fontWeight="bold">
+          次の予定
+        </styled.h2>
+        {performance ? <EventTag kind={performance.kind} /> : null}
+      </HStack>
       {performance ? (
         <Stack flex="1" gap="4" justifyContent="space-between">
           <Grid gap="4" alignItems="end" gridTemplateColumns="auto minmax(0, 1fr)">
@@ -64,17 +71,17 @@ export function NextLive({
                 {performance.startTime ? ` 開演 ${performance.startTime}` : ''}
               </Text>
               <Text fontSize="xl" fontWeight="900" lineHeight="1.2">
-                {days === 0 ? '今日' : `あと${days}日`}
+                {untilLabel(performance, today)}
               </Text>
             </Stack>
           </Grid>
           <Grid gap="3" alignItems="end" gridTemplateColumns="minmax(0, 1fr) auto">
             <Stack gap="1" minW="0">
-              {url && sourceUrlIsHttp(url) ? (
+              {link?.href ? (
                 <Link
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={link.href}
+                  target={link.external ? '_blank' : undefined}
+                  rel={link.external ? 'noopener noreferrer' : undefined}
                   display="block"
                   color="board.heroFg"
                   fontSize={{ base: 'lg', md: '2xl' }}
@@ -84,9 +91,11 @@ export function NextLive({
                   _focusVisible={{ outlineColor: 'board.heroFg' }}
                 >
                   {performance.title}
-                  <styled.span display="inline-block" ml="2" verticalAlign="baseline">
-                    <FaArrowUpRightFromSquare size={12} aria-label="Eventernoteで開く" />
-                  </styled.span>
+                  {link.external ? (
+                    <styled.span display="inline-block" ml="2" verticalAlign="baseline">
+                      <FaArrowUpRightFromSquare size={12} aria-label="Eventernoteで開く" />
+                    </styled.span>
+                  ) : null}
                 </Link>
               ) : (
                 <Text
@@ -99,9 +108,9 @@ export function NextLive({
                 </Text>
               )}
               <Text color="board.heroMuted" fontSize="sm" overflowWrap="anywhere">
-                {performance.venueName}
+                {getPerformanceVenue({}, performance)}
               </Text>
-              {days === 0 ? (
+              {days === 0 && performance.kind === 'live' ? (
                 <Link
                   href={setlistPostsUrl(performance.date)}
                   target="_blank"
@@ -123,6 +132,7 @@ export function NextLive({
             <AttendButton
               attended={attended}
               upcoming
+              watched={isMedia(performance.kind)}
               onHero
               disabled={disabled}
               title={`${performance.date.replaceAll('-', '/')} ${performance.title}`}

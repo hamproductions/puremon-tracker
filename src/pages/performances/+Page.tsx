@@ -1,11 +1,24 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { FaArrowRotateRight, FaXmark } from 'react-icons/fa6';
-import { HStack, Stack } from 'styled-system/jsx';
+import { HStack, Stack, styled } from 'styled-system/jsx';
 import { Button } from '~/components/ui/button';
 import { Disclosure } from '~/components/ui/disclosure';
 import { FilterChip } from '~/components/ui/filter-chip';
 import { Metadata } from '~/components/layout/Metadata';
 import { Text } from '~/components/ui/text';
+import { ComingEvents, OtherEvents } from '~/features/events/EventLists';
+import { EventScopePicker } from '~/features/events/EventScopePicker';
+import { isInScope, isMedia, splitByDay } from '~/features/events/events';
+import { useEventScope } from '~/features/events/useEventScope';
+import { useGroupEvents } from '~/features/events/useGroupEvents';
+import {
+  EMPTY_FILTERS,
+  matchesEvent,
+  matchesFilters,
+  readFilters,
+  serializeFilters,
+  type PerformanceFilters
+} from '~/features/performances/archiveFilters';
 import { PerformanceArchive } from '~/features/performances/PerformanceArchive';
 import {
   PerformanceSearch,
@@ -16,7 +29,6 @@ import {
   ORGANIZER_ROLE_LABELS,
   getMonthOptions,
   getOccasionLabel,
-  getPerformanceVenue,
   normalizePerformanceSearch,
   getPublishedPerformances
 } from '~/features/performances/format';
@@ -29,84 +41,21 @@ import {
 } from '~/features/performances/components';
 import { useAttendanceToggle } from '~/features/attendance/useAttendanceToggle';
 import { usePerformanceCatalog } from '~/features/performances/usePerformanceCatalog';
+import { usePerformanceToday } from '~/features/performances/usePerformanceToday';
 import { usePerformanceUrlState } from '~/features/performances/usePerformanceUrlState';
 import type { EventFormat, OrganizerRole, PerformanceCatalog } from '~/types/performance';
 
-interface PerformanceFilters {
-  query: string;
-  month: string;
-  format: string;
-  role: string;
-  occasion: string;
-}
-
-const EMPTY_FILTERS: PerformanceFilters = {
-  query: '',
-  month: '',
-  format: '',
-  role: '',
-  occasion: ''
-};
-
 const ROLES: OrganizerRole[] = ['host', 'cohost', 'guest'];
 const ARCHIVE_SCROLL_KEY = 'performance-archive-scroll';
+const ARCHIVE_YEARS_KEY = 'performance-archive-years';
 
-function searchValue(search: Record<string, string | string[] | undefined>, key: string) {
-  const value = search[key];
-  return Array.isArray(value) ? (value[0] ?? '') : (value ?? '');
-}
-
-function readFilters(search: Record<string, string | string[] | undefined>): PerformanceFilters {
-  return {
-    query: searchValue(search, 'q'),
-    month: searchValue(search, 'month'),
-    format: searchValue(search, 'format'),
-    role: searchValue(search, 'role'),
-    occasion: searchValue(search, 'occasion')
-  };
-}
-
-function serializeFilters(filters: PerformanceFilters) {
-  const params = new URLSearchParams();
-  if (filters.query) params.set('q', filters.query);
-  if (filters.month) params.set('month', filters.month);
-  if (filters.format) params.set('format', filters.format);
-  if (filters.role) params.set('role', filters.role);
-  if (filters.occasion) params.set('occasion', filters.occasion);
-  return params.toString();
-}
-
-function matchesFilters(catalog: PerformanceCatalog, filters: PerformanceFilters) {
-  const query = normalizePerformanceSearch(filters.query);
-  const songsById = new Map(catalog.songs.map((song) => [song.id, song]));
-  return getPublishedPerformances(catalog).filter((performance) => {
-    const event = catalog.events.find((candidate) => candidate.id === performance.eventId);
-    if (!event) return false;
-    if (filters.month && !event.date.startsWith(filters.month)) return false;
-    if (filters.format && event.format !== filters.format) return false;
-    if (filters.role && event.organizerRole !== filters.role) return false;
-    if (filters.occasion && !event.occasions.includes(filters.occasion)) return false;
-    if (!query) return true;
-    const songText = performance.entries
-      .map((entry) => {
-        const song = entry.songId ? songsById.get(entry.songId) : undefined;
-        return [song?.title, song?.reading, ...(song?.aliases ?? []), entry.rawTitle]
-          .filter(Boolean)
-          .join(' ');
-      })
-      .join(' ');
-    return normalizePerformanceSearch(
-      [
-        event.title,
-        getPerformanceVenue(performance, event),
-        event.region,
-        performance.label,
-        songText
-      ]
-        .filter(Boolean)
-        .join(' ')
-    ).includes(query);
-  });
+function readOpenedYears(): number[] {
+  try {
+    const years: unknown = JSON.parse(sessionStorage.getItem(ARCHIVE_YEARS_KEY) ?? '[]');
+    return Array.isArray(years) ? years.filter((year) => typeof year === 'number') : [];
+  } catch {
+    return [];
+  }
 }
 
 function focusFilters(form: HTMLFormElement | null) {
@@ -124,16 +73,74 @@ export default function Page() {
   const [filters, setFilters, filtersReady] = usePerformanceUrlState(readFilters);
   const [advancedOpen, setAdvancedOpen] = useState(() => Boolean(filters.role || filters.occasion));
   const catalog = catalogQuery.data;
+  const today = usePerformanceToday();
+  const [scope, chooseScope] = useEventScope();
+  const shownScope = useDeferredValue(scope);
+  const [openedYears, setOpenedYears] = useState<number[]>([]);
+  useEffect(() => setOpenedYears(readOpenedYears()), []);
+  // The field and the buttons answer at once; the list follows.
+  const shownFilters = useDeferredValue(filters);
+  const query = normalizePerformanceSearch(shownFilters.query);
+  const hasEventFilter = !shownFilters.format && !shownFilters.role && !shownFilters.occasion;
+  const monthYear = Number(shownFilters.month.slice(0, 4));
+  const group = useGroupEvents({
+    years: monthYear ? [...openedYears, monthYear] : openedYears,
+    all: Boolean(query) && hasEventFilter
+  });
+  const openYear = (year: number) => {
+    const next = [...new Set([...openedYears, year])];
+    setOpenedYears(next);
+    sessionStorage.setItem(ARCHIVE_YEARS_KEY, JSON.stringify(next));
+    if (group.failed) group.retry();
+  };
   const filtered = useMemo(
-    () => (catalog ? matchesFilters(catalog, filters) : []),
-    [catalog, filters]
+    () => (catalog ? matchesFilters(catalog, shownFilters) : []),
+    [catalog, shownFilters]
   );
-  const months = useMemo(() => (catalog ? getMonthOptions(catalog) : []), [catalog]);
+  const { coming, past } = useMemo(
+    () =>
+      splitByDay(
+        group.events.filter(
+          (event) => isInScope(event.kind, shownScope) && matchesEvent(event, shownFilters, query)
+        ),
+        today
+      ),
+    [shownFilters, group.events, query, shownScope, today]
+  );
+  const performances = shownScope === 'other' ? [] : filtered;
+  const pendingYears =
+    shownScope === 'other' || shownFilters.month || query || !hasEventFilter
+      ? []
+      : group.olderYears
+          .filter(({ year }) => !group.isLoaded(year))
+          .map(({ year, lives, media }) => ({
+            year,
+            lives,
+            media: shownScope === 'all' ? media : 0
+          }))
+          .filter(({ lives, media }) => lives + media > 0);
+  const months = useMemo(
+    () =>
+      [
+        ...new Set([
+          ...(catalog ? getMonthOptions(catalog) : []),
+          ...group.events.map((event) => event.date.slice(0, 7)),
+          ...group.olderYears.flatMap(({ year, months: list }) =>
+            list.map((month) => `${year}-${String(month).padStart(2, '0')}`)
+          )
+        ])
+      ].sort((a, b) => b.localeCompare(a)),
+    [catalog, group.events, group.olderYears]
+  );
+  const visibleEvents = [...coming, ...past];
+  const eventCount =
+    visibleEvents.filter((event) => query || !isMedia(event.kind)).length +
+    pendingYears.reduce((sum, { lives }) => sum + lives, 0);
   const formatCounts = useMemo(() => {
     if (!catalog) return [];
     const eventById = new Map(catalog.events.map((event) => [event.id, event]));
     const counts = new Map<EventFormat, number>();
-    for (const performance of matchesFilters(catalog, { ...filters, format: '' })) {
+    for (const performance of matchesFilters(catalog, { ...shownFilters, format: '' })) {
       const format = eventById.get(performance.eventId)?.format;
       if (format && format !== 'unknown') counts.set(format, (counts.get(format) ?? 0) + 1);
     }
@@ -145,7 +152,7 @@ export default function Page() {
     return (['taiban', 'oneman', 'twoman', 'other'] as EventFormat[])
       .filter((format) => available.has(format))
       .map((format) => [format, counts.get(format) ?? 0] as const);
-  }, [catalog, filters]);
+  }, [catalog, shownFilters]);
   const occasions = useMemo(
     () => (catalog ? [...new Set(catalog.events.flatMap((event) => event.occasions))].sort() : []),
     [catalog]
@@ -202,16 +209,18 @@ export default function Page() {
     setFilters((current) => ({ ...current, [key]: value }));
   };
   const clear = () => setFilters(EMPTY_FILTERS);
+  const marks = { attended, disabled: attendanceLoading, onToggle: toggle };
+  const rememberScroll = () => sessionStorage.setItem(ARCHIVE_SCROLL_KEY, String(window.scrollY));
 
   return (
     <Stack gap="4">
       <Metadata
-        title="ライブ・セットリスト"
-        description="ピュアリーモンスターの公演とセットリスト。"
+        title="ライブ・イベント"
+        description="ピュアリーモンスターのライブとイベントの日程、セットリスト。"
         helmet
       />
       <HStack gap="3" justifyContent="space-between" alignItems="center">
-        <PerformancePageHeading title="ライブ・セットリスト" />
+        <PerformancePageHeading title="ライブ・イベント" />
         <HStack gap="4" flexShrink="0">
           <Text
             role="status"
@@ -219,12 +228,20 @@ export default function Page() {
             color="fg.muted"
             fontSize="sm"
             fontVariantNumeric="tabular-nums"
+            textAlign="right"
           >
             {catalogQuery.isPending
               ? '読み込み中'
               : catalogQuery.isLoadingError
                 ? '読み込めません'
-                : `${filtered.length}公演`}
+                : group.events.length === 0
+                  ? `${performances.length}公演`
+                  : `${(performances.length + eventCount).toLocaleString('ja-JP')}件`}
+            {group.events.length > 0 && performances.length > 0 ? (
+              <styled.span display="block" fontSize="xs">
+                セトリ{performances.length}公演
+              </styled.span>
+            ) : null}
           </Text>
           <StatsLink />
         </HStack>
@@ -232,6 +249,16 @@ export default function Page() {
 
       <PerformancePanel>
         <Stack as="form" onSubmit={(event) => event.preventDefault()} gap="2">
+          {group.events.length > 0 ? (
+            <EventScopePicker
+              scope={scope}
+              onChange={(next) => {
+                chooseScope(next);
+                if (next === 'other')
+                  setFilters((current) => ({ ...current, format: '', role: '', occasion: '' }));
+              }}
+            />
+          ) : null}
           <HStack gap="2" alignItems="end">
             <Stack flex="2 1 0" minW="0">
               <PerformanceSearch
@@ -259,7 +286,7 @@ export default function Page() {
             </Stack>
           </HStack>
 
-          {formatCounts.length > 0 ? (
+          {formatCounts.length > 0 && scope !== 'other' ? (
             <HStack as="nav" aria-label="公演の絞り込み" gap="1.5" py="0.5" flexWrap="wrap">
               <FilterChip
                 active={!filters.format && !filters.occasion}
@@ -327,7 +354,7 @@ export default function Page() {
             </HStack>
           ) : null}
 
-          {occasions.length > 0 || ROLES.length > 0 ? (
+          {(occasions.length > 0 || ROLES.length > 0) && scope !== 'other' ? (
             <Disclosure
               title="ほかの条件"
               divider={false}
@@ -379,28 +406,51 @@ export default function Page() {
             再読み込み
           </Button>
         </PerformanceState>
-      ) : filtered.length === 0 ? (
-        <PerformanceState
-          title={queryString ? '条件に合う公演はありません' : '公開されたセットリストはありません'}
-        >
-          {queryString ? (
-            <Button variant="outline" onClick={clear}>
-              条件をクリア
-            </Button>
-          ) : null}
-        </PerformanceState>
       ) : (
-        <PerformanceArchive
-          catalog={catalog as PerformanceCatalog}
-          performances={filtered}
-          queryString={queryString}
-          attended={attended}
-          attendanceLoading={attendanceLoading}
-          onToggleAttended={toggle}
-          onOpenPerformance={() =>
-            sessionStorage.setItem(ARCHIVE_SCROLL_KEY, String(window.scrollY))
-          }
-        />
+        <>
+          <ComingEvents events={coming} today={today} marks={marks} onOpen={rememberScroll} />
+          {shownScope === 'other' ? (
+            <OtherEvents
+              events={past}
+              olderYears={query || filters.month ? [] : group.olderYears}
+              isLoaded={group.isLoaded}
+              loading={group.loading}
+              marks={marks}
+              onOpenYear={openYear}
+              onOpen={rememberScroll}
+            />
+          ) : performances.length + past.length + pendingYears.length > 0 ? (
+            <PerformanceArchive
+              catalog={catalog as PerformanceCatalog}
+              performances={performances}
+              events={past}
+              pendingYears={pendingYears}
+              openedYears={openedYears}
+              loadingYears={group.loading}
+              onOpenYear={openYear}
+              queryString={serializeFilters(shownFilters)}
+              attended={attended}
+              attendanceLoading={attendanceLoading}
+              onToggleAttended={toggle}
+              onOpenPerformance={rememberScroll}
+            />
+          ) : null}
+          {group.loading && (query || filters.month) ? (
+            <PerformanceState title="過去の年も探しています" />
+          ) : performances.length + visibleEvents.length + pendingYears.length === 0 ? (
+            <PerformanceState
+              title={
+                queryString ? '条件に合う予定はありません' : '公開されたセットリストはありません'
+              }
+            >
+              {queryString ? (
+                <Button variant="outline" onClick={clear}>
+                  条件をクリア
+                </Button>
+              ) : null}
+            </PerformanceState>
+          ) : null}
+        </>
       )}
     </Stack>
   );

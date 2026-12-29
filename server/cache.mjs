@@ -2,7 +2,7 @@ import { setTimeout as wait } from 'node:timers/promises';
 
 const RETRY_DELAY = 3000;
 
-export const CACHE_TAGS = ['setlists', 'upcoming', 'bromides'];
+export const CACHE_TAGS = ['setlists', 'upcoming', 'bromides', 'events'];
 
 export function cacheUntilCleared(tag) {
   return {

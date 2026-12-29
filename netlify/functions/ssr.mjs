@@ -2,9 +2,11 @@ import '../../dist/server/entry.mjs';
 import { renderPage } from 'vike/server';
 import { cacheUntilCleared } from '../../server/cache.mjs';
 import { loadPerformanceCatalog, loadPerformanceCatalogText } from '../../server/catalog.mjs';
+import { loadGroupEvent, loadRecentGroupEvents } from '../../server/groupEvents.mjs';
 import { ignoredSearchKeys } from '../../src/features/performances/searchState.ts';
 
 const CACHED = cacheUntilCleared('setlists');
+const CACHED_WITH_EVENTS = cacheUntilCleared('setlists,events,bromides');
 
 export async function handler(event) {
   if (event.httpMethod !== 'GET' && event.httpMethod !== 'HEAD') {
@@ -41,7 +43,9 @@ export async function handler(event) {
   const pageContext = await renderPage({
     urlOriginal: url.href,
     headersOriginal: event.headers ?? {},
-    loadPerformanceCatalog
+    loadPerformanceCatalog,
+    loadGroupEvent,
+    loadRecentGroupEvents
   });
   const response = pageContext.httpResponse;
   if (!response) return { statusCode: 404, body: 'Not Found' };
@@ -49,12 +53,13 @@ export async function handler(event) {
     response.statusCode === 200 &&
     !url.pathname.endsWith('.json') &&
     Boolean(pageContext.data?.performanceMetadata?.missing);
+  const cached = /^\/performances(?:\/|$)/.test(url.pathname) ? CACHED_WITH_EVENTS : CACHED;
   return {
     statusCode: missing ? 404 : response.statusCode,
     headers: {
       ...Object.fromEntries(response.headers),
       'Cache-Control': 'no-store',
-      ...(event.httpMethod === 'GET' && response.statusCode === 200 ? CACHED : {})
+      ...(event.httpMethod === 'GET' && response.statusCode === 200 ? cached : {})
     },
     body: event.httpMethod === 'HEAD' ? '' : await response.getBody()
   };

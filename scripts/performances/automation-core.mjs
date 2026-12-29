@@ -282,7 +282,11 @@ export function matchDraftEvent(post, parent, events, hasOwnSetlist = () => fals
   return certainLive(post, parent, candidates, hasOwnSetlist);
 }
 
-export function automaticEventDraft(event, now = new Date()) {
+export function automaticEventDraft(
+  event,
+  now = new Date(),
+  performanceId = uuid(`automation-queue:${event.id}`)
+) {
   if (!event.title || !event.venue || !/^\d{4}-\d{2}-\d{2}$/.test(event.date))
     throw new Error('Event title, date and venue require review');
   const sourceId = uuid(`eventernote-listing:${event.id}`);
@@ -312,7 +316,7 @@ export function automaticEventDraft(event, now = new Date()) {
       ]
     },
     performance: {
-      id: uuid(`automation-queue:${event.id}`),
+      id: performanceId,
       eventId,
       label: '',
       status: 'draft',

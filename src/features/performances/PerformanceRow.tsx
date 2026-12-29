@@ -12,6 +12,7 @@ export function PerformanceRow({
   venue,
   href,
   external = false,
+  onOpen,
   badge,
   action,
   children
@@ -22,6 +23,7 @@ export function PerformanceRow({
   venue: string;
   href?: string;
   external?: boolean;
+  onOpen?: () => void;
   badge?: ReactNode;
   action?: ReactNode;
   children?: ReactNode;
@@ -41,6 +43,7 @@ export function PerformanceRow({
           {href ? (
             <Link
               href={href}
+              onClick={onOpen}
               target={external ? '_blank' : undefined}
               rel={external ? 'noopener noreferrer' : undefined}
               display="block"

@@ -1,5 +1,9 @@
 import { getEvent, getPublishedPerformances } from '~/features/performances/format';
 import { getPerformanceRecency, type SongRecency } from '~/features/performances/recency';
+import {
+  isComing,
+  type UpcomingPerformance
+} from '~/features/performances/useUpcomingPerformances';
 import type {
   PerformanceCatalog,
   PerformanceEvent,
@@ -70,6 +74,23 @@ export function getAttendanceStats(
       0
     )
   };
+}
+
+/**
+ * Marks on dates without a setlist here. They are counted apart. Lives that still wait for their setlist and coming
+ * dates count nowhere yet.
+ */
+export function countOtherAttendance(
+  attended: ReadonlySet<string>,
+  published: Pick<PerformanceRecord, 'id'>[],
+  dates: UpcomingPerformance[],
+  today: string
+) {
+  const elsewhere = new Set([
+    ...published.map(({ id }) => id),
+    ...dates.filter((item) => item.waiting || isComing(item, today)).map(({ id }) => id)
+  ]);
+  return [...attended].filter((id) => !elsewhere.has(id)).length;
 }
 
 export function attendanceShareText(stats: AttendanceStats) {

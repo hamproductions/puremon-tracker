@@ -1,4 +1,5 @@
 import type { PageContextServer } from 'vike/types';
+import { kindLabel, type GroupEventDetail, type RecentGroupEvents } from '~/features/events/events';
 import { isPerformanceCatalog } from './catalogData';
 import { withCostumePreview } from './costumePreview';
 import { readPerformanceSnapshotForPrerender } from './prerender';
@@ -28,6 +29,33 @@ function publicPageData(catalog: unknown) {
       sources: preview.sources.map(({ excerpt: _, ...source }) => source)
     },
     performanceCatalogFetchedAt: Date.now()
+  };
+}
+
+const EVENT_ID = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
+
+/** A date without a setlist has a page too, at the address that its setlist would get. */
+async function loadEventDetail(pageContext: PageContextServer, catalog: PerformanceCatalog) {
+  const { id: routeId } = pageContext.routeParams;
+  if (
+    !routeId ||
+    !pageContext.loadGroupEvent ||
+    !/(?:^|\/)performances\//.test(pageContext.urlPathname)
+  )
+    return null;
+  const id = performanceRouteId(routeId);
+  const isPublished = catalog.performances.some(
+    (performance) => performance.id === id && performance.status === 'published'
+  );
+  if (isPublished || !EVENT_ID.test(id)) return null;
+  return (await pageContext.loadGroupEvent(id)) as GroupEventDetail | null;
+}
+
+function eventMetadata(event: GroupEventDetail) {
+  const place = event.venueName ? ` ${getPerformanceVenue({}, event)}` : '';
+  return {
+    title: event.title,
+    description: `${formatDate(event.date)}${place}。${kindLabel(event.kind)}の日時と出演者。`
   };
 }
 
@@ -81,8 +109,8 @@ function pageMetadata(
       : { title: '公演が見つかりません', missing: true };
   }
   return {
-    title: 'セットリスト',
-    description: 'ピュアリーモンスターの公演とセットリスト。'
+    title: 'ライブ・イベント',
+    description: 'ピュアリーモンスターのライブとイベントの日程、セットリスト。'
   };
 }
 
@@ -126,7 +154,14 @@ export async function performancePageData(pageContext: PageContextServer) {
   const data = await loadPageData(pageContext);
   const search = performanceSearch(pageContext.urlParsed.search);
   const datasetScope = performanceDatasetScope(pageContext.urlPathname, pageContext.routeParams.id);
-  const metadata = pageMetadata(pageContext, data.performanceCatalog, search);
+  const groupEvent = await loadEventDetail(pageContext, data.performanceCatalog);
+  const metadata = groupEvent
+    ? eventMetadata(groupEvent)
+    : pageMetadata(pageContext, data.performanceCatalog, search);
+  const isList = /(?:^|\/)performances\/?$/.test(pageContext.urlPathname);
+  const groupEvents = isList
+    ? (((await pageContext.loadRecentGroupEvents?.()) ?? null) as RecentGroupEvents | null)
+    : null;
   let catalog = pageContext.isPrerendering ? prerenderCatalogs.get(datasetScope) : undefined;
   if (!catalog) {
     catalog = projectPerformanceCatalog(data.performanceCatalog, datasetScope);
@@ -137,6 +172,8 @@ export async function performancePageData(pageContext: PageContextServer) {
     performanceCatalog: catalog,
     datasetScope,
     performanceSearch: search,
-    performanceMetadata: metadata
+    performanceMetadata: metadata,
+    ...(groupEvent ? { groupEvent } : {}),
+    ...(groupEvents ? { groupEvents } : {})
   };
 }
