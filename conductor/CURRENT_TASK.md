@@ -1,6 +1,6 @@
 # Current task
 
-## All events, not only lives — 2026-12-30 (built, waits for the release)
+## All events, not only lives — 2026-12-30 (live since 04:07 JST)
 - Requested: cheki events, talks, radio, stage work and older lives belong on the site too, past and coming, seen where somebody looks for the next date. How it works and how to fill or remove it: docs/hosting.md, "Events without a setlist".
 - Data: 1,628 different events from Eventernote (800) and the official archive (1,479 entries); 122 have a setlist here. 754 lives without one, 672 broadcasts, 80 others. Only on Eventernote 10, only official 830. Pairs, kinds and doubles decided by hand: data/performances/event-reviews.json.
 - Decision → reason:
@@ -12,7 +12,11 @@
   - Unclear kinds stay イベント and keep their setlist search; only clear non-lives lose it → no setlist is missed.
   - Older years load when opened → the list does not grow with nine years of dates.
 - Measured on the finished build (390 px, processor 4 times slower, full data): slowest tap 80 ms; typing in the search 80 ms, before 312. Same API requests on Home and the list. /performances 169 to 179 KB (gzip) and 24 to 27 files; Home +0.4 KB. Page heights: Home 2,286 to 2,951 px with 22 to 31 controls, list 3,639 to 6,048 px with 289 to 335 controls.
-- Order of the release: migration 0024, release, import, clear the cache tags. The first run after midnight also fills in coming events by itself.
+- Released: migration 0024 at 04:03, Netlify 6b340417231c691030cd4907 (c120b60) at 04:07, 1,628 events imported at 04:08. A second import changed nothing, and the setlist catalog was identical before and after.
+- Way back: restore Netlify release 6b33ea7aebe0f051cfd36d7b, then run supabase/rollback/0024_group_events.sql. Backup from before the migration: ~/puremon-backups/2026-12-30-before-0024.
+- Not tried by anybody: marking an event while signed in, Safari, a real phone.
+- Open: nobody has seen a daily search with the new code yet. It runs with the first update of a day in Japan, so the one of December 30 was due before the release, and the next is on December 31 at 00:00 JST. Good: the row `discovery` in `performance_automation_state` has that date and no `eventErrors`, and the run's `result` has `events`. This needs an account that may read the production database.
+- Checked: February 11, 2022, 18:00 is not one live under two names. The two-man live (official 24654) was called off because of an infection, and the emergency live Monster☆Cruise!! (official 25216, Eventernote 300042) took its place with tickets of its own. The site lists only the second one. No correction needed.
 - Known limit: the search for new events runs once a day with the search for new lives, not hourly.
 
 ## Weekly audit — 2026-12-28 (evidence: data/performances/private/weekly-2026-12-28/audit.md)
@@ -32,18 +36,18 @@
 
 ## Fan walk: trade text and lives without a setlist — 2026-12-27 (live)
 - Problem 1: from a 150-card collection, a want list for one member took 16 taps, came to 551 of 280 characters and did not name the collection. Now `/trade?c=` preselects the missing oshi cards, 求 has a member filter, and the text names the collection with one line per member (266 characters). Counts stored under legacy IDs are included in 譲.
-- Problem 2: a live without a published setlist disappeared the day after. Home and /attendance now list it for 7 days with 行った and a link to the #ピュアモンセトリ posts of that day. Cheki events are left out.
-- Traffic: eight measured page flows send the same requests and bytes as `main`. `/trade` reads oshi only from the browser cache (`cachedOnly`), so opening it directly while logged in shows no oshi preselection. `/performances` does not list waiting lives, because it would need one more request.
+- Problem 2: a live without a published setlist disappeared the day after. Home and /attendance now list it for 7 days with 行った and a link to the #ピュアモンセトリ posts of that day.
+- Traffic: eight measured page flows send the same requests and bytes as `main`. `/trade` reads oshi only from the browser cache (`cachedOnly`), so opening it directly while logged in shows no oshi preselection.
 - Coverage: 120 of 121 published lives have costumes (December 19 is missing), 3 have costumes per song.
 - Evidence: dogfood-output/2026-12-27-fan-walk/ (ignored).
 
 ## State — 2026-12-27
-- Live: Netlify release 6b3303199f21f4c86ce3c7ca (5d86a71) since 2026-12-29 09:50 JST. Rollback: 6b31396a8c4c4918aa220daa (663cdd8); before that 6b311b963805519f8cda2e26 (22f1a0d), and delete the variable `PERFORMANCE_AUTO_PUBLISH`; before that 6b2ff245d682316f17b88bac (f8c3b95), 6b2ddb94858e15688e437e10 (ad7b804), 6b2dcbb62e8fde00be5cb7e9 (before the crawler fix), 6b2d42568870c7edcdac978a (before the traffic fix).
+- Live: Netlify release 6b340417231c691030cd4907 (c120b60) since 2026-12-30 04:07 JST. Rollback: 6b33ea7aebe0f051cfd36d7b, together with the SQL named above; before that 6b33a474f85b377e09ab64f4, 6b3303199f21f4c86ce3c7ca (5d86a71), 6b31396a8c4c4918aa220daa (663cdd8), 6b311b963805519f8cda2e26 (22f1a0d, and delete the variable `PERFORMANCE_AUTO_PUBLISH`), 6b2ff245d682316f17b88bac (f8c3b95), 6b2ddb94858e15688e437e10 (ad7b804), 6b2dcbb62e8fde00be5cb7e9 (before the crawler fix), 6b2d42568870c7edcdac978a (before the traffic fix).
 - Traffic fixes, requested by the owner after the Supabase dashboard showed 7.4 GB of API transfer on Dec 23. The old API route is unused since Dec 24 10:00Z. 4d8fd43: new function instances take the catalog from the page cache, Postgres confirms its checksum, full reads have their own counter; 257 checks and 0 full reads in 15 minutes after the release. ad7b804: Google's crawler `GoogleOther` caused 87% of the page function runs, almost all on setlist addresses with `?from=…&entry=…` that song pages created. Song pages no longer create them, the server treats every address of a song or setlist as one page, and `public/robots.txt` covers them. Details and how to measure: docs/hosting.md.
 - How the site runs, releases, cache, traffic, local preview: docs/hosting.md. Full handover: docs/HANDOFF_2026-12-25.md; the ledger of December 24 is in docs/HANDOFF_2026-12-24.md.
-- First next action: after 21:01 on December 29, check that today's setlist is online with 白城もえの absent and the mark 自動読み取り, or why it stayed a draft.
+- First next action: the setlist of December 29 was not online on December 30 at 04:12 JST. The updater asks every hour until about 14 hours after the live; check whether it is online with 白城もえの absent and the mark 自動読み取り, or why it stayed a draft.
 - Confirmed after the release: the owner's account saved one card on the live site.
-- Open, needs the owner: delete one card, publish one setlist and upload one image on the live site; choose where scheduled backups may be stored (Supabase keeps none, the only copy is the manual one from 2026-12-24).
+- Open, needs the owner: delete one card, publish one setlist and upload one image on the live site; choose where scheduled backups may be stored (Supabase keeps none; manual copies are from 2026-12-24 and 2026-12-30).
 - Open: `.env.example` still lists the old variables (file access was denied to the agent).
 
 ## Collection pages rebuild — 2026-12-25
