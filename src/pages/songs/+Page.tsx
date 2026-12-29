@@ -201,7 +201,7 @@ export default function Page() {
       </PerformancePanel>
       {catalogQuery.isPending ? (
         <PerformanceState title="楽曲を読み込んでいます" />
-      ) : catalogQuery.isError ? (
+      ) : catalogQuery.isLoadingError ? (
         <PerformanceState title="楽曲を読み込めませんでした" description="もう一度お試しください。">
           <Button variant="outline" onClick={() => void catalogQuery.refetch()}>
             再読み込み

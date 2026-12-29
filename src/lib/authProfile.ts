@@ -18,8 +18,12 @@ export async function fetchProfile(): Promise<Profile | null> {
 }
 
 export function rememberProfile(profile: Profile | null) {
-  if (profile) window.localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
-  else window.localStorage.removeItem(PROFILE_KEY);
+  try {
+    if (profile) window.localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+    else window.localStorage.removeItem(PROFILE_KEY);
+  } catch (error) {
+    console.warn('profile not remembered', error);
+  }
 }
 
 export async function loadProfile(): Promise<Profile | null> {

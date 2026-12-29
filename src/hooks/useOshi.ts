@@ -60,6 +60,6 @@ export function useOshi({ cachedOnly = false } = {}) {
     isOshi,
     toggleOshi,
     loading: authLoading || (remote && !cachedOnly && remoteQuery.isPending),
-    error: remote && remoteQuery.isError
+    error: remote && remoteQuery.isLoadingError
   };
 }

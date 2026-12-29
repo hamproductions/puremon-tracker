@@ -1,6 +1,6 @@
 import { catalogActions } from '~/hooks/useCatalog';
 import { deleteBromideImage, uploadBromideImage } from '~/lib/storage';
-import { createImageSubmission, saveImageSubmission } from '~/lib/submissions';
+import { createImageSubmission, saveImageSubmissions } from '~/lib/submissions';
 import type { Bromide, Profile } from '~/types';
 
 export async function assignBromideImage(
@@ -14,8 +14,11 @@ export async function assignBromideImage(
     if (!saved) throw new Error('image registration failed');
     if (bromide.imageUrl && bromide.imageUrl !== url) await deleteBromideImage(bromide.imageUrl);
   } else {
-    await saveImageSubmission(
+    const waiting = await saveImageSubmissions([
       createImageSubmission({ bromideId: bromide.id, imageUrl: url, profile: opts.profile })
-    );
+    ]);
+    if (!waiting.length) return;
+    await deleteBromideImage(url).catch(() => undefined);
+    throw new Error('photo waiting for review');
   }
 }

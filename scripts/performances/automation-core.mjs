@@ -12,6 +12,10 @@ const jst = (date, time) => {
   return Date.parse(`${date}T00:00:00+09:00`) + hours * HOUR + minutes * 60000;
 };
 
+/** The real moment of times like 24:30 or 9:30, written in Japanese time. */
+const momentOf = (date, time) =>
+  `${new Date(jst(date, time) + 9 * HOUR).toISOString().slice(0, 19)}+09:00`;
+
 const japaneseDate = (time) => new Date(time + 9 * HOUR).toISOString().slice(0, 10);
 
 const startOf = ({ date, startTime }) =>
@@ -298,8 +302,8 @@ export function automaticEventDraft(event, now = new Date()) {
         event.date < new Date(now.getTime() + 9 * 3600000).toISOString().slice(0, 10)
           ? 'completed'
           : 'scheduled',
-      ...(event.doorsTime ? { doorsAt: `${event.date}T${event.doorsTime}:00+09:00` } : {}),
-      ...(event.startTime ? { startsAt: `${event.date}T${event.startTime}:00+09:00` } : {}),
+      ...(event.doorsTime ? { doorsAt: momentOf(event.date, event.doorsTime) } : {}),
+      ...(event.startTime ? { startsAt: momentOf(event.date, event.startTime) } : {}),
       eventernoteUrl: event.detailUrl,
       version: 0,
       evidence: [
@@ -337,6 +341,44 @@ export function automaticEventDraft(event, now = new Date()) {
     songs: [],
     artists: [],
     expectedEventVersion: 0
+  };
+}
+
+/** The untouched draft of a live whose title, date, hall or times changed since. Null when nothing changed. */
+export function movedDraft(draft, event, now = new Date()) {
+  const fresh = automaticEventDraft(event, now);
+  const moment = (value) => (value ? Date.parse(value) : null);
+  const isSame =
+    ['title', 'date', 'venueName'].every((key) => draft.event[key] === fresh.event[key]) &&
+    ['doorsAt', 'startsAt'].every((key) => moment(draft.event[key]) === moment(fresh.event[key]));
+  if (isSame) return null;
+  const [listing] = fresh.sources;
+  // A stored source never changes, so the corrected listing is a source of its own.
+  const id = uuid(`${listing.id}:${listing.excerpt}:${fresh.event.startsAt ?? ''}`);
+  const others = (items, key) => (items ?? []).filter((item) => item[key] !== listing.id);
+  const { doorsAt: _doors, startsAt: _start, ...kept } = draft.event;
+  const { title, date, venueName, doorsAt, startsAt } = fresh.event;
+  return {
+    ...draft,
+    event: {
+      ...kept,
+      title,
+      date,
+      venueName,
+      ...(doorsAt ? { doorsAt } : {}),
+      ...(startsAt ? { startsAt } : {}),
+      evidence: [
+        ...others(kept.evidence, 'sourceId').filter(
+          ({ fieldPath }) => fieldPath && fieldPath !== 'venueName'
+        ),
+        ...fresh.event.evidence.map((item) => ({ ...item, sourceId: id }))
+      ]
+    },
+    performance: {
+      ...draft.performance,
+      sourceIds: [...draft.performance.sourceIds.filter((item) => item !== listing.id), id]
+    },
+    sources: [...others(draft.sources, 'id'), { ...listing, id }]
   };
 }
 

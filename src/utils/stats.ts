@@ -114,7 +114,7 @@ function statsFor(bromides: Bromide[], ownership: OwnershipMap): OwnStats {
     owned,
     missing: total - owned,
     duplicates,
-    percent: total === 0 ? 0 : Math.round((owned / total) * 100)
+    percent: percentOf(owned, total)
   };
 }
 
@@ -156,6 +156,10 @@ export function memberProgress(
     (a, b) => (a.member?.order ?? Infinity) - (b.member?.order ?? Infinity)
   );
 }
+
+/** 100 only when nothing is missing. */
+export const percentOf = (owned: number, total: number) =>
+  total === 0 ? 0 : owned === total ? 100 : Math.min(99, Math.round((owned / total) * 100));
 
 export function overallStats(catalog: Catalog, ownership: OwnershipMap): OwnStats {
   return statsFor(catalog.bromides, ownership);

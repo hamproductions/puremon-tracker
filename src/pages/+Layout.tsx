@@ -13,6 +13,7 @@ import { Menu } from '~/components/ui/menu';
 import { IconButton } from '~/components/ui/styled/icon-button';
 import { Link } from '~/components/ui/link';
 import { useAuth } from '~/hooks/useAuth';
+import { usePageFocus } from '~/hooks/usePageFocus';
 import { clearProductLocalState } from '~/lib/localProductState';
 import { isActiveRoute, toAppUrl } from '~/utils/url';
 
@@ -58,11 +59,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 function LayoutContent({ children }: { children: React.ReactNode }) {
-  const { urlPathname } = usePageContext();
+  const { urlPathname, urlParsed } = usePageContext();
   const { isAdmin } = useAuth();
   const [open, setOpen] = useState(false);
   const items = NAV_ITEMS.filter((i) => !i.admin || isAdmin);
   const currentPath = toAppUrl(urlPathname);
+  usePageFocus(`${currentPath.replace(/\/+$/, '')}?c=${urlParsed.search.c ?? ''}`);
 
   useEffect(() => {
     clearProductLocalState();

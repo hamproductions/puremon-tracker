@@ -280,9 +280,18 @@ const routes = {
         Array.isArray(body) && body.length > 0 && body.every((row) => isSiteImage(row?.image_url)),
         'invalid submissions'
       );
+      const { rows } = await db.query(
+        `select distinct bromide_id from public.submissions
+         where status = 'pending' and submitted_by = auth.uid()
+           and bromide_id = any($1::text[]) and id <> all($2::text[])`,
+        [body.map((row) => row.bromide_id), body.map((row) => row.id)]
+      );
+      const waiting = rows.map((row) => row.bromide_id);
       await db.insert(
         'submissions',
-        body.map((row) => ({
+        body
+          .filter((row) => !waiting.includes(row.bromide_id))
+          .map((row) => ({
           ...pick(row, ['id', 'bromide_id', 'image_url', 'note', 'created_at']),
           status: 'pending',
           submitted_by: user.id,
@@ -290,6 +299,7 @@ const routes = {
         })),
         { conflict: ['id'], ignore: true }
       );
+      return { waiting };
     }
   },
   'PATCH /submissions/:id': {

@@ -151,9 +151,9 @@ export function useOwnership() {
       clearAll,
       importMerge,
       loading: authLoading || (remote && remoteQuery.isPending),
-      error: remote && remoteQuery.isError
+      error: remote && remoteQuery.isLoadingError
     }),
-    [ownership, remote, authLoading, remoteQuery.isPending, remoteQuery.isError]
+    [ownership, remote, authLoading, remoteQuery.isPending, remoteQuery.isLoadingError]
   );
 }
 

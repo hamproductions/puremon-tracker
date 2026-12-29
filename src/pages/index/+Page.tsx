@@ -18,7 +18,7 @@ import { useMounted } from '~/hooks/useMounted';
 import { useOshi } from '~/hooks/useOshi';
 import { useOwnership } from '~/hooks/useOwnership';
 import { currentMembers } from '~/utils/members';
-import { collectionStats, overallStats } from '~/utils/stats';
+import { bromideCount, collectionStats, overallStats, percentOf } from '~/utils/stats';
 import { toAppUrl } from '~/utils/url';
 
 export default function Page() {
@@ -52,12 +52,12 @@ export default function Page() {
     () =>
       homeMembers.map((m) => {
         const bs = catalog.bromides.filter((b) => b.memberId === m.id);
-        const owned = bs.filter((b) => (ownership[b.id] ?? 0) >= 1).length;
+        const owned = bs.filter((b) => bromideCount(ownership, b) >= 1).length;
         return {
           member: m,
           owned,
           total: bs.length,
-          percent: bs.length ? Math.round((owned / bs.length) * 100) : 0
+          percent: percentOf(owned, bs.length)
         };
       }),
     [catalog, homeMembers, ownership]

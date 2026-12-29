@@ -28,6 +28,7 @@ import {
   PerformanceTag
 } from '~/features/performances/components';
 import { usePerformanceCatalog } from '~/features/performances/usePerformanceCatalog';
+import { sectionEdges } from '~/features/performances/sectionEdges';
 import { usePerformanceToday } from '~/features/performances/usePerformanceToday';
 import { usePerformanceUrlState } from '~/features/performances/usePerformanceUrlState';
 import type { PerformanceSearch } from '~/features/performances/searchState';
@@ -37,8 +38,7 @@ import type {
   EventFormat,
   LengthVariant,
   OrganizerRole,
-  PerformanceCatalog,
-  PerformanceRecord
+  PerformanceCatalog
 } from '~/types/performance';
 import { performancePath, songPath } from '~/features/performances/urls';
 import { toAppUrl } from '~/utils/url';
@@ -94,18 +94,6 @@ function filteredPerformances(catalog: PerformanceCatalog, filters: StatFilters)
     const event = getEvent(catalog, performance.eventId);
     return event ? matchesEvent(event, filters) : false;
   });
-}
-
-function sectionEdges(
-  performance: PerformanceRecord,
-  section: 'main' | 'encore' | 'double_encore'
-) {
-  const songs = performance.entries
-    .filter((entry) => entry.kind === 'song' && entry.section === section && entry.songId)
-    .sort((a, b) => a.position - b.position);
-  return songs.length > 0
-    ? [songs[0].songId as string, songs[songs.length - 1].songId as string]
-    : [];
 }
 
 function compactDate(value: string) {
@@ -241,9 +229,8 @@ export default function Page() {
         ];
         for (const item of sections) {
           const edges = sectionEdges(performance, item.section);
-          if (edges.length === 0) continue;
-          item.opener.set(edges[0], (item.opener.get(edges[0]) ?? 0) + 1);
-          item.closer.set(edges[1], (item.closer.get(edges[1]) ?? 0) + 1);
+          if (edges.first) item.opener.set(edges.first, (item.opener.get(edges.first) ?? 0) + 1);
+          if (edges.last) item.closer.set(edges.last, (item.closer.get(edges.last) ?? 0) + 1);
         }
       }
     }
@@ -364,7 +351,7 @@ export default function Page() {
     );
   }
 
-  if (catalogQuery.isError) {
+  if (catalogQuery.isLoadingError) {
     return (
       <Stack gap="4">
         <PerformanceState title="統計を読み込めませんでした" description="もう一度お試しください。">

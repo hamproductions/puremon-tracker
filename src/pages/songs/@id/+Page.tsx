@@ -182,7 +182,7 @@ export default function Page() {
     );
   }
 
-  if (catalogQuery.isError) {
+  if (catalogQuery.isLoadingError) {
     return (
       <Stack gap="4">
         <PerformanceState

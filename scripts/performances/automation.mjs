@@ -22,6 +22,7 @@ import {
   IMAGE_ATTACHED,
   matchDoubts,
   matchDraftEvent,
+  movedDraft,
   nextSetlistCheck,
   parseAutomaticSetlist,
   QUEUED_NOTE,
@@ -33,6 +34,8 @@ import {
 const DISMISSED = 'dismissed';
 const actor =
   'https://www.eventernote.com/actors/%E3%83%94%E3%83%A5%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%A2%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC/27945/events?actor_id=27945&limit=20&page=';
+/** Tells a draft that a run saved itself from one that somebody edited since. */
+const revisionName = ({ revisionId, revisionNumber }) => `${revisionId}:${revisionNumber}`;
 const hash = (s) => createHash('sha256').update(s).digest('hex');
 
 async function request(url) {
@@ -315,13 +318,15 @@ export async function runAutomaticUpdate({
           !performance.entries.length &&
           performance.notes === QUEUED_NOTE);
       if (untouched) {
-        const base = performance
+        const waiting = performance
           ? draftPayload(adminCatalog, performance, existingEvent.version, {
               currentRevisionId: null,
               latestDraftId: performance.revisionId,
               revisionNumber: performance.revisionNumber
             })
           : automaticEventDraft(job.event_snapshot, now);
+        const moved = performance ? movedDraft(waiting, job.event_snapshot, now) : null;
+        const base = moved ?? waiting;
         let enriched;
         try {
           enriched = await enrichEventParticipation(
@@ -357,6 +362,7 @@ export async function runAutomaticUpdate({
         const payload = enriched?.payload ?? base;
         if (
           !performance ||
+          moved ||
           JSON.stringify(payload.performance.participation) !==
             JSON.stringify(performance.participation)
         ) {
@@ -372,6 +378,9 @@ export async function runAutomaticUpdate({
           } else {
             adminCatalog.performances = adminCatalog.performances.map((item) =>
               item.id === performance.id ? performance : item
+            );
+            adminCatalog.events = adminCatalog.events.map((item) =>
+              item.id === payload.event.id ? { ...payload.event, version: item.version } : item
             );
           }
           for (const source of payload.sources)
@@ -569,11 +578,12 @@ export async function runAutomaticUpdate({
           result.confirmed.push(queued.id);
           continue;
         }
+        const interrupted =
+          queued?.status === 'draft' && event.publishing === revisionName(queued);
         if (
           !queued ||
           queued.status !== 'draft' ||
-          queued.entries.length ||
-          queued.notes !== QUEUED_NOTE
+          (!interrupted && (queued.entries.length || queued.notes !== QUEUED_NOTE))
         ) {
           retriedEvents.add(event.id);
           await saveJob(event.id, {
@@ -600,6 +610,22 @@ export async function runAutomaticUpdate({
             ],
             posts: posts.filter((other) => eventOf(other)?.id === event.id).length
           }).length;
+        if (interrupted) {
+          // An earlier run saved this draft and broke off before it could publish it.
+          if (publishNow && sameSetlist(candidate.entries, queued.entries)) {
+            await publishRevision(queued.revisionId);
+            await saveJob(event.id, { status: 'completed', last_error: '' });
+            result.published.push(queued.id);
+          } else {
+            await saveJob(event.id, {
+              status: 'review_needed',
+              last_error: 'Existing draft requires owner review; automatic changes withheld'
+            });
+            result.reviewNeeded.push(post.id);
+          }
+          retriedEvents.add(event.id);
+          continue;
+        }
         if (publishNow) candidate.notes = AUTO_PUBLISHED_NOTE;
         const sources = [
           ...new Map(
@@ -629,7 +655,9 @@ export async function runAutomaticUpdate({
           p_payload: payload,
           p_expected_revision: null
         });
+        if (publishNow) event.publishing = revisionName(saved);
         await saveJob(event.id, {
+          event_snapshot: event,
           status: 'review_needed',
           performance_id: saved.id,
           last_error: extraction.unresolved.join('; ') || 'Unpublished draft ready for review',

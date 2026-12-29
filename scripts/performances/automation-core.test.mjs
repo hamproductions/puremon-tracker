@@ -4,6 +4,8 @@ import {
   automaticEventDraft,
   matchAutomaticEvent,
   matchDraftEvent,
+  matchDoubts,
+  movedDraft,
   nextSetlistCheck,
   parseAutomaticSetlist,
   retryAfterMiss,
@@ -550,6 +552,56 @@ describe('setlist check schedule', () => {
     expect(nextSetlistCheck({ date: '2026-11-01', startTime: '22:00', endTime: '25:00' })).toBe(
       '2026-11-01T16:00:00.000Z'
     );
+  });
+  test('the untouched draft of a moved live follows its new date, hall and times', () => {
+    const announced = {
+      id: '1',
+      title: '新春大感謝祭ライブ',
+      venue: 'Zepp Haneda',
+      date: '2027-01-02',
+      detailUrl: 'https://www.eventernote.com/events/1',
+      doorsTime: '17:00',
+      startTime: '18:00'
+    };
+    const draft = automaticEventDraft(announced);
+    expect(movedDraft(draft, announced)).toBeNull();
+
+    const now = { ...announced, venue: '豊洲PIT', date: '2027-01-03', startTime: '13:00' };
+    delete now.doorsTime;
+    const moved = movedDraft(draft, now);
+    expect(moved.event).toMatchObject({
+      id: draft.event.id,
+      date: '2027-01-03',
+      venueName: '豊洲PIT',
+      startsAt: '2027-01-03T13:00:00+09:00'
+    });
+    expect(moved.event.doorsAt).toBeUndefined();
+    expect(matchDoubts(now, moved.event)).toEqual([]);
+    expect(moved.sources).toHaveLength(1);
+    expect(moved.sources[0].id).not.toBe(draft.sources[0].id);
+    expect(moved.performance.sourceIds).toEqual([moved.sources[0].id]);
+    for (const { sourceId, quote } of moved.event.evidence) {
+      expect(sourceId).toBe(moved.sources[0].id);
+      expect(moved.sources[0].excerpt).toContain(quote);
+    }
+    expect(movedDraft(moved, now)).toBeNull();
+  });
+  test('doors and start past midnight or with one digit become real moments', () => {
+    const draft = (doorsTime, startTime) =>
+      automaticEventDraft({
+        id: '1',
+        title: 'カウントダウンライブ',
+        venue: 'Zepp Haneda',
+        date: '2026-12-31',
+        detailUrl: 'https://www.eventernote.com/events/1',
+        doorsTime,
+        startTime
+      }).event;
+    expect(draft('23:30', '24:30')).toMatchObject({
+      doorsAt: '2026-12-31T23:30:00+09:00',
+      startsAt: '2027-01-01T00:30:00+09:00'
+    });
+    expect(draft('9:00', '9:30').startsAt).toBe('2026-12-31T09:30:00+09:00');
   });
   test('ambiguous overnight event is not silently scheduled', () => {
     expect(nextSetlistCheck({ date: '2026-11-01', startTime: '23:00' })).toBeNull();
