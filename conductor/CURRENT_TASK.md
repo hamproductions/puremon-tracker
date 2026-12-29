@@ -1,5 +1,14 @@
 # Current task
 
+## Weekly audit — 2026-12-28 (evidence: data/performances/private/weekly-2026-12-28/audit.md)
+- Automation is healthy: 174 hourly runs in 7 days, none missing; no failures since FxTwitter. Discovery matches 136/136 live events. Temporary FxTwitter errors recover on retry.
+- Published on December 29 at 09:42 with the owner's approval, through the automation account: December 26 (701b8950, 西門志織 announced absent) and 27 (1abadf8d). List, detail, song history and phone layout checked.
+- December 29 (a4077f3b) is still a draft and now says 白城もえの is absent. The updater first looks at 21:01 and publishes a clear setlist; a recap with only a member count stays a draft.
+- Adding an absence from a member post needs that post archived first. The checked steps are in data/performances/private/prepare-2026-12-29/ (`run.py`, `verify.mjs`, `release.sh`).
+- Released: more absence notices are read, partial or unclear ones stop automatic publishing; unknown live and song pages answer 404.
+- Published lives with unresolved absences: 454364 (西門志織 and 安藤鈴菜 suggested), 456909, 494686, 497728.
+- 459641, 459351 and 492121 stay unmatched. December 21 is recorded as a photo session.
+
 ## Setlists online without a review — 2026-12-28 (live, `PERFORMANCE_AUTO_PUBLISH=true`)
 - Measured: today's reader run on the posts of all 121 published lives. Without an open point and identical: 35. Different: 1 with the final rule (April 1, two version notes added by the owner); 2 before the rule for posts with several blocks (November 1). Left for the owner: 85. Since October: 9 of 20 would go online, 0 different. In 3 of the 36, absent members known from other sources would be missing.
 - Built: rule, switch, mark, one-tap panel and the traffic it causes are in docs/hosting.md. No setlist in the archive had a second member post, so in practice the owner's tap removes the mark.
@@ -10,15 +19,14 @@
 - Problem 1: from a 150-card collection, a want list for one member took 16 taps, came to 551 of 280 characters and did not name the collection. Now `/trade?c=` preselects the missing oshi cards, 求 has a member filter, and the text names the collection with one line per member (266 characters). Counts stored under legacy IDs are included in 譲.
 - Problem 2: a live without a published setlist disappeared the day after. Home and /attendance now list it for 7 days with 行った and a link to the #ピュアモンセトリ posts of that day. Cheki events are left out.
 - Traffic: eight measured page flows send the same requests and bytes as `main`. `/trade` reads oshi only from the browser cache (`cachedOnly`), so opening it directly while logged in shows no oshi preselection. `/performances` does not list waiting lives, because it would need one more request.
-- Setlist delay, open for the owner (automatic publishing does not touch existing drafts): the posts of December 26 (13:35 JST) and 27 (20:26 JST) match their lives and parse without open points, but the site shows neither. The hourly job only makes drafts; publishing needs 公開 by the owner. Whether both drafts exist was not checked, because that needs the admin.
 - Coverage: 120 of 121 published lives have costumes (December 19 is missing), 3 have costumes per song.
 - Evidence: dogfood-output/2026-12-27-fan-walk/ (ignored).
 
 ## State — 2026-12-27
-- Live: Netlify release 6b31396a8c4c4918aa220daa (663cdd8) since 2026-12-28 01:19 JST. Rollback: 6b311b963805519f8cda2e26 (22f1a0d), and delete the variable `PERFORMANCE_AUTO_PUBLISH`; before that 6b2ff245d682316f17b88bac (f8c3b95), 6b2ddb94858e15688e437e10 (ad7b804), 6b2dcbb62e8fde00be5cb7e9 (before the crawler fix), 6b2d42568870c7edcdac978a (before the traffic fix).
+- Live: Netlify release 6b3303199f21f4c86ce3c7ca (5d86a71) since 2026-12-29 09:50 JST. Rollback: 6b31396a8c4c4918aa220daa (663cdd8); before that 6b311b963805519f8cda2e26 (22f1a0d), and delete the variable `PERFORMANCE_AUTO_PUBLISH`; before that 6b2ff245d682316f17b88bac (f8c3b95), 6b2ddb94858e15688e437e10 (ad7b804), 6b2dcbb62e8fde00be5cb7e9 (before the crawler fix), 6b2d42568870c7edcdac978a (before the traffic fix).
 - Traffic fixes, requested by the owner after the Supabase dashboard showed 7.4 GB of API transfer on Dec 23. The old API route is unused since Dec 24 10:00Z. 4d8fd43: new function instances take the catalog from the page cache, Postgres confirms its checksum, full reads have their own counter; 257 checks and 0 full reads in 15 minutes after the release. ad7b804: Google's crawler `GoogleOther` caused 87% of the page function runs, almost all on setlist addresses with `?from=…&entry=…` that song pages created. Song pages no longer create them, the server treats every address of a song or setlist as one page, and `public/robots.txt` covers them. Details and how to measure: docs/hosting.md.
 - How the site runs, releases, cache, traffic, local preview: docs/hosting.md. Full handover: docs/HANDOFF_2026-12-25.md; the ledger of December 24 is in docs/HANDOFF_2026-12-24.md.
-- First next action: after the live of December 29, check that a clear setlist went online with the mark 自動読み取り. Then: after the owner publishes one setlist in the admin, open `/performances` and that setlist logged out and confirm the change is visible. If it is not, clear the tag as described in docs/hosting.md and check `RPC_CLEARS` in server/api.mjs.
+- First next action: after 21:01 on December 29, check that today's setlist is online with 白城もえの absent and the mark 自動読み取り, or why it stayed a draft.
 - Confirmed after the release: the owner's account saved one card on the live site.
 - Open, needs the owner: delete one card, publish one setlist and upload one image on the live site; choose where scheduled backups may be stored (Supabase keeps none, the only copy is the manual one from 2026-12-24).
 - Open: `.env.example` still lists the old variables (file access was denied to the agent).
@@ -40,7 +48,6 @@
 - Built: `/api/*` over Postgres with the existing row-level security, Better Auth with X login and unchanged user IDs, images in `bromide_files`, migration 0023, scripts/migrate/{copy-images,copy-database}.mjs. supabase-js removed. Two review rounds: 10 + 7 findings, all fixed.
 - Verified live: 9/9 users keep their IDs, 5/5 X logins imported, 791 ownership rows unchanged, 58/58 images match their stored hash, logged-out and cross-origin writes refused, a real X login landed on its existing account, no X tokens stored.
 - Traffic: the page function read the setlist catalog about 33,000 times between Dec 23 14:00Z and Dec 24 05:00Z; the caller is unknown. Released the same evening: transfer only when the catalog changes, and pages cached until a save clears them. 196/196 setlist and song pages open; the second visit came from the cache 196/196 times without a database read. The clear-cache function and an update run cleared their tags.
-- Release 6b2d2b8b968c8ef465270e79 sent links with unknown parameters into a redirect loop for a few minutes from 14:26:58Z; rolled back and corrected in 5ba2749.
 - Rollback deploys: 6b2cec09fd0a65d8ac534d0b (old design, own API) and 6b2a418f1ced224fbfd70624 (Supabase API, with the exceptions in docs/supabase-exit.md).
 
 ## Public page rebuild — 2026-12-24 (released with owner approval)
@@ -54,7 +61,6 @@
   - /trade is linked from the collection list and every collection → no page linked to it.
   - The live/songs/stats tab strip is gone on phones → it repeated the bottom bar; 統計 is linked from the live and song lists and the menu.
 - Two independent reviews: 11 + 10 findings, all fixed and re-measured (0/121 covered titles at 320, 390, 768, 1280 px). 89/89 tests, types, lint and build pass; 12 routes without browser errors.
-- First release 6b2d28e02a8cefd7f461b8e8 (14:19:23Z). In the current release ten live pages open without browser errors.
 - Not verified: saving with a real account, image upload and setlist publishing in the new design.
 
 ## Reasons to come back: attendance record, live Home, mobile tab bar — 2026-12-22 (deployed, verified)
@@ -68,19 +74,16 @@
 - Released with owner approval: migrations 0021 and 0022 applied to production, Netlify deploys 6b2a3fd91f089ff3ff13d41e (09:20:35Z) and 6b2a418f1ced224fbfd70624 (09:24:00Z, page caching); rollback 6b28bbfd627c8bb1abaf752e, main pushed. GitHub workflow Deploy to Netlify is disabled because it would publish static files without functions; release with scripts/deploy-netlify.py.
 - The 60 s page cache of this release was replaced on 2026-12-24 (docs/hosting.md). The browser still refetches data older than 30 s.
 - Production check, logged out: Home, upcoming lives, marking, /attendance and the list work with no page errors; the update function rejects unauthenticated calls (403). Account sync was verified on the test database only.
-- Skipped gate: UIZZE free search returned no results for four queries. antislop mode: during (global preference).
 
 ## Back office + public UI consistency, automation repair — 2026-12-22 (deployed; first scheduled run not yet observed)
 - Requested: tidy back office UI inconsistencies, repair the updating flow/schedule/automation; then extend the same pass to the public pages. Preserve every existing control and datum.
 - Automation findings (production, read-only): 16/16 setlists were posted the same night, first check ran 07:00 next day, misses waited 24h/72h then dead-ended; 96 failed runs Dec 19-21 were invisible in the admin.
 - Automation change: first check at event end; misses retry hourly for 14h, then 6-hourly to 72h, then review_needed. One failing account or post no longer aborts a run. Migration 0021 adds admin-only status and retry/dismiss RPCs; netlify/functions/request-performance-update.mjs lets an admin trigger a run.
 - Editor: split into admin/editor/*; tabs; one-click save+publish; automation review notes are stripped from public notes on publish; unpublished shows can be saved again (expected revision is null); citations sharing one source are edited independently.
-- Release: see the deployment line in the section above.
 - Verification: throwaway Postgres+PostgREST with all 21 migrations, real function handlers, live Eventernote/FxTwitter reads. No production writes.
 - Public pages: one page heading, full container width, shared FilterChip/Disclosure/LabeledField, plain accent links, green and amber palettes registered so existing badges render. No route, filter or datum removed.
 - Independent review round 1: 8 findings, all confirmed and fixed; risky ones reproduced in the running app. 61/61 tests, build 399 pages, 5 functions bundled.
 - Existing production records: 7 published shows carry automation text in the notes field; not rendered publicly, not changed.
-- Skipped gates: UIZZE lookup and antislop mode (network/config access denied on this account).
 
 ## Production data fixes — 2026-12-21 (published, verified)
 - Absence of November 22, guest artist credits and costume citations published through the normal draft and publish RPCs. Evidence: data/performances/private/fix-2026-12-21/.
@@ -88,7 +91,4 @@
 
 ## FxTwitter collection source — 2026-12-21 (deployed, verified)
 - scripts/performances/fxtwitter.mjs replaced TwitterAPI.io, which closed on 2026-12-19: /2/profile/id:<userId>/statuses?with_replies=1 and /2/status/<id>, retry on 404/429/5xx, 15-page cap; an incomplete timeline throws before attempts advance. 93 ledger rows with unknown cost stay untouched.
-- Weekly audit evidence: data/performances/private/weekly-2026-12-21/. 459641 has only part 1 in its source; 459351 cannot be assigned to karaoke part 1; the withdrawn November 1 draft 93b9d454 stays unpublished.
-
-## Completed application work
-- December8 application copy/grouping fixes delivered through4be66b0 and Netlify6b17bbbd. Historical evidence private/weekly-2026-12-07/ and private/copy-audit-2026-12-08.md. Current audit supersedes historical health claims. Preserve full-name credits, owner provenance, source-slot registration and local-only collection fixtures per AGENTS.md.
+- The withdrawn November 1 draft 93b9d454 stays unpublished.
