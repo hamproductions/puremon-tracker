@@ -45,8 +45,12 @@ export async function handler(event) {
   });
   const response = pageContext.httpResponse;
   if (!response) return { statusCode: 404, body: 'Not Found' };
+  const missing =
+    response.statusCode === 200 &&
+    !url.pathname.endsWith('.json') &&
+    Boolean(pageContext.data?.performanceMetadata?.missing);
   return {
-    statusCode: response.statusCode,
+    statusCode: missing ? 404 : response.statusCode,
     headers: {
       ...Object.fromEntries(response.headers),
       'Cache-Control': 'no-store',

@@ -53,7 +53,7 @@ function pageMetadata(
       );
       return song
         ? { title: song.title, description: `${song.title}のバージョン、カバーと公演履歴。` }
-        : { title: '楽曲が見つかりません' };
+        : { title: '楽曲が見つかりません', missing: true };
     }
     return {
       title:
@@ -78,7 +78,7 @@ function pageMetadata(
           imageAlt: `${event.date} ${event.title} セットリスト`,
           description: `${formatDate(event.date)} ${getPerformanceVenue(performance, event)} のセットリスト。`
         }
-      : { title: '公演が見つかりません' };
+      : { title: '公演が見つかりません', missing: true };
   }
   return {
     title: 'セットリスト',
