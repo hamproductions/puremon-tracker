@@ -2,7 +2,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test
 import { createDatabase } from '../../server/db.mjs';
 import { createTestPool } from '../../server/testDatabase.mjs';
 import { autoPublishBlockers, isAutoPublished, sameSetlist } from './auto-publish.mjs';
-import { parseAutomaticSetlist } from './automation-core.mjs';
+import { matchDoubts, parseAutomaticSetlist } from './automation-core.mjs';
 import { runAutomaticUpdate } from './automation.mjs';
 
 const ADMIN = '22222222-2222-4222-8222-222222222222';
@@ -22,25 +22,43 @@ const events = [
   event('900003', '夜の大感謝祭スペシャル'),
   event('900004', '静かな大感謝祭ナイト')
 ];
-const tweet = (id, text, parent) => ({
+const newYear = (id, title, date) => ({
+  id,
+  title,
+  venue: 'Zepp Haneda (TOKYO)',
+  date,
+  times: '開場 17:00 開演 18:00 終演 20:00'
+});
+const lives = [
+  ...events,
+  newYear('900031', '年越し大感謝祭ライブ', '2026-12-31'),
+  newYear('900101', '年越し大感謝祭ライブ', '2027-01-01')
+];
+const tweet = (id, text, parent, at = '2026-12-26T04:35:40Z') => ({
   id,
   text,
-  created_timestamp: Date.parse('2026-12-26T04:35:40Z') / 1000,
+  created_timestamp: Date.parse(at) / 1000,
   author: { id: REINA },
   replying_to: parent ? { status: parent } : null
 });
-const post = (id, live, lines) => [
-  tweet(`${id}1`, `${live.title}\n@ Zepp Haneda\nありがとうございました！`),
-  tweet(`${id}2`, ['#ピュアモンセトリ', ...lines].join('\n'), `${id}1`)
+const post = (id, live, lines, at) => [
+  tweet(`${id}1`, `${live.title}\n@ Zepp Haneda\nありがとうございました！`, undefined, at),
+  tweet(`${id}2`, ['#ピュアモンセトリ', ...lines].join('\n'), `${id}1`, at)
 ];
 
 function listing() {
-  const items = events
+  const items = lives
     .map(
-      ({ id, title, venue, date }) => `<li class="clearfix"><p class="day6">${date}</p>
+      ({
+        id,
+        title,
+        venue,
+        date,
+        times = '開場 10:00 開演 10:30 終演 13:00'
+      }) => `<li class="clearfix"><p class="day6">${date}</p>
         <h4><a href="/events/${id}">${title}</a></h4>
         <div class="place">会場: ${venue}</div>
-        <div class="place">開場 10:00 開演 10:30 終演 13:00</div>`
+        <div class="place">${times}</div>`
     )
     .join('');
   return `ピュアリーモンスターのイベント<ul class="gb_event_list">${items}
@@ -61,7 +79,7 @@ function answer(input) {
     return Response.json({ results, cursor: {} });
   }
   if (url.hostname !== 'www.eventernote.com') throw new Error(`Unexpected request to ${url}`);
-  const live = events.find(({ id }) => url.pathname === `/events/${id}`);
+  const live = lives.find(({ id }) => url.pathname === `/events/${id}`);
   return new Response(live ? detail(live) : listing());
 }
 
@@ -230,6 +248,58 @@ describe('publishing setlists without a review', () => {
     expect(result.published).toEqual([]);
     expect(await visible()).toHaveLength(1);
   });
+});
+
+describe('lives with the same title on 31 December and 1 January', () => {
+  const [, , , , dec31, jan1] = lives;
+  const at = (now, options) => run({ now: new Date(now), autoPublish: true, ...options });
+  const online = async () => {
+    const { events: all, performances } = await database.asVisitor((db) =>
+      db.rpc('get_performance_catalog')
+    );
+    return performances
+      .filter(({ status }) => status === 'published')
+      .map(({ eventId }) => all.find(({ id }) => id === eventId))
+      .filter(({ title }) => title === dec31.title)
+      .map(({ date }) => date);
+  };
+
+  test('a setlist posted the next morning goes online under the evening it was played', async () => {
+    tweets = [];
+    expect((await at('2026-12-31T21:05:00+09:00')).published).toEqual([]);
+    tweets = post('97', dec31, TITLES, '2027-01-01T10:01:00+09:00');
+    const result = await at('2027-01-01T11:05:00+09:00');
+    expect(result.error).toBe('');
+    expect(result.published).toHaveLength(1);
+    expect(await online()).toEqual(['2026-12-31']);
+  });
+
+  test('the same songs again on the second evening wait for a look', async () => {
+    tweets = post('98', jan1, TITLES, '2027-01-01T21:30:00+09:00');
+    const result = await at('2027-01-01T22:05:00+09:00');
+    expect(result.published).toEqual([]);
+    expect(result.confirmed).toEqual([]);
+    expect(result.reviewNeeded).toContain('982');
+    expect(await online()).toEqual(['2026-12-31']);
+  });
+
+  test('a setlist of its own goes online under the second evening', async () => {
+    tweets = post('99', jan1, TITLES.slice(1), '2027-01-01T21:40:00+09:00');
+    const result = await at('2027-01-01T22:05:00+09:00');
+    expect(result.error).toBe('');
+    expect(result.published).toHaveLength(1);
+    expect((await online()).sort()).toEqual(['2026-12-31', '2027-01-01']);
+  });
+});
+
+test('a live without a start time, or moved after its draft was made, waits for the owner', () => {
+  const live = { date: '2027-01-01', venue: '会場', startTime: '18:00' };
+  const draft = { date: '2027-01-01', venueName: '会場', startsAt: '2027-01-01T09:00:00Z' };
+  expect(matchDoubts(live, draft)).toEqual([]);
+  expect(matchDoubts({ ...live, startTime: null }, draft)).toHaveLength(1);
+  expect(matchDoubts({ ...live, date: '2027-01-02' }, draft)).toHaveLength(1);
+  expect(matchDoubts({ ...live, venue: '別の会場' }, draft)).toHaveLength(1);
+  expect(matchDoubts({ ...live, startTime: '13:00' }, draft)).toHaveLength(1);
 });
 
 test('posts with several blocks, pictures, attendance notes or a second post wait for the owner', () => {

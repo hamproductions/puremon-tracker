@@ -125,7 +125,12 @@ Docker image of several GB on first use, so check the free disk space first.
 
 With `PERFORMANCE_AUTO_PUBLISH=true` the hourly update publishes a draft itself when `autoPublishBlockers` in
 `scripts/performances/auto-publish.mjs` finds nothing: every line is a known original or MC, no picture, one block,
-the live is matched, the event page was read without warnings, attendance is clear, and there is one setlist post.
+the live is matched, its start time is known and it was not moved, the event page was read without warnings, attendance is clear, and there is one setlist post.
+A setlist is matched only to a live whose title fits and that had begun before both the setlist and the post it
+answers, on the same or the day before in Japan. If several lives of the last three days fit, those that already have
+another setlist online are left out, and the one that is left has to be the latest of them and over (without an end time
+on Eventernote: three hours after the start). When more than one is still open, or the songs are the same again, the
+post waits in the admin.
 The note `自動公開したセットリストです。` marks the record. Pages show 自動読み取り until the owner taps このままでOK or
 publishes an edit, or an update sees another member post with the same songs. Updates load posts only while
 another live is due, so such a post can go unseen. 公開をやめる in the admin takes the setlist back, and the update

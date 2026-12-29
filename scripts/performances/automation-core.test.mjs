@@ -40,6 +40,7 @@ const event = {
 };
 const parent = {
   authorId: post.authorId,
+  postedAt: '2026-11-01T14:40:00.000Z',
   text: 'ライブレボルト道場 vsピュアリーモンスター\n@ S.U.B TOKYO'
 };
 
@@ -58,6 +59,7 @@ describe('automatic member setlists', () => {
     };
     const context = {
       ...parent,
+      postedAt: recap.postedAt,
       text: 'エラバレシさん定期公演\nエラバレシ vs ピュアリーモンスター 秋の大運動会\n@池袋W:IKE329'
     };
     expect(matchDraftEvent(recap, context, [sports])?.id).toBe('500510');
@@ -215,8 +217,82 @@ describe('automatic member setlists', () => {
       matchAutomaticEvent({ ...post, postedAt: '2026-11-01T16:00:00Z' }, parent, [event])?.id
     ).toBe('491772');
     expect(
-      matchAutomaticEvent({ ...post, postedAt: '2026-11-01T22:00:00Z' }, parent, [event])
+      matchAutomaticEvent({ ...post, postedAt: '2026-11-02T14:59:00Z' }, parent, [event])?.id
+    ).toBe('491772');
+    expect(
+      matchAutomaticEvent({ ...post, postedAt: '2026-11-02T15:00:00Z' }, parent, [event])
     ).toBeNull();
+  });
+  describe('lives with the same title on 31 December and 1 January', () => {
+    const title = '年越し大感謝祭ライブ';
+    const live = (id, date, more = {}) => ({
+      id,
+      date,
+      title,
+      venue: 'Zepp Haneda (TOKYO)',
+      startTime: '18:00',
+      ...more
+    });
+    const recap = { authorId: post.authorId, text: `${title}\n@ Zepp Haneda\nありがとう！` };
+    const pick = (lives, postedAt, { thanksAt = postedAt, online = [] } = {}) =>
+      matchDraftEvent({ ...post, postedAt }, { ...recap, postedAt: thanksAt }, lives, (item) =>
+        online.includes(item.id)
+      )?.id ?? null;
+    const matched = (postedAt, first = {}, second = {}, options = {}) =>
+      pick([live('dec31', '2026-12-31', first), live('jan1', '2027-01-01', second)], postedAt, options);
+    test('a setlist goes only to a live that has begun', () => {
+      expect(matched('2026-12-31T17:59:00+09:00')).toBeNull();
+      expect(matched('2026-12-31T21:00:00+09:00')).toBe('dec31');
+      expect(matched('2027-01-01T03:00:00+09:00')).toBe('dec31');
+      expect(matched('2027-01-01T10:01:00+09:00')).toBe('dec31');
+      expect(matched('2027-01-01T17:59:00+09:00')).toBe('dec31');
+    });
+    test('nothing is matched when both could be meant', () => {
+      expect(matched('2027-01-01T21:00:00+09:00')).toBeNull();
+      expect(matched('2027-01-01T10:01:00+09:00', {}, { startTime: null })).toBeNull();
+    });
+    test('the second evening is clear once the first has its setlist', () => {
+      const online = ['dec31'];
+      const night = '2027-01-01T21:00:00+09:00';
+      expect(matched(night, {}, {}, { online })).toBe('jan1');
+      expect(matched(night, {}, {}, { online: ['dec31', 'jan1'] })).toBeNull();
+      expect(matched('2027-01-01T10:01:00+09:00', {}, {}, { online })).toBe('dec31');
+    });
+    test('a corrected setlist stays with the live its thanks post was about', () => {
+      const thanksAt = '2026-12-31T22:00:00+09:00';
+      const corrected = '2027-01-01T18:20:00+09:00';
+      expect(matched(corrected, {}, {}, { thanksAt, online: ['dec31'] })).toBe('dec31');
+      expect(matched(corrected, {}, {}, { online: ['dec31'] })).toBeNull();
+    });
+    test('an evening show does not get the setlist of the matinee', () => {
+      const day = [
+        live('matinee', '2026-12-31', { startTime: '13:00', endTime: '15:00' }),
+        live('evening', '2026-12-31', { startTime: '18:00', endTime: '20:00' })
+      ];
+      const online = ['matinee'];
+      const thanksAt = '2026-12-31T15:40:00+09:00';
+      expect(pick(day, '2026-12-31T18:30:00+09:00', { thanksAt, online })).toBe('matinee');
+      expect(pick(day, '2026-12-31T18:30:00+09:00', { online })).toBeNull();
+      expect(pick(day, '2026-12-31T20:30:00+09:00', { online })).toBe('evening');
+    });
+    test('a second setlist of the later evening does not go to the earlier one', () => {
+      expect(matched('2027-01-01T22:00:00+09:00', {}, {}, { online: ['jan1'] })).toBeNull();
+    });
+    test('a late setlist waits while an earlier live has none', () => {
+      const late = '2027-01-02T11:00:00+09:00';
+      expect(matched(late)).toBeNull();
+      expect(matched(late, {}, {}, { online: ['dec31'] })).toBe('jan1');
+    });
+    test('Day1 and Day2 under the short title follow the same rule', () => {
+      const days = [{ title: `${title} Day1` }, { title: `${title} Day2` }];
+      expect(matched('2027-01-01T10:01:00+09:00', ...days)).toBe('dec31');
+      expect(matched('2027-01-01T21:00:00+09:00', ...days)).toBeNull();
+    });
+    test('a countdown that starts at 24:30 begins after midnight', () => {
+      const countdown = { startTime: '24:30' };
+      expect(matched('2027-01-01T00:10:00+09:00', countdown)).toBeNull();
+      expect(matched('2027-01-01T01:30:00+09:00', countdown)).toBe('dec31');
+    });
   });
   test('draft matching accepts unique abbreviated event headings from the same author', () => {
     const recap = { ...post, postedAt: '2026-11-08T14:37:10.000Z' };
@@ -236,10 +312,12 @@ describe('automatic member setlists', () => {
     ];
     const outdoor = {
       authorId: post.authorId,
+      postedAt: recap.postedAt,
       text: '#お台場痛車天国2026AUTUMN\n@お台場野外特設会場\nありがとうございました'
     };
     const birthday = {
       authorId: post.authorId,
+      postedAt: recap.postedAt,
       text: '百瀬安由未 Birthday Live2026\n@ GOTANDA G7\nありがとうございました'
     };
     expect(matchDraftEvent(recap, outdoor, events)?.id).toBe('496772');
@@ -250,7 +328,7 @@ describe('automatic member setlists', () => {
       matchDraftEvent(recap, outdoor, [...events, { ...events[0], id: 'another-session' }])
     ).toBeNull();
     expect(
-      matchDraftEvent(recap, { authorId: post.authorId, text: 'ありがとうございました' }, events)
+      matchDraftEvent(recap, { ...outdoor, text: 'ありがとうございました' }, events)
     ).toBeNull();
   });
   test('only immutable allowed member IDs accepted', () => {

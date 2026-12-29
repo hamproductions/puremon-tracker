@@ -20,6 +20,7 @@ import {
   automaticDraftCandidate,
   automaticEventDraft,
   IMAGE_ATTACHED,
+  matchDoubts,
   matchDraftEvent,
   nextSetlistCheck,
   parseAutomaticSetlist,
@@ -466,9 +467,17 @@ export async function runAutomaticUpdate({
       }
     };
     await loadParents(cachedPosts);
-    const covered = new Set(
-      cachedPosts.map((post) => matchDraftEvent(post, parents[post.inReplyToId], allEvents)?.id)
-    );
+    const eventOf = (post) => {
+      const entries = parseAutomaticSetlist(post, catalog).slots.flatMap((slot) => slot.entries);
+      return matchDraftEvent(post, parents[post.inReplyToId], allEvents, (live) => {
+        const known = catalog.events.find((item) => item.eventernoteUrl === live.detailUrl);
+        const online = catalog.performances.find(
+          (item) => item.eventId === known?.id && item.status === 'published'
+        );
+        return Boolean(online) && !sameSetlist(online.entries, entries);
+      });
+    };
+    const covered = new Set(cachedPosts.map((post) => eventOf(post)?.id));
     const response = dueJobs.every((job) => covered.has(job.external_event_id))
       ? null
       : await memberTimelines(since);
@@ -487,7 +496,6 @@ export async function runAutomaticUpdate({
       if (parent) parents[parent.id] ??= parent;
     }
     await loadParents(posts);
-    const eventIdOf = (post) => matchDraftEvent(post, parents[post.inReplyToId], allEvents)?.id;
     const publishRevision = async (revisionId) => {
       await admin.rpc('publish_performance_revision', { p_revision_id: revisionId });
       onPublish();
@@ -499,7 +507,7 @@ export async function runAutomaticUpdate({
       if (already) continue;
       const extraction = parseAutomaticSetlist(post, catalog);
       const parent = parents[post.inReplyToId];
-      const event = matchDraftEvent(post, parent, allEvents);
+      const event = eventOf(post);
       if (event && evidenceBlocked.has(event.id)) {
         result.reviewNeeded.push(post.id);
         continue;
@@ -584,11 +592,13 @@ export async function runAutomaticUpdate({
             post,
             extraction,
             candidate,
-            warnings:
-              event.participationDetail?.checkedOn === today && !unreadPages.has(event.id)
+            warnings: [
+              ...matchDoubts(event, draftEvent),
+              ...(event.participationDetail?.checkedOn === today && !unreadPages.has(event.id)
                 ? attendanceWarnings(event.participationDetail)
-                : ['Event page was not read'],
-            posts: posts.filter((other) => eventIdOf(other) === event.id).length
+                : ['Event page was not read'])
+            ],
+            posts: posts.filter((other) => eventOf(other)?.id === event.id).length
           }).length;
         if (publishNow) candidate.notes = AUTO_PUBLISHED_NOTE;
         const sources = [
