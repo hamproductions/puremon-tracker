@@ -12,6 +12,21 @@ const jst = (date, time) => {
   return Date.parse(`${date}T00:00:00+09:00`) + hours * HOUR + minutes * 60000;
 };
 
+const japaneseDate = (time) => new Date(time + 9 * HOUR).toISOString().slice(0, 10);
+
+const startOf = ({ date, startTime }) =>
+  /^\d{1,2}:\d{2}$/.test(startTime ?? '') ? jst(date, startTime) : null;
+const beginOf = (event) => startOf(event) ?? jst(event.date, '00:00');
+
+/** Whether a live had begun when this was posted, at most so many days before in Japan. */
+function hadBegun(event, { postedAt }, days = 1) {
+  const posted = Date.parse(postedAt);
+  return (
+    posted >= beginOf(event) &&
+    event.date >= japaneseDate(posted - days * 24 * HOUR)
+  );
+}
+
 export function nextSetlistCheck(event) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(event.date ?? '')) throw new Error('Invalid event date');
   const start = event.startTime ?? '';
@@ -216,14 +231,31 @@ export function automaticDraftCandidate(queued, post, parent, extraction, catalo
   return candidate;
 }
 
-export function matchDraftEvent(post, parent, events) {
-  const exact = matchAutomaticEvent(post, parent, events);
+/** Lives this many days back can still be meant by a late setlist, so they keep a match from being certain. */
+const LATE_DAYS = 3;
+
+/**
+ * The live that a setlist and the post it answers belong to: both came after its start, on the same or the next day.
+ * Of several lives with a fitting title, those with another setlist of their own are out, and the one that is left
+ * has to be the latest of them and over. In every other case the choice is the owner's.
+ */
+function certainLive(post, parent, lives, hasOwnSetlist) {
+  const recent = lives.filter(
+    (live) => hadBegun(live, post, LATE_DAYS) && hadBegun(live, parent, LATE_DAYS)
+  );
+  const isAlone = recent.length === 1;
+  const [live, ...others] = isAlone ? recent : recent.filter((item) => !hasOwnSetlist(item));
+  if (!live || others.length || !hadBegun(live, post)) return null;
+  if (isAlone) return live;
+  const isLatest = recent.every((item) => beginOf(item) <= beginOf(live));
+  const end = nextSetlistCheck(live);
+  return isLatest && end && Date.parse(post.postedAt) >= Date.parse(end) ? live : null;
+}
+
+export function matchDraftEvent(post, parent, events, hasOwnSetlist = () => false) {
+  const exact = matchAutomaticEvent(post, parent, events, hasOwnSetlist);
   if (exact) return exact;
   if (!parent || parent.authorId !== post.authorId) return null;
-  const local = new Date(Date.parse(post.postedAt) + 9 * 3600000);
-  const dates = [local.toISOString().slice(0, 10)];
-  if (local.getUTCHours() < 6)
-    dates.push(new Date(local.getTime() - 86400000).toISOString().slice(0, 10));
   const heading = normalize(parent.text.split(/\r?\n/).find((line) => line.trim()));
   const recapText = normalize(parent.text.replace(/さん(?=定期公演)/g, ''));
   const candidates = events.filter((event) => {
@@ -237,14 +269,13 @@ export function matchDraftEvent(post, parent, events) {
       normalize(event.venue ?? '').length >= 4 &&
       recapText.includes(normalize(event.venue));
     return (
-      dates.includes(event.date) &&
       normalize(event.title).length >= 6 &&
       (normalize(parent.text).includes(normalize(event.title)) ||
         (heading.length >= 10 && normalize(event.title).includes(heading)) ||
         multiline)
     );
   });
-  return candidates.length === 1 ? candidates[0] : null;
+  return certainLive(post, parent, candidates, hasOwnSetlist);
 }
 
 export function automaticEventDraft(event, now = new Date()) {
@@ -309,15 +340,21 @@ export function automaticEventDraft(event, now = new Date()) {
   };
 }
 
-export function matchAutomaticEvent(post, parent, events) {
+/** What keeps the matched live from being certain: no start time, or a draft made before the live was moved. */
+export function matchDoubts(event, draftEvent) {
+  const start = startOf(event);
+  if (start === null) return ['The start time of the live is unknown'];
+  const isMoved =
+    draftEvent.date !== event.date ||
+    draftEvent.venueName !== event.venue ||
+    Date.parse(draftEvent.startsAt) !== start;
+  return isMoved ? ['The live was moved after the draft was made'] : [];
+}
+
+export function matchAutomaticEvent(post, parent, events, hasOwnSetlist = () => false) {
   if (!parent || parent.authorId !== post.authorId) return null;
-  const local = new Date(Date.parse(post.postedAt) + 9 * 3600000);
-  const dates = [local.toISOString().slice(0, 10)];
-  if (local.getUTCHours() < 6)
-    dates.push(new Date(local.getTime() - 86400000).toISOString().slice(0, 10));
   const text = normalize(parent.text);
   const candidates = events.filter((event) => {
-    if (!dates.includes(event.date)) return false;
     const title = normalize(event.title);
     const venues = [
       event.venue,
@@ -329,7 +366,7 @@ export function matchAutomaticEvent(post, parent, events) {
       venues.some((venue) => venue.length >= 4 && text.includes(venue))
     );
   });
-  return candidates.length === 1 ? candidates[0] : null;
+  return certainLive(post, parent, candidates, hasOwnSetlist);
 }
 
 export function automaticCatalog(post, parent, event, detail, extraction, catalog) {
