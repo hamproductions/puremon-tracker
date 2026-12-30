@@ -16,8 +16,8 @@
 - Released: migration 0024 at 04:03, Netlify 6b340417231c691030cd4907 (c120b60) at 04:07, 1,628 events imported at 04:08. A second import changed nothing, and the setlist catalog was identical before and after.
 - Way back: restore Netlify release 6b33ea7aebe0f051cfd36d7b, then run supabase/rollback/0024_group_events.sql. Backup from before the migration: ~/puremon-backups/2026-12-30-before-0024.
 - Not tried by anybody: marking an event while signed in, Safari, a real phone.
-- Open: nobody has seen a daily search with the new code yet. It runs with the first update of a day in Japan, so the one of December 30 was due before the release, and the next is on December 31 at 00:00 JST. Good: the row `discovery` in `performance_automation_state` has that date and no `eventErrors`, and the run's `result` has `events`. This needs an account that may read the production database.
-- Known limit: the search for new events runs once a day with the search for new lives, not hourly.
+- First daily search with the new code, due December 31 at 00:00 JST, checked from outside at 00:20: all 7 coming dates on the site match both sources in day, time and status. The released search code, run in memory on the pages of that night, found 0 changes and 0 errors. Neither source had changed since December 30, so the run on Netlify itself is not proved. Its trace is the row `discovery` in `performance_automation_state`: date 2026-12-31, no `eventErrors`.
+- Known limit: new events are searched once a day, together with new lives, not hourly.
 
 ## Weekly audit — 2026-12-28 (evidence: data/performances/private/weekly-2026-12-28/audit.md)
 - Automation is healthy: 174 hourly runs in 7 days, none missing; no failures since FxTwitter. Discovery matches 136/136 live events. Temporary FxTwitter errors recover on retry.
