@@ -3,7 +3,7 @@
 ## All events, not only lives — 2026-12-30 (live since 04:07 JST)
 - Requested: cheki events, talks, radio, stage work and older lives belong on the site too, past and coming, seen where somebody looks for the next date. How it works and how to fill or remove it: docs/hosting.md, "Events without a setlist".
 - Data: 1,628 different events from Eventernote (800) and the official archive (1,479 entries); 122 have a setlist here. 754 lives without one, 672 broadcasts, 80 others. Only on Eventernote 10, only official 830. Pairs, kinds and doubles decided by hand: data/performances/event-reviews.json.
-- Correction, 2026-12-30: the site starts on 2024-01-01, by the owner's word that it only starts after 2023. The events since 2017 came from the order and had not been checked with the owner. Migration 0025 sets the day in `group_events_start()`; older rows stay in the table and appear nowhere. It needs the migration and cleared cache tags, no new build. Prepared, not live yet. Way back: supabase/rollback/0025_group_events_start.sql.
+- Correction, 2026-12-30: the site starts on 2024-01-01, by the owner's word that it only starts after 2023. The events since 2017 came from the order and had not been checked with the owner. Migration 0025 sets the day in `group_events_start()`; older rows stay in the table, unseen. Live since 10:31, looked at in Chrome at 390 and 1280 px: 310 dates, 123 of them with a setlist, the years 2024 to 2027. No visitor had marked an older event. Way back: supabase/rollback/0025_group_events_start.sql, then clear the cache tags. Backup: ~/puremon-backups/2026-12-30-before-0025.
 - Decision → reason:
   - One table beside the setlist catalog, which does not change → songs, stats and live counts stay exactly as they are.
   - An event keeps its first ID and gives it to the draft of its live → marks survive when the setlist arrives.
@@ -17,7 +17,6 @@
 - Way back: restore Netlify release 6b33ea7aebe0f051cfd36d7b, then run supabase/rollback/0024_group_events.sql. Backup from before the migration: ~/puremon-backups/2026-12-30-before-0024.
 - Not tried by anybody: marking an event while signed in, Safari, a real phone.
 - Open: nobody has seen a daily search with the new code yet. It runs with the first update of a day in Japan, so the one of December 30 was due before the release, and the next is on December 31 at 00:00 JST. Good: the row `discovery` in `performance_automation_state` has that date and no `eventErrors`, and the run's `result` has `events`. This needs an account that may read the production database.
-- Checked: February 11, 2022, 18:00 is not one live under two names. The two-man live (official 24654) was called off because of an infection, and the emergency live Monster☆Cruise!! (official 25216, Eventernote 300042) took its place with tickets of its own. The site lists only the second one. No correction needed.
 - Known limit: the search for new events runs once a day with the search for new lives, not hourly.
 
 ## Weekly audit — 2026-12-28 (evidence: data/performances/private/weekly-2026-12-28/audit.md)

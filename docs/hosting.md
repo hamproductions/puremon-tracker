@@ -125,7 +125,9 @@ Docker image of several GB on first use, so check the free disk space first.
 ## Events without a setlist
 
 The site shows events from 2024-01-01 on. That day is set in `group_events_start()` (migration 0025); older rows stay in
-the table and appear nowhere.
+the table, but not in the list, the counts, the search or on a page. Only Home would still count a visitor's mark on
+such a row among the dates without a setlist; on 2026-12-30 there was none. To show the older years again, run
+`supabase/rollback/0025_group_events_start.sql` and clear the cache tags `events`, `setlists` and `upcoming`.
 
 `public.group_events` (migration 0024) holds every date of the group that Eventernote or the official schedule shows:
 lives, cheki events, talks, radio and so on. The pages show only those that have no published setlist, so a live is
