@@ -40,6 +40,7 @@
 
 - Birthday costume backfill distinguishes the birthday member’s own outfit from other photographed participants; inspect the actual photo and do not infer full-live or song coverage. Same-day multiple-outfit cases, including April Fools, remain owner-tagging-only with automatic event/song assignment disabled. Canonical constraints: data/performances/costume-performance-reviews.json.
 
+- The site covers the time since its first setlist, 2025-10-17. Nothing older appears anywhere on it, whatever the sources still list; the database function `group_events_start()` holds the day.
 - Events without a setlist live in `group_events` and never in the setlist catalog. A kind comes from a source or stays イベント; decide exceptions in data/performances/event-reviews.json with their basis. A certain non-live never gets a setlist job. An event keeps its ID when its live gets a setlist, because visitors' marks hang on it.
 
 ## Costume backfill coverage

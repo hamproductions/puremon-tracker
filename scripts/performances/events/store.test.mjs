@@ -126,16 +126,17 @@ test('an event page has its sources, who takes part and the cards of the day', a
   ).toBeNull();
 });
 
-test('the site starts in 2024 and keeps older events to itself', async () => {
+test('the site starts with its first setlist and keeps older events to itself', async () => {
   const shown = await visitor('get_group_events', { p_year: null });
-  expect(shown.map(([, date]) => date).sort()[0] >= '2024-01-01').toBe(true);
-  expect(shown.some(([, date]) => date.startsWith('2024'))).toBe(true);
-  expect(await visitor('get_group_events', { p_year: 2023 })).toEqual([]);
+  expect(shown.every(([, date]) => date >= '2025-10-17')).toBe(true);
+  expect(shown.some(([, date]) => date.startsWith('2025'))).toBe(true);
+  expect(await visitor('get_group_events', { p_year: 2024 })).toEqual([]);
   const { events: rows, olderYears } = await visitor('get_recent_group_events');
-  expect(rows.every(([, date]) => date >= '2024-01-01')).toBe(true);
-  expect(olderYears.every(({ year }) => year >= 2024)).toBe(true);
-  const [talk] = events.filter(({ date, kind }) => date < '2024' && kind === 'talk');
-  expect(await visitor('get_group_event', { p_id: talk.id })).toBeNull();
+  expect(rows.every(([, date]) => date >= '2025-10-17')).toBe(true);
+  expect(olderYears.every(({ year }) => year >= 2025)).toBe(true);
+  const old = events.filter(({ date, kind }) => date < '2025-10-17' && kind === 'cheki');
+  expect(old.length).toBeGreaterThan(0);
+  for (const { id } of old) expect(await visitor('get_group_event', { p_id: id })).toBeNull();
 });
 
 test('the list brings the present year and counts the older ones', async () => {
