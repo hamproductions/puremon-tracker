@@ -3,6 +3,7 @@
 ## All events, not only lives — 2026-12-30 (live since 04:07 JST)
 - Requested: cheki events, talks, radio, stage work and older lives belong on the site too, past and coming, seen where somebody looks for the next date. How it works and how to fill or remove it: docs/hosting.md, "Events without a setlist".
 - Data: 1,628 different events from Eventernote (800) and the official archive (1,479 entries); 122 have a setlist here. 754 lives without one, 672 broadcasts, 80 others. Only on Eventernote 10, only official 830. Pairs, kinds and doubles decided by hand: data/performances/event-reviews.json.
+- Correction, 2026-12-30: the site starts on 2024-01-01, by the owner's word that it only starts after 2023. The events since 2017 came from the order and had not been checked with the owner. Migration 0025 sets the day in `group_events_start()`; older rows stay in the table and appear nowhere. It needs the migration and cleared cache tags, no new build. Prepared, not live yet. Way back: supabase/rollback/0025_group_events_start.sql.
 - Decision → reason:
   - One table beside the setlist catalog, which does not change → songs, stats and live counts stay exactly as they are.
   - An event keeps its first ID and gives it to the draft of its live → marks survive when the setlist arrives.
@@ -10,7 +11,7 @@
   - Broadcasts are folded per month → they are 45% of the new dates and nobody goes there.
   - Past events that were called off are hidden; coming ones say 中止 or 延期.
   - Unclear kinds stay イベント and keep their setlist search; only clear non-lives lose it → no setlist is missed.
-  - Older years load when opened → the list does not grow with nine years of dates.
+  - Older years load when opened → the list stays as short as the present year.
 - Measured on the finished build (390 px, processor 4 times slower, full data): slowest tap 80 ms; typing in the search 80 ms, before 312. Same API requests on Home and the list. /performances 169 to 179 KB (gzip) and 24 to 27 files; Home +0.4 KB. Page heights: Home 2,286 to 2,951 px with 22 to 31 controls, list 3,639 to 6,048 px with 289 to 335 controls.
 - Released: migration 0024 at 04:03, Netlify 6b340417231c691030cd4907 (c120b60) at 04:07, 1,628 events imported at 04:08. A second import changed nothing, and the setlist catalog was identical before and after.
 - Way back: restore Netlify release 6b33ea7aebe0f051cfd36d7b, then run supabase/rollback/0024_group_events.sql. Backup from before the migration: ~/puremon-backups/2026-12-30-before-0024.

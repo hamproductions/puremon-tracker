@@ -1,4 +1,4 @@
--- Takes 0024_group_events.sql back: first return the site to a release from before it, then run this file.
+-- Takes 0024_group_events.sql and 0025_group_events_start.sql back: first return the site to a release from before it, then run this file.
 -- Marks that visitors made on these events stay in user_preferences; the older release ignores them.
 begin;
 
@@ -43,6 +43,7 @@ drop function public.get_recent_group_events();
 drop function public.get_group_events(integer);
 drop function public.group_event_row(public.group_events);
 drop function public.group_events_without_setlist();
+drop function if exists public.group_events_start();
 drop table public.group_events;
 
 commit;

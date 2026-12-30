@@ -126,6 +126,18 @@ test('an event page has its sources, who takes part and the cards of the day', a
   ).toBeNull();
 });
 
+test('the site starts in 2024 and keeps older events to itself', async () => {
+  const shown = await visitor('get_group_events', { p_year: null });
+  expect(shown.map(([, date]) => date).sort()[0] >= '2024-01-01').toBe(true);
+  expect(shown.some(([, date]) => date.startsWith('2024'))).toBe(true);
+  expect(await visitor('get_group_events', { p_year: 2023 })).toEqual([]);
+  const { events: rows, olderYears } = await visitor('get_recent_group_events');
+  expect(rows.every(([, date]) => date >= '2024-01-01')).toBe(true);
+  expect(olderYears.every(({ year }) => year >= 2024)).toBe(true);
+  const [talk] = events.filter(({ date, kind }) => date < '2024' && kind === 'talk');
+  expect(await visitor('get_group_event', { p_id: talk.id })).toBeNull();
+});
+
 test('the list brings the present year and counts the older ones', async () => {
   const { fromYear, events: rows, olderYears } = await visitor('get_recent_group_events');
   const all = await visitor('get_group_events', { p_year: null });
@@ -259,6 +271,17 @@ test('a later import leaves alone what the daily search has changed', async () =
     `update public.group_events set kind = 'event', listed = '${JSON.stringify(row.listed)}'`
   );
   expect((await importEvents(database, [row], { apply: true })).plan.update).toHaveLength(1);
+});
+
+test('the way back of the start brings the older events again', async () => {
+  await importEvents(database, events, { apply: true });
+  await exec(
+    readFileSync(
+      join(import.meta.dir, '../../../supabase/rollback/0025_group_events_start.sql'),
+      'utf8'
+    )
+  );
+  expect((await visitor('get_group_events', { p_year: 2023 })).length).toBeGreaterThan(0);
 });
 
 test('the way back leaves the site as it was before', async () => {
