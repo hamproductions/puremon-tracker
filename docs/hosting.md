@@ -162,6 +162,9 @@ release from before it, then run `supabase/rollback/0024_group_events.sql`.
 With `PERFORMANCE_AUTO_PUBLISH=true` the hourly update publishes a draft itself when `autoPublishBlockers` in
 `scripts/performances/auto-publish.mjs` finds nothing: every line is a known original or MC, no picture, one block,
 the live is matched, its start time is known and it was not moved, the event page was read without warnings, attendance is clear, and there is one setlist post.
+Attendance is not clear when the recap speaks of an absence and not every member named there was read as absent.
+If no title fits, the part of the recap's first line before the first `〜` is enough, provided that exactly one live of
+that day has it in its title and the recap names the hall.
 A setlist is matched only to a live whose title fits and that had begun before both the setlist and the post it
 answers, on the same or the day before in Japan. If several lives of the last three days fit, those that already have
 another setlist online are left out, and the one that is left has to be the latest of them and over (without an end time

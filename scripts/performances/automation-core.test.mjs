@@ -333,6 +333,98 @@ describe('automatic member setlists', () => {
       matchDraftEvent(recap, { ...outdoor, text: 'ありがとうございました' }, events)
     ).toBeNull();
   });
+  describe('a recap that shortens the title of a two-day series', () => {
+    const recap = {
+      ...post,
+      postedAt: '2026-12-29T07:08:57.000Z',
+      text: '#ピュアモンセトリ\n\n瞬感リスグラシュ\nMC\nSecret Story'
+    };
+    const thanks = {
+      id: '2137808061238755423',
+      authorId: post.authorId,
+      postedAt: '2026-12-29T07:08:55.000Z',
+      text: 'IDOL Treasure bottle LIVE∼年末スペシャル∼\n@京王プラザホテル 南館5階エミネンスホール\n\nありがとうございました！\n今日はもえのちゃんがお休みだったんですけど、大晦日のライブは全員ですので、是非遊びにいらしてくださいねっ'
+    };
+    const day = (id, date, more = {}) => ({
+      id,
+      date,
+      title: `IDOL Treasure bottle LIVE 京王プラザホテル 年末特大スペシャル【${id}】`,
+      venue: '京王プラザホテル(新宿)',
+      startTime: '10:25',
+      endTime: '21:00',
+      ...more
+    });
+    const days = [day('DAY1', '2026-12-29'), day('DAY2', '2026-12-30')];
+    test('matches the day that had begun', () => {
+      expect(matchDraftEvent(recap, thanks, days)?.id).toBe('DAY1');
+    });
+    test('needs the hall, the whole series name and one live only', () => {
+      const other = (text) => matchDraftEvent(recap, { ...thanks, text }, days);
+      expect(other('IDOL Treasure bottle LIVE∼年末スペシャル∼\nありがとうございました')).toBeNull();
+      expect(other('IDOL Treasure bottle LIVE∼年末スペシャル∼\n@ヒルトン東京')).toBeNull();
+      expect(other('IDOL LIVE∼年末スペシャル∼\n@京王プラザホテル')).toBeNull();
+      expect(other('ピュアリーモンスター〜ありがとう〜\n@京王プラザホテル')).toBeNull();
+      const evening = day('evening', '2026-12-29', { startTime: '15:00' });
+      expect(matchDraftEvent(recap, thanks, [...days, evening])).toBeNull();
+      expect(
+        matchDraftEvent(recap, thanks, [
+          { ...day('eve', '2026-12-28'), title: 'IDOL Treasure bottle LIVE〜前夜祭〜' }
+        ])
+      ).toBeNull();
+    });
+    test('does not take a setlist from the session that the whole heading names', () => {
+      const part = (id, name) =>
+        day(id, '2026-12-29', { title: `ピュアリーモンスター定期公演〜${name}の部〜【${id}】` });
+      const text = 'ピュアリーモンスター定期公演〜昼の部〜\n@京王プラザホテル';
+      const night = '2026-12-29T13:00:00.000Z';
+      expect(
+        matchDraftEvent(
+          { ...recap, postedAt: night },
+          { ...thanks, postedAt: night, text },
+          [part('1部', '昼'), part('2部', '夜')],
+          (live) => live.id === '1部'
+        )?.id
+      ).toBe('1部');
+    });
+    const read = (text) => {
+      const { participation, notes } = automaticDraftCandidate(
+        { entries: [], participation: [], sourceIds: [] },
+        recap,
+        { ...thanks, text },
+        parseAutomaticSetlist(recap, { songs }),
+        {
+          members: [
+            { id: 'moeno', name: '白城もえの', nickname: 'らきちゃん' },
+            { id: 'shiori', name: '西門志織', nickname: 'おりきゃん' }
+          ]
+        }
+      );
+      return {
+        absent: participation.map((item) => item.memberId),
+        review: notes.includes('参加状況を確認')
+      };
+    };
+    test.each([
+      [thanks.text, ['moeno']],
+      ['MCのあとの次の曲で笑いました\nらきちゃんお休みで6人でした', ['moeno']],
+      ['しおりちゃんもえのちゃんお休みで5人だったんですけど', ['moeno', 'shiori']],
+      ['今日も楽しかった！\n次はしおりちゃんおやすみですが27日です', []],
+      ['昨日はもえのちゃんがお休みだったけど今日は全員です', []],
+      ['ありがとうございました！\nおやすみなさい', []]
+    ])('reads who was absent: %s', (text, absent) => {
+      expect(read(text)).toEqual({ absent, review: false });
+    });
+    test.each([
+      ['もえのちゃんがお休みだったけど、復帰しました', []],
+      ['今日はこの前もえのちゃんがお休みだった曲もやりました', []],
+      ['今日はもえのちゃんがお休みだったぶん、復帰ステージ', []],
+      ['おかえりもえのちゃん、しおりちゃんがお休みで全員は揃わなかったけど', ['shiori']],
+      ['次は27日！\nしおりちゃんお休みです', []],
+      ['お休みのメンバーの分まで歌いました', []]
+    ])('leaves an unclear absence to the owner: %s', (text, absent) => {
+      expect(read(text)).toEqual({ absent, review: true });
+    });
+  });
   test('only immutable allowed member IDs accepted', () => {
     const accounts = {
       accounts: [{ enabled: true, userId: post.authorId, memberId: 'reina', handle: post.handle }]

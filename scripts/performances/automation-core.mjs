@@ -166,6 +166,21 @@ const normalize = (s) =>
 
 export const QUEUED_NOTE = 'Eventernoteから自動作成。内容を確認して公開してください。';
 
+const OTHER_LIVE = '明日|あした|翌日|次回|次の(?:ライブ|公演|イベント|定期)|今度|昨日|先日|前回';
+const FIRST_NAMES = {
+  momo: 'もも',
+  moeno: 'もえの',
+  reina: 'れいな',
+  arisa: 'ありさ',
+  shiori: 'しおり',
+  rina: 'りな',
+  ayumi: 'あゆみ'
+};
+const namesOf = (member) =>
+  [member.name, member.nameKana, member.nickname, FIRST_NAMES[member.id]]
+    .filter(Boolean)
+    .map((name) => name.normalize('NFKC').replace(/\s/g, ''));
+
 export function automaticDraftCandidate(queued, post, parent, extraction, catalog) {
   const sourceId = uuid(`tweet-${post.id}`);
   const parentId = uuid(`tweet-${parent.id}`);
@@ -182,32 +197,55 @@ export function automaticDraftCandidate(queued, post, parent, extraction, catalo
     ? `確認事項: ${extraction.unresolved.join(' / ')}`
     : '自動取得したセットリストです。公演情報・会場・分類を確認して公開してください。';
   if (parent.authorId !== post.authorId) return candidate;
-  const aliases = { rina: ['りなちゃん'] };
   const statements = parent.text
-    .split(/[\r\n。！？!?]+|(?=明日|あした|翌日|次回|今度|昨日|先日|前回)/)
+    .split(new RegExp(`[\\r\\n。！？!?]+|(?=次は|${OTHER_LIVE})`))
     .map((line) => line.trim())
     .filter(Boolean);
+  const anyName = catalog.members
+    .flatMap(namesOf)
+    .map((name) => name.replace(/[^\p{L}\p{N}]/gu, '\\$&'))
+    .join('|');
+  const absence = new RegExp(
+    `^(?:ちゃん|さん)?(?:(?:${anyName})(?:ちゃん|さん)?)*(?:が|は)?(?:おやすみ|お休み|欠席|休演|不参加)` +
+      '(だった(?=んで|ので|のに|けど|ため|$|[、,])|(?=の|で|し(?:て|ま)|$|[、,]))'
+  );
   let otherEvent = false;
+  let afterNext = false;
   for (const statement of statements) {
-    if (/今日|本日|今回/.test(statement)) otherEvent = false;
-    if (/明日|あした|翌日|次回|今度|予定|昨日|先日|前回/.test(statement)) otherEvent = true;
+    if (/今日|本日|今回/.test(statement)) otherEvent = afterNext = false;
+    if (new RegExp(`予定|${OTHER_LIVE}`).test(statement)) otherEvent = true;
+    if (/^次は/.test(statement)) {
+      afterNext = true;
+      continue;
+    }
     if (otherEvent) continue;
-    if (/ではな|じゃな|ません|取り消|撤回/.test(statement)) continue;
     const compact = statement.normalize('NFKC').replace(/\s/g, '');
-    for (const member of catalog.members) {
-      const names = [member.name, member.nameKana, member.nickname, ...(aliases[member.id] ?? [])]
-        .filter(Boolean)
-        .map((name) => name.normalize('NFKC').replace(/\s/g, ''));
-      const absent = names.some((name) => {
-        const index = compact.indexOf(name);
-        return (
-          index >= 0 &&
-          /^(?:ちゃん|さん)?(?:が|は)?(?:おやすみ|お休み|欠席|休演|不参加)(?=の|で|し(?:て|ま)|$|[、,])/.test(
-            compact.slice(index + name.length)
-          )
-        );
-      });
-      if (!absent) continue;
+    const named = catalog.members.filter((member) =>
+      namesOf(member).some((name) => compact.includes(name))
+    );
+    const absent =
+      afterNext || /ではな|じゃな|ません|取り消|撤回/.test(statement)
+        ? []
+        : named.filter((member) =>
+            namesOf(member).some((name) => {
+              const index = compact.indexOf(name);
+              const ending =
+                index < 0 ? null : compact.slice(index + name.length).match(absence)?.[1];
+              return (
+                ending === '' ||
+                (ending && /(?:今日|本日|今回)[はも、]?$/.test(compact.slice(0, index)))
+              );
+            })
+          );
+    const speaksOfAbsence = named.length
+      ? /おやすみ|お休み|欠席|休演|不参加/.test(compact)
+      : /お休み|欠席|休演|不参加/.test(compact);
+    if (
+      (speaksOfAbsence && (!absent.length || absent.length < named.length)) ||
+      /[1-9１-９][人名](?:での?|の)(?:出演|パフォーマンス|ステージ)/.test(statement)
+    )
+      candidate.notes += `\n参加状況を確認: ${statement}`;
+    for (const member of absent) {
       const existing = candidate.participation.find((item) => item.memberId === member.id);
       if (existing) {
         if (
@@ -229,8 +267,6 @@ export function automaticDraftCandidate(queued, post, parent, extraction, catalo
         evidence: [{ sourceId: parentId, quote: statement }]
       });
     }
-    if (/[1-9１-９][人名](?:での?|の)(?:出演|パフォーマンス|ステージ)/.test(statement))
-      candidate.notes += `\n参加状況を確認: ${statement}`;
   }
   return candidate;
 }
@@ -256,11 +292,29 @@ function certainLive(post, parent, lives, hasOwnSetlist) {
   return isLatest && end && Date.parse(post.postedAt) >= Date.parse(end) ? live : null;
 }
 
+/** Lives of the day whose title holds the series that the recap starts with, at the hall that it names. */
+function seriesAtHall(recap, firstLine, events) {
+  const series = normalize(firstLine.split(/[〜～~∼]/).find((part) => part.trim()));
+  if (series.length < 10 || series === normalize('ピュアリーモンスター')) return [];
+  const text = normalize(recap.text);
+  const lives = events.filter((event) => {
+    const hall = normalize(event.venue?.replace(/[(（][^)）]*[)）]/g, ''));
+    return (
+      event.date === japaneseDate(Date.parse(recap.postedAt)) &&
+      normalize(event.title).includes(series) &&
+      hall.length >= 4 &&
+      text.includes(hall)
+    );
+  });
+  return lives.length === 1 ? lives : [];
+}
+
 export function matchDraftEvent(post, parent, events, hasOwnSetlist = () => false) {
   const exact = matchAutomaticEvent(post, parent, events, hasOwnSetlist);
   if (exact) return exact;
   if (!parent || parent.authorId !== post.authorId) return null;
-  const heading = normalize(parent.text.split(/\r?\n/).find((line) => line.trim()));
+  const firstLine = parent.text.split(/\r?\n/).find((line) => line.trim()) ?? '';
+  const heading = normalize(firstLine);
   const recapText = normalize(parent.text.replace(/さん(?=定期公演)/g, ''));
   const candidates = events.filter((event) => {
     const parts = event.title
@@ -279,7 +333,9 @@ export function matchDraftEvent(post, parent, events, hasOwnSetlist = () => fals
         multiline)
     );
   });
-  return certainLive(post, parent, candidates, hasOwnSetlist);
+  return candidates.length
+    ? certainLive(post, parent, candidates, hasOwnSetlist)
+    : certainLive(post, parent, seriesAtHall(parent, firstLine, events), hasOwnSetlist);
 }
 
 export function automaticEventDraft(
